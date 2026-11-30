@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free UTM Link Builder for Creators | Nilowave</title>
+<meta name="description" content="Free UTM link builder. Tag every link by platform, copy it clean, and keep a history. Runs in your browser, no sign-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B1220;--panel:#111A2E;--line:#243049;--gold:#C9A24B;--cream:#F4EDE0;--text:#EAE6DA;--mute:#9AA3B5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
+.brand{display:flex;align-items:center;gap:10px}
+.brand span{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:24px;letter-spacing:.02em}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:600;margin:0;color:#fff}
+label{display:block;font-size:12.5px;font-weight:500;color:var(--mute);margin:0 0 5px}
+input,select,textarea{width:100%;background:var(--ink);border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit;font-size:16px;padding:11px 12px;outline:none;min-width:0}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+select option{background:#0B1220}
+textarea{resize:vertical;min-height:64px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--gold);color:var(--ink);border:0;border-radius:10px;padding:12px 18px;font-weight:600;font-size:15px}
+.btn.ghost{background:none;color:var(--gold);border:1px solid var(--gold)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.f{margin-bottom:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.cta{text-align:center;font-size:13px;color:var(--mute)}
+.cta a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,162,75,.4)}
+footer{text-align:center;font-size:12px;color:#6c768a;margin-top:30px}
+
+.wrap{max-width:620px;margin:0 auto;padding:26px 18px 48px}
+h1{font-size:38px;line-height:1.1;margin:26px 0 10px}h1 em{color:var(--gold);font-style:normal}
+.sub{color:var(--mute);margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chip{background:var(--ink);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:7px 13px;font-size:13.5px}
+.chip.on{border-color:var(--gold);color:var(--gold);background:rgba(201,162,75,.08)}
+.chips-l{font-size:12.5px;color:var(--mute);margin:0 0 8px}
+.opt{font-size:13px;color:var(--mute);background:none;border:0;padding:4px 0;margin:2px 0 12px}
+.opt b{color:var(--gold)}
+.hid{display:none}
+.out{margin-top:20px;border:1px solid var(--gold);border-radius:14px;padding:18px;background:linear-gradient(180deg,#141d33,var(--panel))}
+.lab{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.url{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;word-break:break-all;background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:48px;color:var(--mute)}
+.url .b{color:#fff}.url .q{color:var(--gold)}.url .k{color:#8fb4d9}
+.acts{display:flex;gap:10px;margin-top:12px}.acts .btn{flex:1}
+.msg{font-size:13px;margin-top:10px;min-height:19px;color:var(--mute)}.msg.err{color:#e8a87c}
+.hist h2{font-size:24px;margin:30px 0 10px}
+.h{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:var(--panel)}
+.h div{flex:1;min-width:0}.h b{display:block;font-size:13.5px;font-weight:500;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.h small{color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.h button{background:none;border:1px solid var(--line);color:var(--gold);border-radius:8px;padding:6px 10px;font-size:13px}
+.h button.x{color:var(--mute)}
+.tips{color:var(--mute);font-size:13.5px;margin-top:26px}.tips li{margin-bottom:4px}
+.clr{background:none;border:0;color:var(--mute);font-size:12.5px;text-decoration:underline;padding:0}
+@media(max-width:380px){h1{font-size:32px}.row{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<div class="brand"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="10" fill="#C9A24B"/><path d="M6 40c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round"/><path d="M6 50c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round" opacity=".55"/></svg><span>Nilowave</span></div>
+<h1>Know which link <em>brought the click.</em></h1>
+<p class="sub">Tag every link you share, so your analytics show whether Instagram, TikTok, your newsletter or a YouTube description sent the visitor. Free, private, no sign-up.</p>
+<div class="card">
+<p class="chips-l">Start from a platform</p>
+<div class="chips" id="chips"></div>
+<div class="f" style="margin-top:14px"><label for="u">Website URL</label><input id="u" type="url" inputmode="url" placeholder="https://yourstore.com/product" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+<div class="row"><div class="f"><label for="s">Source <span style="color:var(--gold)">*</span></label><input id="s" placeholder="instagram" autocapitalize="off"></div>
+<div class="f"><label for="m">Medium <span style="color:var(--gold)">*</span></label><input id="m" placeholder="social" autocapitalize="off"></div></div>
+<div class="f"><label for="c">Campaign <span style="color:var(--gold)">*</span></label><input id="c" placeholder="spring_launch" autocapitalize="off"></div>
+<button class="opt" id="more" type="button"><b>+</b> Term and content (optional)</button>
+<div class="row hid" id="extra"><div class="f"><label for="t">Term</label><input id="t" placeholder="freelance_templates" autocapitalize="off"></div>
+<div class="f"><label for="n">Content</label><input id="n" placeholder="bio_link" autocapitalize="off"></div></div>
+<label style="display:flex;gap:10px;align-items:center;color:var(--text);font-size:14px;margin:4px 0 0"><input id="clean" type="checkbox" checked style="width:18px;height:18px;padding:0;accent-color:#C9A24B"> Clean values (lowercase, underscores instead of spaces)</label>
+</div>
+<div class="out"><div class="lab">Your tagged link</div><div class="url" id="o">Fill in the URL, source, medium and campaign.</div>
+<div class="acts"><button class="btn" id="copy" type="button" disabled>Copy link</button><button class="btn ghost" id="save" type="button" disabled>Save to history</button></div>
+<div class="msg" id="msg" aria-live="polite"></div></div>
+<div class="hist" id="hist" style="display:none"><h2>Saved links</h2><div id="hl"></div><button class="clr" id="clr" type="button">Clear history</button></div>
+<ul class="tips"><li>Be consistent: <b>Instagram</b> and <b>instagram</b> show up as two sources unless you clean values.</li><li>Source is where it came from, medium is the kind of channel, campaign is the push you are running.</li><li>Your history stays in this browser only. Nothing is sent anywhere.</li></ul>
+<p class="cta" style="margin-top:26px">Tracking what each platform pays you? Try the <a href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">Creator Income Tracker</a> by Nilowave.</p>
+<footer>&copy; Nilowave</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const P=[['Instagram bio','instagram','social','bio_link'],['TikTok bio','tiktok','social','bio_link'],['YouTube description','youtube','video','description'],['Newsletter','newsletter','email','newsletter'],['Pinterest pin','pinterest','social','pin'],['LinkedIn post','linkedin','social','post'],['X / Twitter','twitter','social','post'],['WhatsApp','whatsapp','messaging','share']];
+const ch=$('chips');P.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=p[0];b.onclick=()=>{$('s').value=p[1];$('m').value=p[2];$('n').value=p[3];$('extra').classList.remove('hid');document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');build()};ch.appendChild(b)});
+$('more').onclick=()=>{$('extra').classList.toggle('hid')};
+const cl=(v,on)=>{v=v.trim();return on?v.toLowerCase().replace(/\s+/g,'_').replace(/[^\p{L}\p{N}_\-.]/gu,''):v};
+let cur='';
+function build(){
+ const on=$('clean').checked,raw=$('u').value.trim(),m=$('msg');m.className='msg';m.textContent='';
+ const vals={utm_source:cl($('s').value,on),utm_medium:cl($('m').value,on),utm_campaign:cl($('c').value,on),utm_term:cl($('t').value,on),utm_content:cl($('n').value,on)};
+ cur='';$('copy').disabled=$('save').disabled=true;
+ if(!raw||!vals.utm_source||!vals.utm_medium||!vals.utm_campaign){$('o').textContent='Fill in the URL, source, medium and campaign.';return}
+ let u;try{u=new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)?raw:'https://'+raw)}catch(e){u=null}
+ if(!u||!/^https?:$/.test(u.protocol)||!u.hostname.includes('.')){$('o').textContent='That does not look like a valid web address.';m.className='msg err';m.textContent='Check the URL, for example https://yourstore.com/page';return}
+ const had=[...u.searchParams.keys()].some(k=>k.startsWith('utm_'));
+ Object.keys(vals).forEach(k=>{u.searchParams.delete(k);if(vals[k])u.searchParams.set(k,vals[k])});
+ cur=u.toString();
+ const base=cur.split('?')[0],q=cur.slice(base.length).replace(/#.*$/,''),h=u.hash;
+ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ $('o').innerHTML='<span class="b">'+esc(base)+'</span>'+q.replace(/([?&])([^=]+)=([^&]*)/g,(a,s,k,v)=>'<span class="q">'+s+'</span><span class="k">'+esc(k)+'</span>=<span class="b">'+esc(v)+'</span>')+(h?'<span class="b">'+esc(h)+'</span>':'');
+ $('copy').disabled=$('save').disabled=false;
+ if(had){m.textContent='This URL already had UTM tags. They were replaced.'}
+}
+['u','s','m','c','t','n','clean'].forEach(i=>$(i).addEventListener('input',build));
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(cur)}catch(e){const t=document.createElement('textarea');t.value=cur;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}$('msg').className='msg';$('msg').textContent='Copied.'};
+let H=[];try{H=JSON.parse(localStorage.getItem('nw_utm')||'[]')}catch(e){}
+function draw(){$('hist').style.display=H.length?'block':'none';$('hl').innerHTML='';H.forEach((x,i)=>{const d=document.createElement('div');d.className='h';const t=document.createElement('div');const b=document.createElement('b');b.textContent=x.l;const s=document.createElement('small');s.textContent=x.u;t.append(b,s);const c=document.createElement('button');c.textContent='Copy';c.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(x.u);c.textContent='Copied';setTimeout(()=>c.textContent='Copy',1200)};const r=document.createElement('button');r.className='x';r.textContent='\u00d7';r.setAttribute('aria-label','Remove');r.onclick=()=>{H.splice(i,1);sv();draw()};d.append(t,c,r);$('hl').appendChild(d)})}
+function sv(){try{localStorage.setItem('nw_utm',JSON.stringify(H))}catch(e){}}
+$('save').onclick=()=>{if(!cur)return;H=H.filter(x=>x.u!==cur);H.unshift({u:cur,l:$('c').value.trim()+' / '+$('s').value.trim()});H=H.slice(0,15);sv();draw();$('msg').className='msg';$('msg').textContent='Saved.'};
+$('clr').onclick=()=>{H=[];sv();draw()};
+draw();build();
+</script></body></html>
