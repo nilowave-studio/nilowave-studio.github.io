@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nilowave — Digital Products Studio</title>
+<meta name="description" content="Nilowave is a digital products studio. Practical, beautifully made tools, templates and courses for freelancers and creators.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b1220;
+    --ink-2:#101a30;
+    --papyrus:#e8d5a3;
+    --gold:#c9a24b;
+    --gold-soft:#a8863c;
+    --nile:#3f7d8c;
+    --mist:#93a1b8;
+    --white:#f4f1e8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);
+    color:var(--white);
+    font-family:'Inter',system-ui,sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  .serif{font-family:'Cormorant Garamond',Georgia,serif}
+
+  /* ---------- header ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:1.1rem 5vw;
+    background:linear-gradient(180deg,rgba(11,18,32,.92),rgba(11,18,32,0));
+  }
+  .brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--white)}
+  .brand svg{height:34px;width:auto}
+  .brand span{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;letter-spacing:.04em}
+  nav a{
+    color:var(--mist);text-decoration:none;font-size:.85rem;font-weight:400;
+    letter-spacing:.12em;text-transform:uppercase;margin-left:2rem;
+    transition:color .25s;
+  }
+  nav a:hover{color:var(--gold)}
+  nav a.cta{
+    color:var(--ink);background:var(--gold);padding:.5rem 1.1rem;border-radius:2rem;
+  }
+  nav a.cta:hover{background:var(--papyrus);color:var(--ink)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;padding:8rem 6vw 4rem;position:relative;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(60% 50% at 50% 0%, rgba(201,162,75,.14), transparent 70%),
+      radial-gradient(50% 40% at 80% 90%, rgba(63,125,140,.12), transparent 70%);
+    pointer-events:none;
+  }
+  .sun{
+    width:110px;height:110px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, var(--papyrus), var(--gold) 65%, var(--gold-soft));
+    box-shadow:0 0 90px rgba(201,162,75,.45);
+    margin-bottom:2.2rem;position:relative;
+  }
+  .hero h1{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(3rem,8vw,5.6rem);font-weight:600;letter-spacing:.02em;line-height:1.05;
+  }
+  .hero h1 .w{color:var(--gold)}
+  .hero p.tag{
+    margin-top:1.4rem;max-width:620px;color:var(--mist);
+    font-size:clamp(1rem,2vw,1.2rem);
+  }
+  .hero .actions{margin-top:2.6rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+  .btn{
+    text-decoration:none;font-size:.85rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+    padding:.85rem 1.8rem;border-radius:2rem;transition:all .25s;
+  }
+  .btn-gold{background:var(--gold);color:var(--ink)}
+  .btn-gold:hover{background:var(--papyrus)}
+  .btn-ghost{border:1px solid rgba(147,161,184,.4);color:var(--white)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .waves{margin-top:4rem;width:min(720px,90vw);opacity:.9}
+
+  /* ---------- sections ---------- */
+  section{padding:6rem 6vw;max-width:1200px;margin:0 auto}
+  .kicker{
+    color:var(--gold);font-size:.78rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;
+    margin-bottom:1rem;
+  }
+  h2{
+    font-family:'Cormorant Garamond',serif;font-weight:600;
+    font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.15;margin-bottom:1rem;
+  }
+  .lede{color:var(--mist);max-width:640px;margin-bottom:3rem}
+
+  /* products */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.4rem}
+  .card{
+    background:var(--ink-2);border:1px solid rgba(201,162,75,.14);border-radius:1.1rem;
+    padding:1.8rem 1.6rem;display:flex;flex-direction:column;gap:.7rem;
+    transition:transform .3s,border-color .3s;
+    text-decoration:none;color:inherit;
+  }
+  .card:hover{transform:translateY(-6px);border-color:rgba(201,162,75,.5)}
+  .card .cat{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--nile)}
+  .card h3{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:600;line-height:1.25}
+  .card p{color:var(--mist);font-size:.92rem;flex:1}
+  .card .price{color:var(--gold);font-weight:500;font-size:.95rem;letter-spacing:.06em}
+  .badge{
+    display:inline-block;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--ink);background:var(--papyrus);border-radius:1rem;padding:.15rem .7rem;width:fit-content;
+  }
+
+  /* about strip */
+  .about{
+    border-top:1px solid rgba(201,162,75,.14);border-bottom:1px solid rgba(201,162,75,.14);
+    background:linear-gradient(180deg,rgba(16,26,48,.6),rgba(11,18,32,0));
+  }
+  .about-inner{max-width:760px;margin:0 auto;text-align:center}
+  .about p{color:var(--mist);font-size:1.05rem}
+  .about .serif-quote{
+    font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,3vw,1.9rem);
+    color:var(--white);font-style:italic;margin-bottom:1.4rem;line-height:1.4;
+  }
+
+  /* stores */
+  .stores{display:flex;gap:1rem;flex-wrap:wrap}
+  .store{
+    flex:1 1 200px;text-align:center;text-decoration:none;color:var(--white);
+    border:1px solid rgba(147,161,184,.25);border-radius:1rem;padding:1.6rem 1rem;
+    transition:border-color .25s,background .25s;
+  }
+  .store:hover{border-color:var(--gold);background:rgba(201,162,75,.06)}
+  .store strong{display:block;font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;margin-bottom:.3rem}
+  .store span{color:var(--mist);font-size:.82rem}
+
+  footer{
+    padding:3rem 6vw;text-align:center;color:var(--mist);font-size:.85rem;
+    border-top:1px solid rgba(201,162,75,.14);
+  }
+  footer .social{margin-bottom:1rem}
+  footer a{color:var(--gold);text-decoration:none;margin:0 .8rem}
+  footer a:hover{color:var(--papyrus)}
+
+  @media (max-width:640px){
+    nav a{margin-left:1rem}
+    nav a.cta{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <circle cx="24" cy="20" r="9" fill="#c9a24b"/>
+      <path d="M4 34c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/>
+      <path d="M4 41c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#c9a24b" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+    </svg>
+    <span>Nilowave</span>
+  </a>
+  <nav>
+    <a href="#products">Products</a>
+    <a href="#about">Studio</a>
+    <a class="cta" href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">Shop</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="sun"></div>
+  <h1>Tools that flow<br>like the <span class="w">Nile</span>.</h1>
+  <p class="tag">Nilowave is a digital products studio. We build practical, beautifully crafted templates, trackers and courses for freelancers and creators — so the boring parts of your work take minutes, not days.</p>
+  <div class="actions">
+    <a class="btn btn-gold" href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">Browse the store</a>
+    <a class="btn btn-ghost" href="#products">See products</a>
+  </div>
+  <svg class="waves" viewBox="0 0 720 60" fill="none" aria-hidden="true">
+    <path d="M0 30c60-24 120-24 180 0s120 24 180 0 120-24 180 0 120 24 180 0" stroke="#3f7d8c" stroke-width="2" opacity=".55"/>
+    <path d="M0 42c60-24 120-24 180 0s120 24 180 0 120-24 180 0 120 24 180 0" stroke="#c9a24b" stroke-width="2" opacity=".35"/>
+    <path d="M0 18c60-24 120-24 180 0s120 24 180 0 120-24 180 0 120 24 180 0" stroke="#e8d5a3" stroke-width="1.5" opacity=".25"/>
+  </svg>
+</section>
+
+<section id="products">
+  <p class="kicker">The Catalog</p>
+  <h2>Made to be used every day.</h2>
+  <p class="lede">Every product ships with a clear PDF usage guide and a short demo video. Instant download, yours forever.</p>
+  <div class="grid">
+
+    <a class="card" href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">
+      <span class="cat">Spreadsheets</span>
+      <h3>Global Freelancer Money Tracker</h3>
+      <p>Track income across platforms, see what fees and FX really cost you, and pay yourself a fixed monthly salary.</p>
+      <span class="price">$5</span>
+    </a>
+
+    <a class="card" href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">
+      <span class="cat">Spreadsheets</span>
+      <h3>Freelancer Starter Pack</h3>
+      <p>The Money Tracker, Invoice Tracker and Rate Calculator in one bundle — everything a new freelancer needs.</p>
+      <span class="price">$12 · Best value</span>
+    </a>
+
+    <a class="card" href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">
+      <span class="cat">Video</span>
+      <h3>Video Production Skills Library</h3>
+      <p>111 cinematic-level skills in one reference PDF. English and Arabic editions, with free samples.</p>
+      <span class="price">$6 – $12</span>
+    </a>
+
+    <a class="card" href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">
+      <span class="cat">Video</span>
+      <h3>Video Editor Asset Pack</h3>
+      <p>LUTs, transitions and utility sound effects to speed up your edits.</p>
+      <span class="price">$12</span>
+    </a>
+
+    <a class="card" href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">
+      <span class="cat">Creators</span>
+      <h3>Creator Content OS</h3>
+      <p>Plan, produce and publish content from one simple operating system.</p>
+      <span class="price">$5</span>
+    </a>
+
+    <a class="card" href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">
+      <span class="cat">Presentations</span>
+      <h3>Arabic RTL PowerPoint Pack</h3>
+      <p>Right-to-left presentation templates that actually look designed.</p>
+      <span class="price">$10</span>
+    </a>
+
+    <a class="card" href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">
+      <span class="cat">Spreadsheets</span>
+      <h3>Job Trackers</h3>
+      <p>Purpose-built trackers for rideshare drivers, Etsy sellers and content creators.</p>
+      <span class="price">$6 – $8</span>
+    </a>
+
+    <a class="card" href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">
+      <span class="cat">Course</span>
+      <h3>Claude for Freelancers</h3>
+      <p>A practical course on using Claude to win and deliver freelance work. Arabic and English.</p>
+      <span class="badge">Coming soon</span>
+    </a>
+
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <p class="kicker">The Studio</p>
+    <p class="serif-quote">"Distinctive enough that people choose us — honest enough that they come back."</p>
+    <p>Nilowave started with one question: why do the most useful tools look the worst? We make digital products we'd want to buy — tested before they're sold, described honestly, and priced to be an easy yes. New products every month.</p>
+  </div>
+</section>
+
+<section id="stores">
+  <p class="kicker">Where to Buy</p>
+  <h2>Pick your store.</h2>
+  <p class="lede">The full catalog is available on all three stores. Same products, same prices.</p>
+  <div class="stores">
+    <a class="store" href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">
+      <strong>Gumroad</strong>
+      <span>nilowave.gumroad.com</span>
+    </a>
+    <a class="store" href="https://payhip.com/Nilowave" target="_blank" rel="noopener">
+      <strong>Payhip</strong>
+      <span>payhip.com/Nilowave</span>
+    </a>
+    <a class="store" href="https://ko-fi.com/nilowave" target="_blank" rel="noopener">
+      <strong>Ko-fi</strong>
+      <span>ko-fi.com/nilowave</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="social">
+    <a href="https://www.pinterest.com/nilowave/" target="_blank" rel="noopener">Pinterest</a>
+    <a href="https://ko-fi.com/nilowave" target="_blank" rel="noopener">Ko-fi</a>
+    <a href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">Gumroad</a>
+  </div>
+  <p>© 2026 Nilowave · A digital products studio</p>
+</footer>
+
+</body>
+</html>
