@@ -130,6 +130,13 @@ a.card-link:hover{border-color:var(--white)}
       </div>
     </div>
     <div class="cat">
+      <h3>المواريث</h3>
+      <p class="cat-desc">توزيع التركة على الورثة في الحالات الأسرية الأساسية.</p>
+      <div class="card-grid">
+        <button class="tab card" data-tab="inheritance"><span class="c-title">الميراث الشرعي</span><span class="c-desc">أنصبة الزوج والزوجة والأبناء والوالدين</span></button>
+      </div>
+    </div>
+    <div class="cat">
       <h3>الزكاة</h3>
       <p class="cat-desc">جناح زكاة كامل موثق بفتاوى دار الإفتاء المصرية.</p>
       <div class="card-grid">
@@ -551,6 +558,63 @@ C,3"></textarea>
     <button class="calc-btn" onclick="calcBusiness()">احسب</button>
     <div class="result" id="biz-result"></div>
     <p class="note">حساب رياضي قياسي: نقطة التعادل = التكاليف الثابتة ÷ (سعر الوحدة − تكلفتها المتغيرة)، والربح = المبيعات × هامش المساهمة − الثابتة. لا يشمل الضرائب أو التمويل؛ استخدم حاسبات الضريبة والقروض هنا لتكملة الصورة.</p>
+  </section>
+
+
+  <!-- الميراث -->
+  <section class="panel" id="inheritance">
+    <h2>حاسبة الميراث الشرعي</h2>
+    <div class="row">
+      <div>
+        <label>المتوفى</label>
+        <select id="inh-sex">
+          <option value="m">رجل</option>
+          <option value="f">امرأة</option>
+        </select>
+      </div>
+      <div>
+        <label>قيمة التركة (جنيه — بعد الديون والوصية)</label>
+        <input type="number" id="inh-estate" min="0" step="any" placeholder="مثال: 1000000">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>الزوج/الزوجة على قيد الحياة؟</label>
+        <select id="inh-spouse">
+          <option value="yes">نعم</option>
+          <option value="no">لا</option>
+        </select>
+      </div>
+      <div>
+        <label>الأب حي؟</label>
+        <select id="inh-father">
+          <option value="no">لا</option>
+          <option value="yes">نعم</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>الأم حية؟</label>
+        <select id="inh-mother">
+          <option value="no">لا</option>
+          <option value="yes">نعم</option>
+        </select>
+      </div>
+      <div>
+        <label>عدد الأبناء (ذكور)</label>
+        <input type="number" id="inh-sons" min="0" step="1" value="0">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>عدد البنات</label>
+        <input type="number" id="inh-daughters" min="0" step="1" value="0">
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcInheritance()">وزّع التركة</button>
+    <div class="result" id="inh-result"></div>
+    <p class="note">التوزيع وفق آيات المواريث (النساء 11 و12 و176) والقواعد المقررة: للزوج النصف أو الربع مع الفرع الوارث، وللزوجة الربع أو الثمن، وللأم الثلث أو السدس مع الفرع الوارث، وللأب السدس فرضاً مع الباقي تعصيباً، وللبنات النصف للواحدة والثلثان للاثنتين فأكثر ومع الأبناء للذكر مثل حظ الأنثيين، مع الرد على أصحاب الفروض (عدا الزوجين) والعول عند زيادة الفروض عن التركة. <strong>حدود الحاسبة:</strong> لا تشمل الإخوة والأخوات والأجداد وأبناء الأبناء والحمل والوصية بأكثر من الثلث — هذه الحالات يلزم فيها سؤال دار الإفتاء المصرية (<a href="https://www.dar-alifta.org/ar/home" rel="noopener">دار الإفتاء</a>، خط الإفتاء 107). تخرج من التركة قبل القسمة: تكاليف التجهيز ثم الديون ثم الوصية في حدود الثلث. هذا تقدير استرشادي وليس فتوى.</p>
   </section>
 
   <p class="note" style="margin-top:28px">أدوات مجانية من <strong>نايلو ويف</strong> — من أرض النيل إلى العالم. المزيد على <a href="/ar/">موقعنا</a>.</p>
@@ -1033,6 +1097,112 @@ function calcBusiness(){
     html += '<p>' + (profit >= 0 ? 'أنت فوق نقطة التعادل بـ' + '<span class="num">' + fmt(sales - bep) + '</span>' + ' وحدة.' : 'أنت تحت نقطة التعادل بـ' + '<span class="num">' + fmt(bep - sales) + '</span>' + ' وحدة.') + '</p>';
   }
   show('biz-result', html);
+}
+
+// ---------- 16) الميراث الشرعي ----------
+// كسور بسيطة: [بسط, مقام]
+function frac(n, d){ var g = gcd(n, d); return [n/g, d/g]; }
+function gcd(a, b){ return b ? gcd(b, a % b) : a; }
+function fAdd(a, b){ return frac(a[0]*b[1] + b[0]*a[1], a[1]*b[1]); }
+function fMul(a, k){ return frac(a[0]*k, a[1]); }
+function fCmp(a, b){ return a[0]*b[1] - b[0]*a[1]; }
+function fTxt(a){ return a[1] === 1 ? String(a[0]) : a[0] + '/' + a[1]; }
+function fPct(a){ return (a[0]/a[1]*100); }
+
+function calcInheritance(){
+  var sex = document.getElementById('inh-sex').value;
+  var estate = val('inh-estate');
+  var hasSpouse = document.getElementById('inh-spouse').value === 'yes';
+  var hasFather = document.getElementById('inh-father').value === 'yes';
+  var hasMother = document.getElementById('inh-mother').value === 'yes';
+  var sons = Math.round(val('inh-sons'));
+  var daughters = Math.round(val('inh-daughters'));
+  if (estate <= 0){ show('inh-result','<p class="warn">أدخل قيمة التركة.</p>'); return; }
+  var heirs = []; // {name, share:[n,d], why, count}
+  var desc = (sons + daughters) > 0;
+
+  if (hasSpouse){
+    if (sex === 'm'){
+      heirs.push({name:'الزوجة', share: desc ? frac(1,8) : frac(1,4), why: desc ? 'الثمن لوجود الفرع الوارث' : 'الربع لعدم وجود فرع وارث', count:1});
+    } else {
+      heirs.push({name:'الزوج', share: desc ? frac(1,4) : frac(1,2), why: desc ? 'الربع لوجود الفرع الوارث' : 'النصف لعدم وجود فرع وارث', count:1});
+    }
+  }
+  if (hasMother){
+    heirs.push({name:'الأم', share: desc ? frac(1,6) : frac(1,3), why: desc ? 'السدس لوجود الفرع الوارث' : 'الثلث لعدم وجود فرع وارث', count:1});
+  }
+  if (hasFather && desc){
+    heirs.push({name:'الأب', share: frac(1,6), why: 'السدس فرضاً لوجود الفرع الوارث', count:1});
+  }
+  var daughterShare = null;
+  if (daughters > 0 && sons === 0){
+    daughterShare = daughters === 1 ? frac(1,2) : frac(2,3);
+    heirs.push({name:'البنات', share: daughterShare, why: daughters === 1 ? 'النصف للواحدة' : 'الثلثان للاثنتين فأكثر', count:daughters, perShare: fMul(daughterShare, 1/daughters)});
+  }
+
+  // مجموع الفروض
+  var sum = frac(0,1);
+  heirs.forEach(function(h){ sum = fAdd(sum, h.share); });
+  var awl = false;
+  if (fCmp(sum, frac(1,1)) > 0){
+    // العول: قسمة الفروض على مجموعها
+    heirs.forEach(function(h){ h.share = frac(h.share[0]*sum[1], h.share[1]*sum[0]); });
+    awl = true;
+    sum = frac(1,1);
+  }
+  var remainder = frac(1 - sum[0]/sum[1] < 0 ? 0 : 1, 1);
+  remainder = frac(sum[1] - sum[0], sum[1]); // 1 - sum
+
+  var resid = [];
+  if (fCmp(remainder, frac(0,1)) > 0){
+    if (sons > 0){
+      // الأبناء عصبة: للذكر مثل حظ الأنثيين
+      var units = sons * 2 + daughters;
+      heirs.push({name:'الأبناء والبنات', share: remainder, why: 'الباقي تعصيباً — للذكر مثل حظ الأنثيين', count: sons + daughters, perSon: frac(remainder[0]*2, remainder[1]*units), perDaughter: frac(remainder[0], remainder[1]*units), sons: sons, daughters: daughters});
+    } else if (hasFather){
+      if (desc){
+        heirs.push({name:'الأب', share: remainder, why: 'الباقي تعصيباً بعد السدس', count:1, extra:true});
+      } else {
+        heirs.push({name:'الأب', share: remainder, why: 'الباقي تعصيباً لعدم وجود فرع وارث', count:1});
+      }
+    } else {
+      // الرد على أصحاب الفروض عدا الزوجين
+      var raddHeirs = heirs.filter(function(h){ return h.name !== 'الزوج' && h.name !== 'الزوجة'; });
+      var raddSum = frac(0,1);
+      raddHeirs.forEach(function(h){ raddSum = fAdd(raddSum, h.share); });
+      if (raddHeirs.length > 0 && fCmp(raddSum, frac(0,1)) > 0){
+        raddHeirs.forEach(function(h){
+          var extra = frac(remainder[0]*h.share[0], remainder[1]*h.share[1]*raddSum[0]/raddSum[1]);
+          extra = frac(remainder[0]*h.share[0]*raddSum[1], remainder[1]*h.share[1]*raddSum[0]);
+          resid.push({h: h, extra: extra});
+        });
+      }
+    }
+  }
+  // دمج الزيادات
+  resid.forEach(function(r){ r.h.share = fAdd(r.h.share, r.extra); r.h.why += ' + الرد'; });
+
+  var html = '';
+  if (awl){ html += '<p class="note warn">الفروض زادت عن التركة فطُبّق العول (تخفيض نسبي لكل الأنصبة).</p>'; }
+  html += '<table><tr><th>الوارث</th><th>النصيب الشرعي</th><th>النسبة</th><th>من التركة</th><th>السبب</th></tr>';
+  var totalCheck = 0;
+  heirs.forEach(function(h){
+    var amount = estate * h.share[0] / h.share[1];
+    totalCheck += amount;
+    html += '<tr><td>' + h.name + (h.count > 1 ? ' (' + h.count + ')' : '') + '</td><td><span class="num">' + fTxt(h.share) + '</span></td><td><span class="num">' + fPct(h.share).toFixed(2) + '%</span></td><td>' + money(amount) + '</td><td>' + h.why + '</td></tr>';
+    if (h.perSon){
+      html += '<tr><td colspan="5" class="note">لكل ابن: ' + money(estate * h.perSon[0] / h.perSon[1]) + ' · لكل بنت: ' + money(estate * h.perDaughter[0] / h.perDaughter[1]) + '</td></tr>';
+    }
+    if (h.perShare){
+      var perFinal = h.share[0] / h.share[1] / h.count;
+      html += '<tr><td colspan="5" class="note">لكل بنت: ' + money(estate * perFinal) + '</td></tr>';
+    }
+  });
+  html += '<tr><th>الإجمالي</th><th></th><th></th><th>' + money(totalCheck) + '</th><th></th></tr></table>';
+  if (fCmp(remainder, frac(0,1)) > 0 && sons === 0 && !hasFather && resid.length === 0){
+    html += '<p class="note warn">يوجد باقٍ ' + fTxt(remainder) + ' من التركة بلا وارث من المدخَلين — يصرف للعصبات البعيدة أو بيت المال، وراجع دار الإفتاء.</p>';
+  }
+  show('inh-result', html);
 }
 </script>
 </body>
