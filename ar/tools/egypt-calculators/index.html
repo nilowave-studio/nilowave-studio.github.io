@@ -102,6 +102,12 @@ a.card-link:hover{border-color:var(--white)}
 #calc-search::placeholder{color:var(--mist);opacity:.8}
 .search-none{display:none;color:var(--gold);margin:10px 4px 0;font-size:.95rem}
 .search-none.show{display:block}
+.back-bar{display:none;align-items:center;gap:12px;margin:0 0 16px;flex-wrap:wrap}
+.back-bar button{background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:10px;padding:10px 16px;font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer}
+.back-bar button:hover{background:var(--gold);color:var(--ink)}
+#back-title{color:var(--mist);font-size:.95rem}
+main.picked .back-bar{display:flex}
+main.picked .cats,main.picked .search-wrap,main.picked p.sub{display:none}
 </style>
 </head>
 <body>
@@ -137,7 +143,7 @@ a.card-link:hover{border-color:var(--white)}
       <h3>المرتبات والضرائب</h3>
       <p class="cat-desc">صافي مرتبك وضرائبك وأجرك الإضافي وفق القوانين المصرية الحالية.</p>
       <div class="card-grid">
-        <button class="tab card active" data-tab="salary"><span class="c-title">صافي المرتب</span><span class="c-desc">بعد التأمينات 11% وضريبة الدخل</span></button>
+        <button class="tab card" data-tab="salary"><span class="c-title">صافي المرتب</span><span class="c-desc">بعد التأمينات 11% وضريبة الدخل</span></button>
         <button class="tab card" data-tab="tax"><span class="c-title">ضريبة الدخل</span><span class="c-desc">شرائح القانون 7 لسنة 2024 كاملة</span></button>
         <button class="tab card" data-tab="overtime"><span class="c-title">الساعات الإضافية</span><span class="c-desc">نهاري وليلي وأيام العطلات (ق. 14/2025)</span></button>
         <button class="tab card" data-tab="vat"><span class="c-title">ض. القيمة المضافة 14%</span><span class="c-desc">إضافة أو استخراج الضريبة من السعر</span></button>
@@ -205,6 +211,8 @@ a.card-link:hover{border-color:var(--white)}
       </div>
     </div>
   </div>
+
+  <div class="back-bar" id="back-bar"><button type="button" id="back-btn">← كل الحاسبات</button><span id="back-title"></span></div>
 
   <!-- ضريبة الدخل -->
   <section class="panel" id="tax">
@@ -295,7 +303,7 @@ a.card-link:hover{border-color:var(--white)}
 
 
   <!-- صافي المرتب -->
-  <section class="panel active" id="salary">
+  <section class="panel" id="salary">
     <h2>حاسبة صافي المرتب بعد التأمينات والضرائب</h2>
     <div class="row">
       <div>
@@ -925,7 +933,23 @@ document.querySelectorAll('.tab').forEach(function(t){
     document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('active')});
     t.classList.add('active');
     document.getElementById(t.dataset.tab).classList.add('active');
+    document.getElementById('back-title').textContent = t.querySelector('.c-title').textContent;
+    document.querySelector('main.wrap').classList.add('picked');
+    window.scrollTo(0, 0);
   });
+});
+function showList(){
+  document.querySelector('main.wrap').classList.remove('picked');
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active')});
+  document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('active')});
+  window.scrollTo(0, 0);
+}
+document.getElementById('back-btn').addEventListener('click', showList);
+window.addEventListener('hashchange', function(){
+  if (/^#cat-/.test(location.hash) && document.querySelector('main.wrap').classList.contains('picked')){
+    showList();
+    var el = document.querySelector(location.hash); if (el) el.scrollIntoView();
+  }
 });
 
 // بحث الحاسبات: يتجاهل التشكيل وهمزات الألف والتاء المربوطة والألف المقصورة
@@ -980,6 +1004,12 @@ calcSearch.addEventListener('input', function(){
     cat.style.display = any ? '' : 'none';
   });
   document.getElementById('search-none').classList.toggle('show', words.length > 0 && !anyVisible);
+});
+calcSearch.addEventListener('keydown', function(e){
+  if (e.key !== 'Enter') return;
+  var first = null;
+  document.querySelectorAll('.tab.card, .card-link').forEach(function(c){ if (!first && c.style.display !== 'none') first = c; });
+  if (first && normAr(this.value).trim()) first.click();
 });
 
 function fmt(n){
