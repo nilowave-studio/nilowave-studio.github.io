@@ -108,6 +108,7 @@ a.card-link:hover{border-color:var(--white)}
 #back-title{color:var(--mist);font-size:.95rem}
 main.picked .back-bar{display:flex}
 main.picked .cats,main.picked .search-wrap,main.picked p.sub{display:none}
+.hint{display:block;font-size:.78rem;color:var(--mist);margin:-4px 0 6px}
 </style>
 </head>
 <body>
@@ -157,7 +158,7 @@ main.picked .cats,main.picked .search-wrap,main.picked p.sub{display:none}
         <button class="tab card" data-tab="car"><span class="c-title">قرض العربية</span><span class="c-desc">قسطك بعد المقدم والفوائد</span></button>
         <button class="tab card" data-tab="installment"><span class="c-title">الأقساط</span><span class="c-desc">فائدة ثابتة أو متناقصة لأي تمويل</span></button>
         <button class="tab card" data-tab="business"><span class="c-title">أرباح ونقطة تعادل</span><span class="c-desc">قطع أو خدمات أو نشاط شهري</span></button>
-        <button class="tab card" data-tab="apt"><span class="c-title">تقسيط مقابل كاش</span><span class="c-desc">إجمالي فرق سعر الشقة فعلياً</span></button>
+        <button class="tab card" data-tab="apt"><span class="c-title">الشقة بالتقسيط</span><span class="c-desc">مقدم وأقساط وزيادة سنوية، بجدول وتفصيل</span></button>
         <button class="tab card" data-tab="rentbuy"><span class="c-title">إيجار مقابل شراء</span><span class="c-desc">أنهي أرخص على مدة سنوات</span></button>
       </div>
     </div>
@@ -821,30 +822,71 @@ C,3"></textarea>
 
   <!-- تقسيط مقابل كاش -->
   <section class="panel" id="apt">
-    <h2>حاسبة الشقة بالتقسيط مقابل الكاش</h2>
+    <h2>حاسبة الشقة بالتقسيط</h2>
+    <p class="note" style="margin-top:0">املأ الأرقام اللي عندك من عرض المطور، والحاسبة هتوريك خطوة بخطوة: تدفع كام دلوقتي، القسط كام ويزيد قد إيه، وإجمالي اللي هتدفعه مقارنة بسعر الكاش.</p>
     <div class="row">
       <div>
-        <label>سعر الكاش (جنيه)</label>
+        <label>سعر الشقة كاش (جنيه)</label>
+        <small class="hint">السعر لو هتدفع كامل مرة واحدة.</small>
         <input type="number" id="apt-cash" min="0" step="any" placeholder="مثال: 2500000">
       </div>
       <div>
-        <label>المقدم في التقسيط (جنيه)</label>
+        <label>المقدم (جنيه)</label>
+        <small class="hint">اللي هتدفعه عند التعاقد.</small>
         <input type="number" id="apt-down" min="0" step="any" placeholder="مثال: 500000">
       </div>
     </div>
     <div class="row">
       <div>
-        <label>القسط الشهري (جنيه)</label>
-        <input type="number" id="apt-monthly" min="0" step="any" placeholder="مثال: 35000">
+        <label>قيمة القسط (جنيه)</label>
+        <small class="hint">القسط الواحد في أول سنة، قبل أي زيادة.</small>
+        <input type="number" id="apt-inst" min="0" step="any" placeholder="مثال: 35000">
       </div>
       <div>
-        <label>عدد الأقساط (شهر)</label>
-        <input type="number" id="apt-months" min="1" step="1" placeholder="مثال: 84">
+        <label>القسط يتدفع كل قد إيه؟</label>
+        <small class="hint">أغلب العروض شهرية أو كل 3 شهور.</small>
+        <select id="apt-freq">
+          <option value="12">شهري</option>
+          <option value="4">كل 3 شهور (ربع سنوي)</option>
+          <option value="2">كل 6 شهور (نصف سنوي)</option>
+          <option value="1">سنوي</option>
+        </select>
       </div>
     </div>
-    <button class="calc-btn" onclick="calcApt()">احسب الفرق</button>
+    <div class="row">
+      <div>
+        <label>مدة التقسيط (سنوات)</label>
+        <small class="hint">عدد سنين سداد الأقساط كاملة.</small>
+        <input type="number" id="apt-years" min="1" max="15" step="1" placeholder="مثال: 7">
+      </div>
+      <div>
+        <label>الزيادة السنوية في القسط (% — اختياري)</label>
+        <small class="hint">لو القسط بيزيد كل سنة اكتب النسبة، غير كده سيبها صفر.</small>
+        <input type="number" id="apt-inc" min="0" step="any" placeholder="مثال: 10">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>وديعة الصيانة (جنيه — اختياري)</label>
+        <small class="hint">تتدفع عادة عند الاستلام.</small>
+        <input type="number" id="apt-maint" min="0" step="any" placeholder="مثال: 150000">
+      </div>
+      <div>
+        <label>الاستلام بعد قد إيه؟</label>
+        <small class="hint">عشان تعرف هتكون دفعت كام قبل ما تستلم.</small>
+        <select id="apt-delivery">
+          <option value="0">فوري</option>
+          <option value="1">بعد سنة</option>
+          <option value="2">بعد سنتين</option>
+          <option value="3">بعد 3 سنين</option>
+          <option value="4">بعد 4 سنين</option>
+          <option value="5">بعد 5 سنين</option>
+        </select>
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcApt()">احسب خطوة بخطوة</button>
     <div class="result" id="apt-result"></div>
-    <p class="note">حساب رياضي: إجمالي التقسيط = المقدم + (القسط × العدد)، والفرق عن الكاش هو تكلفة التمويل الضمنية. لا يحسب فرق استثمار مبلغ الكاش لو دفعته مرة واحدة — قارن أيضاً بعائد استثمار بديل من حاسبة الشهادات.</p>
+    <p class="note"><strong>إزاي تقرأ النتيجة:</strong> «إجمالي ما ستدفعه» هو كل اللي هيخرج من جيبك لآخر قسط (مقدم + أقساط + وديعة صيانة). الفرق عن سعر الكاش هو تكلفة التقسيط: لو الفرق صغير مقارنة بالمدة يبقى العرض كويس، ولو كبير قارنه بعائد شهادة من حاسبة الشهادات هنا (لو معاك الكاش أصلاً) أو بفائدة تمويل بنكي. الحساب لا يشمل تغير سعر العقار نفسه أو الغرامات أو الدفعات الاستثنائية (دفعة استلام أو تجديدات سنوية ثابتة) — زوّدها على المقدم أو الوديعة لو موجودة.</p>
   </section>
 
 
@@ -1007,7 +1049,7 @@ var SEARCH_EXTRA = {
   car: 'عربية سيارة قسط مقدم فوائد',
   installment: 'أقساط قسط تمويل فائدة',
   business: 'مشروع أرباح تعادل تكاليف مبيعات خدمات مشاريع فريلانسر إيراد خسائر',
-  apt: 'شقة تقسيط كاش عقار فرق سعر',
+  apt: 'شقة تقسيط كاش عقار فرق سعر مقدم اقساط قسط زيادة سنوية وديعة صيانة استلام مطور',
   rentbuy: 'إيجار شراء شقة سكن',
   certificate: 'شهادات شهادة بنك عائد ادخار ودائع',
   compound: 'مركب عائد فايدة استثمار نمو',
@@ -2188,20 +2230,50 @@ function calcGold(){
 
 // ---------- 20) تقسيط مقابل كاش ----------
 function calcApt(){
-  var cash = val('apt-cash'), down = val('apt-down'), monthly = val('apt-monthly'), months = Math.round(val('apt-months'));
-  if (cash <= 0 || months <= 0){ show('apt-result','<p class="warn">أدخل سعر الكاش وعدد الأقساط.</p>'); return; }
-  var total = down + monthly * months;
-  var diff = total - cash;
-  var html = '<p>إجمالي ما تدفعه بالتقسيط: <span class="big">' + money(total) + '</span></p>';
-  html += '<p>مقابل كاش: ' + money(cash) + '</p>';
-  if (diff > 0){
-    var years = months / 12;
-    var flatRate = diff / Math.max(cash - down, 1) / years * 100;
-    html += '<p>تكلفة التقسيط الضمنية: <span class="big">' + money(diff) + '</span> (' + '<span class="num">' + (diff/cash*100).toFixed(1) + '%</span> زيادة عن الكاش)</p>';
-    html += '<p class="note">تعادل فائدة ثابتة ضمنية نحو <span class="num">' + flatRate.toFixed(1) + '%</span> سنوياً على المبلغ المموّل — قارنها بعائد شهادة أو سعر تمويل بنكي.</p>';
-  } else {
-    html += '<p>التقسيط أرخص أو مساوٍ للكاش بفرق ' + money(-diff) + ' — صفقة جيدة رقمياً.</p>';
+  var cash = val('apt-cash'), down = val('apt-down'), inst = val('apt-inst');
+  var freq = parseInt(document.getElementById('apt-freq').value, 10);
+  var years = Math.round(val('apt-years'));
+  var inc = val('apt-inc') / 100;
+  var maint = val('apt-maint');
+  var delivery = parseInt(document.getElementById('apt-delivery').value, 10);
+  if (cash <= 0 || inst <= 0 || years <= 0){ show('apt-result','<p class="warn">أدخل سعر الكاش وقيمة القسط ومدة التقسيط.</p>'); return; }
+  if (years > 15){ show('apt-result','<p class="warn">أقصى مدة للحساب 15 سنة.</p>'); return; }
+  var freqName = {12:'شهرياً', 4:'كل 3 شهور', 2:'كل 6 شهور', 1:'سنوياً'}[freq];
+  var perYear = freq;
+  var rows = [], totalInst = 0, paidByDelivery = down;
+  for (var y = 0; y < years; y++){
+    var instY = inst * Math.pow(1 + inc, y);
+    var yearTotal = instY * perYear;
+    totalInst += yearTotal;
+    if (y < delivery) paidByDelivery += yearTotal;
+    rows.push({year: y + 1, inst: instY, total: yearTotal, cum: down + totalInst});
   }
+  var grand = down + totalInst + maint;
+  var diff = grand - cash;
+  var html = '<p><strong>خطوة 1 — دلوقتي عند التعاقد:</strong> تدفع المقدم <span class="big">' + money(down) + '</span></p>';
+  html += '<p><strong>خطوة 2 — الأقساط:</strong> تدفع ' + money(rows[0].inst) + ' ' + freqName;
+  if (inc > 0){ html += '، والقسط بيزيد <span class="num">' + (inc*100).toFixed(1).replace(/\.0$/,'') + '%</span> كل سنة (في آخر سنة: ' + money(rows[rows.length-1].inst) + ')'; }
+  html += '، لمدة ' + '<span class="num">' + years + '</span> ' + (years > 2 ? 'سنوات' : years === 2 ? 'سنتين' : 'سنة') + '.</p>';
+  if (delivery > 0 && delivery < years){
+    html += '<p><strong>خطوة 3 — عند الاستلام' + (maint > 0 ? '' : '') + ':</strong> هتكون دفعت ' + money(paidByDelivery) + (maint > 0 ? '، وتدفع وديعة الصيانة ' + money(maint) : '') + '.</p>';
+  } else if (maint > 0){
+    html += '<p><strong>خطوة 3 — وديعة الصيانة:</strong> ' + money(maint) + ' عند الاستلام.</p>';
+  }
+  html += '<p><strong>إجمالي ما ستدفعه لآخر قسط:</strong> <span class="big">' + money(grand) + '</span></p>';
+  html += '<p>مقابل سعر الكاش: ' + money(cash) + '</p>';
+  if (diff > 0){
+    var flatRate = diff / Math.max(cash - down, 1) / years * 100;
+    html += '<p>تكلفة التقسيط فوق الكاش: <span class="big">' + money(diff) + '</span> (<span class="num">' + (diff/cash*100).toFixed(1) + '%</span> زيادة)</p>';
+    html += '<p class="note">تعادل تقريباً فائدة ثابتة <span class="num">' + flatRate.toFixed(1) + '%</span> سنوياً على المبلغ المموّل (' + money(cash - down) + ') — قارنها بعائد شهادة أو تمويل بنكي.</p>';
+  } else {
+    html += '<p>التقسيط أرخص من الكاش أو مساوٍ له بفرق ' + money(-diff) + ' — ممتاز رقمياً، وراجع شروط التعاقد كويس.</p>';
+  }
+  html += '<p><strong>جدول الأقساط سنة بسنة:</strong></p>';
+  html += '<table><tr><th>السنة</th><th>القسط</th><th>إجمالي السنة</th><th>المدفوع تراكمي</th></tr>';
+  rows.forEach(function(r){
+    html += '<tr><td><span class="num">' + r.year + '</span></td><td>' + money(r.inst) + '</td><td>' + money(r.total) + '</td><td>' + money(r.cum) + '</td></tr>';
+  });
+  html += '</table>';
   show('apt-result', html);
 }
 
