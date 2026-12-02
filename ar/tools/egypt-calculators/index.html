@@ -168,7 +168,7 @@ main.picked .cats,main.picked .search-wrap,main.picked p.sub{display:none}
         <button class="tab card" data-tab="installment"><span class="c-title">الأقساط</span><span class="c-desc">فائدة ثابتة أو متناقصة لأي تمويل</span></button>
         <button class="tab card" data-tab="business"><span class="c-title">أرباح ونقطة تعادل</span><span class="c-desc">قطع أو خدمات أو نشاط شهري</span></button>
         <button class="tab card" data-tab="apt"><span class="c-title">الشقة بالتقسيط</span><span class="c-desc">مقدم وأقساط وزيادة سنوية، بجدول وتفصيل</span></button>
-        <button class="tab card" data-tab="rentbuy"><span class="c-title">إيجار مقابل شراء</span><span class="c-desc">أنهي أرخص على مدة سنوات</span></button>
+        <button class="tab card" data-tab="rentbuy"><span class="c-title">إيجار مقابل شراء</span><span class="c-desc">مقارنة سنة بسنة مع سنة التعادل</span></button>
       </div>
     </div>
     <div class="cat" id="cat-invest">
@@ -902,39 +902,46 @@ C,3"></textarea>
   <!-- إيجار مقابل شراء -->
   <section class="panel" id="rentbuy">
     <h2>حاسبة الإيجار مقابل الشراء</h2>
+    <p class="note" style="margin-top:0">املأ أرقامك وتوقعاتك، والحاسبة هتقارن المسارين سنة بسنة: تؤجر وتستثمر فلوسك، ولا تشتري العقار كاش. النتيجة تعتمد كلها على توقعاتك للزيادات والعائد، فجرّب أكثر من سيناريو.</p>
     <div class="row">
       <div>
         <label>الإيجار الشهري الحالي (جنيه)</label>
+        <small class="hint">إيجار شقة مناسبة ليك اليوم.</small>
         <input type="number" id="rb-rent" min="0" step="any" placeholder="مثال: 8000">
       </div>
       <div>
-        <label>الزيادة السنوية في الإيجار (%)</label>
+        <label>الزيادة السنوية المتوقعة في الإيجار (%)</label>
+        <small class="hint">الشائع في عقود الإيجار الجديدة 10%.</small>
         <input type="number" id="rb-rentinc" min="0" step="any" value="10">
       </div>
     </div>
     <div class="row">
       <div>
-        <label>سعر شراء وحدة مماثلة (جنيه)</label>
+        <label>سعر شراء وحدة مماثلة كاش (جنيه)</label>
+        <small class="hint">سعر شقة بنفس المواصفات لو اشتريتها اليوم.</small>
         <input type="number" id="rb-price" min="0" step="any" placeholder="مثال: 2000000">
       </div>
       <div>
         <label>الزيادة السنوية المتوقعة في سعر العقار (%)</label>
+        <small class="hint">توقعك لصعود سعر العقار كل سنة.</small>
         <input type="number" id="rb-app" min="0" step="any" value="8">
       </div>
     </div>
     <div class="row">
       <div>
         <label>مدة المقارنة (سنوات)</label>
+        <small class="hint">عايز تقارن على كام سنة؟ (لحد 30)</small>
         <input type="number" id="rb-years" min="1" max="30" step="1" value="10">
       </div>
       <div>
         <label>عائد استثمار بديل سنوي (%)</label>
+        <small class="hint">لو فضلت فلوسك معاك هتكسب كام في السنة (شهادة، وديعة...).</small>
         <input type="number" id="rb-inv" min="0" step="any" value="15">
       </div>
     </div>
-    <button class="calc-btn" onclick="calcRentBuy()">قارن</button>
+    <button class="calc-btn" onclick="calcRentBuy()">قارن المسارين</button>
     <div class="result" id="rb-result"></div>
-    <p class="note">مقارنة رياضية مبسطة: مسار الإيجار يفترض دفع الإيجار المتصاعد واستثمار مبلغ الشراء بالعائد البديل، ومسار الشراء يفترض امتلاك العقار بقيمته المتصاعدة. لا تشمل الصيانة والضريبة العقارية وأمن السكن — عوامل حقيقية خارج الأرقام. النتيجة حساسة لافتراضاتك، جرّب أكثر من سيناريو.</p>
+    <p class="note"><strong>إزاي تقرأ النتيجة:</strong> مسار الإيجار يفترض إنك تدفع الإيجار المتصاعد وتستثمر مبلغ الشراء كامل بالعائد البديل (فلو العائد أعلى من زيادة العقار غالباً يكسب الإيجار)، ومسار الشراء يفترض إنك تملك العقار بقيمته المتصاعدة. «سنة التعادل» هي أول سنة يتفوق فيها الشراء. الحساب يفترض شراء كاش؛ لو هتشتري بالتقسيط ابدأ بحاسبة الشقة بالتقسيط هنا. الأرقام لا تشمل الصيانة والضريبة العقارية ومصاريف النقل وأمن السكن النفسي، وهي عوامل حقيقية لصالح الشراء لا تظهر في الحساب. النتيجة حساسة جداً للنسب اللي بتدخلها، فما تبنِيش قرارك على سيناريو واحد.</p>
   </section>
 
   <!-- الخصومات المتتالية -->
@@ -1059,7 +1066,7 @@ var SEARCH_EXTRA = {
   installment: 'أقساط قسط تمويل فائدة',
   business: 'مشروع أرباح تعادل تكاليف مبيعات خدمات مشاريع فريلانسر إيراد خسائر',
   apt: 'شقة تقسيط كاش عقار فرق سعر مقدم اقساط قسط زيادة سنوية وديعة صيانة استلام مطور',
-  rentbuy: 'إيجار شراء شقة سكن',
+  rentbuy: 'إيجار شراء شقة سكن تعادل استثمار عقار',
   certificate: 'شهادات شهادة بنك عائد ادخار ودائع',
   compound: 'مركب عائد فايدة استثمار نمو',
   deposit: 'وديعة بنك عائد استثمار صافي',
@@ -2291,18 +2298,33 @@ function calcApt(){
 function calcRentBuy(){
   var rent = val('rb-rent'), rentInc = val('rb-rentinc')/100, price = val('rb-price'), app = val('rb-app')/100, years = Math.round(val('rb-years')), inv = val('rb-inv')/100;
   if (rent <= 0 || price <= 0 || years <= 0){ show('rb-result','<p class="warn">أدخل الإيجار وسعر الشراء والمدة.</p>'); return; }
-  var totalRent = 0, r = rent;
-  for (var y = 0; y < years; y++){ totalRent += r * 12; r *= (1 + rentInc); }
-  var investFv = price * Math.pow(1 + inv, years);
-  var rentNetWorth = investFv - totalRent;
-  var propValue = price * Math.pow(1 + app, years);
-  var html = '<p>بعد <span class="num">' + years + '</span> سنة:</p>';
-  html += '<table><tr><th>المسار</th><th>التفاصيل</th><th>الصافي التقديري</th></tr>';
-  html += '<tr><td>الإيجار</td><td>إجمالي إيجار مدفوع ' + money(totalRent) + ' + مبلغ الشراء مستثمراً بعائد ' + '<span class="num">' + (inv*100) + '%</span> = ' + money(investFv) + '</td><td>' + money(rentNetWorth) + '</td></tr>';
-  html += '<tr><td>الشراء</td><td>عقار بقيمة متصاعدة ' + '<span class="num">' + (app*100) + '%</span> سنوياً</td><td>' + money(propValue) + '</td></tr></table>';
-  var winner = propValue > rentNetWorth ? 'الشراء' : 'الإيجار مع الاستثمار';
-  html += '<p>رقمياً بهذه الافتراضات: <span class="big">' + winner + '</span> أفضل بفرق نحو ' + money(Math.abs(propValue - rentNetWorth)) + '</p>';
-  html += '<p class="note">النتيجة حساسة جداً لنسب الزيادة والعائد — جرّب أكثر من سيناريو.</p>';
+  if (years > 30){ show('rb-result','<p class="warn">أقصى مدة للمقارنة 30 سنة.</p>'); return; }
+  var rows = [], cumRent = 0, breakEven = 0;
+  for (var y = 1; y <= years; y++){
+    var rentY = rent * 12 * Math.pow(1 + rentInc, y - 1);
+    cumRent += rentY;
+    var investFv = price * Math.pow(1 + inv, y);
+    var rentNW = investFv - cumRent;
+    var propV = price * Math.pow(1 + app, y);
+    if (!breakEven && propV > rentNW) breakEven = y;
+    rows.push({year: y, rentY: rentY, cum: cumRent, rentNW: rentNW, propV: propV});
+  }
+  var last = rows[rows.length - 1];
+  var winner = last.propV > last.rentNW ? 'الشراء' : 'الإيجار مع الاستثمار';
+  var diffW = Math.abs(last.propV - last.rentNW);
+  var html = '<p><strong>الافتراضات:</strong> إيجار يزيد <span class="num">' + (rentInc*100).toFixed(0) + '%</span> سنوياً، والعقار يزيد <span class="num">' + (app*100).toFixed(0) + '%</span> سنوياً، والاستثمار البديل يعطي <span class="num">' + (inv*100).toFixed(0) + '%</span> سنوياً، والشراء كاش.</p>';
+  html += '<p><strong>مسار الإيجار:</strong> إجمالي الإيجار على ' + '<span class="num">' + years + '</span> سنة ' + money(last.cum) + '، ومبلغ الشراء (' + money(price) + ') مستثمر يصبح ' + money(last.rentNW + last.cum) + ' — صافي المسار بعد خصم الإيجار: <span class="big">' + money(last.rentNW) + '</span></p>';
+  html += '<p><strong>مسار الشراء:</strong> تدفع ' + money(price) + ' الآن، وبعد <span class="num">' + years + '</span> سنة العقار قيمته <span class="big">' + money(last.propV) + '</span></p>';
+  html += '<p>تكلفة الفرصة (لو اشتريت): العائد البديل اللي كان هيكسبه مبلغ الشراء يوصل ' + money(price * Math.pow(1 + inv, years) - price) + ' على المدة.</p>';
+  html += '<p>سنة التعادل: ' + (breakEven ? '<span class="big">السنة <span class="num">' + breakEven + '</span></span> (أول سنة يتفوق فيها الشراء)' : '<span class="big">لا يتفوق الشراء خلال المدة</span>') + '</p>';
+  html += '<p><strong>الخلاصة رقمياً بهذه الافتراضات:</strong> <span class="big">' + winner + '</span> أفضل بفرق نحو ' + money(diffW) + ' بعد <span class="num">' + years + '</span> سنة.</p>';
+  html += '<p><strong>المقارنة سنة بسنة</strong> (كل الأرقام بالجنيه):</p>';
+  html += '<table><tr><th>السنة</th><th>إجمالي الإيجار</th><th>صافي الإيجار</th><th>قيمة العقار</th></tr>';
+  rows.forEach(function(r){
+    html += '<tr><td><span class="num">' + r.year + '</span></td><td><span class="num">' + fmt0(r.cum) + '</span></td><td><span class="num">' + fmt0(r.rentNW) + '</span></td><td><span class="num">' + fmt0(r.propV) + '</span></td></tr>';
+  });
+  html += '</table>';
+  html += '<p class="note">الخلاصة رقمية فقط ولا تشمل الصيانة والضريبة العقارية وأمن السكن؛ غيّر النسب وشوف النتيجة بتتقلب إزاي قبل ما تقرر.</p>';
   show('rb-result', html);
 }
 
