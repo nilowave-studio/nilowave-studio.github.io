@@ -156,7 +156,7 @@ main.picked .cats,main.picked .search-wrap,main.picked p.sub{display:none}
         <button class="tab card" data-tab="mortgage"><span class="c-title">القسط العقاري</span><span class="c-desc">تمويل عقاري متناقص أو ثابت</span></button>
         <button class="tab card" data-tab="car"><span class="c-title">قرض العربية</span><span class="c-desc">قسطك بعد المقدم والفوائد</span></button>
         <button class="tab card" data-tab="installment"><span class="c-title">الأقساط</span><span class="c-desc">فائدة ثابتة أو متناقصة لأي تمويل</span></button>
-        <button class="tab card" data-tab="business"><span class="c-title">أرباح ونقطة تعادل</span><span class="c-desc">لمشروع صغير: تكاليف ومبيعات وربح</span></button>
+        <button class="tab card" data-tab="business"><span class="c-title">أرباح ونقطة تعادل</span><span class="c-desc">قطع أو خدمات أو نشاط شهري</span></button>
         <button class="tab card" data-tab="apt"><span class="c-title">تقسيط مقابل كاش</span><span class="c-desc">إجمالي فرق سعر الشقة فعلياً</span></button>
         <button class="tab card" data-tab="rentbuy"><span class="c-title">إيجار مقابل شراء</span><span class="c-desc">أنهي أرخص على مدة سنوات</span></button>
       </div>
@@ -625,30 +625,44 @@ C,3"></textarea>
 
   <!-- أرباح ونقطة تعادل -->
   <section class="panel" id="business">
-    <h2>حاسبة الأرباح والخسائر ونقطة التعادل لمشروع صغير</h2>
+    <h2>حاسبة الأرباح والخسائر ونقطة التعادل</h2>
     <div class="row">
+      <div>
+        <label>نوع النشاط</label>
+        <select id="biz-mode" onchange="bizModeChanged()">
+          <option value="units">بيع منتجات (محل، مصنع، متجر أونلاين)</option>
+          <option value="services">خدمات ومشاريع (فريلانس، مقاولات، مكتب)</option>
+          <option value="monthly">نشاط شهري عام (مطعم، كافيه، اشتراكات، إيجارات)</option>
+        </select>
+      </div>
       <div>
         <label>التكاليف الثابتة الشهرية (جنيه — إيجار، مرتبات...)</label>
         <input type="number" id="biz-fixed" min="0" step="any" placeholder="مثال: 30000">
       </div>
-      <div>
-        <label>سعر بيع الوحدة (جنيه)</label>
-        <input type="number" id="biz-price" min="0" step="any" placeholder="مثال: 150">
-      </div>
     </div>
     <div class="row">
       <div>
-        <label>التكلفة المتغيرة للوحدة (جنيه)</label>
-        <input type="number" id="biz-var" min="0" step="any" placeholder="مثال: 80">
+        <label id="biz-price-label">سعر بيع الوحدة (جنيه)</label>
+        <input type="number" id="biz-price" min="0" step="any" placeholder="مثال: 150">
       </div>
       <div>
-        <label>المبيعات الفعلية الشهرية (وحدة — اختياري)</label>
+        <label id="biz-var-label">التكلفة المتغيرة للوحدة (جنيه)</label>
+        <input type="number" id="biz-var" min="0" step="any" placeholder="مثال: 80">
+      </div>
+    </div>
+    <div class="row">
+      <div id="biz-sales-field">
+        <label id="biz-sales-label">المبيعات الفعلية الشهرية (وحدة — اختياري)</label>
         <input type="number" id="biz-sales" min="0" step="any" placeholder="مثال: 600">
+      </div>
+      <div>
+        <label>ضرائب أو رسوم على الإيراد (% — اختياري: ق.مضافة، عمولة منصة...)</label>
+        <input type="number" id="biz-fees" min="0" step="any" placeholder="مثال: 14">
       </div>
     </div>
     <button class="calc-btn" onclick="calcBusiness()">احسب</button>
     <div class="result" id="biz-result"></div>
-    <p class="note">حساب رياضي قياسي: نقطة التعادل = التكاليف الثابتة ÷ (سعر الوحدة − تكلفتها المتغيرة)، والربح = المبيعات × هامش المساهمة − الثابتة. لا يشمل الضرائب أو التمويل؛ استخدم حاسبات الضريبة والقروض هنا لتكملة الصورة.</p>
+    <p class="note">اختر الوضع اللي يناسب نشاطك: بيع منتجات، خدمات ومشاريع، أو نشاط شهري بإجمالي الإيراد (مطعم، اشتراكات، إيجارات، متجر). لو عليك نسبة من الإيراد (ضريبة قيمة مضافة مضافة للسعر، عمولة منصة أو وسيط دفع) اكتبها في خانة الرسوم وهتتحسب قبل الربح. نقطة التعادل = التكاليف الثابتة ÷ هامش المساهمة بعد الرسوم (للوحدة أو الخدمة، أو كنسبة من الإيراد في الوضع الشهري)، والربح = هامش المساهمة − الثابتة. ضريبة دخل الشركات نفسها وتمويل المشروع خارج الحساب؛ استخدم حاسبات الضريبة والقروض هنا لتكملة الصورة.</p>
   </section>
 
 
@@ -992,7 +1006,7 @@ var SEARCH_EXTRA = {
   mortgage: 'عقاري شقة عقار سكن تمويل قسط',
   car: 'عربية سيارة قسط مقدم فوائد',
   installment: 'أقساط قسط تمويل فائدة',
-  business: 'مشروع أرباح تعادل تكاليف مبيعات',
+  business: 'مشروع أرباح تعادل تكاليف مبيعات خدمات مشاريع فريلانسر إيراد خسائر',
   apt: 'شقة تقسيط كاش عقار فرق سعر',
   rentbuy: 'إيجار شراء شقة سكن',
   certificate: 'شهادات شهادة بنك عائد ادخار ودائع',
@@ -1487,19 +1501,50 @@ function calcHealth(){
 }
 
 // ---------- 15) أرباح ونقطة تعادل ----------
+function bizModeChanged(){
+  var m = document.getElementById('biz-mode').value;
+  var labels = {
+    units:    ['سعر بيع الوحدة (جنيه)', 'التكلفة المتغيرة للوحدة (جنيه)', 'المبيعات الفعلية الشهرية (وحدة — اختياري)', true],
+    services: ['سعر الخدمة أو المشروع (جنيه)', 'تكلفة تنفيذ الخدمة أو المشروع (جنيه)', 'عدد الخدمات أو المشاريع شهرياً (اختياري)', true],
+    monthly:  ['الإيراد الشهري الإجمالي (جنيه)', 'التكاليف المتغيرة الشهرية (جنيه — خامات، عمولات...)', '', false]
+  };
+  var L = labels[m];
+  document.getElementById('biz-price-label').textContent = L[0];
+  document.getElementById('biz-var-label').textContent = L[1];
+  document.getElementById('biz-sales-field').style.display = L[3] ? '' : 'none';
+  if (L[3]) document.getElementById('biz-sales-label').textContent = L[2];
+}
 function calcBusiness(){
+  var mode = document.getElementById('biz-mode').value;
   var F = val('biz-fixed'), price = val('biz-price'), vc = val('biz-var'), sales = val('biz-sales');
-  if (price <= 0){ show('biz-result','<p class="warn">أدخل سعر بيع الوحدة.</p>'); return; }
-  var margin = price - vc;
-  if (margin <= 0){ show('biz-result','<p class="warn">التكلفة المتغيرة تساوي أو تتجاوز سعر البيع — المشروع خاسر لكل وحدة مهما بعت.</p>'); return; }
+  var feePct = val('biz-fees');
+  var feeRate = feePct > 0 ? feePct / 100 : 0;
+  if (mode === 'monthly'){
+    if (price <= 0){ show('biz-result','<p class="warn">أدخل الإيراد الشهري أولاً.</p>'); return; }
+    var cm = price * (1 - feeRate) - vc;
+    if (cm <= 0){ show('biz-result','<p class="warn">التكاليف المتغيرة والرسوم تساوي أو تتجاوز الإيراد — النشاط خاسر مهما كان حجمه.</p>'); return; }
+    var ratio = cm / price;
+    var profitM = cm - F;
+    var htmlM = '';
+    if (feeRate > 0){ htmlM += '<p>الرسوم على الإيراد (' + '<span class="num">' + feePct + '%</span>' + '): − ' + money(price * feeRate) + ' شهرياً</p>'; }
+    htmlM += '<p>هامش المساهمة بعد الرسوم: ' + money(cm) + ' شهرياً (<span class="num">' + (ratio*100).toFixed(1) + '%</span> من الإيراد)</p>';
+    htmlM += '<p>' + (profitM >= 0 ? 'صافي الربح الشهري' : 'صافي الخسارة الشهرية') + ': <span class="big">' + money(Math.abs(profitM)) + '</span> (سنوياً تقريباً ' + money(Math.abs(profitM) * 12) + ')</p>';
+    htmlM += '<p>نقطة التعادل: إيراد شهري <span class="big">' + money(F / ratio) + '</span>' + (profitM >= 0 ? ' — أنت فوقها بـ' + money(price - F / ratio) + '.' : ' — أنت تحتها بـ' + money(F / ratio - price) + '.') + '</p>';
+    show('biz-result', htmlM);
+    return;
+  }
+  var unitWord = mode === 'services' ? 'خدمة' : 'وحدة';
+  if (price <= 0){ show('biz-result','<p class="warn">أدخل ' + (mode === 'services' ? 'سعر الخدمة أو المشروع' : 'سعر بيع الوحدة') + '.</p>'); return; }
+  var margin = price * (1 - feeRate) - vc;
+  if (margin <= 0){ show('biz-result','<p class="warn">التكلفة المتغيرة والرسوم تساوي أو تتجاوز سعر البيع — خسارة لكل ' + unitWord + ' مهما بعت.</p>'); return; }
   var bep = F / margin;
-  var html = '<p>هامش المساهمة لكل وحدة: ' + money(margin) + '</p>';
-  html += '<p>نقطة التعادل: <span class="big"><span class="num">' + Math.ceil(bep).toLocaleString('en-US') + '</span> وحدة شهرياً</span> (مبيعات ' + money(Math.ceil(bep) * price) + ')</p>';
+  var html = '<p>هامش المساهمة لكل ' + unitWord + (feeRate > 0 ? ' بعد الرسوم' : '') + ': ' + money(margin) + '</p>';
+  html += '<p>نقطة التعادل: <span class="big"><span class="num">' + Math.ceil(bep).toLocaleString('en-US') + '</span> ' + unitWord + ' شهرياً</span> (مبيعات ' + money(Math.ceil(bep) * price) + ')</p>';
   if (sales > 0){
     var profit = sales * margin - F;
     var word = profit >= 0 ? 'ربح شهري' : 'خسارة شهرية';
-    html += '<p>عند بيع <span class="num">' + fmt(sales) + '</span> وحدة: ' + word + ' <span class="big">' + money(Math.abs(profit)) + '</span></p>';
-    html += '<p>' + (profit >= 0 ? 'أنت فوق نقطة التعادل بـ' + '<span class="num">' + fmt(sales - bep) + '</span>' + ' وحدة.' : 'أنت تحت نقطة التعادل بـ' + '<span class="num">' + fmt(bep - sales) + '</span>' + ' وحدة.') + '</p>';
+    html += '<p>عند ' + (mode === 'services' ? 'تنفيذ' : 'بيع') + ' <span class="num">' + fmt(sales) + '</span> ' + unitWord + ': ' + word + ' <span class="big">' + money(Math.abs(profit)) + '</span> (سنوياً تقريباً ' + money(Math.abs(profit) * 12) + ')</p>';
+    html += '<p>' + (profit >= 0 ? 'أنت فوق نقطة التعادل بـ' + '<span class="num">' + fmt(sales - bep) + '</span>' + ' ' + unitWord + '.' : 'أنت تحت نقطة التعادل بـ' + '<span class="num">' + fmt(bep - sales) + '</span>' + ' ' + unitWord + '.') + '</p>';
   }
   show('biz-result', html);
 }
