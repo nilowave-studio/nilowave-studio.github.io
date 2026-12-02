@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبات مصرية مجانية: ضريبة الدخل، الأقساط، زكاة الذهب، قرض العربية | Nilowave</title>
+<meta name="description" content="حاسبات مصرية مجانية أونلاين: ضريبة الدخل على المرتبات وفق القانون 7 لسنة 2024، حاسبة الأقساط، حاسبة زكاة الذهب حسب فتوى دار الإفتاء، وحاسبة قرض العربية. بدون تسجيل وبدون تحميل.">
+<link rel="canonical" href="https://nilowave.pages.dev/ar/tools/egypt-calculators/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230b1220'/%3E%3Ccircle cx='24' cy='18' r='8' fill='%23c9a24b'/%3E%3Cpath d='M6 32c5-6 9-6 14 0s9 6 14 0 9-6 12 0' stroke='%233f7d8c' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M6 39c5-6 9-6 14 0s9 6 14 0 9-6 12 0' stroke='%23c9a24b' stroke-width='3' fill='none' stroke-linecap='round' opacity='.65'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b1220;--ink-2:#101a30;--gold:#c9a24b;--gold-soft:#a8863c;--nile:#3f7d8c;--white:#f4f1e8;--mist:#93a1b8}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--ink);color:var(--white);font-family:'Noto Sans Arabic',system-ui,sans-serif;line-height:1.7;font-weight:400}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid rgba(201,162,75,.25);padding:18px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:700;font-size:1.15rem;color:var(--white);text-decoration:none}
+.brand span{color:var(--gold)}
+nav a{color:var(--mist);text-decoration:none;margin-inline-start:18px;font-size:.95rem}
+nav a:hover{color:var(--gold)}
+h1{font-size:1.8rem;font-weight:700;margin:36px 0 8px}
+h1 span{color:var(--gold)}
+.sub{color:var(--mist);margin-bottom:28px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tab{background:var(--ink-2);border:1px solid rgba(147,161,184,.25);color:var(--white);padding:10px 18px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:.95rem}
+.tab.active{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:700}
+.panel{display:none;background:var(--ink-2);border:1px solid rgba(147,161,184,.2);border-radius:16px;padding:26px}
+.panel.active{display:block}
+label{display:block;font-size:.9rem;color:var(--mist);margin:14px 0 6px}
+input,select{width:100%;background:var(--ink);border:1px solid rgba(147,161,184,.35);color:var(--white);border-radius:10px;padding:11px 14px;font-family:inherit;font-size:1rem}
+input:focus,select:focus{outline:none;border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+.calc-btn{margin-top:22px;width:100%;background:var(--gold);color:var(--ink);border:none;border-radius:10px;padding:13px;font-size:1.05rem;font-weight:700;cursor:pointer;font-family:inherit}
+.calc-btn:hover{background:var(--gold-soft)}
+.result{margin-top:22px;background:var(--ink);border:1px solid var(--gold);border-radius:12px;padding:18px;display:none}
+.result.show{display:block}
+.result .big{font-size:1.6rem;font-weight:700;color:var(--gold)}
+.result table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.9rem}
+.result th,.result td{padding:7px 4px;border-bottom:1px solid rgba(147,161,184,.2);text-align:right}
+.result th{color:var(--mist);font-weight:500}
+.note{font-size:.85rem;color:var(--mist);margin-top:16px}
+.note a{color:var(--nile)}
+.warn{color:#e0b45a}
+footer{border-top:1px solid rgba(201,162,75,.25);margin-top:48px;padding:24px 0;color:var(--mist);font-size:.85rem}
+footer a{color:var(--nile);text-decoration:none}
+.num{direction:ltr;unicode-bidi:embed}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/ar/">نايلو <span>ويف</span></a>
+    <nav>
+      <a href="/ar/">الرئيسية</a>
+      <a href="/ar/tools/egypt-calculators/">الحاسبات</a>
+      <a href="https://nilowave.gumroad.com/" rel="noopener">المتجر</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>حاسبات <span>مصرية</span> مجانية</h1>
+  <p class="sub">أربع حاسبات تعمل مباشرة في المتصفح: ضريبة الدخل على المرتبات، الأقساط، زكاة الذهب، وقرض العربية. لا تُرسل بياناتك لأي خادم؛ الحساب كله على جهازك.</p>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="tax">ضريبة الدخل</button>
+    <button class="tab" data-tab="installment">الأقساط</button>
+    <button class="tab" data-tab="zakat">زكاة الذهب</button>
+    <button class="tab" data-tab="car">قرض العربية</button>
+  </div>
+
+  <!-- ضريبة الدخل -->
+  <section class="panel active" id="tax">
+    <h2>حاسبة ضريبة الدخل على المرتبات</h2>
+    <div class="row">
+      <div>
+        <label>المرتب الشهري الإجمالي (جنيه)</label>
+        <input type="number" id="tax-monthly" min="0" step="any" placeholder="مثال: 15000">
+      </div>
+      <div>
+        <label>حصتك في التأمينات الاجتماعية شهرياً (جنيه — اختياري)</label>
+        <input type="number" id="tax-ins" min="0" step="any" placeholder="مثال: 1650">
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcTax()">احسب الضريبة</button>
+    <div class="result" id="tax-result"></div>
+    <p class="note">الحساب وفق <strong>القانون رقم 7 لسنة 2024</strong> المعدِّل لقانون الضريبة على الدخل 91 لسنة 2005: إعفاء شخصي سنوي 20,000 جنيه، والشرائح: 0% حتى 40,000 ثم 10% حتى 55,000 ثم 15% حتى 70,000 ثم 20% حتى 200,000 ثم 22.5% حتى 400,000 ثم 25%، وتُسقط الشرائح الدنيا تدريجياً للدخول الأعلى وفق جدول المادة 8، و27.5% لما زاد على 1,200,000. المصدر: <a href="https://eta.gov.eg/ar/node/1382" rel="noopener">مصلحة الضرائب المصرية</a>. هذا تقدير استرشادي وليس بديلاً عن حساب المصلحة أو محاسبك القانوني؛ الحوافز والبدلات واستقطاعات أخرى قد تغيّر النتيجة.</p>
+  </section>
+
+  <!-- الأقساط -->
+  <section class="panel" id="installment">
+    <h2>حاسبة الأقساط</h2>
+    <div class="row">
+      <div>
+        <label>مبلغ التمويل (جنيه)</label>
+        <input type="number" id="inst-principal" min="0" step="any" placeholder="مثال: 100000">
+      </div>
+      <div>
+        <label>سعر الفائدة السنوي (%)</label>
+        <input type="number" id="inst-rate" min="0" step="any" placeholder="مثال: 18">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>المدة (شهر)</label>
+        <input type="number" id="inst-months" min="1" step="1" placeholder="مثال: 36">
+      </div>
+      <div>
+        <label>طريقة الحساب</label>
+        <select id="inst-method">
+          <option value="flat">فائدة ثابتة (Flat) — الشائعة في تمويل السيارات والأجهزة</option>
+          <option value="reducing">فائدة متناقصة (أقساط متساوية على الرصيد)</option>
+        </select>
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcInstallment('inst')">احسب القسط</button>
+    <div class="result" id="inst-result"></div>
+    <p class="note">الفائدة الثابتة تحسب على أصل المبلغ كاملاً طوال المدة، لذلك تعادل فعلياً سعراً متناقصاً أعلى. اسأل البنك أو الشركة دائماً عن «الفائدة المتناقصة المعادلة» قبل التوقيع.</p>
+  </section>
+
+  <!-- زكاة الذهب -->
+  <section class="panel" id="zakat">
+    <h2>حاسبة زكاة الذهب</h2>
+    <div class="row">
+      <div>
+        <label>وزن الذهب الذي تملكه (جرام)</label>
+        <input type="number" id="zakat-grams" min="0" step="any" placeholder="مثال: 100">
+      </div>
+      <div>
+        <label>العيار</label>
+        <select id="zakat-karat">
+          <option value="24">عيار 24</option>
+          <option value="21" selected>عيار 21</option>
+          <option value="18">عيار 18</option>
+          <option value="14">عيار 14</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>سعر جرام الذهب اليوم لهذا العيار (جنيه)</label>
+        <input type="number" id="zakat-price" min="0" step="any" placeholder="مثال: 4900">
+      </div>
+      <div>
+        <label>هل مرّ حول (سنة قمرية) على امتلاكه؟</label>
+        <select id="zakat-hawl">
+          <option value="yes" selected>نعم</option>
+          <option value="no">لا</option>
+        </select>
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcZakat()">احسب الزكاة</button>
+    <div class="result" id="zakat-result"></div>
+    <p class="note">وفق <a href="https://www.dar-alifta.org/ar/Fatwa/Details/11653" rel="noopener">فتوى دار الإفتاء المصرية</a>: نصاب زكاة المال 85 جراماً من الذهب عيار 21، وتجب الزكاة بواقع ربع العشر (2.5%) إذا مرّ على المال حول قمري. تحسب الحاسبة ما يعادل النصاب بالذهب الخالص لكل عيار. الذهب المعدّ للزينة المعتادة خلافٌ فيه، والأحوط استشارة دار الإفتاء في حالتك.</p>
+  </section>
+
+  <!-- قرض العربية -->
+  <section class="panel" id="car">
+    <h2>حاسبة قرض العربية</h2>
+    <div class="row">
+      <div>
+        <label>سعر العربية (جنيه)</label>
+        <input type="number" id="car-price" min="0" step="any" placeholder="مثال: 850000">
+      </div>
+      <div>
+        <label>المقدم (%)</label>
+        <input type="number" id="car-down" min="0" max="100" step="any" placeholder="مثال: 25">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>سعر الفائدة السنوي (%)</label>
+        <input type="number" id="car-rate" min="0" step="any" placeholder="مثال: 19">
+      </div>
+      <div>
+        <label>المدة (شهر)</label>
+        <input type="number" id="car-months" min="1" step="1" placeholder="مثال: 60">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>طريقة الحساب</label>
+        <select id="car-method">
+          <option value="flat">فائدة ثابتة (Flat) — الشائعة في قروض السيارات</option>
+          <option value="reducing">فائدة متناقصة</option>
+        </select>
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcCar()">احسب القسط</button>
+    <div class="result" id="car-result"></div>
+    <p class="note">لا تشمل الحاسبة مصاريف إدارية أو تأميناً إجبارياً تضيفه البنوك أحياناً؛ اطلب من البنك «جدول السداد» الرسمي قبل التوقيع وقارنه بالنتيجة.</p>
+  </section>
+
+  <p class="note" style="margin-top:28px">أدوات مجانية من <strong>نايلو ويف</strong> — من أرض النيل إلى العالم. المزيد على <a href="/ar/">موقعنا</a>.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Nilowave — من أرض النيل إلى العالم · <a href="/ar/">الرئيسية</a> · <a href="https://nilowave.gumroad.com/" rel="noopener">المتجر</a></p>
+    <p class="note">هذه الحاسبات للاسترشاد العام وليست استشارة ضريبية أو شرعية أو مصرفية.</p>
+  </div>
+</footer>
+
+<script>
+// ---------- تبديل التبويبات ----------
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click', function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active')});
+    document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('active')});
+    t.classList.add('active');
+    document.getElementById(t.dataset.tab).classList.add('active');
+  });
+});
+
+function fmt(n){
+  return n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2});
+}
+function money(n){ return '<span class="num">' + fmt(n) + '</span> جنيه'; }
+function show(id, html){
+  var el = document.getElementById(id);
+  el.innerHTML = html;
+  el.classList.add('show');
+}
+function val(id){
+  var v = parseFloat(document.getElementById(id).value);
+  return isNaN(v) ? 0 : v;
+}
+
+// ---------- 1) ضريبة الدخل — القانون 7 لسنة 2024 ----------
+// جدول المادة 8: حسب إجمالي صافي الدخل تُطبق الشرائح أو تُسقط الدنيا منها.
+function egyptTax(net){
+  net = Math.floor(net / 10) * 10; // تقريب صافي الدخل السنوي لأقرب 10 جنيهات أقل
+  var brackets; // [الحد الأعلى للشريحة, السعر]
+  if (net <= 600000) {
+    brackets = [[40000,0],[55000,0.10],[70000,0.15],[200000,0.20],[400000,0.225],[Infinity,0.25]];
+  } else if (net <= 700000) {
+    brackets = [[55000,0.10],[70000,0.15],[200000,0.20],[400000,0.225],[Infinity,0.25]];
+  } else if (net <= 800000) {
+    brackets = [[70000,0.15],[200000,0.20],[400000,0.225],[Infinity,0.25]];
+  } else if (net <= 900000) {
+    brackets = [[200000,0.20],[400000,0.225],[Infinity,0.25]];
+  } else if (net <= 1200000) {
+    brackets = [[400000,0.225],[Infinity,0.25]];
+  } else {
+    brackets = [[1200000,0.25],[Infinity,0.275]];
+  }
+  var tax = 0, rows = [], prev = 0;
+  for (var i=0;i<brackets.length;i++){
+    var cap = brackets[i][0], rate = brackets[i][1];
+    if (net > prev){
+      var slice = Math.min(net, cap) - prev;
+      var t = slice * rate;
+      tax += t;
+      rows.push({from: prev, to: Math.min(net,cap), rate: rate, tax: t});
+      prev = cap;
+    }
+    if (net <= cap) break;
+  }
+  return {net: net, tax: tax, rows: rows};
+}
+
+function calcTax(){
+  var monthly = val('tax-monthly');
+  var ins = val('tax-ins');
+  if (monthly <= 0){ show('tax-result','<p class="warn">أدخل المرتب الشهري أولاً.</p>'); return; }
+  var grossYear = monthly * 12;
+  var insYear = ins * 12;
+  var personal = 20000;
+  var net = grossYear - insYear - personal;
+  var html = '';
+  if (net <= 0){
+    html = '<p>صافي دخلك السنوي بعد الإعفاء الشخصي والتأمينات صفر أو أقل — <span class="big">لا ضريبة مستحقة</span>.</p>';
+    show('tax-result', html); return;
+  }
+  var r = egyptTax(net);
+  var eff = (r.tax / grossYear) * 100;
+  html += '<p>الضريبة السنوية المقدرة: <span class="big">' + money(r.tax) + '</span></p>';
+  html += '<p>تعادل شهرياً: ' + money(r.tax/12) + ' · صافي دخلك الشهري بعد الضريبة: ' + money((grossYear - insYear - r.tax)/12) + ' · السعر الفعلي على إجمالي الدخل: <span class="num">' + eff.toFixed(1) + '%</span></p>';
+  html += '<table><tr><th>الشريحة (جنيه/سنة)</th><th>السعر</th><th>ضريبة الشريحة</th></tr>';
+  r.rows.forEach(function(row){
+    var toTxt = (row.to === Infinity || row.to >= net && row.from >= 400000 && net > 1200000) ? 'الباقي' : fmt(row.to);
+    html += '<tr><td><span class="num">' + fmt(row.from) + '</span> – <span class="num">' + toTxt + '</span></td><td><span class="num">' + (row.rate*100).toFixed(1).replace(/\.0$/,'') + '%</span></td><td>' + money(row.tax) + '</td></tr>';
+  });
+  html += '<tr><th>الإجمالي</th><th></th><th>' + money(r.tax) + '</th></tr></table>';
+  html += '<p class="note">صافي الدخل الخاضع للضريبة: ' + money(r.net) + ' (إجمالي ' + money(grossYear) + ' − تأمينات ' + money(insYear) + ' − إعفاء شخصي 20,000).</p>';
+  show('tax-result', html);
+}
+
+// ---------- 2 و 4) الأقساط ----------
+function installment(P, annualRate, months, method){
+  if (method === 'flat'){
+    var years = months / 12;
+    var totalInterest = P * (annualRate/100) * years;
+    return {monthly: (P + totalInterest) / months, total: P + totalInterest, interest: totalInterest};
+  }
+  // متناقصة — قسط متساوٍ (annuity)
+  var r = annualRate / 100 / 12;
+  if (r === 0){ return {monthly: P/months, total: P, interest: 0}; }
+  var m = P * r * Math.pow(1+r, months) / (Math.pow(1+r, months) - 1);
+  return {monthly: m, total: m * months, interest: m * months - P};
+}
+
+function calcInstallment(prefix){
+  var P = val(prefix+'-principal');
+  var rate = val(prefix+'-rate');
+  var months = Math.round(val(prefix+'-months'));
+  var method = document.getElementById(prefix+'-method').value;
+  if (P <= 0 || months <= 0){ show(prefix+'-result','<p class="warn">أدخل مبلغ التمويل والمدة.</p>'); return; }
+  var r = installment(P, rate, months, method);
+  var html = '<p>القسط الشهري: <span class="big">' + money(r.monthly) + '</span></p>';
+  html += '<p>إجمالي الفوائد: ' + money(r.interest) + ' · إجمالي المدفوع: ' + money(r.total) + '</p>';
+  if (method === 'flat' && rate > 0){
+    // السعر المتناقص المعادل التقريبي
+    var years = months/12;
+    var approx = (2 * years * (rate/100)) / (years + 1) * 100;
+    html += '<p class="note">الفائدة الثابتة ' + rate + '% تعادل تقريباً فائدة متناقصة <span class="num">' + approx.toFixed(1) + '%</span>.</p>';
+  }
+  show(prefix+'-result', html);
+}
+
+function calcCar(){
+  var price = val('car-price');
+  var downPct = val('car-down');
+  var rate = val('car-rate');
+  var months = Math.round(val('car-months'));
+  var method = document.getElementById('car-method').value;
+  if (price <= 0 || months <= 0){ show('car-result','<p class="warn">أدخل سعر العربية والمدة.</p>'); return; }
+  var down = price * downPct/100;
+  var P = price - down;
+  if (P <= 0){ show('car-result','<p class="warn">المقدم يغطي السعر كاملاً — لا حاجة لقرض.</p>'); return; }
+  var r = installment(P, rate, months, method);
+  var html = '<p>مبلغ التمويل: ' + money(P) + ' (بعد مقدم ' + money(down) + ')</p>';
+  html += '<p>القسط الشهري: <span class="big">' + money(r.monthly) + '</span></p>';
+  html += '<p>إجمالي الفوائد: ' + money(r.interest) + ' · إجمالي تكلفة العربية مع المقدم: ' + money(r.total + down) + '</p>';
+  if (method === 'flat' && rate > 0){
+    var years = months/12;
+    var approx = (2 * years * (rate/100)) / (years + 1) * 100;
+    html += '<p class="note">الفائدة الثابتة ' + rate + '% تعادل تقريباً فائدة متناقصة <span class="num">' + approx.toFixed(1) + '%</span>.</p>';
+  }
+  show('car-result', html);
+}
+
+// ---------- 3) زكاة الذهب ----------
+function calcZakat(){
+  var grams = val('zakat-grams');
+  var karat = parseFloat(document.getElementById('zakat-karat').value);
+  var price = val('zakat-price');
+  var hawl = document.getElementById('zakat-hawl').value;
+  if (grams <= 0 || price <= 0){ show('zakat-result','<p class="warn">أدخل الوزن وسعر الجرام.</p>'); return; }
+  var pure = grams * karat / 24;            // وزن الذهب الخالص
+  var nisabPure = 85 * 21 / 24;             // نصاب دار الإفتاء: 85 جرام عيار 21 بالذهب الخالص
+  var nisabInKarat = nisabPure * 24 / karat; // ما يعادل النصاب في عيارك
+  var value = grams * price;
+  var html = '';
+  if (hawl === 'no'){
+    html = '<p>لم يمرّ حول قمري كامل على الملكية — <span class="big">لا زكاة الآن</span>.</p>';
+    html += '<p class="note">تجب الزكاة بعد مرور الحول إذا بقي الذهب بلوغاً النصاب.</p>';
+  } else if (pure < nisabPure){
+    html = '<p>لم يبلغ الذهب النصاب: النصاب لهذا العيار <span class="num">' + fmt(nisabInKarat) + '</span> جرام، وأنت تملك <span class="num">' + fmt(grams) + '</span> جرام — <span class="big">لا زكاة مستحقة</span>.</p>';
+  } else {
+    var z = value * 0.025;
+    html = '<p>الذهب بالغٌ للنصاب (' + '<span class="num">' + fmt(nisabInKarat) + '</span> جرام لهذا العيار) ومكتمل الحول.</p>';
+    html += '<p>قيمة الذهب الحالية: ' + money(value) + '</p>';
+    html += '<p>الزكاة المستحقة (2.5%): <span class="big">' + money(z) + '</span></p>';
+  }
+  show('zakat-result', html);
+}
+</script>
+</body>
+</html>
