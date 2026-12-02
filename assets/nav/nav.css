@@ -28,3 +28,4 @@ body.nv-pad{padding-top:64px}
   header.nv .nv-links a.lang{border:0;border-radius:0;font-size:1.02rem;padding:.2rem .2rem}
   header.nv .nv-links a.cta{justify-content:center;margin-top:.9rem;border-bottom:0;min-height:48px}
 }
+@media print{header.nv{display:none!important}body.nv-pad{padding-top:0!important}}

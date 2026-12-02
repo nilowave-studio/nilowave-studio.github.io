@@ -9,7 +9,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 var links={};[].forEach.call(n.querySelectorAll("a[data-k]"),function(a){links[a.getAttribute("data-k")]=a});
 function act(k){Object.keys(links).forEach(function(x){links[x].classList.toggle("active",x===k)})}
 var p=location.pathname;
-if(/^\/(ar\/)?tools\//.test(p))act("tools");else if(/^\/products\//.test(p))act("products");else if(/^\/course\//.test(p))act("courses");
+if(/^\/((ar\/)?tools|utm|invoice)\//.test(p))act("tools");else if(/^\/products\//.test(p))act("products");else if(/^\/course\//.test(p))act("courses");
 else if(/^\/(ar\/)?$/.test(p)&&"IntersectionObserver"in window){
 var map=[["products","products"],["tools","tools"],["about","studio"],["founder","founder"]],els=[];
 map.forEach(function(m){var e=document.getElementById(m[0]);if(e)els.push([e,m[1]])});

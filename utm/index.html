@@ -52,8 +52,21 @@ h1{font-size:38px;line-height:1.1;margin:26px 0 10px}h1 em{color:var(--gold);fon
 .tips{color:var(--mute);font-size:13.5px;margin-top:26px}.tips li{margin-bottom:4px}
 .clr{background:none;border:0;color:var(--mute);font-size:12.5px;text-decoration:underline;padding:0}
 @media(max-width:380px){h1{font-size:32px}.row{grid-template-columns:1fr}}
-</style></head><body><div class="wrap">
-<div class="brand"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="10" fill="#C9A24B"/><path d="M6 40c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round"/><path d="M6 50c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round" opacity=".55"/></svg><span>Nilowave</span></div>
+</style><link rel="stylesheet" href="/assets/nav/nav.css?v=2">
+</head><body class="nv-pad"><div class="wrap">
+<header class="nv">
+  <a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="10" fill="#C9A24B"/><path d="M6 40c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round"/><path d="M6 50c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round" opacity=".55"/></svg><span>Nilowave</span></a>
+  <nav class="nv-links" id="nv-links" aria-label="Main">
+    <a data-k="studio" href="/#about">Studio</a>
+    <a data-k="products" href="/#products">Products</a>
+    <a data-k="tools" href="/tools/">Free tools</a>
+    <a data-k="courses" href="/course/">Courses</a>
+    <a data-k="founder" href="/#founder">Founder</a>
+    <a class="lang" href="/ar/" hreflang="ar">عربي</a>
+    <a class="cta" href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">Shop</a>
+  </nav>
+  <button type="button" class="nv-burger" aria-expanded="false" aria-controls="nv-links" aria-label="Menu"><i></i><i></i><i></i></button>
+</header>
 <h1>Know which link <em>brought the click.</em></h1>
 <p class="sub">Tag every link you share, so your analytics show whether Instagram, TikTok, your newsletter or a YouTube description sent the visitor. Free, private, no sign-up.</p>
 <div class="card">
@@ -107,4 +120,5 @@ function sv(){try{localStorage.setItem('nw_utm',JSON.stringify(H))}catch(e){}}
 $('save').onclick=()=>{if(!cur)return;H=H.filter(x=>x.u!==cur);H.unshift({u:cur,l:$('c').value.trim()+' / '+$('s').value.trim()});H=H.slice(0,15);sv();draw();$('msg').className='msg';$('msg').textContent='Saved.'};
 $('clr').onclick=()=>{H=[];sv();draw()};
 draw();build();
-</script></body></html>
+</script><script src="/assets/nav/nav.js?v=2" defer></script>
+</body></html>
