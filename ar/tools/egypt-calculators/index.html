@@ -832,7 +832,7 @@ C,3"></textarea>
   <!-- تقسيط مقابل كاش -->
   <section class="panel" id="apt">
     <h2>حاسبة الشقة بالتقسيط</h2>
-    <p class="note" style="margin-top:0">املأ الأرقام اللي عندك من عرض المطور، والحاسبة هتوريك خطوة بخطوة: تدفع كام دلوقتي، القسط كام ويزيد قد إيه، وإجمالي اللي هتدفعه مقارنة بسعر الكاش.</p>
+    <p class="note" style="margin-top:0">املأ اللي تعرفه من عرض المطور — كل الخانات اختيارية ما عدا قيمة القسط ومدة التقسيط. اللي تسيبه فاضي هنقولك أثره في النتيجة بوضوح.</p>
     <div class="row">
       <div>
         <label>سعر الشقة كاش (جنيه)</label>
@@ -2247,14 +2247,19 @@ function calcGold(){
 
 // ---------- 20) تقسيط مقابل كاش ----------
 function calcApt(){
+  var raw = {};
+  ['apt-cash','apt-down','apt-inst','apt-inc','apt-maint','apt-years'].forEach(function(id){ raw[id] = document.getElementById(id).value.trim(); });
   var cash = val('apt-cash'), down = val('apt-down'), inst = val('apt-inst');
   var freq = parseInt(document.getElementById('apt-freq').value, 10);
   var years = Math.round(val('apt-years'));
   var inc = val('apt-inc') / 100;
   var maint = val('apt-maint');
   var delivery = parseInt(document.getElementById('apt-delivery').value, 10);
-  if (cash <= 0 || inst <= 0 || years <= 0){ show('apt-result','<p class="warn">أدخل سعر الكاش وقيمة القسط ومدة التقسيط.</p>'); return; }
+  if (inst <= 0 || years <= 0){ show('apt-result','<p class="warn">أدخل على الأقل قيمة القسط ومدة التقسيط — باقي الخانات اختيارية.</p>'); return; }
   if (years > 15){ show('apt-result','<p class="warn">أقصى مدة للحساب 15 سنة.</p>'); return; }
+  var missing = [];
+  if (raw['apt-cash'] === '' || cash <= 0) missing.push('سعر الكاش — مقارنة التقسيط بالكاش مش متاحة');
+  if (raw['apt-down'] === ''){ missing.push('المقدم — حُسب صفر'); down = 0; }
   var freqName = {12:'شهرياً', 4:'كل 3 شهور', 2:'كل 6 شهور', 1:'سنوياً'}[freq];
   var perYear = freq;
   var rows = [], totalInst = 0, paidByDelivery = down;
@@ -2266,24 +2271,28 @@ function calcApt(){
     rows.push({year: y + 1, inst: instY, total: yearTotal, cum: down + totalInst});
   }
   var grand = down + totalInst + maint;
-  var diff = grand - cash;
-  var html = '<p><strong>خطوة 1 — دلوقتي عند التعاقد:</strong> تدفع المقدم <span class="big">' + money(down) + '</span></p>';
-  html += '<p><strong>خطوة 2 — الأقساط:</strong> تدفع ' + money(rows[0].inst) + ' ' + freqName;
+  var html = '';
+  if (missing.length) html += '<p class="note warn">غير مدخل: ' + missing.join(' · ') + '.</p>';
+  if (down > 0 || raw['apt-down'] !== '') html += '<p><strong>خطوة 1 — دلوقتي عند التعاقد:</strong> تدفع المقدم <span class="big">' + money(down) + '</span></p>';
+  html += '<p><strong>' + (down > 0 || raw['apt-down'] !== '' ? 'خطوة 2 — الأقساط' : 'الأقساط') + ':</strong> تدفع ' + money(rows[0].inst) + ' ' + freqName;
   if (inc > 0){ html += '، والقسط بيزيد <span class="num">' + (inc*100).toFixed(1).replace(/\.0$/,'') + '%</span> كل سنة (في آخر سنة: ' + money(rows[rows.length-1].inst) + ')'; }
-  html += '، لمدة ' + '<span class="num">' + years + '</span> ' + (years > 2 ? 'سنوات' : years === 2 ? 'سنتين' : 'سنة') + '.</p>';
+  html += '، لمدة ' + '<span class="num">' + years + '</span> ' + (years > 2 ? 'سنوات' : years === 2 ? 'سنتين' : 'سنة') + ' — إجمالي الأقساط ' + money(totalInst) + '.</p>';
   if (delivery > 0 && delivery < years){
-    html += '<p><strong>خطوة 3 — عند الاستلام' + (maint > 0 ? '' : '') + ':</strong> هتكون دفعت ' + money(paidByDelivery) + (maint > 0 ? '، وتدفع وديعة الصيانة ' + money(maint) : '') + '.</p>';
+    html += '<p><strong>عند الاستلام:</strong> هتكون دفعت ' + money(paidByDelivery) + (maint > 0 ? '، وتدفع وديعة الصيانة ' + money(maint) : '') + '.</p>';
   } else if (maint > 0){
-    html += '<p><strong>خطوة 3 — وديعة الصيانة:</strong> ' + money(maint) + ' عند الاستلام.</p>';
+    html += '<p><strong>وديعة الصيانة:</strong> ' + money(maint) + ' عند الاستلام.</p>';
   }
   html += '<p><strong>إجمالي ما ستدفعه لآخر قسط:</strong> <span class="big">' + money(grand) + '</span></p>';
-  html += '<p>مقابل سعر الكاش: ' + money(cash) + '</p>';
-  if (diff > 0){
-    var flatRate = diff / Math.max(cash - down, 1) / years * 100;
-    html += '<p>تكلفة التقسيط فوق الكاش: <span class="big">' + money(diff) + '</span> (<span class="num">' + (diff/cash*100).toFixed(1) + '%</span> زيادة)</p>';
-    html += '<p class="note">تعادل تقريباً فائدة ثابتة <span class="num">' + flatRate.toFixed(1) + '%</span> سنوياً على المبلغ المموّل (' + money(cash - down) + ') — قارنها بعائد شهادة أو تمويل بنكي.</p>';
-  } else {
-    html += '<p>التقسيط أرخص من الكاش أو مساوٍ له بفرق ' + money(-diff) + ' — ممتاز رقمياً، وراجع شروط التعاقد كويس.</p>';
+  if (raw['apt-cash'] !== '' && cash > 0){
+    var diff = grand - cash;
+    html += '<p>مقابل سعر الكاش: ' + money(cash) + '</p>';
+    if (diff > 0){
+      var flatRate = diff / Math.max(cash - down, 1) / years * 100;
+      html += '<p>تكلفة التقسيط فوق الكاش: <span class="big">' + money(diff) + '</span> (<span class="num">' + (diff/cash*100).toFixed(1) + '%</span> زيادة)</p>';
+      html += '<p class="note">تعادل تقريباً فائدة ثابتة <span class="num">' + flatRate.toFixed(1) + '%</span> سنوياً على المبلغ المموّل (' + money(cash - down) + ') — قارنها بعائد شهادة أو تمويل بنكي.</p>';
+    } else {
+      html += '<p>التقسيط أرخص من الكاش أو مساوٍ له بفرق ' + money(-diff) + ' — ممتاز رقمياً، وراجع شروط التعاقد كويس.</p>';
+    }
   }
   html += '<p><strong>جدول الأقساط سنة بسنة</strong> (كل الأرقام بالجنيه):</p>';
   html += '<table><tr><th>السنة</th><th>القسط</th><th>إجمالي السنة</th><th>التراكمي</th></tr>';
@@ -2297,7 +2306,11 @@ function calcApt(){
 // ---------- 21) إيجار مقابل شراء ----------
 function calcRentBuy(){
   var rent = val('rb-rent'), rentInc = val('rb-rentinc')/100, price = val('rb-price'), app = val('rb-app')/100, years = Math.round(val('rb-years')), inv = val('rb-inv')/100;
-  if (rent <= 0 || price <= 0 || years <= 0){ show('rb-result','<p class="warn">أدخل الإيجار وسعر الشراء والمدة.</p>'); return; }
+  var need = [];
+  if (rent <= 0) need.push('الإيجار الشهري');
+  if (price <= 0) need.push('سعر الشراء');
+  if (need.length){ show('rb-result','<p class="warn">أدخل: ' + need.join(' و') + ' — باقي الخانات لها قيم افتراضية مكتوبة وتقدر تغيرها.</p>'); return; }
+  if (years <= 0){ years = 10; }
   if (years > 30){ show('rb-result','<p class="warn">أقصى مدة للمقارنة 30 سنة.</p>'); return; }
   var rows = [], cumRent = 0, breakEven = 0;
   for (var y = 1; y <= years; y++){
