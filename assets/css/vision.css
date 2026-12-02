@@ -74,3 +74,20 @@ section h2::after{
   letter-spacing:.3em;text-transform:uppercase;margin-bottom:1.3rem;
 }
 [dir="rtl"] .hero .kicker{letter-spacing:0;text-transform:none;font-size:1.05rem}
+
+/* Motion layer: breathing sun, drifting waves, gold shimmer, staggered card reveal */
+@media (prefers-reduced-motion: no-preference){
+  .hero .sun{animation:nwSunBreath 7s ease-in-out infinite}
+  @keyframes nwSunBreath{
+    0%,100%{opacity:.55;box-shadow:0 0 70px 18px rgba(201,162,75,.14)}
+    50%{opacity:.78;box-shadow:0 0 110px 34px rgba(201,162,75,.30)}
+  }
+  .hero h1 .w{
+    background:linear-gradient(100deg,#c9a24b 30%,#e8d5a3 46%,#fff7e0 50%,#e8d5a3 54%,#c9a24b 70%);
+    background-size:280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:nwShimmer 6s ease-in-out infinite;
+  }
+  @keyframes nwShimmer{0%,50%{background-position:120% 0}85%,100%{background-position:-60% 0}}
+  .hero .waves{animation:nwWaveSlide 20s ease-in-out infinite alternate}
+  @keyframes nwWaveSlide{from{transform:scale(1.9) translateX(-1.2%)}to{transform:scale(1.9) translateX(1.2%)}}
+}
