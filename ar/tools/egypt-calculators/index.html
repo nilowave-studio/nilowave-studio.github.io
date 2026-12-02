@@ -96,6 +96,12 @@ a.card-link:hover{border-color:var(--white)}
 .inh-ev a{color:var(--nile)}
 #inh-result{overflow-x:auto}
 #inh-result table{font-size:.85rem}
+.search-wrap{margin:20px 0 28px}
+#calc-search{border:1px solid rgba(201,162,75,.55);border-radius:12px;padding:14px 18px;font-size:1.05rem}
+#calc-search:focus{border-color:var(--gold)}
+#calc-search::placeholder{color:var(--mist);opacity:.8}
+.search-none{display:none;color:var(--gold);margin:10px 4px 0;font-size:.95rem}
+.search-none.show{display:block}
 </style>
 </head>
 <body>
@@ -120,6 +126,11 @@ a.card-link:hover{border-color:var(--white)}
 <main class="wrap">
   <h1>حاسبات <span>مصرية</span> مجانية</h1>
   <p class="sub">حاسبات مجانية مرتبة في أقسام تعمل مباشرة في المتصفح: ضريبة الدخل، صافي المرتب، الأقساط، القسط العقاري، عائد الشهادات، العائد المركب، ضريبة القيمة المضافة، زكاة الذهب، وقرض العربية. لا تُرسل بياناتك لأي خادم؛ الحساب كله على جهازك.</p>
+
+  <div class="search-wrap">
+    <input type="search" id="calc-search" placeholder="دوّر على حاسبة: ميراث، مرتب، قرض" aria-label="ابحث عن حاسبة">
+    <p class="search-none" id="search-none">لا توجد حاسبة بهذا الاسم. جرّب كلمة تانية أو تصفح الأقسام تحت.</p>
+  </div>
 
   <div class="cats">
     <div class="cat" id="cat-payroll">
@@ -915,6 +926,60 @@ document.querySelectorAll('.tab').forEach(function(t){
     t.classList.add('active');
     document.getElementById(t.dataset.tab).classList.add('active');
   });
+});
+
+// بحث الحاسبات: يتجاهل التشكيل وهمزات الألف والتاء المربوطة والألف المقصورة
+function normAr(s){
+  return (s || '').toLowerCase()
+    .replace(/[\u064B-\u0652\u0670]/g, '')
+    .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+    .replace(/\u0649/g, '\u064A')
+    .replace(/\u0629/g, '\u0647')
+    .replace(/\u0624/g, '\u0648')
+    .replace(/\u0626/g, '\u064A');
+}
+var SEARCH_EXTRA = {
+  salary: 'مرتب راتب أجر وظيفة شغل صافي تأمينات',
+  tax: 'ضريبة ضرائب دخل إعفاء شرائح',
+  overtime: 'إضافي ساعات أوفر تايم عطلة ليلي',
+  vat: 'قيمة مضافة ضريبة فاتورة سعر',
+  mortgage: 'عقاري شقة عقار سكن تمويل قسط',
+  car: 'عربية سيارة قسط مقدم فوائد',
+  installment: 'أقساط قسط تمويل فائدة',
+  business: 'مشروع أرباح تعادل تكاليف مبيعات',
+  apt: 'شقة تقسيط كاش عقار فرق سعر',
+  rentbuy: 'إيجار شراء شقة سكن',
+  certificate: 'شهادات شهادة بنك عائد ادخار ودائع',
+  compound: 'مركب عائد فايدة استثمار نمو',
+  deposit: 'وديعة بنك عائد استثمار صافي',
+  goal: 'هدف توفير ادخار حوش شهري',
+  gold: 'ذهب مصنعية دمغة سعر جرام',
+  energy: 'كهرباء غاز فاتورة مرافق شرائح',
+  gpa: 'معدل ثانوية جامعة نسبة تعليم تراكمي',
+  hijri: 'هجري ميلادي تاريخ عمر سن تقويم',
+  health: 'صحة وزن سعرات ماء كتلة جسم',
+  discount: 'خصم خصومات تخفيض سعر',
+  km: 'كيلومتر بنزين عربية سيارة صيانة استهلاك',
+  inheritance: 'ميراث ورث مواريث تركة وارث ورثة قسمة'
+};
+var calcSearch = document.getElementById('calc-search');
+calcSearch.addEventListener('input', function(){
+  var words = normAr(this.value).split(/\s+/).filter(function(w){ return w.length > 0; });
+  var anyVisible = false;
+  document.querySelectorAll('.tab.card, .card-link').forEach(function(c){
+    var text = normAr(c.textContent);
+    var extra = c.dataset && c.dataset.tab && SEARCH_EXTRA[c.dataset.tab] ? SEARCH_EXTRA[c.dataset.tab] : '';
+    if (extra) text += ' ' + normAr(extra);
+    var showCard = words.every(function(w){ return text.indexOf(w) !== -1; });
+    c.style.display = showCard ? '' : 'none';
+    if (showCard) anyVisible = true;
+  });
+  document.querySelectorAll('.cat').forEach(function(cat){
+    var any = false;
+    cat.querySelectorAll('.tab.card, .card-link').forEach(function(c){ if (c.style.display !== 'none') any = true; });
+    cat.style.display = any ? '' : 'none';
+  });
+  document.getElementById('search-none').classList.toggle('show', words.length > 0 && !anyVisible);
 });
 
 function fmt(n){
