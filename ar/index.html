@@ -37,6 +37,7 @@
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
+  section[id]{scroll-margin-top:92px}
   body{
     background:var(--ink);
     color:var(--white);
@@ -60,8 +61,9 @@
     position:fixed;top:0;left:0;right:0;z-index:50;
     display:flex;justify-content:space-between;align-items:center;
     padding:1.1rem 5vw;
-    background:linear-gradient(180deg,rgba(11,18,32,.92),rgba(11,18,32,0));
-    backdrop-filter:blur(2px);
+    background:rgba(11,18,32,.96);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(201,162,75,.18);
   }
   .brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--white)}
   .brand svg{height:34px;width:auto}
@@ -259,7 +261,7 @@
     .hero-stores{flex-direction:column;gap:.9rem}
   }
   @media (max-width:480px){
-    nav a[href="/#about"],nav a[href="#about"]{display:none}
+    .sm-hide{display:none}
     .brand span{font-size:1.25rem}
   }
 
@@ -299,6 +301,9 @@
   html[lang=ar] nav a,html[lang=ar] .btn,html[lang=ar] .kicker,html[lang=ar] .cat,html[lang=ar] .price,html[lang=ar] .badge,html[lang=ar] .hs-links,html[lang=ar] .hero-stores span{font-family:'Noto Sans Arabic',Inter,sans-serif}
   html[lang=ar] nav a:last-child{margin-left:0}
   html[lang=ar] .hero-stores{flex-direction:row}
+
+  header{gap:.8rem}nav a,.has-sub>a{white-space:nowrap}.brand{flex-shrink:0}
+  @media(max-width:640px){header{padding:.8rem 4vw}.brand svg{height:28px}.brand span{font-size:1.2rem}.sub-toggle{min-width:32px;padding:.35rem .2rem}}
 </style>
 <noscript><style>
 
@@ -337,8 +342,9 @@
     position:fixed;top:0;left:0;right:0;z-index:50;
     display:flex;justify-content:space-between;align-items:center;
     padding:1.1rem 5vw;
-    background:linear-gradient(180deg,rgba(11,18,32,.92),rgba(11,18,32,0));
-    backdrop-filter:blur(2px);
+    background:rgba(11,18,32,.96);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(201,162,75,.18);
   }
   .brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--white)}
   .brand svg{height:34px;width:auto}
@@ -526,7 +532,7 @@
     .hero-stores{flex-direction:column;gap:.9rem}
   }
   @media (max-width:480px){
-    nav a[href="/#about"],nav a[href="#about"]{display:none}
+    .sm-hide{display:none}
     .brand span{font-size:1.25rem}
   }
 
@@ -574,9 +580,9 @@
     <span>Nilowave</span>
   </a>
   <nav>
-    <a href="#products">المنتجات</a>
+    <a href="/ar/#products" class="sm-hide">المنتجات</a>
     <span class="has-sub"><a href="/ar/tools/egypt-calculators/">الأدوات المجانية</a><button class="sub-toggle" aria-expanded="false" aria-haspopup="true" aria-label="أقسام الحاسبات">▾</button><span class="sub" role="menu"><a href="/ar/tools/egypt-calculators/#cat-payroll">المرتبات والضرائب</a><a href="/ar/tools/egypt-calculators/#cat-finance">التمويل والمشروعات</a><a href="/ar/tools/egypt-calculators/#cat-invest">الاستثمار والعوائد</a><a href="/ar/tools/egypt-calculators/#cat-bills">الفواتير والمرافق</a><a href="/ar/tools/egypt-calculators/#cat-edu">التعليم</a><a href="/ar/tools/egypt-calculators/#cat-inheritance">المواريث</a><a href="/ar/tools/egypt-calculators/#cat-personal">حسابات شخصية</a><a href="/ar/tools/egypt-calculators/#cat-zakat">الزكاة</a></span></span>
-    <a href="#about">الاستوديو</a>
+    <a href="/ar/#about" class="sm-hide">الاستوديو</a>
     <a href="/">English</a>
     <a class="cta" href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">المتجر</a>
   </nav>

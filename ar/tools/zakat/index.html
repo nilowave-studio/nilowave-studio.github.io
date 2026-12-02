@@ -9,19 +9,25 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230b1220'/%3E%3Ccircle cx='24' cy='18' r='8' fill='%23c9a24b'/%3E%3Cpath d='M6 32c5-6 9-6 14 0s9 6 14 0 9-6 12 0' stroke='%233f7d8c' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M6 39c5-6 9-6 14 0s9 6 14 0 9-6 12 0' stroke='%23c9a24b' stroke-width='3' fill='none' stroke-linecap='round' opacity='.65'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0b1220;--ink-2:#101a30;--gold:#c9a24b;--gold-soft:#a8863c;--nile:#3f7d8c;--white:#f4f1e8;--mist:#93a1b8}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--ink);color:var(--white);font-family:'Noto Sans Arabic',system-ui,sans-serif;line-height:1.7;font-weight:400}
 .wrap{max-width:900px;margin:0 auto;padding:0 20px}
-header{border-bottom:1px solid rgba(201,162,75,.25);padding:18px 0}
-header .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.brand{font-weight:700;font-size:1.15rem;color:var(--white);text-decoration:none}
-.brand span{color:var(--gold)}
-nav{display:flex;align-items:center;gap:18px}
-nav a{color:var(--mist);text-decoration:none;font-size:.95rem}
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1rem 5vw;background:rgba(11,18,32,.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,162,75,.18)}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--white)}
+.brand svg{height:34px;width:auto}
+.brand span{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;letter-spacing:.04em;color:var(--white)}
+nav{display:flex;align-items:center;gap:2rem}
+nav a{color:var(--mist);text-decoration:none;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin:0;transition:color .25s;position:relative}
 nav a:hover{color:var(--gold)}
+nav a.cta{color:var(--ink);background:var(--gold);padding:.5rem 1.1rem;border-radius:2rem;transition:background .25s,color .25s}
+nav a.cta:hover{background:var(--gold-soft);color:var(--ink)}
+main{padding-top:100px}
+[id^="cat-"]{scroll-margin-top:100px}
+@media(max-width:640px){nav{gap:.9rem}nav a{font-size:.72rem;letter-spacing:.08em}nav a.cta{display:none}}
+@media(max-width:480px){.sm-hide{display:none}.brand span{font-size:1.25rem}}
 h1{font-size:1.8rem;font-weight:700;margin:36px 0 8px}
 h1 span{color:var(--gold)}
 .sub{color:var(--mist);margin-bottom:22px}
@@ -60,22 +66,33 @@ footer a{color:var(--nile);text-decoration:none}
   .has-sub{position:relative;display:flex;align-items:center;gap:.05rem}
   .sub-toggle{background:none;border:1px solid transparent;color:var(--mist,#93a1b8);cursor:pointer;font-size:.75rem;padding:.35rem .4rem;min-width:36px;min-height:36px;border-radius:8px;font-family:inherit}
   .sub-toggle:hover{color:var(--gold,#c9a24b)}
-  .sub{display:none;position:absolute;top:calc(100% + 6px);right:0;background:#101a30;border:1px solid rgba(147,161,184,.3);border-radius:12px;padding:.45rem;min-width:215px;z-index:70;flex-direction:column;box-shadow:0 12px 32px rgba(0,0,0,.45)}
-  .sub a{display:block;margin:0;padding:.62rem .9rem;font-size:.88rem;letter-spacing:.02em;text-transform:none;white-space:nowrap;border-radius:8px;margin:0;color:#93a1b8}
-  .sub a:hover{background:rgba(201,162,75,.14);color:#c9a24b}
-  .sub a::after{display:none!important}
+  .has-sub .sub{display:none;position:absolute;top:calc(100% + 6px);right:0;background:#101a30;border:1px solid rgba(147,161,184,.3);border-radius:12px;padding:.45rem;min-width:215px;z-index:70;flex-direction:column;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+  .has-sub .sub a{display:block;margin:0;padding:.62rem .9rem;font-size:.88rem;letter-spacing:.02em;text-transform:none;white-space:nowrap;border-radius:8px;margin:0;color:#93a1b8}
+  .has-sub .sub a:hover{background:rgba(201,162,75,.14);color:#c9a24b}
+  .has-sub .sub a::after{display:none!important}
   .has-sub:hover .sub,.has-sub:focus-within .sub,.has-sub.open .sub{display:flex}
+
+  header{gap:.8rem}nav a,.has-sub>a{white-space:nowrap}.brand{flex-shrink:0}
+  @media(max-width:640px){header{padding:.8rem 4vw}.brand svg{height:28px}.brand span{font-size:1.2rem}.sub-toggle{min-width:32px;padding:.35rem .2rem}}
 </style>
 </head>
 <body>
 <header>
-  <div class="wrap">
-    <a class="brand" href="/ar/">نايلو <span>ويف</span></a>
-    <nav>
-      <a href="/ar/">الرئيسية</a>
-      <span class="has-sub"><a href="/ar/tools/egypt-calculators/">الأدوات المجانية</a><button class="sub-toggle" aria-expanded="false" aria-haspopup="true" aria-label="أقسام الحاسبات">▾</button><span class="sub" role="menu"><a href="/ar/tools/egypt-calculators/#cat-payroll">المرتبات والضرائب</a><a href="/ar/tools/egypt-calculators/#cat-finance">التمويل والمشروعات</a><a href="/ar/tools/egypt-calculators/#cat-invest">الاستثمار والعوائد</a><a href="/ar/tools/egypt-calculators/#cat-bills">الفواتير والمرافق</a><a href="/ar/tools/egypt-calculators/#cat-edu">التعليم</a><a href="/ar/tools/egypt-calculators/#cat-inheritance">المواريث</a><a href="/ar/tools/egypt-calculators/#cat-personal">حسابات شخصية</a><a href="/ar/tools/egypt-calculators/#cat-zakat">الزكاة</a></span></span>
-    </nav>
-  </div>
+  <a class="brand" href="/ar/">
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <circle cx="24" cy="20" r="9" fill="#c9a24b"/>
+      <path d="M4 34c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/>
+      <path d="M4 41c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#c9a24b" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+    </svg>
+    <span>Nilowave</span>
+  </a>
+  <nav>
+    <a href="/ar/#products" class="sm-hide">المنتجات</a>
+    <span class="has-sub"><a href="/ar/tools/egypt-calculators/">الأدوات المجانية</a><button class="sub-toggle" aria-expanded="false" aria-haspopup="true" aria-label="أقسام الحاسبات">▾</button><span class="sub" role="menu"><a href="/ar/tools/egypt-calculators/#cat-payroll">المرتبات والضرائب</a><a href="/ar/tools/egypt-calculators/#cat-finance">التمويل والمشروعات</a><a href="/ar/tools/egypt-calculators/#cat-invest">الاستثمار والعوائد</a><a href="/ar/tools/egypt-calculators/#cat-bills">الفواتير والمرافق</a><a href="/ar/tools/egypt-calculators/#cat-edu">التعليم</a><a href="/ar/tools/egypt-calculators/#cat-inheritance">المواريث</a><a href="/ar/tools/egypt-calculators/#cat-personal">حسابات شخصية</a><a href="/ar/tools/egypt-calculators/#cat-zakat">الزكاة</a></span></span>
+    <a href="/ar/#about" class="sm-hide">الاستوديو</a>
+    <a href="/">English</a>
+    <a class="cta" href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">المتجر</a>
+  </nav>
 </header>
 
 <main class="wrap">
