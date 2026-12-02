@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>حاسبات مصرية مجانية: ضريبة الدخل، الأقساط، زكاة الذهب، قرض العربية | Nilowave</title>
-<meta name="description" content="حاسبات مصرية مجانية أونلاين: ضريبة الدخل على المرتبات وفق القانون 7 لسنة 2024، حاسبة الأقساط، حاسبة زكاة الذهب حسب فتوى دار الإفتاء، وحاسبة قرض العربية. بدون تسجيل وبدون تحميل.">
+<title>حاسبات مصرية مجانية: ضريبة الدخل، صافي المرتب، القسط العقاري، عائد الشهادات وأكثر | Nilowave</title>
+<meta name="description" content="حاسبات مصرية مجانية أونلاين: ضريبة الدخل وفق القانون 7 لسنة 2024، صافي المرتب بعد التأمينات والضرائب، الأقساط، القسط العقاري، عائد الشهادات، العائد المركب، ضريبة القيمة المضافة 14%، زكاة الذهب، وقرض العربية. بدون تسجيل.">
 <link rel="canonical" href="https://nilowave.pages.dev/ar/tools/egypt-calculators/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230b1220'/%3E%3Ccircle cx='24' cy='18' r='8' fill='%23c9a24b'/%3E%3Cpath d='M6 32c5-6 9-6 14 0s9 6 14 0 9-6 12 0' stroke='%233f7d8c' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M6 39c5-6 9-6 14 0s9 6 14 0 9-6 12 0' stroke='%23c9a24b' stroke-width='3' fill='none' stroke-linecap='round' opacity='.65'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,14 +64,19 @@ footer a{color:var(--nile);text-decoration:none}
 
 <main class="wrap">
   <h1>حاسبات <span>مصرية</span> مجانية</h1>
-  <p class="sub">أربع حاسبات تعمل مباشرة في المتصفح: ضريبة الدخل على المرتبات، الأقساط، زكاة الذهب، وقرض العربية. لا تُرسل بياناتك لأي خادم؛ الحساب كله على جهازك.</p>
+  <p class="sub">تسع حاسبات تعمل مباشرة في المتصفح: ضريبة الدخل، صافي المرتب، الأقساط، القسط العقاري، عائد الشهادات، العائد المركب، ضريبة القيمة المضافة، زكاة الذهب، وقرض العربية. لا تُرسل بياناتك لأي خادم؛ الحساب كله على جهازك.</p>
 
   <div class="tabs">
     <button class="tab active" data-tab="tax">ضريبة الدخل</button>
     <button class="tab" data-tab="installment">الأقساط</button>
     <button class="tab" data-tab="zakat">زكاة الذهب</button>
     <button class="tab" data-tab="car">قرض العربية</button>
-  </div>
+    <button class="tab" data-tab="salary">صافي المرتب</button>
+    <button class="tab" data-tab="vat">ض.ق.م 14%</button>
+    <button class="tab" data-tab="mortgage">القسط العقاري</button>
+    <button class="tab" data-tab="compound">العائد المركب</button>
+    <button class="tab" data-tab="certificate">عائد الشهادات</button>
+</div>
 
   <!-- ضريبة الدخل -->
   <section class="panel active" id="tax">
@@ -194,6 +199,150 @@ footer a{color:var(--nile);text-decoration:none}
     <button class="calc-btn" onclick="calcCar()">احسب القسط</button>
     <div class="result" id="car-result"></div>
     <p class="note">لا تشمل الحاسبة مصاريف إدارية أو تأميناً إجبارياً تضيفه البنوك أحياناً؛ اطلب من البنك «جدول السداد» الرسمي قبل التوقيع وقارنه بالنتيجة.</p>
+  </section>
+
+
+  <!-- صافي المرتب -->
+  <section class="panel" id="salary">
+    <h2>حاسبة صافي المرتب بعد التأمينات والضرائب</h2>
+    <div class="row">
+      <div>
+        <label>المرتب الشهري الإجمالي (جنيه)</label>
+        <input type="number" id="salary-gross" min="0" step="any" placeholder="مثال: 15000">
+      </div>
+      <div>
+        <label>خصومات أخرى شهرية (جنيه — اختياري)</label>
+        <input type="number" id="salary-other" min="0" step="any" placeholder="مثال: 200">
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcSalary()">احسب الصافي</button>
+    <div class="result" id="salary-result"></div>
+    <p class="note">الحصص المستقطعة منك وفق القانون المصري: حصة العامل في التأمينات الاجتماعية <strong>11%</strong> من أجر الاشتراك (القانون 148 لسنة 2019)، وأجر الاشتراك في 2026 بين حد أدنى 2,700 وحد أقصى 16,700 جنيه شهرياً وفق <a href="https://www.nosi.gov.eg/ar/News/Pages/2025-11-30.aspx" rel="noopener">الهيئة القومية للتأمين الاجتماعي</a>، واشتراك صندوق تكريم الشهداء <strong>0.05%</strong> من الراتب (القانون 16 لسنة 2018 المعدل بالقانون 4 لسنة 2021). ثم تُحسب ضريبة الدخل وفق القانون 7 لسنة 2024 كما في حاسبة الضريبة هنا. تقدير استرشادي؛ مرتبك الفعلي قد يتأثر بالبدلات والحوافز وطبيعة التعاقد.</p>
+  </section>
+
+  <!-- ضريبة القيمة المضافة -->
+  <section class="panel" id="vat">
+    <h2>حاسبة ضريبة القيمة المضافة 14%</h2>
+    <div class="row">
+      <div>
+        <label>المبلغ (جنيه)</label>
+        <input type="number" id="vat-amount" min="0" step="any" placeholder="مثال: 1000">
+      </div>
+      <div>
+        <label>طريقة الحساب</label>
+        <select id="vat-mode">
+          <option value="add">إضافة الضريبة (السعر قبل الضريبة)</option>
+          <option value="extract">استخراج الضريبة (السعر شامل الضريبة)</option>
+        </select>
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcVat()">احسب</button>
+    <div class="result" id="vat-result"></div>
+    <p class="note">السعر العام لضريبة القيمة المضافة <strong>14%</strong> وفق القانون 67 لسنة 2016 (<a href="https://eta.gov.eg/ar/home" rel="noopener">مصلحة الضرائب المصرية</a>). بعض السلع والخدمات لها سعر مختلف أو إعفاء (سلع الجدول، الخدمات الصحية والتعليمية وغيرها) — راجع المصلحة للحالات الخاصة.</p>
+  </section>
+
+  <!-- القسط العقاري -->
+  <section class="panel" id="mortgage">
+    <h2>حاسبة القسط العقاري / التمويل العقاري</h2>
+    <div class="row">
+      <div>
+        <label>سعر الوحدة (جنيه)</label>
+        <input type="number" id="mort-price" min="0" step="any" placeholder="مثال: 2000000">
+      </div>
+      <div>
+        <label>المقدم (%)</label>
+        <input type="number" id="mort-down" min="0" max="100" step="any" placeholder="مثال: 20">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>سعر الفائدة السنوي (%)</label>
+        <input type="number" id="mort-rate" min="0" step="any" placeholder="مثال: 18">
+      </div>
+      <div>
+        <label>المدة (سنوات)</label>
+        <input type="number" id="mort-years" min="1" max="30" step="1" placeholder="مثال: 15">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>طريقة الحساب</label>
+        <select id="mort-method">
+          <option value="reducing" selected>فائدة متناقصة (أقساط متساوية)</option>
+          <option value="flat">فائدة ثابتة (Flat)</option>
+        </select>
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcMortgage()">احسب القسط</button>
+    <div class="result" id="mort-result"></div>
+    <p class="note">أدخل سعر الفائدة المعلن من البنك أو جهة التمويل؛ مبادرات التمويل العقاري بأسعار مدعمة لها شروط أهلية خاصة (دخل، سعر وحدة، أول وحدة). النتيجة رياضية استرشادية ولا تشمل المصاريف الإدارية أو التأمين — اطلب جدول السداد الرسمي من جهة التمويل قبل التوقيع.</p>
+  </section>
+
+  <!-- العائد المركب -->
+  <section class="panel" id="compound">
+    <h2>حاسبة العائد المركب</h2>
+    <div class="row">
+      <div>
+        <label>المبلغ المبدئي (جنيه)</label>
+        <input type="number" id="comp-principal" min="0" step="any" placeholder="مثال: 100000">
+      </div>
+      <div>
+        <label>سعر العائد السنوي (%)</label>
+        <input type="number" id="comp-rate" min="0" step="any" placeholder="مثال: 20">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>المدة (سنوات)</label>
+        <input type="number" id="comp-years" min="0" step="any" placeholder="مثال: 5">
+      </div>
+      <div>
+        <label>دورية تركيب العائد</label>
+        <select id="comp-freq">
+          <option value="12" selected>شهرياً</option>
+          <option value="4">ربع سنوي</option>
+          <option value="2">نصف سنوي</option>
+          <option value="1">سنوياً</option>
+          <option value="365">يومياً</option>
+        </select>
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcCompound()">احسب</button>
+    <div class="result" id="comp-result"></div>
+    <p class="note">حساب رياضي صرف: القيمة المستقبلية = المبلغ × (1 + السعر/عدد الفترات)^(الفترات×السنوات). مفيد لمقارنة أوعية الادخار التي تُركّب العائد؛ الشهادات ذات العائد الشهري المصروف نقداً لا تُركّب إلا إذا أعدت استثمار العائد.</p>
+  </section>
+
+  <!-- عائد الشهادات -->
+  <section class="panel" id="certificate">
+    <h2>حاسبة عائد شهادات الادخار والودائع</h2>
+    <div class="row">
+      <div>
+        <label>مبلغ الشهادة أو الوديعة (جنيه)</label>
+        <input type="number" id="cert-principal" min="0" step="any" placeholder="مثال: 500000">
+      </div>
+      <div>
+        <label>سعر العائد السنوي (%)</label>
+        <input type="number" id="cert-rate" min="0" step="any" placeholder="مثال: 21">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>المدة (سنوات)</label>
+        <input type="number" id="cert-years" min="0" step="any" placeholder="مثال: 3">
+      </div>
+      <div>
+        <label>دورية صرف العائد</label>
+        <select id="cert-payout">
+          <option value="monthly" selected>شهري</option>
+          <option value="quarterly">ربع سنوي</option>
+          <option value="yearly">سنوي</option>
+          <option value="maturity">في نهاية المدة</option>
+        </select>
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcCertificate()">احسب العائد</button>
+    <div class="result" id="cert-result"></div>
+    <p class="note">حساب العائد البسيط المعتاد في الشهادات المصرية: العائد = المبلغ × السعر × المدة. أدخل السعر المعلن رسمياً من صفحة البنك الذي ستشتري منه الشهادة؛ الأسعار تتغير بقرارات لجان السياسة النقدية ولا تثبت الحاسبة سعراً بعينه. الشهادات ذات العائد المتراكم تُحسب بحاسبة العائد المركب.</p>
   </section>
 
   <p class="note" style="margin-top:28px">أدوات مجانية من <strong>نايلو ويف</strong> — من أرض النيل إلى العالم. المزيد على <a href="/ar/">موقعنا</a>.</p>
@@ -369,6 +518,105 @@ function calcZakat(){
     html += '<p>الزكاة المستحقة (2.5%): <span class="big">' + money(z) + '</span></p>';
   }
   show('zakat-result', html);
+}
+// ---------- 5) صافي المرتب ----------
+function calcSalary(){
+  var gross = val('salary-gross');
+  var other = val('salary-other');
+  if (gross <= 0){ show('salary-result','<p class="warn">أدخل المرتب الشهري الإجمالي أولاً.</p>'); return; }
+  // أجر الاشتراك التأميني: حد أدنى 2700 وحد أقصى 16700 في 2026 (الهيئة القومية للتأمين الاجتماعي)
+  var insBase = Math.min(Math.max(gross, 2700), 16700);
+  var ins = insBase * 0.11;             // حصة العامل 11% — قانون 148 لسنة 2019
+  var martyrs = gross * 0.0005;         // صندوق تكريم الشهداء 0.05% — قانون 16/2018 معدلاً بـ4/2021
+  var taxable = (gross - ins) * 12 - 20000;
+  var tax = 0;
+  if (taxable > 0){ tax = egyptTax(taxable).tax; }
+  var taxM = tax / 12;
+  var net = gross - ins - martyrs - taxM - other;
+  var html = '<p>صافي مرتبك الشهري التقريبي: <span class="big">' + money(net) + '</span></p>';
+  html += '<table><tr><th>البند</th><th>شهرياً</th></tr>';
+  html += '<tr><td>الإجمالي</td><td>' + money(gross) + '</td></tr>';
+  html += '<tr><td>حصة التأمينات 11% (على أجر اشتراك ' + '<span class="num">' + fmt(insBase) + '</span>)</td><td>− ' + money(ins) + '</td></tr>';
+  html += '<tr><td>صندوق تكريم الشهداء 0.05%</td><td>− ' + money(martyrs) + '</td></tr>';
+  html += '<tr><td>ضريبة الدخل (ق. 7 لسنة 2024)</td><td>− ' + money(taxM) + '</td></tr>';
+  if (other > 0){ html += '<tr><td>خصومات أخرى</td><td>− ' + money(other) + '</td></tr>'; }
+  html += '<tr><th>الصافي</th><th>' + money(net) + '</th></tr></table>';
+  html += '<p class="note">الضريبة محسوبة سنوياً على: (الإجمالي − التأمينات) × 12 − إعفاء شخصي 20,000، ثم قُسّمت على 12 شهراً.</p>';
+  show('salary-result', html);
+}
+
+// ---------- 6) ضريبة القيمة المضافة ----------
+function calcVat(){
+  var amount = val('vat-amount');
+  var mode = document.getElementById('vat-mode').value;
+  if (amount <= 0){ show('vat-result','<p class="warn">أدخل المبلغ أولاً.</p>'); return; }
+  var html = '';
+  if (mode === 'add'){
+    var vat = amount * 0.14;
+    html = '<p>الضريبة (14%): ' + money(vat) + '</p><p>السعر شامل الضريبة: <span class="big">' + money(amount + vat) + '</span></p>';
+  } else {
+    var vat2 = amount * 14 / 114;
+    html = '<p>السعر قبل الضريبة: ' + money(amount - vat2) + '</p><p>قيمة الضريبة المضمنة: <span class="big">' + money(vat2) + '</span></p>';
+  }
+  show('vat-result', html);
+}
+
+// ---------- 7) القسط العقاري ----------
+function calcMortgage(){
+  var price = val('mort-price');
+  var downPct = val('mort-down');
+  var rate = val('mort-rate');
+  var years = val('mort-years');
+  var method = document.getElementById('mort-method').value;
+  if (price <= 0 || years <= 0){ show('mort-result','<p class="warn">أدخل سعر الوحدة والمدة.</p>'); return; }
+  var months = Math.round(years * 12);
+  var down = price * downPct / 100;
+  var P = price - down;
+  if (P <= 0){ show('mort-result','<p class="warn">المقدم يغطي السعر كاملاً — لا حاجة لتمويل.</p>'); return; }
+  var r = installment(P, rate, months, method);
+  var html = '<p>مبلغ التمويل: ' + money(P) + ' (بعد مقدم ' + money(down) + ')</p>';
+  html += '<p>القسط الشهري: <span class="big">' + money(r.monthly) + '</span></p>';
+  html += '<p>إجمالي الفوائد على ' + '<span class="num">' + years + '</span>' + ' سنة: ' + money(r.interest) + '</p>';
+  html += '<p>إجمالي تكلفة الوحدة مع المقدم والفوائد: ' + money(r.total + down) + '</p>';
+  show('mort-result', html);
+}
+
+// ---------- 8) العائد المركب ----------
+function calcCompound(){
+  var P = val('comp-principal');
+  var rate = val('comp-rate');
+  var years = val('comp-years');
+  var n = parseInt(document.getElementById('comp-freq').value);
+  if (P <= 0 || years <= 0){ show('comp-result','<p class="warn">أدخل المبلغ والمدة.</p>'); return; }
+  var r = rate / 100;
+  var fv = P * Math.pow(1 + r / n, n * years);
+  var html = '<p>القيمة بعد ' + '<span class="num">' + years + '</span>' + ' سنة: <span class="big">' + money(fv) + '</span></p>';
+  html += '<p>إجمالي العائد المتراكم: ' + money(fv - P) + ' (نمو <span class="num">' + (((fv/P - 1)*100).toFixed(1)) + '%</span>)</p>';
+  show('comp-result', html);
+}
+
+// ---------- 9) عائد الشهادات ----------
+function calcCertificate(){
+  var P = val('cert-principal');
+  var rate = val('cert-rate');
+  var years = val('cert-years');
+  var payout = document.getElementById('cert-payout').value;
+  if (P <= 0 || years <= 0){ show('cert-result','<p class="warn">أدخل المبلغ والمدة.</p>'); return; }
+  var yearInterest = P * rate / 100;
+  var total = yearInterest * years;
+  var periodName, periodInterest;
+  if (payout === 'monthly'){ periodName = 'شهرياً'; periodInterest = yearInterest / 12; }
+  else if (payout === 'quarterly'){ periodName = 'كل 3 أشهر'; periodInterest = yearInterest / 4; }
+  else if (payout === 'yearly'){ periodName = 'سنوياً'; periodInterest = yearInterest; }
+  else { periodName = 'في نهاية المدة'; periodInterest = total; }
+  var html = '<p>العائد ' + periodName + ': <span class="big">' + money(periodInterest) + '</span></p>';
+  html += '<p>إجمالي العائد على كامل المدة (' + '<span class="num">' + years + '</span>' + ' سنة): ' + money(total) + '</p>';
+  if (payout === 'maturity'){
+    html += '<p>إجمالي ما تسترده في النهاية (الأصل + العائد): ' + money(P + total) + '</p>';
+  } else {
+    html += '<p class="note">تسترد أصل المبلغ ' + money(P) + ' في نهاية المدة، والعائد يُصرف لك دورياً.</p>';
+  }
+  show('cert-result', html);
 }
 </script>
 </body>
