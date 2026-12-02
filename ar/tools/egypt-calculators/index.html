@@ -60,6 +60,15 @@ a.card-link{display:block;background:var(--ink-2);border:1px solid var(--gold);c
 a.card-link .c-title{display:block;font-weight:700;font-size:.98rem;color:var(--gold)}
 a.card-link .c-desc{display:block;font-size:.8rem;color:var(--mist);margin-top:2px}
 a.card-link:hover{border-color:var(--white)}
+
+  .has-sub{position:relative;display:flex;align-items:center;gap:.05rem}
+  .sub-toggle{background:none;border:1px solid transparent;color:var(--mist,#93a1b8);cursor:pointer;font-size:.75rem;padding:.35rem .4rem;min-width:36px;min-height:36px;border-radius:8px;font-family:inherit}
+  .sub-toggle:hover{color:var(--gold,#c9a24b)}
+  .sub{display:none;position:absolute;top:calc(100% + 6px);right:0;background:#101a30;border:1px solid rgba(147,161,184,.3);border-radius:12px;padding:.45rem;min-width:215px;z-index:70;flex-direction:column;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+  .sub a{display:block;padding:.62rem .9rem;font-size:.88rem;letter-spacing:.02em;text-transform:none;white-space:nowrap;border-radius:8px;margin:0;color:#93a1b8}
+  .sub a:hover{background:rgba(201,162,75,.14);color:#c9a24b}
+  .sub a::after{display:none!important}
+  .has-sub:hover .sub,.has-sub:focus-within .sub,.has-sub.open .sub{display:flex}
 </style>
 </head>
 <body>
@@ -68,7 +77,7 @@ a.card-link:hover{border-color:var(--white)}
     <a class="brand" href="/ar/">نايلو <span>ويف</span></a>
     <nav>
       <a href="/ar/">الرئيسية</a>
-      <a href="/ar/tools/egypt-calculators/">الحاسبات</a>
+      <span class="has-sub"><a href="/ar/tools/egypt-calculators/">الأدوات المجانية</a><button class="sub-toggle" aria-expanded="false" aria-haspopup="true" aria-label="أقسام الحاسبات">▾</button><span class="sub" role="menu"><a href="/ar/tools/egypt-calculators/#cat-payroll">المرتبات والضرائب</a><a href="/ar/tools/egypt-calculators/#cat-finance">التمويل والمشروعات</a><a href="/ar/tools/egypt-calculators/#cat-invest">الاستثمار والعوائد</a><a href="/ar/tools/egypt-calculators/#cat-bills">الفواتير والمرافق</a><a href="/ar/tools/egypt-calculators/#cat-edu">التعليم</a><a href="/ar/tools/egypt-calculators/#cat-inheritance">المواريث</a><a href="/ar/tools/egypt-calculators/#cat-personal">حسابات شخصية</a><a href="/ar/tools/egypt-calculators/#cat-zakat">الزكاة</a></span></span>
       <a href="https://nilowave.gumroad.com/" rel="noopener">المتجر</a>
     </nav>
   </div>
@@ -79,7 +88,7 @@ a.card-link:hover{border-color:var(--white)}
   <p class="sub">حاسبات مجانية مرتبة في أقسام تعمل مباشرة في المتصفح: ضريبة الدخل، صافي المرتب، الأقساط، القسط العقاري، عائد الشهادات، العائد المركب، ضريبة القيمة المضافة، زكاة الذهب، وقرض العربية. لا تُرسل بياناتك لأي خادم؛ الحساب كله على جهازك.</p>
 
   <div class="cats">
-    <div class="cat">
+    <div class="cat" id="cat-payroll">
       <h3>المرتبات والضرائب</h3>
       <p class="cat-desc">صافي مرتبك وضرائبك وأجرك الإضافي وفق القوانين المصرية الحالية.</p>
       <div class="card-grid">
@@ -89,7 +98,7 @@ a.card-link:hover{border-color:var(--white)}
         <button class="tab card" data-tab="vat"><span class="c-title">ض. القيمة المضافة 14%</span><span class="c-desc">إضافة أو استخراج الضريبة من السعر</span></button>
       </div>
     </div>
-    <div class="cat">
+    <div class="cat" id="cat-finance">
       <h3>التمويل والمشروعات</h3>
       <p class="cat-desc">أقساط التمويل العقاري والسيارات ومشروعك الصغير.</p>
       <div class="card-grid">
@@ -97,46 +106,53 @@ a.card-link:hover{border-color:var(--white)}
         <button class="tab card" data-tab="car"><span class="c-title">قرض العربية</span><span class="c-desc">قسطك بعد المقدم والفوائد</span></button>
         <button class="tab card" data-tab="installment"><span class="c-title">الأقساط</span><span class="c-desc">فائدة ثابتة أو متناقصة لأي تمويل</span></button>
         <button class="tab card" data-tab="business"><span class="c-title">أرباح ونقطة تعادل</span><span class="c-desc">لمشروع صغير: تكاليف ومبيعات وربح</span></button>
+        <button class="tab card" data-tab="apt"><span class="c-title">تقسيط مقابل كاش</span><span class="c-desc">إجمالي فرق سعر الشقة فعلياً</span></button>
+        <button class="tab card" data-tab="rentbuy"><span class="c-title">إيجار مقابل شراء</span><span class="c-desc">أنهي أرخص على مدة سنوات</span></button>
       </div>
     </div>
-    <div class="cat">
+    <div class="cat" id="cat-invest">
       <h3>الاستثمار والعوائد</h3>
       <p class="cat-desc">عوائد شهاداتك ومدخراتك.</p>
       <div class="card-grid">
         <button class="tab card" data-tab="certificate"><span class="c-title">عائد الشهادات</span><span class="c-desc">شهادات الادخار والودائع بدوريات الصرف</span></button>
         <button class="tab card" data-tab="compound"><span class="c-title">العائد المركب</span><span class="c-desc">نمو أموالك بتركيب العائد</span></button>
+        <button class="tab card" data-tab="deposit"><span class="c-title">صافي عائد الوديعة</span><span class="c-desc">بعد الضريبة حسب نوع الاستثمار</span></button>
+        <button class="tab card" data-tab="goal"><span class="c-title">حوّش لهدف</span><span class="c-desc">كام في الشهر وتوصل في قد إيه</span></button>
+        <button class="tab card" data-tab="gold"><span class="c-title">سعر الذهب الحقيقي</span><span class="c-desc">بعد المصنعية والدمغة والضريبة</span></button>
       </div>
     </div>
-    <div class="cat">
+    <div class="cat" id="cat-bills">
       <h3>الفواتير والمرافق</h3>
       <p class="cat-desc">فواتيرك الشهرية بالشرائح الرسمية.</p>
       <div class="card-grid">
         <button class="tab card" data-tab="energy"><span class="c-title">الكهرباء والغاز</span><span class="c-desc">فاتورة المنزل بشرائح 2026 الرسمية</span></button>
       </div>
     </div>
-    <div class="cat">
+    <div class="cat" id="cat-edu">
       <h3>التعليم</h3>
       <p class="cat-desc">نسبتك ومعدلك التراكمي.</p>
       <div class="card-grid">
         <button class="tab card" data-tab="gpa"><span class="c-title">GPA ونسبة الثانوية</span><span class="c-desc">معدل تراكمي من 4 ونسبة مئوية</span></button>
       </div>
     </div>
-    <div class="cat">
+    <div class="cat" id="cat-personal">
       <h3>حسابات شخصية</h3>
       <p class="cat-desc">تواريخك وصحتك اليومية.</p>
       <div class="card-grid">
         <button class="tab card" data-tab="hijri"><span class="c-title">هجري/ميلادي والعمر</span><span class="c-desc">تحويل التقويم وحساب عمرك باليوم</span></button>
         <button class="tab card" data-tab="health"><span class="c-title">BMI وسعرات وماء</span><span class="c-desc">كتلة الجسم واحتياجك اليومي</span></button>
+        <button class="tab card" data-tab="discount"><span class="c-title">الخصومات المتتالية</span><span class="c-desc">خصم 30% + 20% مش 50%</span></button>
+        <button class="tab card" data-tab="km"><span class="c-title">تكلفة الكيلومتر</span><span class="c-desc">بنزين وصيانة واستهلاك العربية</span></button>
       </div>
     </div>
-    <div class="cat">
+    <div class="cat" id="cat-inheritance">
       <h3>المواريث</h3>
       <p class="cat-desc">توزيع التركة على الورثة في الحالات الأسرية الأساسية.</p>
       <div class="card-grid">
         <button class="tab card" data-tab="inheritance"><span class="c-title">الميراث الشرعي</span><span class="c-desc">أنصبة الزوج والزوجة والأبناء والوالدين</span></button>
       </div>
     </div>
-    <div class="cat">
+    <div class="cat" id="cat-zakat">
       <h3>الزكاة</h3>
       <p class="cat-desc">جناح زكاة كامل موثق بفتاوى دار الإفتاء المصرية.</p>
       <div class="card-grid">
@@ -617,6 +633,207 @@ C,3"></textarea>
     <p class="note">التوزيع وفق آيات المواريث (النساء 11 و12 و176) والقواعد المقررة: للزوج النصف أو الربع مع الفرع الوارث، وللزوجة الربع أو الثمن، وللأم الثلث أو السدس مع الفرع الوارث، وللأب السدس فرضاً مع الباقي تعصيباً، وللبنات النصف للواحدة والثلثان للاثنتين فأكثر ومع الأبناء للذكر مثل حظ الأنثيين، مع الرد على أصحاب الفروض (عدا الزوجين) والعول عند زيادة الفروض عن التركة. <strong>حدود الحاسبة:</strong> لا تشمل الإخوة والأخوات والأجداد وأبناء الأبناء والحمل والوصية بأكثر من الثلث — هذه الحالات يلزم فيها سؤال دار الإفتاء المصرية (<a href="https://www.dar-alifta.org/ar/home" rel="noopener">دار الإفتاء</a>، خط الإفتاء 107). تخرج من التركة قبل القسمة: تكاليف التجهيز ثم الديون ثم الوصية في حدود الثلث. هذا تقدير استرشادي وليس فتوى.</p>
   </section>
 
+
+  <!-- صافي عائد الوديعة -->
+  <section class="panel" id="deposit">
+    <h2>حاسبة صافي عائد الوديعة بعد الضريبة</h2>
+    <div class="row">
+      <div>
+        <label>المبلغ (جنيه)</label>
+        <input type="number" id="dep-principal" min="0" step="any" placeholder="مثال: 300000">
+      </div>
+      <div>
+        <label>سعر العائد السنوي (%)</label>
+        <input type="number" id="dep-rate" min="0" step="any" placeholder="مثال: 20">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>نوع الاستثمار</label>
+        <select id="dep-type">
+          <option value="bank">وديعة / شهادة / حساب توفير بنكي (فرد)</option>
+          <option value="tbill">أذون أو سندات خزانة</option>
+        </select>
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcDeposit()">احسب الصافي</button>
+    <div class="result" id="dep-result"></div>
+    <p class="note">عوائد الودائع وحسابات التوفير والشهادات البنكية للأشخاص الطبيعيين <strong>معفاة من الضريبة</strong> وفق قانون الضريبة على الدخل 91 لسنة 2005 (إعفاءات المادة 50). أما عوائد أذون وسندات الخزانة فتخضع لضريبة <strong>20%</strong> تُخصم من المنبع وفق <a href="https://eta.gov.eg/ar/content/adhwn-wsndat-alkhzant" rel="noopener">مصلحة الضرائب المصرية (قرار وزير المالية 55 لسنة 2021)</a>. الحساب رياضي استرشادي للعائد البسيط السنوي.</p>
+  </section>
+
+  <!-- حوّش لهدف -->
+  <section class="panel" id="goal">
+    <h2>حاسبة التحويش للهدف</h2>
+    <div class="row">
+      <div>
+        <label>قيمة الهدف (جنيه)</label>
+        <input type="number" id="goal-target" min="0" step="any" placeholder="مثال: 500000">
+      </div>
+      <div>
+        <label>المدخر الحالي (جنيه — اختياري)</label>
+        <input type="number" id="goal-current" min="0" step="any" placeholder="0">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>تحوش كام في الشهر (جنيه)</label>
+        <input type="number" id="goal-monthly" min="0" step="any" placeholder="مثال: 5000">
+      </div>
+      <div>
+        <label>عائد سنوي على مدخراتك (% — اختياري)</label>
+        <input type="number" id="goal-rate" min="0" step="any" placeholder="مثال: 15">
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcGoal()">هوصل في قد إيه؟</button>
+    <div class="result" id="goal-result"></div>
+    <p class="note">حساب رياضي بتركيب شهري للعائد إن أدخلته. التضخم يقلل القوة الشرائية للهدف مع الوقت — لو هدفك سعره بيزيد (عربية، شقة) زوّد قيمة الهدف بهامش أمان.</p>
+  </section>
+
+  <!-- سعر الذهب الحقيقي -->
+  <section class="panel" id="gold">
+    <h2>حاسبة سعر الذهب الحقيقي (بيع وشراء)</h2>
+    <div class="row">
+      <div>
+        <label>سعر جرام الذهب اليوم (جنيه — من لوحة الأسعار)</label>
+        <input type="number" id="gold-price" min="0" step="any" placeholder="مثال: 5500">
+      </div>
+      <div>
+        <label>الوزن (جرام)</label>
+        <input type="number" id="gold-grams" min="0" step="any" placeholder="مثال: 10">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>المصنعية (جنيه لكل جرام)</label>
+        <input type="number" id="gold-making" min="0" step="any" placeholder="مثال: 300">
+      </div>
+      <div>
+        <label>الدمغة (جنيه لكل جرام)</label>
+        <input type="number" id="gold-stamp" min="0" step="any" placeholder="مثال: 50">
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcGold()">احسب البيع والشراء</button>
+    <div class="result" id="gold-result"></div>
+    <p class="note">قيمة الذهب نفسها معفاة من الضريبة؛ ضريبة القيمة المضافة 14% تُحسب على <strong>المصنعية والدمغة فقط</strong> وفق تأكيدات <a href="https://eta.gov.eg/ar/news/la-sht-lma-tm-tdawlh-bshan-zyadt-almsnyt-ly-almshghwlat-aldhhbyt-almtdawlt-balaswaq" rel="noopener">مصلحة الضرائب المصرية</a> وقانون 67 لسنة 2016. عند البيع تسترد قيمة الذهب بسعر اليوم فقط — المصنعية والدمغة والضريبة لا تُسترد. أدخل الأسعار من لوحة محلك أو مصدر أسعار موثوق يوم الشراء.</p>
+  </section>
+
+  <!-- تقسيط مقابل كاش -->
+  <section class="panel" id="apt">
+    <h2>حاسبة الشقة بالتقسيط مقابل الكاش</h2>
+    <div class="row">
+      <div>
+        <label>سعر الكاش (جنيه)</label>
+        <input type="number" id="apt-cash" min="0" step="any" placeholder="مثال: 2500000">
+      </div>
+      <div>
+        <label>المقدم في التقسيط (جنيه)</label>
+        <input type="number" id="apt-down" min="0" step="any" placeholder="مثال: 500000">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>القسط الشهري (جنيه)</label>
+        <input type="number" id="apt-monthly" min="0" step="any" placeholder="مثال: 35000">
+      </div>
+      <div>
+        <label>عدد الأقساط (شهر)</label>
+        <input type="number" id="apt-months" min="1" step="1" placeholder="مثال: 84">
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcApt()">احسب الفرق</button>
+    <div class="result" id="apt-result"></div>
+    <p class="note">حساب رياضي: إجمالي التقسيط = المقدم + (القسط × العدد)، والفرق عن الكاش هو تكلفة التمويل الضمنية. لا يحسب فرق استثمار مبلغ الكاش لو دفعته مرة واحدة — قارن أيضاً بعائد استثمار بديل من حاسبة الشهادات.</p>
+  </section>
+
+
+  <!-- إيجار مقابل شراء -->
+  <section class="panel" id="rentbuy">
+    <h2>حاسبة الإيجار مقابل الشراء</h2>
+    <div class="row">
+      <div>
+        <label>الإيجار الشهري الحالي (جنيه)</label>
+        <input type="number" id="rb-rent" min="0" step="any" placeholder="مثال: 8000">
+      </div>
+      <div>
+        <label>الزيادة السنوية في الإيجار (%)</label>
+        <input type="number" id="rb-rentinc" min="0" step="any" value="10">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>سعر شراء وحدة مماثلة (جنيه)</label>
+        <input type="number" id="rb-price" min="0" step="any" placeholder="مثال: 2000000">
+      </div>
+      <div>
+        <label>الزيادة السنوية المتوقعة في سعر العقار (%)</label>
+        <input type="number" id="rb-app" min="0" step="any" value="8">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>مدة المقارنة (سنوات)</label>
+        <input type="number" id="rb-years" min="1" max="30" step="1" value="10">
+      </div>
+      <div>
+        <label>عائد استثمار بديل سنوي (%)</label>
+        <input type="number" id="rb-inv" min="0" step="any" value="15">
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcRentBuy()">قارن</button>
+    <div class="result" id="rb-result"></div>
+    <p class="note">مقارنة رياضية مبسطة: مسار الإيجار يفترض دفع الإيجار المتصاعد واستثمار مبلغ الشراء بالعائد البديل، ومسار الشراء يفترض امتلاك العقار بقيمته المتصاعدة. لا تشمل الصيانة والضريبة العقارية وأمن السكن — عوامل حقيقية خارج الأرقام. النتيجة حساسة لافتراضاتك، جرّب أكثر من سيناريو.</p>
+  </section>
+
+  <!-- الخصومات المتتالية -->
+  <section class="panel" id="discount">
+    <h2>حاسبة الخصومات المتتالية</h2>
+    <div class="row">
+      <div>
+        <label>السعر قبل الخصم (جنيه)</label>
+        <input type="number" id="disc-price" min="0" step="any" placeholder="مثال: 1000">
+      </div>
+      <div>
+        <label>الخصومات بالترتيب (%)</label>
+        <div class="row">
+          <input type="number" id="disc-1" min="0" max="100" step="any" placeholder="30">
+          <input type="number" id="disc-2" min="0" max="100" step="any" placeholder="20">
+          <input type="number" id="disc-3" min="0" max="100" step="any" placeholder="—">
+        </div>
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcDiscount()">احسب السعر النهائي</button>
+    <div class="result" id="disc-result"></div>
+    <p class="note">الخصومات المتتالية لا تُجمع: كل خصم يُحسب على السعر بعد الخصم السابق. خصم 30% ثم 20% يعادل خصماً واحداً 44% وليس 50%.</p>
+  </section>
+
+  <!-- تكلفة الكيلومتر -->
+  <section class="panel" id="km">
+    <h2>حاسبة تكلفة الكيلومتر للعربية</h2>
+    <div class="row">
+      <div>
+        <label>سعر لتر البنزين (جنيه — من آخر تسعيرة)</label>
+        <input type="number" id="km-fuel" min="0" step="any" placeholder="مثال: 18">
+      </div>
+      <div>
+        <label>استهلاك العربية (لتر لكل 100 كم)</label>
+        <input type="number" id="km-cons" min="0" step="any" placeholder="مثال: 8">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>تقطع كام كيلومتر في السنة</label>
+        <input type="number" id="km-year" min="0" step="any" placeholder="مثال: 15000">
+      </div>
+      <div>
+        <label>صيانة وتأمين وإطارات في السنة (جنيه)</label>
+        <input type="number" id="km-maint" min="0" step="any" placeholder="مثال: 30000">
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcKm()">احسب تكلفة الكيلو</button>
+    <div class="result" id="km-result"></div>
+    <p class="note">حساب رياضي: تكلفة الوقود للكيلو = السعر × الاستهلاك ÷ 100، مضافاً إليها نصيب الكيلو من مصاريف السنة. أدخل سعر اللتر الحالي من تسعيرة لجنة التسعير التلقائي المعلنة. لا يشمل هبوط قيمة العربية نفسها.</p>
+  </section>
+
   <p class="note" style="margin-top:28px">أدوات مجانية من <strong>نايلو ويف</strong> — من أرض النيل إلى العالم. المزيد على <a href="/ar/">موقعنا</a>.</p>
 </main>
 
@@ -628,6 +845,21 @@ C,3"></textarea>
 </footer>
 
 <script>
+
+document.querySelectorAll('.sub-toggle').forEach(function(b){
+  b.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    var p = b.parentElement;
+    var open = p.classList.toggle('open');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+});
+document.addEventListener('click', function(e){
+  document.querySelectorAll('.has-sub.open').forEach(function(p){
+    if (!p.contains(e.target)){ p.classList.remove('open'); var b=p.querySelector('.sub-toggle'); if(b) b.setAttribute('aria-expanded','false'); }
+  });
+});
+
 // ---------- تبديل التبويبات ----------
 document.querySelectorAll('.tab').forEach(function(t){
   t.addEventListener('click', function(){
@@ -1203,6 +1435,149 @@ function calcInheritance(){
     html += '<p class="note warn">يوجد باقٍ ' + fTxt(remainder) + ' من التركة بلا وارث من المدخَلين — يصرف للعصبات البعيدة أو بيت المال، وراجع دار الإفتاء.</p>';
   }
   show('inh-result', html);
+}
+
+// ---------- 17) صافي عائد الوديعة ----------
+function calcDeposit(){
+  var P = val('dep-principal'), rate = val('dep-rate');
+  var type = document.getElementById('dep-type').value;
+  if (P <= 0){ show('dep-result','<p class="warn">أدخل المبلغ.</p>'); return; }
+  var gross = P * rate / 100;
+  var taxRate = type === 'tbill' ? 0.20 : 0;
+  var tax = gross * taxRate;
+  var net = gross - tax;
+  var html = '<p>العائد السنوي قبل الضريبة: ' + money(gross) + '</p>';
+  if (taxRate > 0){
+    html += '<p>الضريبة (20% من العائد): − ' + money(tax) + '</p>';
+    html += '<p>صافي العائد السنوي: <span class="big">' + money(net) + '</span> · شهرياً ' + money(net/12) + '</p>';
+    html += '<p>السعر الصافي المعادل: <span class="num">' + (rate*0.8).toFixed(2) + '%</span></p>';
+  } else {
+    html += '<p>عوائد الودائع البنكية للأفراد معفاة — <span class="big">لا ضريبة</span></p>';
+    html += '<p>صافي العائد السنوي: <span class="big">' + money(net) + '</span> · شهرياً ' + money(net/12) + '</p>';
+  }
+  show('dep-result', html);
+}
+
+// ---------- 18) حوّش لهدف ----------
+function calcGoal(){
+  var target = val('goal-target'), cur = val('goal-current'), monthly = val('goal-monthly'), rate = val('goal-rate');
+  if (target <= 0 || monthly <= 0){ show('goal-result','<p class="warn">أدخل الهدف والتحويش الشهري.</p>'); return; }
+  if (cur >= target){ show('goal-result','<p>مبروك — مدخرك الحالي يغطي الهدف بالفعل.</p>'); return; }
+  var r = rate / 100 / 12, balance = cur, months = 0;
+  while (balance < target && months < 1200){
+    balance = balance * (1 + r) + monthly;
+    months++;
+  }
+  if (months >= 1200){ show('goal-result','<p class="warn">بهذا المعدل لن تصل للهدف خلال 100 سنة — زوّد التحويش.</p>'); return; }
+  var years = Math.floor(months/12), rem = months % 12;
+  var html = '<p>توصل لهدفك بعد: <span class="big">' + months + ' شهر</span>' + (years > 0 ? ' (' + years + ' سنة و' + rem + ' شهر)' : '') + '</p>';
+  html += '<p>إجمالي ما حوشته من جيبك: ' + money(cur + monthly * months) + (rate > 0 ? ' · والباقي جاي من العائد المتراكم' : '') + '</p>';
+  html += '<table><tr><th>لو عايز توصل في</th><th>المطلوب شهرياً</th></tr>';
+  [12, 24, 36, 60].forEach(function(n){
+    var need;
+    if (r > 0){ need = (target - cur * Math.pow(1+r, n)) * r / (Math.pow(1+r, n) - 1); }
+    else { need = (target - cur) / n; }
+    if (need > 0){ html += '<tr><td><span class="num">' + n + '</span> شهر</td><td>' + money(need) + '</td></tr>'; }
+  });
+  html += '</table>';
+  show('goal-result', html);
+}
+
+// ---------- 19) سعر الذهب الحقيقي ----------
+function calcGold(){
+  var price = val('gold-price'), grams = val('gold-grams'), making = val('gold-making'), stamp = val('gold-stamp');
+  if (price <= 0 || grams <= 0){ show('gold-result','<p class="warn">أدخل سعر الجرام والوزن.</p>'); return; }
+  var goldValue = price * grams;
+  var makingTotal = making * grams;
+  var stampTotal = stamp * grams;
+  var vat = (makingTotal + stampTotal) * 0.14;
+  var buyTotal = goldValue + makingTotal + stampTotal + vat;
+  var html = '<p><strong>عند الشراء:</strong></p>';
+  html += '<table><tr><th>البند</th><th>القيمة</th></tr>';
+  html += '<tr><td>قيمة الذهب (' + '<span class="num">' + fmt(grams) + '</span> جم × ' + '<span class="num">' + fmt(price) + '</span>)</td><td>' + money(goldValue) + '</td></tr>';
+  html += '<tr><td>المصنعية</td><td>' + money(makingTotal) + '</td></tr>';
+  html += '<tr><td>الدمغة</td><td>' + money(stampTotal) + '</td></tr>';
+  html += '<tr><td>ض.ق.م 14% على المصنعية والدمغة</td><td>' + money(vat) + '</td></tr>';
+  html += '<tr><th>إجمالي ما تدفعه</th><th>' + money(buyTotal) + '</th></tr></table>';
+  html += '<p><strong>عند البيع بنفس سعر اليوم:</strong> تسترد قيمة الذهب فقط = <span class="big">' + money(goldValue) + '</span></p>';
+  var loss = buyTotal - goldValue;
+  html += '<p>الفرق (تكلفة الاقتناء غير المستردة): ' + money(loss) + ' — يعادل <span class="num">' + (loss/goldValue*100).toFixed(1) + '%</span> من قيمة الذهب</p>';
+  var breakeven = price * (1 + loss/goldValue);
+  html += '<p class="note">لتخرج متعادلاً عند البيع يجب أن يصل سعر الجرام إلى <span class="num">' + fmt(breakeven) + '</span> جنيه.</p>';
+  show('gold-result', html);
+}
+
+// ---------- 20) تقسيط مقابل كاش ----------
+function calcApt(){
+  var cash = val('apt-cash'), down = val('apt-down'), monthly = val('apt-monthly'), months = Math.round(val('apt-months'));
+  if (cash <= 0 || months <= 0){ show('apt-result','<p class="warn">أدخل سعر الكاش وعدد الأقساط.</p>'); return; }
+  var total = down + monthly * months;
+  var diff = total - cash;
+  var html = '<p>إجمالي ما تدفعه بالتقسيط: <span class="big">' + money(total) + '</span></p>';
+  html += '<p>مقابل كاش: ' + money(cash) + '</p>';
+  if (diff > 0){
+    var years = months / 12;
+    var flatRate = diff / Math.max(cash - down, 1) / years * 100;
+    html += '<p>تكلفة التقسيط الضمنية: <span class="big">' + money(diff) + '</span> (' + '<span class="num">' + (diff/cash*100).toFixed(1) + '%</span> زيادة عن الكاش)</p>';
+    html += '<p class="note">تعادل فائدة ثابتة ضمنية نحو <span class="num">' + flatRate.toFixed(1) + '%</span> سنوياً على المبلغ المموّل — قارنها بعائد شهادة أو سعر تمويل بنكي.</p>';
+  } else {
+    html += '<p>التقسيط أرخص أو مساوٍ للكاش بفرق ' + money(-diff) + ' — صفقة جيدة رقمياً.</p>';
+  }
+  show('apt-result', html);
+}
+
+// ---------- 21) إيجار مقابل شراء ----------
+function calcRentBuy(){
+  var rent = val('rb-rent'), rentInc = val('rb-rentinc')/100, price = val('rb-price'), app = val('rb-app')/100, years = Math.round(val('rb-years')), inv = val('rb-inv')/100;
+  if (rent <= 0 || price <= 0 || years <= 0){ show('rb-result','<p class="warn">أدخل الإيجار وسعر الشراء والمدة.</p>'); return; }
+  var totalRent = 0, r = rent;
+  for (var y = 0; y < years; y++){ totalRent += r * 12; r *= (1 + rentInc); }
+  var investFv = price * Math.pow(1 + inv, years);
+  var rentNetWorth = investFv - totalRent;
+  var propValue = price * Math.pow(1 + app, years);
+  var html = '<p>بعد <span class="num">' + years + '</span> سنة:</p>';
+  html += '<table><tr><th>المسار</th><th>التفاصيل</th><th>الصافي التقديري</th></tr>';
+  html += '<tr><td>الإيجار</td><td>إجمالي إيجار مدفوع ' + money(totalRent) + ' + مبلغ الشراء مستثمراً بعائد ' + '<span class="num">' + (inv*100) + '%</span> = ' + money(investFv) + '</td><td>' + money(rentNetWorth) + '</td></tr>';
+  html += '<tr><td>الشراء</td><td>عقار بقيمة متصاعدة ' + '<span class="num">' + (app*100) + '%</span> سنوياً</td><td>' + money(propValue) + '</td></tr></table>';
+  var winner = propValue > rentNetWorth ? 'الشراء' : 'الإيجار مع الاستثمار';
+  html += '<p>رقمياً بهذه الافتراضات: <span class="big">' + winner + '</span> أفضل بفرق نحو ' + money(Math.abs(propValue - rentNetWorth)) + '</p>';
+  html += '<p class="note">النتيجة حساسة جداً لنسب الزيادة والعائد — جرّب أكثر من سيناريو.</p>';
+  show('rb-result', html);
+}
+
+// ---------- 22) الخصومات المتتالية ----------
+function calcDiscount(){
+  var price = val('disc-price');
+  if (price <= 0){ show('disc-result','<p class="warn">أدخل السعر.</p>'); return; }
+  var ds = [val('disc-1'), val('disc-2'), val('disc-3')].filter(function(x){ return x > 0; });
+  if (ds.length === 0){ show('disc-result','<p class="warn">أدخل خصماً واحداً على الأقل.</p>'); return; }
+  var cur = price, rows = '';
+  ds.forEach(function(d){
+    var cut = cur * d / 100;
+    cur -= cut;
+    rows += '<tr><td>خصم ' + '<span class="num">' + d + '%</span>' + '</td><td>− ' + money(cut) + '</td><td>' + money(cur) + '</td></tr>';
+  });
+  var eff = (1 - cur / price) * 100;
+  var naive = ds.reduce(function(a,b){return a+b;}, 0);
+  var html = '<table><tr><th>الخصم</th><th>قيمته</th><th>السعر بعده</th></tr>' + rows;
+  html += '<tr><th>السعر النهائي</th><th></th><th>' + money(cur) + '</th></tr></table>';
+  html += '<p>الخصم الفعلي الإجمالي: <span class="big"><span class="num">' + eff.toFixed(1) + '%</span></span>' + (ds.length > 1 ? ' — وليس ' + naive + '% كما يوحي جمع النسب' : '') + '</p>';
+  show('disc-result', html);
+}
+
+// ---------- 23) تكلفة الكيلومتر ----------
+function calcKm(){
+  var fuel = val('km-fuel'), cons = val('km-cons'), yearly = val('km-year'), maint = val('km-maint');
+  if (fuel <= 0 || cons <= 0 || yearly <= 0){ show('km-result','<p class="warn">أدخل سعر اللتر والاستهلاك والكيلومترات السنوية.</p>'); return; }
+  var fuelPerKm = fuel * cons / 100;
+  var maintPerKm = maint / yearly;
+  var totalPerKm = fuelPerKm + maintPerKm;
+  var html = '<p>تكلفة الكيلومتر: <span class="big">' + money(totalPerKm) + '</span></p>';
+  html += '<table><tr><th>البند</th><th>للكيلومتر</th><th>سنوياً (' + '<span class="num">' + fmt(yearly) + '</span> كم)</th></tr>';
+  html += '<tr><td>الوقود</td><td>' + money(fuelPerKm) + '</td><td>' + money(fuelPerKm * yearly) + '</td></tr>';
+  html += '<tr><td>صيانة وتأمين وإطارات</td><td>' + money(maintPerKm) + '</td><td>' + money(maint) + '</td></tr>';
+  html += '<tr><th>الإجمالي</th><th>' + money(totalPerKm) + '</th><th>' + money(totalPerKm * yearly) + '</th></tr></table>';
+  show('km-result', html);
 }
 </script>
 </body>

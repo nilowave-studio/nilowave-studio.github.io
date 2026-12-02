@@ -55,6 +55,15 @@ input:focus,select:focus{outline:none;border-color:var(--gold)}
 footer{border-top:1px solid rgba(201,162,75,.25);margin-top:48px;padding:24px 0;color:var(--mist);font-size:.85rem}
 footer a{color:var(--nile);text-decoration:none}
 .num{direction:ltr;unicode-bidi:embed}
+
+  .has-sub{position:relative;display:flex;align-items:center;gap:.05rem}
+  .sub-toggle{background:none;border:1px solid transparent;color:var(--mist,#93a1b8);cursor:pointer;font-size:.75rem;padding:.35rem .4rem;min-width:36px;min-height:36px;border-radius:8px;font-family:inherit}
+  .sub-toggle:hover{color:var(--gold,#c9a24b)}
+  .sub{display:none;position:absolute;top:calc(100% + 6px);right:0;background:#101a30;border:1px solid rgba(147,161,184,.3);border-radius:12px;padding:.45rem;min-width:215px;z-index:70;flex-direction:column;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+  .sub a{display:block;padding:.62rem .9rem;font-size:.88rem;letter-spacing:.02em;text-transform:none;white-space:nowrap;border-radius:8px;margin:0;color:#93a1b8}
+  .sub a:hover{background:rgba(201,162,75,.14);color:#c9a24b}
+  .sub a::after{display:none!important}
+  .has-sub:hover .sub,.has-sub:focus-within .sub,.has-sub.open .sub{display:flex}
 </style>
 </head>
 <body>
@@ -63,8 +72,7 @@ footer a{color:var(--nile);text-decoration:none}
     <a class="brand" href="/ar/">نايلو <span>ويف</span></a>
     <nav>
       <a href="/ar/">الرئيسية</a>
-      <a href="/ar/tools/egypt-calculators/">حاسبات مالية</a>
-      <a href="/ar/tools/zakat/">حاسبات الزكاة</a>
+      <span class="has-sub"><a href="/ar/tools/egypt-calculators/">الأدوات المجانية</a><button class="sub-toggle" aria-expanded="false" aria-haspopup="true" aria-label="أقسام الحاسبات">▾</button><span class="sub" role="menu"><a href="/ar/tools/egypt-calculators/#cat-payroll">المرتبات والضرائب</a><a href="/ar/tools/egypt-calculators/#cat-finance">التمويل والمشروعات</a><a href="/ar/tools/egypt-calculators/#cat-invest">الاستثمار والعوائد</a><a href="/ar/tools/egypt-calculators/#cat-bills">الفواتير والمرافق</a><a href="/ar/tools/egypt-calculators/#cat-edu">التعليم</a><a href="/ar/tools/egypt-calculators/#cat-inheritance">المواريث</a><a href="/ar/tools/egypt-calculators/#cat-personal">حسابات شخصية</a><a href="/ar/tools/egypt-calculators/#cat-zakat">الزكاة</a></span></span>
     </nav>
   </div>
 </header>
@@ -376,6 +384,21 @@ footer a{color:var(--nile);text-decoration:none}
 </footer>
 
 <script>
+
+document.querySelectorAll('.sub-toggle').forEach(function(b){
+  b.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    var p = b.parentElement;
+    var open = p.classList.toggle('open');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+});
+document.addEventListener('click', function(e){
+  document.querySelectorAll('.has-sub.open').forEach(function(p){
+    if (!p.contains(e.target)){ p.classList.remove('open'); var b=p.querySelector('.sub-toggle'); if(b) b.setAttribute('aria-expanded','false'); }
+  });
+});
+
 document.querySelectorAll('.tab').forEach(function(t){
   t.addEventListener('click', function(){
     document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active')});
