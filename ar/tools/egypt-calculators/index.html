@@ -46,7 +46,16 @@ input:focus,select:focus{outline:none;border-color:var(--gold)}
 .result{margin-top:22px;background:var(--ink);border:1px solid var(--gold);border-radius:12px;padding:18px;display:none}
 .result.show{display:block}
 .result .big{font-size:1.6rem;font-weight:700;color:var(--gold)}
-.result table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.9rem}
+.result{overflow-x:auto}
+.result table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.9rem;table-layout:auto}
+@media (max-width:480px){
+  .result table{font-size:.72rem}
+  .result th,.result td{padding:5px 3px}
+  .result td .num{white-space:nowrap}
+}
+@media (max-width:360px){
+  .result table{font-size:.66rem}
+}
 .result th,.result td{padding:7px 4px;border-bottom:1px solid rgba(147,161,184,.2);text-align:right}
 .result th{color:var(--mist);font-weight:500}
 .note{font-size:.85rem;color:var(--mist);margin-top:16px}
@@ -1093,6 +1102,7 @@ calcSearch.addEventListener('keydown', function(e){
 function fmt(n){
   return n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2});
 }
+function fmt0(n){ return Math.round(n).toLocaleString('en-US'); }
 function money(n){ return '<span class="num">' + fmt(n) + '</span> جنيه'; }
 function show(id, html){
   var el = document.getElementById(id);
@@ -2268,10 +2278,10 @@ function calcApt(){
   } else {
     html += '<p>التقسيط أرخص من الكاش أو مساوٍ له بفرق ' + money(-diff) + ' — ممتاز رقمياً، وراجع شروط التعاقد كويس.</p>';
   }
-  html += '<p><strong>جدول الأقساط سنة بسنة:</strong></p>';
-  html += '<table><tr><th>السنة</th><th>القسط</th><th>إجمالي السنة</th><th>المدفوع تراكمي</th></tr>';
+  html += '<p><strong>جدول الأقساط سنة بسنة</strong> (كل الأرقام بالجنيه):</p>';
+  html += '<table><tr><th>السنة</th><th>القسط</th><th>إجمالي السنة</th><th>التراكمي</th></tr>';
   rows.forEach(function(r){
-    html += '<tr><td><span class="num">' + r.year + '</span></td><td>' + money(r.inst) + '</td><td>' + money(r.total) + '</td><td>' + money(r.cum) + '</td></tr>';
+    html += '<tr><td><span class="num">' + r.year + '</span></td><td><span class="num">' + fmt0(r.inst) + '</span></td><td><span class="num">' + fmt0(r.total) + '</span></td><td><span class="num">' + fmt0(r.cum) + '</span></td></tr>';
   });
   html += '</table>';
   show('apt-result', html);
