@@ -1,0 +1,76 @@
+/* Nilowave visual direction v1 — shared across the site (and mirrored in the app).
+   Tokens: ink #0b1220, ink-2 #101a30, gold #c9a24b, gold-soft #a8863c,
+   papyrus #e8d5a3, nile #3f7d8c, mist #93a1b8, white #f4f1e8 */
+
+/* Hero: softer glowing sun, faint wave-line texture, gold gradient accents */
+.hero{
+  background:
+    radial-gradient(55% 38% at 50% 6%, rgba(201,162,75,.20), transparent 70%),
+    radial-gradient(90% 55% at 50% 115%, rgba(63,125,140,.20), transparent 70%),
+    linear-gradient(180deg,#0b1220 0%,#0e1830 55%,#0b1220 100%);
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.10;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='22' viewBox='0 0 140 22'%3E%3Cpath d='M0 11c17-9 35-9 52 0s35 9 53 0 35-9 35 0' fill='none' stroke='%23c9a24b' stroke-width='1'/%3E%3C/svg%3E") repeat;
+  animation:nwWaveDrift 36s linear infinite;
+}
+@keyframes nwWaveDrift{to{background-position:280px 0}}
+@media (prefers-reduced-motion:reduce){.hero::after{animation:none}}
+.hero .sun{
+  width:190px;height:190px;opacity:.55;
+  background:radial-gradient(circle at 50% 42%,#f2e3b6 0%,#c9a24b 42%,rgba(201,162,75,.25) 62%,transparent 72%);
+  filter:blur(1px);box-shadow:0 0 70px 18px rgba(201,162,75,.14);
+}
+.hero h1 .w{
+  background:linear-gradient(92deg,#e8d5a3 10%,#c9a24b 50%,#e8d5a3 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero .waves{transform:scale(1.9);opacity:1;margin-top:1.6rem}
+.hero .waves path{stroke-width:2.6}
+
+/* Buttons: gold gradient primary, gold-bordered ghost */
+.btn-gold{
+  background:linear-gradient(135deg,#e8d5a3,#c9a24b);color:#0b1220;
+  box-shadow:0 8px 26px rgba(201,162,75,.35);
+  transition:transform .25s,box-shadow .25s,background .25s;
+}
+.btn-gold:hover{background:linear-gradient(135deg,#f2e3b6,#d4ae56);transform:translateY(-2px);box-shadow:0 12px 30px rgba(201,162,75,.42)}
+.btn-ghost{border-color:rgba(201,162,75,.55)}
+
+/* Section titles: small gold wave underline */
+section h2{position:relative}
+section h2::after{
+  content:"";display:block;width:64px;height:3px;margin:.55rem auto 0;border-radius:2px;
+  background:linear-gradient(90deg,transparent,#c9a24b,transparent);
+}
+
+/* Product cards: rounded, gold hairline, lift on hover */
+#products .pcard{
+  border:1px solid rgba(201,162,75,.26);border-radius:18px;
+  background:linear-gradient(180deg,#111c33,#0d1626);
+  box-shadow:0 10px 28px rgba(0,0,0,.38);
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+#products .pcard:hover{
+  transform:translateY(-7px);border-color:#c9a24b;
+  box-shadow:0 20px 44px rgba(201,162,75,.20);
+}
+#products .pcard .pimg img{transform:scale(1.02)}
+#products .pcard:hover .pimg img{transform:scale(1.07)}
+
+/* Free tools: gold-tinted chips, soft teal wash behind the band */
+#tools{background:linear-gradient(180deg,transparent,rgba(63,125,140,.08),transparent)}
+#tools .chip,#tools a.chip{
+  border:1px solid rgba(201,162,75,.32);border-radius:14px;
+  background:rgba(201,162,75,.07);box-shadow:0 4px 14px rgba(0,0,0,.25);
+  transition:border-color .25s,background .25s;
+}
+#tools .chip:hover,#tools a.chip:hover{border-color:#c9a24b;background:rgba(201,162,75,.13)}
+
+/* Hero kicker: small gold-accent headline above the H1 */
+.hero .kicker{
+  color:var(--gold);font-size:.75rem;font-weight:500;
+  letter-spacing:.3em;text-transform:uppercase;margin-bottom:1.3rem;
+}
+[dir="rtl"] .hero .kicker{letter-spacing:0;text-transform:none;font-size:1.05rem}
