@@ -649,7 +649,7 @@ C,3"></textarea>
     </div>
     <h3 class="inh-h">الزوج / الزوجة والوالدان والأجداد</h3>
     <div class="row">
-      <div><label id="inh-spouse-label">عدد الزوجات (أو الزوج: 0 أو 1)</label><input type="number" id="inh-spouse" min="0" step="1" value="0"></div>
+      <div><label id="inh-spouse-label">عدد الزوجات</label><select id="inh-spouse"><option value="0">بدون زوجة</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
       <div><label>الأب حي؟</label><select id="inh-father"><option value="0">لا</option><option value="1">نعم</option></select></div>
     </div>
     <div class="row">
@@ -1992,7 +1992,11 @@ var INH_FIELDS = ['spouse','father','mother','grandfather','grandmotherM','grand
 var INH_TYPE_LABEL = { quran: 'قرآن', hadith: 'سنة', law: 'القانون', fatwa: 'فتوى' };
 function inhSexChanged(){
   var f = document.getElementById('inh-sex').value === 'f';
-  document.getElementById('inh-spouse-label').textContent = f ? 'الزوج حي؟ (0 أو 1)' : 'عدد الزوجات (0 إلى 4)';
+  var sel = document.getElementById('inh-spouse');
+  document.getElementById('inh-spouse-label').textContent = f ? 'الزوج حي؟' : 'عدد الزوجات';
+  var opts = f ? [['0','لا'],['1','نعم']] : [['0','بدون زوجة'],['1','1'],['2','2'],['3','3'],['4','4']];
+  sel.innerHTML = '';
+  opts.forEach(function(o){ var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op); });
 }
 function inhEsc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function inhBasis(b){ return b === 'fard' ? 'فرض' : b === 'asaba' ? 'تعصيب' : 'فرض وتعصيب'; }
