@@ -48,6 +48,18 @@ input:focus,select:focus{outline:none;border-color:var(--gold)}
 footer{border-top:1px solid rgba(201,162,75,.25);margin-top:48px;padding:24px 0;color:var(--mist);font-size:.85rem}
 footer a{color:var(--nile);text-decoration:none}
 .num{direction:ltr;unicode-bidi:embed}
+.cat{margin-bottom:22px}
+.cat h3{font-size:1.15rem;color:var(--gold);margin-bottom:2px}
+.cat .cat-desc{color:var(--mist);font-size:.88rem;margin-bottom:10px}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.tab.card{text-align:right;padding:14px 16px;border-radius:12px;line-height:1.4}
+.tab.card .c-title{display:block;font-weight:700;font-size:.98rem}
+.tab.card .c-desc{display:block;font-size:.8rem;color:var(--mist);margin-top:2px}
+.tab.card.active .c-desc{color:var(--ink)}
+a.card-link{display:block;background:var(--ink-2);border:1px solid var(--gold);color:var(--white);padding:14px 16px;border-radius:12px;text-decoration:none;line-height:1.4}
+a.card-link .c-title{display:block;font-weight:700;font-size:.98rem;color:var(--gold)}
+a.card-link .c-desc{display:block;font-size:.8rem;color:var(--mist);margin-top:2px}
+a.card-link:hover{border-color:var(--white)}
 </style>
 </head>
 <body>
@@ -64,25 +76,70 @@ footer a{color:var(--nile);text-decoration:none}
 
 <main class="wrap">
   <h1>حاسبات <span>مصرية</span> مجانية</h1>
-  <p class="sub">تسع حاسبات تعمل مباشرة في المتصفح: ضريبة الدخل، صافي المرتب، الأقساط، القسط العقاري، عائد الشهادات، العائد المركب، ضريبة القيمة المضافة، زكاة الذهب، وقرض العربية. لا تُرسل بياناتك لأي خادم؛ الحساب كله على جهازك.</p>
+  <p class="sub">حاسبات مجانية مرتبة في أقسام تعمل مباشرة في المتصفح: ضريبة الدخل، صافي المرتب، الأقساط، القسط العقاري، عائد الشهادات، العائد المركب، ضريبة القيمة المضافة، زكاة الذهب، وقرض العربية. لا تُرسل بياناتك لأي خادم؛ الحساب كله على جهازك.</p>
 
-  <div class="tabs">
-    <button class="tab active" data-tab="tax">ضريبة الدخل</button>
-    <button class="tab" data-tab="installment">الأقساط</button>
-    <button class="tab" data-tab="zakat">زكاة الذهب</button>
-    <button class="tab" data-tab="car">قرض العربية</button>
-    <button class="tab" data-tab="salary">صافي المرتب</button>
-    <button class="tab" data-tab="vat">ض.ق.م 14%</button>
-    <button class="tab" data-tab="mortgage">القسط العقاري</button>
-    <button class="tab" data-tab="compound">العائد المركب</button>
-    <button class="tab" data-tab="certificate">عائد الشهادات</button>
-    <button class="tab" data-tab="energy">فاتورة الكهرباء والغاز</button>
-    <button class="tab" data-tab="overtime">الساعات الإضافية</button>
-    <button class="tab" data-tab="gpa">GPA ونسبة الثانوية</button>
-</div>
+  <div class="cats">
+    <div class="cat">
+      <h3>المرتبات والضرائب</h3>
+      <p class="cat-desc">صافي مرتبك وضرائبك وأجرك الإضافي وفق القوانين المصرية الحالية.</p>
+      <div class="card-grid">
+        <button class="tab card active" data-tab="salary"><span class="c-title">صافي المرتب</span><span class="c-desc">بعد التأمينات 11% وضريبة الدخل</span></button>
+        <button class="tab card" data-tab="tax"><span class="c-title">ضريبة الدخل</span><span class="c-desc">شرائح القانون 7 لسنة 2024 كاملة</span></button>
+        <button class="tab card" data-tab="overtime"><span class="c-title">الساعات الإضافية</span><span class="c-desc">نهاري وليلي وأيام العطلات (ق. 14/2025)</span></button>
+        <button class="tab card" data-tab="vat"><span class="c-title">ض. القيمة المضافة 14%</span><span class="c-desc">إضافة أو استخراج الضريبة من السعر</span></button>
+      </div>
+    </div>
+    <div class="cat">
+      <h3>التمويل والمشروعات</h3>
+      <p class="cat-desc">أقساط التمويل العقاري والسيارات ومشروعك الصغير.</p>
+      <div class="card-grid">
+        <button class="tab card" data-tab="mortgage"><span class="c-title">القسط العقاري</span><span class="c-desc">تمويل عقاري متناقص أو ثابت</span></button>
+        <button class="tab card" data-tab="car"><span class="c-title">قرض العربية</span><span class="c-desc">قسطك بعد المقدم والفوائد</span></button>
+        <button class="tab card" data-tab="installment"><span class="c-title">الأقساط</span><span class="c-desc">فائدة ثابتة أو متناقصة لأي تمويل</span></button>
+        <button class="tab card" data-tab="business"><span class="c-title">أرباح ونقطة تعادل</span><span class="c-desc">لمشروع صغير: تكاليف ومبيعات وربح</span></button>
+      </div>
+    </div>
+    <div class="cat">
+      <h3>الاستثمار والعوائد</h3>
+      <p class="cat-desc">عوائد شهاداتك ومدخراتك.</p>
+      <div class="card-grid">
+        <button class="tab card" data-tab="certificate"><span class="c-title">عائد الشهادات</span><span class="c-desc">شهادات الادخار والودائع بدوريات الصرف</span></button>
+        <button class="tab card" data-tab="compound"><span class="c-title">العائد المركب</span><span class="c-desc">نمو أموالك بتركيب العائد</span></button>
+      </div>
+    </div>
+    <div class="cat">
+      <h3>الفواتير والمرافق</h3>
+      <p class="cat-desc">فواتيرك الشهرية بالشرائح الرسمية.</p>
+      <div class="card-grid">
+        <button class="tab card" data-tab="energy"><span class="c-title">الكهرباء والغاز</span><span class="c-desc">فاتورة المنزل بشرائح 2026 الرسمية</span></button>
+      </div>
+    </div>
+    <div class="cat">
+      <h3>التعليم</h3>
+      <p class="cat-desc">نسبتك ومعدلك التراكمي.</p>
+      <div class="card-grid">
+        <button class="tab card" data-tab="gpa"><span class="c-title">GPA ونسبة الثانوية</span><span class="c-desc">معدل تراكمي من 4 ونسبة مئوية</span></button>
+      </div>
+    </div>
+    <div class="cat">
+      <h3>حسابات شخصية</h3>
+      <p class="cat-desc">تواريخك وصحتك اليومية.</p>
+      <div class="card-grid">
+        <button class="tab card" data-tab="hijri"><span class="c-title">هجري/ميلادي والعمر</span><span class="c-desc">تحويل التقويم وحساب عمرك باليوم</span></button>
+        <button class="tab card" data-tab="health"><span class="c-title">BMI وسعرات وماء</span><span class="c-desc">كتلة الجسم واحتياجك اليومي</span></button>
+      </div>
+    </div>
+    <div class="cat">
+      <h3>الزكاة</h3>
+      <p class="cat-desc">جناح زكاة كامل موثق بفتاوى دار الإفتاء المصرية.</p>
+      <div class="card-grid">
+        <a class="card-link" href="/ar/tools/zakat/"><span class="c-title">حاسبات الزكاة الشاملة ←</span><span class="c-desc">مال، ذهب وفضة، تجارة، أسهم، أنعام، زروع، فطر، ديون، حول</span></a>
+      </div>
+    </div>
+  </div>
 
   <!-- ضريبة الدخل -->
-  <section class="panel active" id="tax">
+  <section class="panel" id="tax">
     <h2>حاسبة ضريبة الدخل على المرتبات</h2>
     <div class="row">
       <div>
@@ -130,42 +187,6 @@ footer a{color:var(--nile);text-decoration:none}
     <p class="note">الفائدة الثابتة تحسب على أصل المبلغ كاملاً طوال المدة، لذلك تعادل فعلياً سعراً متناقصاً أعلى. اسأل البنك أو الشركة دائماً عن «الفائدة المتناقصة المعادلة» قبل التوقيع.</p>
   </section>
 
-  <!-- زكاة الذهب -->
-  <section class="panel" id="zakat">
-    <p class="rule" style="background:var(--ink);border:1px solid var(--gold);border-radius:10px;padding:12px 16px;margin-bottom:14px;font-size:.95rem">حاسبات زكاة شاملة وموثقة بفتاوى دار الإفتاء (مال، ذهب وفضة، عروض تجارة، أسهم، أنعام، زروع، فطر، ديون، حول): <a href="/ar/tools/zakat/" style="color:var(--gold);font-weight:700">افتح حاسبات الزكاة من هنا</a></p>
-    <h2>حاسبة زكاة الذهب</h2>
-    <div class="row">
-      <div>
-        <label>وزن الذهب الذي تملكه (جرام)</label>
-        <input type="number" id="zakat-grams" min="0" step="any" placeholder="مثال: 100">
-      </div>
-      <div>
-        <label>العيار</label>
-        <select id="zakat-karat">
-          <option value="24">عيار 24</option>
-          <option value="21" selected>عيار 21</option>
-          <option value="18">عيار 18</option>
-          <option value="14">عيار 14</option>
-        </select>
-      </div>
-    </div>
-    <div class="row">
-      <div>
-        <label>سعر جرام الذهب اليوم لهذا العيار (جنيه)</label>
-        <input type="number" id="zakat-price" min="0" step="any" placeholder="مثال: 4900">
-      </div>
-      <div>
-        <label>هل مرّ حول (سنة قمرية) على امتلاكه؟</label>
-        <select id="zakat-hawl">
-          <option value="yes" selected>نعم</option>
-          <option value="no">لا</option>
-        </select>
-      </div>
-    </div>
-    <button class="calc-btn" onclick="calcZakat()">احسب الزكاة</button>
-    <div class="result" id="zakat-result"></div>
-    <p class="note">وفق <a href="https://www.dar-alifta.org/ar/Fatwa/Details/11653" rel="noopener">فتوى دار الإفتاء المصرية</a>: نصاب زكاة المال 85 جراماً من الذهب عيار 21، وتجب الزكاة بواقع ربع العشر (2.5%) إذا مرّ على المال حول قمري. تحسب الحاسبة ما يعادل النصاب بالذهب الخالص لكل عيار. الذهب المعدّ للزينة المعتادة خلافٌ فيه، والأحوط استشارة دار الإفتاء في حالتك.</p>
-  </section>
 
   <!-- قرض العربية -->
   <section class="panel" id="car">
@@ -206,7 +227,7 @@ footer a{color:var(--nile);text-decoration:none}
 
 
   <!-- صافي المرتب -->
-  <section class="panel" id="salary">
+  <section class="panel active" id="salary">
     <h2>حاسبة صافي المرتب بعد التأمينات والضرائب</h2>
     <div class="row">
       <div>
@@ -430,6 +451,106 @@ C,3"></textarea>
     <button class="calc-btn" onclick="calcGpa()">احسب المعدل</button>
     <div class="result" id="gpa-result"></div>
     <p class="note">حساب رياضي: النسبة = درجاتك ÷ المجموع الكلي × 100، والمعدل التراكمي = مجموع (نقاط التقدير × الساعات) ÷ مجموع الساعات على سلم 4 (A=4، B=3، C=2، D=1، F=0 مع +0.3 لعلامة + و−0.3 لعلامة −). المجموع الكلي للثانوية معرّف مسبقاً بـ410 المتداول حالياً ويمكنك تعديله. بعض الجامعات تستخدم سلماً مختلفاً؛ راجع دليل جامعتك.</p>
+  </section>
+
+
+  <!-- هجري/ميلادي والعمر -->
+  <section class="panel" id="hijri">
+    <h2>تحويل التاريخ الهجري والميلادي وحساب العمر</h2>
+    <h3 style="margin-top:6px;font-size:1.05rem;color:var(--gold)">أولاً: تحويل تاريخ</h3>
+    <div class="row">
+      <div>
+        <label>تاريخ ميلادي</label>
+        <input type="date" id="hijri-greg">
+      </div>
+      <div>
+        <label>أو تاريخ هجري (يوم/شهر/سنة)</label>
+        <input type="text" id="hijri-hij" placeholder="مثال: 1447/06/12" style="direction:ltr">
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcHijri()">حوّل</button>
+    <div class="result" id="hijri-result"></div>
+    <h3 style="margin-top:20px;font-size:1.05rem;color:var(--gold)">ثانياً: حساب العمر</h3>
+    <div class="row">
+      <div>
+        <label>تاريخ ميلادك (ميلادي)</label>
+        <input type="date" id="age-dob">
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcAge()">احسب عمري</button>
+    <div class="result" id="age-result"></div>
+    <p class="note">التحويل الهجري وفق تقويم أم القرى الحسابي كما تطبقه أنظمة التقويم القياسية؛ قد يختلف يوماً واحداً عن الرؤية الشرعية المعتمدة رسمياً، فاعتمد على إعلان دار الإفتاء المصرية في المناسبات.</p>
+  </section>
+
+  <!-- BMI وسعرات وماء -->
+  <section class="panel" id="health">
+    <h2>حاسبة BMI والسعرات والماء اليومي</h2>
+    <div class="row">
+      <div>
+        <label>الوزن (كجم)</label>
+        <input type="number" id="hl-weight" min="0" step="any" placeholder="مثال: 75">
+      </div>
+      <div>
+        <label>الطول (سم)</label>
+        <input type="number" id="hl-height" min="0" step="any" placeholder="مثال: 175">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>العمر (سنة)</label>
+        <input type="number" id="hl-age" min="0" step="1" placeholder="مثال: 29">
+      </div>
+      <div>
+        <label>الجنس</label>
+        <select id="hl-sex">
+          <option value="m">ذكر</option>
+          <option value="f">أنثى</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>مستوى النشاط</label>
+        <select id="hl-activity">
+          <option value="1.2">خامل (مكتبي)</option>
+          <option value="1.375">نشاط خفيف (1-3 أيام رياضة)</option>
+          <option value="1.55" selected>نشاط متوسط (3-5 أيام)</option>
+          <option value="1.725">نشاط عالي (6-7 أيام)</option>
+          <option value="1.9">نشاط شاق جداً</option>
+        </select>
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcHealth()">احسب</button>
+    <div class="result" id="hl-result"></div>
+    <p class="note">مؤشر كتلة الجسم = الوزن ÷ مربع الطول بالمتر، وفئاته المعتمدة عالمياً: أقل من 18.5 نحافة، 18.5–24.9 طبيعي، 25–29.9 زيادة وزن، 30 فأكثر سمنة. السعرات بمعادلة ميفلين-سانت جيور القياسية مضروبة في معامل النشاط. الماء اليومي إرشاد عام بنحو 35 مل لكل كجم من وزنك ويختلف مع الجو والمجهود والحالة الصحية. كل ذلك استرشادي عام وليس نصيحة طبية؛ استشر طبيبك لحالتك.</p>
+  </section>
+
+  <!-- أرباح ونقطة تعادل -->
+  <section class="panel" id="business">
+    <h2>حاسبة الأرباح والخسائر ونقطة التعادل لمشروع صغير</h2>
+    <div class="row">
+      <div>
+        <label>التكاليف الثابتة الشهرية (جنيه — إيجار، مرتبات...)</label>
+        <input type="number" id="biz-fixed" min="0" step="any" placeholder="مثال: 30000">
+      </div>
+      <div>
+        <label>سعر بيع الوحدة (جنيه)</label>
+        <input type="number" id="biz-price" min="0" step="any" placeholder="مثال: 150">
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>التكلفة المتغيرة للوحدة (جنيه)</label>
+        <input type="number" id="biz-var" min="0" step="any" placeholder="مثال: 80">
+      </div>
+      <div>
+        <label>المبيعات الفعلية الشهرية (وحدة — اختياري)</label>
+        <input type="number" id="biz-sales" min="0" step="any" placeholder="مثال: 600">
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcBusiness()">احسب</button>
+    <div class="result" id="biz-result"></div>
+    <p class="note">حساب رياضي قياسي: نقطة التعادل = التكاليف الثابتة ÷ (سعر الوحدة − تكلفتها المتغيرة)، والربح = المبيعات × هامش المساهمة − الثابتة. لا يشمل الضرائب أو التمويل؛ استخدم حاسبات الضريبة والقروض هنا لتكملة الصورة.</p>
   </section>
 
   <p class="note" style="margin-top:28px">أدوات مجانية من <strong>نايلو ويف</strong> — من أرض النيل إلى العالم. المزيد على <a href="/ar/">موقعنا</a>.</p>
@@ -809,6 +930,109 @@ function calcGpa(){
   html += '<p>إجمالي الساعات المحسوبة: <span class="num">' + fmt(hrs) + '</span></p>';
   if (bad > 0){ html += '<p class="note">تجاهلنا ' + bad + ' سطراً غير مفهوم — راجع صيغته.</p>'; }
   show('gpa-result', html);
+}
+
+// ---------- 13) هجري/ميلادي والعمر ----------
+function hijriFmt(d){
+  try{
+    return new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura', {day:'numeric', month:'long', year:'numeric'}).format(d);
+  }catch(e){ return null; }
+}
+function calcHijri(){
+  var g = document.getElementById('hijri-greg').value;
+  var h = document.getElementById('hijri-hij').value.trim();
+  var html = '';
+  if (g){
+    var d = new Date(g + 'T12:00:00');
+    if (isNaN(d)){ show('hijri-result','<p class="warn">تاريخ ميلادي غير صحيح.</p>'); return; }
+    html = '<p>' + g + ' ميلادياً يوافق: <span class="big">' + (hijriFmt(d) || 'غير مدعوم في متصفحك') + '</span></p>';
+    show('hijri-result', html); return;
+  }
+  if (h){
+    var mm = h.match(/^(\d{3,4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+    if (!mm){ show('hijri-result','<p class="warn">اكتب التاريخ الهجري بالشكل: 1447/06/12</p>'); return; }
+    var hy = +mm[1], hm = +mm[2], hd = +mm[3];
+    // تحويل هجري إلى ميلادي: بحث عددي باستخدام تقويم أم القرى في المتصفح
+    var approx = new Date(Date.UTC(Math.round(622 + (hy - 1) * 354.366 / 365.2425), 0, 1));
+    var target = hy * 10000 + hm * 100 + hd;
+    var found = null;
+    for (var i = -40; i < 800; i++){
+      var d2 = new Date(approx.getTime() + i * 86400000);
+      try{
+        var parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {day:'numeric', month:'numeric', year:'numeric'}).formatToParts(d2);
+        var pd = 0, pm = 0, py = 0;
+        parts.forEach(function(pt){ if (pt.type==='day') pd=+pt.value; if (pt.type==='month') pm=+pt.value; if (pt.type==='year') py=+pt.value; });
+        if (py * 10000 + pm * 100 + pd === target){ found = d2; break; }
+        if (py * 10000 + pm * 100 + pd > target && i > 0) break;
+      }catch(e){ break; }
+    }
+    if (!found){ show('hijri-result','<p class="warn">تعذر التحويل في متصفحك.</p>'); return; }
+    var gtxt = found.toLocaleDateString('ar-EG', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
+    html = '<p>' + hd + '/' + hm + '/' + hy + ' هجرياً يوافق: <span class="big">' + gtxt + '</span></p>';
+    show('hijri-result', html); return;
+  }
+  show('hijri-result','<p class="warn">أدخل تاريخاً ميلادياً أو هجرياً.</p>');
+}
+function calcAge(){
+  var v = document.getElementById('age-dob').value;
+  if (!v){ show('age-result','<p class="warn">أدخل تاريخ ميلادك.</p>'); return; }
+  var dob = new Date(v + 'T00:00:00');
+  if (isNaN(dob)){ show('age-result','<p class="warn">تاريخ غير صحيح.</p>'); return; }
+  var now = new Date();
+  if (dob > now){ show('age-result','<p class="warn">تاريخ الميلاد في المستقبل!</p>'); return; }
+  var y = now.getFullYear() - dob.getFullYear();
+  var m = now.getMonth() - dob.getMonth();
+  var d = now.getDate() - dob.getDate();
+  if (d < 0){ m--; var prev = new Date(now.getFullYear(), now.getMonth(), 0); d += prev.getDate(); }
+  if (m < 0){ y--; m += 12; }
+  var daysTotal = Math.floor((now - dob) / 86400000);
+  var next = new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
+  if (next <= now) next = new Date(now.getFullYear() + 1, dob.getMonth(), dob.getDate());
+  var toBday = Math.ceil((next - now) / 86400000);
+  var html = '<p>عمرك: <span class="big">' + y + ' سنة و' + m + ' شهر و' + d + ' يوم</span></p>';
+  html += '<p>إجمالي الأيام المعاشة: <span class="num">' + daysTotal.toLocaleString('en-US') + '</span> يوم · باقي على عيد ميلادك القادم: ' + toBday + ' يوم</p>';
+  show('age-result', html);
+}
+
+// ---------- 14) BMI وسعرات وماء ----------
+function calcHealth(){
+  var w = val('hl-weight'), h = val('hl-height'), age = val('hl-age');
+  var sex = document.getElementById('hl-sex').value;
+  var act = parseFloat(document.getElementById('hl-activity').value);
+  if (w <= 0 || h <= 0){ show('hl-result','<p class="warn">أدخل الوزن والطول.</p>'); return; }
+  var hm = h / 100;
+  var bmi = w / (hm * hm);
+  var cat = bmi < 18.5 ? 'نحافة' : bmi < 25 ? 'وزن طبيعي' : bmi < 30 ? 'زيادة وزن' : 'سمنة';
+  var html = '<p>مؤشر كتلة الجسم: <span class="big"><span class="num">' + bmi.toFixed(1) + '</span></span> — ' + cat + '</p>';
+  var water = w * 35 / 1000;
+  html += '<p>احتياجك الإرشادي من الماء: نحو <span class="num">' + water.toFixed(1) + '</span> لتر يومياً</p>';
+  if (age > 0){
+    var bmr = sex === 'm' ? (10 * w + 6.25 * h - 5 * age + 5) : (10 * w + 6.25 * h - 5 * age - 161);
+    var tdee = bmr * act;
+    html += '<p>سعرات الحفاظ على وزنك: <span class="big"><span class="num">' + Math.round(tdee).toLocaleString('en-US') + '</span> سعر/يوم</span></p>';
+    html += '<p>لخسارة نحو نصف كجم أسبوعياً: <span class="num">' + Math.round(tdee - 500).toLocaleString('en-US') + '</span> · ولزيادة نحو نصف كجم: <span class="num">' + Math.round(tdee + 500).toLocaleString('en-US') + '</span> سعر/يوم</p>';
+  } else {
+    html += '<p class="note">أدخل عمرك لحساب السعرات اليومية أيضاً.</p>';
+  }
+  show('hl-result', html);
+}
+
+// ---------- 15) أرباح ونقطة تعادل ----------
+function calcBusiness(){
+  var F = val('biz-fixed'), price = val('biz-price'), vc = val('biz-var'), sales = val('biz-sales');
+  if (price <= 0){ show('biz-result','<p class="warn">أدخل سعر بيع الوحدة.</p>'); return; }
+  var margin = price - vc;
+  if (margin <= 0){ show('biz-result','<p class="warn">التكلفة المتغيرة تساوي أو تتجاوز سعر البيع — المشروع خاسر لكل وحدة مهما بعت.</p>'); return; }
+  var bep = F / margin;
+  var html = '<p>هامش المساهمة لكل وحدة: ' + money(margin) + '</p>';
+  html += '<p>نقطة التعادل: <span class="big"><span class="num">' + Math.ceil(bep).toLocaleString('en-US') + '</span> وحدة شهرياً</span> (مبيعات ' + money(Math.ceil(bep) * price) + ')</p>';
+  if (sales > 0){
+    var profit = sales * margin - F;
+    var word = profit >= 0 ? 'ربح شهري' : 'خسارة شهرية';
+    html += '<p>عند بيع <span class="num">' + fmt(sales) + '</span> وحدة: ' + word + ' <span class="big">' + money(Math.abs(profit)) + '</span></p>';
+    html += '<p>' + (profit >= 0 ? 'أنت فوق نقطة التعادل بـ' + '<span class="num">' + fmt(sales - bep) + '</span>' + ' وحدة.' : 'أنت تحت نقطة التعادل بـ' + '<span class="num">' + fmt(bep - sales) + '</span>' + ' وحدة.') + '</p>';
+  }
+  show('biz-result', html);
 }
 </script>
 </body>
