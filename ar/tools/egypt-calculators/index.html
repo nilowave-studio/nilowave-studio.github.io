@@ -83,6 +83,19 @@ a.card-link:hover{border-color:var(--white)}
 
   header{gap:.8rem}nav a,.has-sub>a{white-space:nowrap}.brand{flex-shrink:0}
   @media(max-width:640px){header{padding:.8rem 4vw}.brand svg{height:28px}.brand span{font-size:1.2rem}.sub-toggle{min-width:32px;padding:.35rem .2rem}}
+.inh-h{margin:22px 0 4px;font-size:1rem;color:var(--gold)}
+.inh-detail td{border-bottom:1px solid rgba(147,161,184,.2);padding-top:0}
+.inh-ev{margin-top:6px;font-size:.85rem}
+.inh-ev summary{cursor:pointer;color:var(--nile)}
+.inh-ev ul{margin:6px 0 4px;padding:0 18px 0 0;list-style:disc}
+.inh-ev li{margin:6px 0;line-height:1.7}
+.inh-q{color:var(--mist)}
+.inh-tag{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:999px;background:rgba(147,161,184,.18);color:var(--white)}
+.inh-quran{background:var(--gold);color:var(--ink)}
+.inh-hadith{background:var(--nile);color:var(--ink)}
+.inh-ev a{color:var(--nile)}
+#inh-result{overflow-x:auto}
+#inh-result table{font-size:.85rem}
 </style>
 </head>
 <body>
@@ -170,7 +183,7 @@ a.card-link:hover{border-color:var(--white)}
       <h3>المواريث</h3>
       <p class="cat-desc">توزيع التركة على الورثة في الحالات الأسرية الأساسية.</p>
       <div class="card-grid">
-        <button class="tab card" data-tab="inheritance"><span class="c-title">الميراث الشرعي</span><span class="c-desc">أنصبة الزوج والزوجة والأبناء والوالدين</span></button>
+        <button class="tab card" data-tab="inheritance"><span class="c-title">الميراث الشرعي</span><span class="c-desc">الزوج والزوجة والأبناء والوالدان والأجداد والإخوة وأبناؤهم والأعمام، مع الدليل</span></button>
       </div>
     </div>
     <div class="cat" id="cat-zakat">
@@ -601,57 +614,70 @@ C,3"></textarea>
   <!-- الميراث -->
   <section class="panel" id="inheritance">
     <h2>حاسبة الميراث الشرعي</h2>
+    <p class="note" style="margin-top:0">الحساب وفق قانون المواريث المصري رقم 77 لسنة 1943، ومع كل نصيب الدليل من القرآن أو السنة أو القانون أو فتوى دار الإفتاء.</p>
     <div class="row">
       <div>
         <label>المتوفى</label>
-        <select id="inh-sex">
+        <select id="inh-sex" onchange="inhSexChanged()">
           <option value="m">رجل</option>
           <option value="f">امرأة</option>
         </select>
       </div>
       <div>
-        <label>قيمة التركة (جنيه — بعد الديون والوصية)</label>
+        <label>قيمة التركة (جنيه — بعد التجهيز والديون والوصية)</label>
         <input type="number" id="inh-estate" min="0" step="any" placeholder="مثال: 1000000">
       </div>
     </div>
+    <h3 class="inh-h">الزوج / الزوجة والوالدان والأجداد</h3>
     <div class="row">
-      <div>
-        <label>الزوج/الزوجة على قيد الحياة؟</label>
-        <select id="inh-spouse">
-          <option value="yes">نعم</option>
-          <option value="no">لا</option>
-        </select>
-      </div>
-      <div>
-        <label>الأب حي؟</label>
-        <select id="inh-father">
-          <option value="no">لا</option>
-          <option value="yes">نعم</option>
-        </select>
-      </div>
+      <div><label id="inh-spouse-label">عدد الزوجات (أو الزوج: 0 أو 1)</label><input type="number" id="inh-spouse" min="0" step="1" value="0"></div>
+      <div><label>الأب حي؟</label><select id="inh-father"><option value="0">لا</option><option value="1">نعم</option></select></div>
     </div>
     <div class="row">
-      <div>
-        <label>الأم حية؟</label>
-        <select id="inh-mother">
-          <option value="no">لا</option>
-          <option value="yes">نعم</option>
-        </select>
-      </div>
-      <div>
-        <label>عدد الأبناء (ذكور)</label>
-        <input type="number" id="inh-sons" min="0" step="1" value="0">
-      </div>
+      <div><label>الأم حية؟</label><select id="inh-mother"><option value="0">لا</option><option value="1">نعم</option></select></div>
+      <div><label>الجد (أبو الأب) حي؟</label><select id="inh-grandfather"><option value="0">لا</option><option value="1">نعم</option></select></div>
     </div>
     <div class="row">
-      <div>
-        <label>عدد البنات</label>
-        <input type="number" id="inh-daughters" min="0" step="1" value="0">
-      </div>
+      <div><label>الجدة أم الأم حية؟</label><select id="inh-grandmotherM"><option value="0">لا</option><option value="1">نعم</option></select></div>
+      <div><label>الجدة أم الأب حية؟</label><select id="inh-grandmotherP"><option value="0">لا</option><option value="1">نعم</option></select></div>
+    </div>
+    <h3 class="inh-h">الأبناء وأبناء الأبناء</h3>
+    <div class="row">
+      <div><label>عدد الأبناء الذكور</label><input type="number" id="inh-sons" min="0" step="1" value="0"></div>
+      <div><label>عدد البنات</label><input type="number" id="inh-daughters" min="0" step="1" value="0"></div>
+    </div>
+    <div class="row">
+      <div><label>عدد أبناء الابن (المتوفى أبوهم)</label><input type="number" id="inh-sonsSons" min="0" step="1" value="0"></div>
+      <div><label>عدد بنات الابن</label><input type="number" id="inh-sonsDaughters" min="0" step="1" value="0"></div>
+    </div>
+    <h3 class="inh-h">الإخوة والأخوات</h3>
+    <div class="row">
+      <div><label>إخوة أشقاء</label><input type="number" id="inh-fullBrothers" min="0" step="1" value="0"></div>
+      <div><label>أخوات شقيقات</label><input type="number" id="inh-fullSisters" min="0" step="1" value="0"></div>
+    </div>
+    <div class="row">
+      <div><label>إخوة لأب</label><input type="number" id="inh-paternalBrothers" min="0" step="1" value="0"></div>
+      <div><label>أخوات لأب</label><input type="number" id="inh-paternalSisters" min="0" step="1" value="0"></div>
+    </div>
+    <div class="row">
+      <div><label>إخوة لأم</label><input type="number" id="inh-maternalBrothers" min="0" step="1" value="0"></div>
+      <div><label>أخوات لأم</label><input type="number" id="inh-maternalSisters" min="0" step="1" value="0"></div>
+    </div>
+    <h3 class="inh-h">أبناء الإخوة والأعمام</h3>
+    <div class="row">
+      <div><label>أبناء الأخ الشقيق</label><input type="number" id="inh-nephewsFull" min="0" step="1" value="0"></div>
+      <div><label>أبناء الأخ لأب</label><input type="number" id="inh-nephewsPaternal" min="0" step="1" value="0"></div>
+    </div>
+    <div class="row">
+      <div><label>الأعمام الأشقاء لأبي المتوفى</label><input type="number" id="inh-unclesFull" min="0" step="1" value="0"></div>
+      <div><label>الأعمام لأب</label><input type="number" id="inh-unclesPaternal" min="0" step="1" value="0"></div>
+    </div>
+    <div class="row">
+      <div><label>أبناء العم الشقيق</label><input type="number" id="inh-cousinsFull" min="0" step="1" value="0"></div>
     </div>
     <button class="calc-btn" onclick="calcInheritance()">وزّع التركة</button>
     <div class="result" id="inh-result"></div>
-    <p class="note">التوزيع وفق آيات المواريث (النساء 11 و12 و176) والقواعد المقررة: للزوج النصف أو الربع مع الفرع الوارث، وللزوجة الربع أو الثمن، وللأم الثلث أو السدس مع الفرع الوارث، وللأب السدس فرضاً مع الباقي تعصيباً، وللبنات النصف للواحدة والثلثان للاثنتين فأكثر ومع الأبناء للذكر مثل حظ الأنثيين، مع الرد على أصحاب الفروض (عدا الزوجين) والعول عند زيادة الفروض عن التركة. <strong>حدود الحاسبة:</strong> لا تشمل الإخوة والأخوات والأجداد وأبناء الأبناء والحمل والوصية بأكثر من الثلث — هذه الحالات يلزم فيها سؤال دار الإفتاء المصرية (<a href="https://www.dar-alifta.org/ar/home" rel="noopener">دار الإفتاء</a>، خط الإفتاء 107). تخرج من التركة قبل القسمة: تكاليف التجهيز ثم الديون ثم الوصية في حدود الثلث. هذا تقدير استرشادي وليس فتوى.</p>
+    <p class="note"><strong>المرجع:</strong> نتبع القانون المصري (م 8 إلى 30 من قانون المواريث). في ميراث الجد مع الإخوة نأخذ بنص م 22 (يرث الإخوة مع الجد)، وهو خلاف قول أبي حنيفة الذي يحجب الإخوة بالجد. تخرج من التركة قبل القسمة: تكاليف التجهيز ثم الديون ثم الوصية في حدود الثلث. هذا تقدير استرشادي وليس فتوى، وللحالات المعقدة اسأل <a href="https://www.dar-alifta.org/ar/home" rel="noopener">دار الإفتاء المصرية</a> (خط الإفتاء 107).</p>
   </section>
 
 
@@ -1353,108 +1379,565 @@ function calcBusiness(){
 }
 
 // ---------- 16) الميراث الشرعي ----------
-// كسور بسيطة: [بسط, مقام]
-function frac(n, d){ var g = gcd(n, d); return [n/g, d/g]; }
-function gcd(a, b){ return b ? gcd(b, a % b) : a; }
-function fAdd(a, b){ return frac(a[0]*b[1] + b[0]*a[1], a[1]*b[1]); }
-function fMul(a, k){ return frac(a[0]*k, a[1]); }
-function fCmp(a, b){ return a[0]*b[1] - b[0]*a[1]; }
-function fTxt(a){ return a[1] === 1 ? String(a[0]) : a[0] + '/' + a[1]; }
-function fPct(a){ return (a[0]/a[1]*100); }
+// Evidence registry for the Nilowave inheritance calculator.
+// Every entry's `text` was copied from the fetched source named in `url` (see CITATIONS.md).
+(function (root) {
+  var E = {
+    q4_11_children: { type: 'quran', ref: 'النساء 11', url: 'https://api.alquran.cloud/v1/ayah/4:11/quran-simple',
+      text: 'يُوصِيكُمُ اللَّهُ فِي أَوْلَادِكُمْ ۖ لِلذَّكَرِ مِثْلُ حَظِّ الْأُنْثَيَيْنِ' },
+    q4_11_daughters: { type: 'quran', ref: 'النساء 11', url: 'https://api.alquran.cloud/v1/ayah/4:11/quran-simple',
+      text: 'فَإِنْ كُنَّ نِسَاءً فَوْقَ اثْنَتَيْنِ فَلَهُنَّ ثُلُثَا مَا تَرَكَ ۖ وَإِنْ كَانَتْ وَاحِدَةً فَلَهَا النِّصْفُ' },
+    q4_11_parents: { type: 'quran', ref: 'النساء 11', url: 'https://api.alquran.cloud/v1/ayah/4:11/quran-simple',
+      text: 'وَلِأَبَوَيْهِ لِكُلِّ وَاحِدٍ مِنْهُمَا السُّدُسُ مِمَّا تَرَكَ إِنْ كَانَ لَهُ وَلَدٌ' },
+    q4_11_mother_third: { type: 'quran', ref: 'النساء 11', url: 'https://api.alquran.cloud/v1/ayah/4:11/quran-simple',
+      text: 'فَإِنْ لَمْ يَكُنْ لَهُ وَلَدٌ وَوَرِثَهُ أَبَوَاهُ فَلِأُمِّهِ الثُّلُثُ' },
+    q4_11_mother_sixth: { type: 'quran', ref: 'النساء 11', url: 'https://api.alquran.cloud/v1/ayah/4:11/quran-simple',
+      text: 'فَإِنْ كَانَ لَهُ إِخْوَةٌ فَلِأُمِّهِ السُّدُسُ' },
+    q4_12_husband: { type: 'quran', ref: 'النساء 12', url: 'https://api.alquran.cloud/v1/ayah/4:12/quran-simple',
+      text: 'وَلَكُمْ نِصْفُ مَا تَرَكَ أَزْوَاجُكُمْ إِنْ لَمْ يَكُنْ لَهُنَّ وَلَدٌ ۚ فَإِنْ كَانَ لَهُنَّ وَلَدٌ فَلَكُمُ الرُّبُعُ مِمَّا تَرَكْنَ' },
+    q4_12_wife: { type: 'quran', ref: 'النساء 12', url: 'https://api.alquran.cloud/v1/ayah/4:12/quran-simple',
+      text: 'وَلَهُنَّ الرُّبُعُ مِمَّا تَرَكْتُمْ إِنْ لَمْ يَكُنْ لَكُمْ وَلَدٌ ۚ فَإِنْ كَانَ لَكُمْ وَلَدٌ فَلَهُنَّ الثُّمُنُ مِمَّا تَرَكْتُمْ' },
+    q4_12_maternal: { type: 'quran', ref: 'النساء 12', url: 'https://api.alquran.cloud/v1/ayah/4:12/quran-simple',
+      text: 'وَإِنْ كَانَ رَجُلٌ يُورَثُ كَلَالَةً أَوِ امْرَأَةٌ وَلَهُ أَخٌ أَوْ أُخْتٌ فَلِكُلِّ وَاحِدٍ مِنْهُمَا السُّدُسُ ۚ فَإِنْ كَانُوا أَكْثَرَ مِنْ ذَٰلِكَ فَهُمْ شُرَكَاءُ فِي الثُّلُثِ' },
+    q4_176_sisters: { type: 'quran', ref: 'النساء 176', url: 'https://api.alquran.cloud/v1/ayah/4:176/quran-simple',
+      text: 'إِنِ امْرُؤٌ هَلَكَ لَيْسَ لَهُ وَلَدٌ وَلَهُ أُخْتٌ فَلَهَا نِصْفُ مَا تَرَكَ' },
+    q4_176_two_sisters: { type: 'quran', ref: 'النساء 176', url: 'https://api.alquran.cloud/v1/ayah/4:176/quran-simple',
+      text: 'فَإِنْ كَانَتَا اثْنَتَيْنِ فَلَهُمَا الثُّلُثَانِ مِمَّا تَرَكَ ۚ وَإِنْ كَانُوا إِخْوَةً رِجَالًا وَنِسَاءً فَلِلذَّكَرِ مِثْلُ حَظِّ الْأُنْثَيَيْنِ' },
 
-function calcInheritance(){
-  var sex = document.getElementById('inh-sex').value;
-  var estate = val('inh-estate');
-  var hasSpouse = document.getElementById('inh-spouse').value === 'yes';
-  var hasFather = document.getElementById('inh-father').value === 'yes';
-  var hasMother = document.getElementById('inh-mother').value === 'yes';
-  var sons = Math.round(val('inh-sons'));
-  var daughters = Math.round(val('inh-daughters'));
-  if (estate <= 0){ show('inh-result','<p class="warn">أدخل قيمة التركة.</p>'); return; }
-  var heirs = []; // {name, share:[n,d], why, count}
-  var desc = (sons + daughters) > 0;
+    h_bukhari_6732: { type: 'hadith', ref: 'صحيح البخاري 6732 (ابن عباس)', url: 'https://sunnah.com/bukhari:6732',
+      text: 'أَلْحِقُوا الْفَرَائِضَ بِأَهْلِهَا، فَمَا بَقِيَ فَهْوَ لأَوْلَى رَجُلٍ ذَكَرٍ' },
+    h_bukhari_6736: { type: 'hadith', ref: 'صحيح البخاري 6736 (ابن مسعود)', url: 'https://sunnah.com/bukhari:6736',
+      text: 'لِلاِبْنَةِ النِّصْفُ، وَلاِبْنَةِ ابْنٍ السُّدُسُ تَكْمِلَةَ الثُّلُثَيْنِ، وَمَا بَقِيَ فَلِلأُخْتِ' },
+    h_abudawud_2891: { type: 'hadith', ref: 'سنن أبي داود 2891 (جابر) — حسّنه الألباني', url: 'https://sunnah.com/abudawud:2891',
+      text: 'قصة ابنتي سعد بن الربيع: أعطى النبي ﷺ البنتين الثلثين والأم الثمن والباقي للعم (نزول آية المواريث).' },
+    h_abudawud_2895: { type: 'hadith', ref: 'سنن أبي داود 2895 (بريدة) — ضعّفه الألباني، والعمل به مُجمع عليه عند الفقهاء', url: 'https://sunnah.com/abudawud:2895',
+      text: 'أَنَّ النَّبِيَّ صلى الله عليه وسلم جَعَلَ لِلْجَدَّةِ السُّدُسَ إِذَا لَمْ تَكُنْ دُونَهَا أُمٌّ' },
+    h_bukhari_6738: { type: 'hadith', ref: 'صحيح البخاري 6738 (ابن عباس في الجد)', url: 'https://sunnah.com/bukhari:6738',
+      text: 'فَإِنَّهُ أَنْزَلَهُ أَبًا — أي أنزل أبو بكر رضي الله عنه الجدَّ منزلة الأب (وعليه أبو حنيفة في حجب الإخوة)' },
 
-  if (hasSpouse){
-    if (sex === 'm'){
-      heirs.push({name:'الزوجة', share: desc ? frac(1,8) : frac(1,4), why: desc ? 'الثمن لوجود الفرع الوارث' : 'الربع لعدم وجود فرع وارث', count:1});
-    } else {
-      heirs.push({name:'الزوج', share: desc ? frac(1,4) : frac(1,2), why: desc ? 'الربع لوجود الفرع الوارث' : 'النصف لعدم وجود فرع وارث', count:1});
+    law_8: { type: 'law', ref: 'قانون المواريث 77 لسنة 1943، م 8', url: 'https://alhasswalawfirm.com/law-library/law-77-1943',
+      text: 'أصحاب الفروض: الأب، الجد الصحيح وإن علا، الأخ لأم، الأخت لأم، الزوج، الزوجة، البنات، بنات الابن وإن نزل، الأخوات لأب وأم، الأخوات لأب، الأم، الجدة الصحيحة وإن علت.' },
+    law_9: { type: 'law', ref: 'قانون المواريث، م 9', url: 'https://alhasswalawfirm.com/law-library/law-77-1943',
+      text: 'للأب فرض السدس إذا وجد للميت ولد أو ولد ابن وإن نزل. والجد الصحيح هو الذي لا يدخل في نسبته إلى الميت أنثى، وله فرض السدس.' },
+    law_10: { type: 'law', ref: 'قانون المواريث، م 10', url: 'https://alhasswalawfirm.com/law-library/law-77-1943',
+      text: 'لأولاد الأم فرض السدس للواحد، والثلث للاثنين فأكثر، ذكورهم وإناثهم في القسمة سواء. وإذا استغرقت الفروض التركة يشارك أولاد الأم الأخ الشقيق أو الإخوة الأشقاء بالانفراد أو مع أخت شقيقة أو أكثر، ويقسم الثلث بينهم جميعا.' },
+    law_11: { type: 'law', ref: 'قانون المواريث، م 11', url: 'https://alhasswalawfirm.com/law-library/law-77-1943',
+      text: 'للزوج النصف عند عدم الولد وولد الابن، والربع مع الولد أو ولد الابن. وللزوجة أو الزوجات الربع عند عدم الولد وولد الابن، والثمن مع الولد أو ولد الابن.' },
+    law_12: { type: 'law', ref: 'قانون المواريث، م 12', url: 'https://alhasswalawfirm.com/law-library/law-77-1943',
+      text: 'للواحدة من البنات النصف وللاثنتين فأكثر الثلثان. ولبنات الابن الفرض نفسه عند عدم وجود بنت أو بنت ابن أعلى منهن درجة، ولهن واحدة أو أكثر السدس مع البنت.' },
+    law_13: { type: 'law', ref: 'قانون المواريث، م 13', url: 'https://alhasswalawfirm.com/law-library/law-77-1943',
+      text: 'للواحدة من الأخوات الشقيقات النصف وللاثنتين فأكثر الثلثان. وللأخوات لأب الفرض نفسه عند عدم وجود أخت شقيقة، ولهن السدس مع الأخت الشقيقة.' },
+    law_14: { type: 'law', ref: 'قانون المواريث، م 14', url: 'https://alhasswalawfirm.com/law-library/law-77-1943',
+      text: 'للأم فرض السدس مع الولد أو ولد الابن أو مع اثنين أو أكثر من الإخوة والأخوات، ولها الثلث في غير ذلك. وإذا اجتمعت مع أحد الزوجين والأب فقط كان لها ثلث ما بقي بعد فرض الزوج. وللجدة أو الجدات السدس، ويقسم بينهن بالسوية.' },
+    law_15: { type: 'law', ref: 'قانون المواريث، م 15 (العول)', url: 'https://alhasswalawfirm.com/law-library/law-77-1943',
+      text: 'إذا زادت أنصباء أصحاب الفروض على التركة قسمت بينهم بنسبة أنصبائهم في الإرث.' },
+    law_17_18: { type: 'law', ref: 'قانون المواريث، م 17 و18 (ترتيب العصبات)', url: 'https://alhasswalawfirm.com/law-library/law-77-1943',
+      text: 'جهات العصبة بالنفس مرتبة: البنوة، ثم الأبوة، ثم الإخوة وأبناؤهم، ثم العمومة. وإذا اتحدت الجهة فالأقرب درجة، ثم الأقوى قرابة (الشقيق قبل لأب).' },
+    law_19: { type: 'law', ref: 'قانون المواريث، م 19 (العصبة بالغير)', url: 'https://alhasswalawfirm.com/law-library/law-77-1943',
+      text: 'العصبة بالغير: البنات مع الأبناء، وبنات الابن مع أبناء الابن، والأخوات لأبوين مع الإخوة لأبوين والأخوات لأب مع الإخوة لأب، للذكر مثل حظ الأنثيين.' },
+    law_20: { type: 'law', ref: 'قانون المواريث، م 20 (العصبة مع الغير)', url: 'https://alhasswalawfirm.com/law-library/law-77-1943',
+      text: 'الأخوات لأبوين أو لأب مع البنات أو بنات الابن لهن الباقي من التركة بعد الفروض، ويعتبرن كالإخوة في التقديم.' },
+    law_21: { type: 'law', ref: 'قانون المواريث، م 21', url: 'https://alhasswalawfirm.com/law-library/law-77-1943',
+      text: 'إذا اجتمع الأب أو الجد مع البنت أو بنت الابن استحق السدس فرضاً والباقي بطريق التعصيب.' },
+    law_22: { type: 'law', ref: 'قانون المواريث، م 22 (الجد مع الإخوة)', url: 'https://alhasswalawfirm.com/law-library/law-77-1943',
+      text: 'إذا اجتمع الجد مع الإخوة والأخوات لأبوين أو لأب كانت له حالتان: أن يقاسمهم كأخ، أو أن يأخذ الباقي بعد أصحاب الفروض بطريق التعصيب. وإذا نقصته المقاسمة أو التعصيب عن السدس اعتبر صاحب فرض بالسدس. ولا يعتبر في المقاسمة من كان محجوباً من الإخوة أو الأخوات لأب.' },
+    law_25: { type: 'law', ref: 'قانون المواريث، م 25 و26 (الحجب)', url: 'https://alhasswalawfirm.com/law-library/law-77-1943',
+      text: 'تحجب الأم الجدة الصحيحة مطلقاً، ويحجب الأب الجدة لأب. ويحجب أولاد الأم كل من الأب والجد الصحيح والولد وولد الابن.' },
+    law_27_29: { type: 'law', ref: 'قانون المواريث، م 27 إلى 29 (الحجب)', url: 'https://alhasswalawfirm.com/law-library/law-77-1943',
+      text: 'يحجب الابن بنت الابن الأنزل منه. ويحجب الأخت لأبوين الابن وابن الابن والأب، ويحجب الأخت لأب هؤلاء والأخ لأبوين والأخت لأبوين إذا كانت عصبة مع غيرها، والأختان لأبوين إذا لم يوجد أخ لأب.' },
+    law_30: { type: 'law', ref: 'قانون المواريث، م 30 (الرد)', url: 'https://alhasswalawfirm.com/law-library/law-77-1943',
+      text: 'إذا لم تستغرق الفروض التركة ولم توجد عصبة رُدّ الباقي على غير الزوجين من أصحاب الفروض بنسبة فروضهم، ويُرد على أحد الزوجين إذا لم يوجد عصبة ولا صاحب فرض نسبي ولا ذوو أرحام.' },
+    law_4: { type: 'law', ref: 'قانون المواريث، م 4', url: 'https://alhasswalawfirm.com/law-library/law-77-1943',
+      text: 'يؤدى من التركة بالترتيب: تجهيز الميت، ثم الديون، ثم الوصية في حدود الثلث، ويوزع ما بقي على الورثة.' },
+    law_wasiya_76: { type: 'law', ref: 'قانون الوصية 71 لسنة 1946، م 76 (الوصية الواجبة)', url: 'https://alhasswalawfirm.com/law-library/law-71-1946',
+      text: 'إذا لم يوص الميت لفرع ولده الذي مات في حياته بمثل ما كان يستحقه ولده ميراثاً لو كان حياً، وجبت للفرع وصية بقدر هذا النصيب في حدود الثلث.' },
+
+    f_14045: { type: 'fatwa', ref: 'دار الإفتاء المصرية، فتوى 14045 (2017): أب وأم وإخوة أشقاء', url: 'https://www.dar-alifta.org/ar/fatwa/details/14045/',
+      text: 'للأم السدس لوجود جمع من الإخوة، وللأب الباقي تعصيباً، ولا شيء للإخوة الأشقاء لحجبهم بالأب.' },
+    f_14595: { type: 'fatwa', ref: 'دار الإفتاء المصرية، فتوى 14595 (2018): أب وجدة لأم', url: 'https://www.dar-alifta.org/ar/fatwa/details/14595/',
+      text: 'للجدة لأم سدس التركة فرضاً لعدم وجود الأم، وللأب الباقي تعصيباً.' },
+    f_13930: { type: 'fatwa', ref: 'دار الإفتاء المصرية، فتوى 13930 (2017): زوج وبنت وأم وأب (العول)', url: 'https://www.dar-alifta.org/ar/fatwa/details/13930/',
+      text: 'المسألة من 12 سهماً وتعول إلى 13: للزوج 3 وللبنت 6 وللأم 2 وللأب 2.' },
+    f_17317: { type: 'fatwa', ref: 'دار الإفتاء المصرية، فتوى 17317 (2006): أخ شقيق وأولاد إخوة وأعمام', url: 'https://www.dar-alifta.org/ar/fatwa/details/17317/',
+      text: 'التركة كاملة للأخ الشقيق، ولا شيء لأبناء الإخوة لحجبهم بالأخ الأقرب درجة.' },
+    f_13984: { type: 'fatwa', ref: 'دار الإفتاء المصرية، فتوى 13984 (2017): أولاد إخوة لأب مع ابن الأخ الشقيق', url: 'https://www.dar-alifta.org/ar/fatwa/details/13984/',
+      text: 'لابن الأخ الشقيق كل التركة تعصيباً، ولا شيء لأبناء الإخوة لأب لحجبهم بابن الأخ الشقيق الأقوى قرابة.' },
+    f_12380: { type: 'fatwa', ref: 'دار الإفتاء المصرية، فتوى 12380 (2007): ميراث من ماتوا في وقت واحد (الجزء الأول: ثلاث بنات وأخت شقيقة وأولاد أخ)', url: 'https://www.dar-alifta.org/ar/Fatwa/Details/12380/',
+      text: 'للبنات الثلاث الثلثان، وللأخت الشقيقة الباقي تعصيباً مع البنات، ولا شيء لأولاد الأخ الشقيق.' },
+    f_11269: { type: 'fatwa', ref: 'دار الإفتاء المصرية، فتوى 11269 (1948): ابن أخ شقيق وأبناء عم', url: 'https://www.dar-alifta.org/ar/fatwa/details/11269/',
+      text: 'لابن الأخ الشقيق جميع التركة تعصيباً، ولا شيء لأبناء العم لحجبهم بابن الأخ.' }
+  };
+  var out = { EVIDENCE: E };
+  if (typeof module !== 'undefined' && module.exports) module.exports = out; else root.InhEvidence = out;
+})(typeof window !== 'undefined' ? window : this);
+
+// Nilowave inheritance engine, follows Egyptian Law 77/1943 (Hanafi base, Art. 22 for grandfather with siblings).
+// Pure functions, no DOM. compute(input) -> {heirs, notes, warnings, awl, radd, evidence}
+(function (root) {
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+  function fr(n, d) { d = d === undefined ? 1 : d; if (d < 0) { n = -n; d = -d; } var g = gcd(n, d); return [n / g, d / g]; }
+  function add(a, b) { return fr(a[0] * b[1] + b[0] * a[1], a[1] * b[1]); }
+  function sub(a, b) { return fr(a[0] * b[1] - b[0] * a[1], a[1] * b[1]); }
+  function mul(a, b) { return fr(a[0] * b[0], a[1] * b[1]); }
+  function div(a, b) { return fr(a[0] * b[1], a[1] * b[0]); }
+  function cmp(a, b) { return a[0] * b[1] - b[0] * a[1]; }
+  function isZero(a) { return a[0] === 0; }
+  function min(a, b) { return cmp(a, b) <= 0 ? a : b; }
+  function max(a, b) { return cmp(a, b) >= 0 ? a : b; }
+  var ZERO = fr(0), ONE = fr(1);
+  function num(f) { return f[0] / f[1]; }
+  function txt(f) { return f[1] === 1 ? String(f[0]) : f[0] + '/' + f[1]; }
+
+  function compute(inp) {
+    var n = function (k) { var v = Math.floor(Number(inp[k]) || 0); return v < 0 ? 0 : v; };
+    var sex = inp.sex === 'f' ? 'f' : 'm';
+    var spouseN = sex === 'm' ? Math.min(n('spouse'), 4) : Math.min(n('spouse'), 1);
+    var father = n('father') > 0, mother = n('mother') > 0;
+    var gfIn = n('grandfather') > 0;
+    var gmM = n('grandmotherM') > 0, gmP = n('grandmotherP') > 0;
+    var sons = n('sons'), dau = n('daughters'), ss = n('sonsSons'), sd = n('sonsDaughters');
+    var fb = n('fullBrothers'), fs = n('fullSisters'), pb = n('paternalBrothers'), ps = n('paternalSisters');
+    var mb = n('maternalBrothers'), ms = n('maternalSisters');
+    var nephF = n('nephewsFull'), nephP = n('nephewsPaternal');
+    var uncF = n('unclesFull'), uncP = n('unclesPaternal'), cousF = n('cousinsFull');
+
+    var notes = [], warnings = [];
+    var heirs = []; // {key,name,count,fard,asaba,basis[],why[],ev[],subs[]}
+    function H(key, name, count) {
+      var h = { key: key, name: name, count: count, fard: ZERO, asaba: ZERO, why: [], ev: [], subs: null };
+      heirs.push(h); return h;
     }
-  }
-  if (hasMother){
-    heirs.push({name:'الأم', share: desc ? frac(1,6) : frac(1,3), why: desc ? 'السدس لوجود الفرع الوارث' : 'الثلث لعدم وجود فرع وارث', count:1});
-  }
-  if (hasFather && desc){
-    heirs.push({name:'الأب', share: frac(1,6), why: 'السدس فرضاً لوجود الفرع الوارث', count:1});
-  }
-  var daughterShare = null;
-  if (daughters > 0 && sons === 0){
-    daughterShare = daughters === 1 ? frac(1,2) : frac(2,3);
-    heirs.push({name:'البنات', share: daughterShare, why: daughters === 1 ? 'النصف للواحدة' : 'الثلثان للاثنتين فأكثر', count:daughters, perShare: fMul(daughterShare, 1/daughters)});
-  }
+    function find(k) { for (var i = 0; i < heirs.length; i++) if (heirs[i].key === k) return heirs[i]; return null; }
+    function addEv(h) { for (var i = 1; i < arguments.length; i++) if (h.ev.indexOf(arguments[i]) < 0) h.ev.push(arguments[i]); }
 
-  // مجموع الفروض
-  var sum = frac(0,1);
-  heirs.forEach(function(h){ sum = fAdd(sum, h.share); });
-  var awl = false;
-  if (fCmp(sum, frac(1,1)) > 0){
-    // العول: قسمة الفروض على مجموعها
-    heirs.forEach(function(h){ h.share = frac(h.share[0]*sum[1], h.share[1]*sum[0]); });
-    awl = true;
-    sum = frac(1,1);
-  }
-  var remainder = frac(1 - sum[0]/sum[1] < 0 ? 0 : 1, 1);
-  remainder = frac(sum[1] - sum[0], sum[1]); // 1 - sum
+    var desc = sons + dau + ss + sd > 0;
+    var maleDesc = sons + ss > 0;
+    var femaleDescPresent = (dau + sd) > 0;
+    var gf = gfIn && !father;
+    if (gfIn && father) notes.push('الجد محجوب بالأب (م 9 و25 من القانون).');
+    var sibsAll = fb + fs + pb + ps + mb + ms;
 
-  var resid = [];
-  if (fCmp(remainder, frac(0,1)) > 0){
-    if (sons > 0){
-      // الأبناء عصبة: للذكر مثل حظ الأنثيين
-      var units = sons * 2 + daughters;
-      heirs.push({name:'الأبناء والبنات', share: remainder, why: 'الباقي تعصيباً — للذكر مثل حظ الأنثيين', count: sons + daughters, perSon: frac(remainder[0]*2, remainder[1]*units), perDaughter: frac(remainder[0], remainder[1]*units), sons: sons, daughters: daughters});
-    } else if (hasFather){
-      if (desc){
-        heirs.push({name:'الأب', share: remainder, why: 'الباقي تعصيباً بعد السدس', count:1, extra:true});
+    // ---- eligibility of siblings ----
+    var mat = (mb + ms) > 0 && !father && !gf && !desc;
+    var fbA = fb > 0 && !father && !maleDesc;
+    var fsA = fs > 0 && !father && !maleDesc;
+    var pbA = pb > 0 && !father && !maleDesc && fb === 0 && !(fs > 0 && femaleDescPresent);
+    var psA = ps > 0 && !father && !maleDesc && fb === 0 && !(fs > 0 && femaleDescPresent) && !(fs >= 2 && pb === 0);
+    var sibCase = gf && (fbA || fsA || pbA || psA);
+
+    // ---- fards ----
+    var estateFards = ZERO; // for informational use
+    var husbandShare = null;
+    if (spouseN > 0) {
+      var sp = sex === 'm' ? H('wife', spouseN > 1 ? 'الزوجات' : 'الزوجة', spouseN) : H('husband', 'الزوج', 1);
+      if (sex === 'm') {
+        sp.fard = desc ? fr(1, 8) : fr(1, 4);
+        sp.why.push(desc ? 'الثمن لوجود الفرع الوارث' : 'الربع لعدم وجود فرع وارث');
+        addEv(sp, 'q4_12_wife', 'law_11');
+        if (spouseN > 1) sp.subs = [{ label: 'لكل زوجة', count: spouseN, frac: div(sp.fard, fr(spouseN)) }];
       } else {
-        heirs.push({name:'الأب', share: remainder, why: 'الباقي تعصيباً لعدم وجود فرع وارث', count:1});
+        sp.fard = desc ? fr(1, 4) : fr(1, 2);
+        sp.why.push(desc ? 'الربع لوجود الفرع الوارث' : 'النصف لعدم وجود فرع وارث');
+        addEv(sp, 'q4_12_husband', 'law_11');
       }
-    } else {
-      // الرد على أصحاب الفروض عدا الزوجين
-      var raddHeirs = heirs.filter(function(h){ return h.name !== 'الزوج' && h.name !== 'الزوجة'; });
-      var raddSum = frac(0,1);
-      raddHeirs.forEach(function(h){ raddSum = fAdd(raddSum, h.share); });
-      if (raddHeirs.length > 0 && fCmp(raddSum, frac(0,1)) > 0){
-        raddHeirs.forEach(function(h){
-          var extra = frac(remainder[0]*h.share[0], remainder[1]*h.share[1]*raddSum[0]/raddSum[1]);
-          extra = frac(remainder[0]*h.share[0]*raddSum[1], remainder[1]*h.share[1]*raddSum[0]);
-          resid.push({h: h, extra: extra});
-        });
+      husbandShare = sp.fard;
+    }
+    if (mother) {
+      var m = H('mother', 'الأم', 1);
+      if (desc) { m.fard = fr(1, 6); m.why.push('السدس لوجود الفرع الوارث'); addEv(m, 'q4_11_parents', 'law_14'); }
+      else if (sibsAll >= 2) { m.fard = fr(1, 6); m.why.push('السدس لوجود اثنين أو أكثر من الإخوة والأخوات'); addEv(m, 'q4_11_mother_sixth', 'law_14'); if (father) addEv(m, 'f_14045'); }
+      else if (spouseN > 0 && father) {
+        m.fard = div(sub(ONE, husbandShare), fr(3)); m.why.push('ثلث الباقي بعد فرض الزوج/الزوجة (الأم مع أحد الزوجين والأب فقط)'); addEv(m, 'law_14', 'q4_11_mother_third');
+      } else { m.fard = fr(1, 3); m.why.push('الثلث لعدم الفرع الوارث وعدم تعدد الإخوة'); addEv(m, 'q4_11_mother_third', 'law_14'); }
+    }
+    // grandmothers
+    var gmAct = [];
+    if (gmM && !mother) gmAct.push('أم الأم');
+    if (gmP && !mother && !father) gmAct.push('أم الأب');
+    if (gmM && mother) notes.push('أم الأم محجوبة بالأم (م 25).');
+    if (gmP && (mother || father)) notes.push('أم الأب محجوبة ' + (mother ? 'بالأم' : 'بالأب') + ' (م 25).');
+    if (gmAct.length) {
+      var g = H('grandmothers', gmAct.length > 1 ? 'الجدتان' : (gmAct[0] === 'أم الأم' ? 'الجدة (أم الأم)' : 'الجدة (أم الأب)'), gmAct.length);
+      g.fard = fr(1, 6); g.why.push('السدس للجدة أو الجدات بالتساوي'); addEv(g, 'h_abudawud_2895', 'law_14', 'f_14595');
+      if (gmAct.length > 1) g.subs = [{ label: 'لكل جدة', count: 2, frac: fr(1, 12) }];
+    }
+    // father fard
+    if (father) {
+      var f = H('father', 'الأب', 1);
+      if (desc) { f.fard = fr(1, 6); f.why.push('السدس فرضاً لوجود الفرع الوارث'); addEv(f, 'q4_11_parents', 'law_9'); }
+    }
+    // grandfather acting as father (no active siblings)
+    if (gf && !sibCase) {
+      var gg = H('grandfather', 'الجد (أبو الأب)', 1);
+      if (desc) { gg.fard = fr(1, 6); gg.why.push('السدس فرضاً لوجود الفرع الوارث'); addEv(gg, 'law_9', 'law_21'); }
+    }
+    // daughters
+    var dFard = null;
+    if (dau > 0) {
+      var d = H('daughters', dau > 1 ? 'البنات' : 'البنت', dau);
+      if (sons === 0) {
+        d.fard = dau === 1 ? fr(1, 2) : fr(2, 3);
+        d.why.push(dau === 1 ? 'النصف للواحدة' : 'الثلثان للاثنتين فأكثر');
+        addEv(d, 'q4_11_daughters', 'law_12');
+        if (dau > 1) { addEv(d, 'h_abudawud_2891'); d.subs = [{ label: 'لكل بنت', count: dau, frac: div(d.fard, fr(dau)) }]; }
       }
     }
-  }
-  // دمج الزيادات
-  resid.forEach(function(r){ r.h.share = fAdd(r.h.share, r.extra); r.h.why += ' + الرد'; });
+    // son's daughters
+    var sdAsabaWithSS = false;
+    if (sd > 0 && sons === 0) {
+      var s2 = H('sonsDaughters', sd > 1 ? 'بنات الابن' : 'بنت الابن', sd);
+      if (ss > 0) { sdAsabaWithSS = true; }
+      else if (dau === 0) { s2.fard = sd === 1 ? fr(1, 2) : fr(2, 3); s2.why.push(sd === 1 ? 'النصف للواحدة (لعدم البنت)' : 'الثلثان للاثنتين فأكثر (لعدم البنت)'); addEv(s2, 'q4_11_daughters', 'law_12'); }
+      else if (dau === 1) { s2.fard = fr(1, 6); s2.why.push('السدس تكملة الثلثين مع البنت'); addEv(s2, 'h_bukhari_6736', 'law_12'); }
+      else { s2.why.push('محجوبة ببنتين فأكثر ما لم يكن معها ابن ابن يعصّبها'); addEv(s2, 'law_27_29'); }
+      if (!sdAsabaWithSS && sd > 1 && !isZero(s2.fard)) s2.subs = [{ label: 'لكل بنت ابن', count: sd, frac: div(s2.fard, fr(sd)) }];
+    }
+    if (sd > 0 && sons > 0) notes.push('بنات الابن محجوبات بالابن (م 27).');
+    if (ss > 0 && sons > 0) notes.push('أبناء الابن محجوبون بالابن (م 17 و18).');
 
-  var html = '';
-  if (awl){ html += '<p class="note warn">الفروض زادت عن التركة فطُبّق العول (تخفيض نسبي لكل الأنصبة).</p>'; }
-  html += '<table><tr><th>الوارث</th><th>النصيب الشرعي</th><th>النسبة</th><th>من التركة</th><th>السبب</th></tr>';
-  var totalCheck = 0;
-  heirs.forEach(function(h){
-    var amount = estate * h.share[0] / h.share[1];
-    totalCheck += amount;
-    html += '<tr><td>' + h.name + (h.count > 1 ? ' (' + h.count + ')' : '') + '</td><td><span class="num">' + fTxt(h.share) + '</span></td><td><span class="num">' + fPct(h.share).toFixed(2) + '%</span></td><td>' + money(amount) + '</td><td>' + h.why + '</td></tr>';
-    if (h.perSon){
-      html += '<tr><td colspan="5" class="note">لكل ابن: ' + money(estate * h.perSon[0] / h.perSon[1]) + ' · لكل بنت: ' + money(estate * h.perDaughter[0] / h.perDaughter[1]) + '</td></tr>';
+    // maternal siblings
+    var mFard = null;
+    if (mat) {
+      var mm = H('maternal', (mb + ms) > 1 ? 'الإخوة والأخوات لأم' : (mb ? 'الأخ لأم' : 'الأخت لأم'), mb + ms);
+      mm.fard = (mb + ms) === 1 ? fr(1, 6) : fr(1, 3);
+      mm.why.push((mb + ms) === 1 ? 'السدس للواحد' : 'الثلث للاثنين فأكثر، ذكورهم وإناثهم سواء');
+      addEv(mm, 'q4_12_maternal', 'law_10');
+      if ((mb + ms) > 1) mm.subs = [{ label: 'لكل واحد', count: mb + ms, frac: div(mm.fard, fr(mb + ms)) }];
+    } else if (mb + ms > 0) {
+      notes.push('الإخوة والأخوات لأم محجوبون ' + (father ? 'بالأب' : gf ? 'بالجد' : 'بوجود الفرع الوارث') + ' (م 26).');
     }
-    if (h.perShare){
-      var perFinal = h.share[0] / h.share[1] / h.count;
-      html += '<tr><td colspan="5" class="note">لكل بنت: ' + money(estate * perFinal) + '</td></tr>';
+
+    // siblings' fard (not in grandfather case)
+    var fsFard = false, psFard = false;
+    if (!sibCase) {
+      if (fsA && fb === 0 && !femaleDescPresent) {
+        var sh = H('fullSisters', fs > 1 ? 'الأخوات الشقيقات' : 'الأخت الشقيقة', fs);
+        sh.fard = fs === 1 ? fr(1, 2) : fr(2, 3);
+        sh.why.push(fs === 1 ? 'النصف للواحدة' : 'الثلثان للاثنتين فأكثر'); addEv(sh, 'q4_176_sisters', 'q4_176_two_sisters', 'law_13');
+        if (fs > 1) sh.subs = [{ label: 'لكل أخت', count: fs, frac: div(sh.fard, fr(fs)) }];
+        fsFard = true;
+      }
+      if (psA && pb === 0 && !femaleDescPresent) {
+        var ph = H('paternalSisters', ps > 1 ? 'الأخوات لأب' : 'الأخت لأب', ps);
+        if (fs === 0) { ph.fard = ps === 1 ? fr(1, 2) : fr(2, 3); ph.why.push(ps === 1 ? 'النصف للواحدة (لعدم الأخت الشقيقة)' : 'الثلثان للاثنتين فأكثر (لعدم الأخت الشقيقة)'); addEv(ph, 'q4_176_sisters', 'law_13'); }
+        else if (fs === 1) { ph.fard = fr(1, 6); ph.why.push('السدس تكملة الثلثين مع الأخت الشقيقة'); addEv(ph, 'law_13'); }
+        if (ps > 1 && !isZero(ph.fard)) ph.subs = [{ label: 'لكل أخت', count: ps, frac: div(ph.fard, fr(ps)) }];
+        psFard = true;
+      }
     }
-  });
-  html += '<tr><th>الإجمالي</th><th></th><th></th><th>' + money(totalCheck) + '</th><th></th></tr></table>';
-  if (fCmp(remainder, frac(0,1)) > 0 && sons === 0 && !hasFather && resid.length === 0){
-    html += '<p class="note warn">يوجد باقٍ ' + fTxt(remainder) + ' من التركة بلا وارث من المدخَلين — يصرف للعصبات البعيدة أو بيت المال، وراجع دار الإفتاء.</p>';
+
+    // ---- sum of fards, awl ----
+    var gfFardForced = false;
+    var S = ZERO; heirs.forEach(function (h) { S = add(S, h.fard); });
+    var R = cmp(S, ONE) < 0 ? sub(ONE, S) : ZERO;
+    var flags = { awl: false, radd: false };
+
+    // grandfather with siblings (Art. 22)
+    var sibResult = null;
+    if (sibCase) {
+      var G = H('grandfather', 'الجد (أبو الأب)', 1);
+      var units = (fbA ? 2 * fb : 0) + (fsA ? fs : 0) + (pbA ? 2 * pb : 0) + (psA ? ps : 0);
+      var mq = mul(R, fr(2, 2 + units)), third = div(R, fr(3)), sixth = fr(1, 6);
+      var share, how;
+      if (cmp(R, sixth) < 0) { // remaining < 1/6 -> sixth as fard, estate over-subscribed (awl)
+        G.fard = sixth; G.why.push('السدس فرضاً لأن الباقي بعد أصحاب الفروض أقل من السدس (م 22)'); how = 'fard'; share = ZERO;
+        S = add(S, sixth); R = ZERO;
+      } else {
+        share = max(mq, max(third, sixth));
+        if (cmp(share, sixth) === 0 && cmp(mq, sixth) < 0 && cmp(third, sixth) < 0) { G.fard = sixth; G.why.push('السدس فرضاً لأنه أحظّ له من المقاسمة (م 22)'); how = 'fard'; }
+        else if (cmp(share, mq) === 0) { G.asaba = share; G.why.push('يقاسم الإخوة كأخ (م 22)'); how = 'mq'; }
+        else if (cmp(share, third) === 0 && !isZero(S)) { G.asaba = share; G.why.push('ثلث الباقي بعد أصحاب الفروض لأنه أحظّ له من المقاسمة (م 22)'); how = 'third'; }
+        else if (cmp(share, third) === 0) { G.asaba = share; G.why.push('ثلث التركة لأنه أحظّ له من المقاسمة (م 22)'); how = 'third'; }
+        else { G.fard = sixth; G.why.push('السدس فرضاً (م 22)'); how = 'fard'; }
+        if (how === 'fard') { S = add(S, sixth); R = sub(R, sixth); if (cmp(R, ZERO) < 0) R = ZERO; share = ZERO; }
+        else { R = sub(R, share); }
+      }
+      addEv(G, 'law_22', 'h_bukhari_6732', 'h_bukhari_6738');
+      // pool for siblings
+      var pool = R;
+      var rest = pool;
+      function give(key, name, cnt, gender, cap) {
+        // gender: {m: males, f: females}; share 2:1
+        var take = cap ? min(rest, cap) : rest;
+        if (isZero(take)) return ZERO;
+        var h = H(key, name, gender.m + gender.f);
+        h.asaba = take; rest = sub(rest, take);
+        var u = 2 * gender.m + gender.f;
+        h.subs = [];
+        if (gender.m) h.subs.push({ label: 'لكل ' + (key === 'fullSibs' ? 'أخ شقيق' : 'أخ لأب'), count: gender.m, frac: mul(div(take, fr(u)), fr(2)) });
+        if (gender.f) h.subs.push({ label: 'لكل ' + (key === 'fullSibs' ? 'أخت شقيقة' : 'أخت لأب'), count: gender.f, frac: div(take, fr(u)) });
+        return take;
+      }
+      var fullNames = (fbA && fsA) ? 'الإخوة والأخوات الأشقاء' : fbA ? 'الإخوة الأشقاء' : 'الأخوات الشقيقات';
+      var fullCap = null;
+      if (fbA) fullCap = null;
+      else if (fsA && femaleDescPresent) fullCap = null;
+      else if (fsA) fullCap = fs === 1 ? fr(1, 2) : fr(2, 3);
+      if (fbA || fsA) {
+        var tk = give('fullSibs', fullNames, fb + fs, { m: fbA ? fb : 0, f: fsA ? fs : 0 }, fullCap);
+        var hh = find('fullSibs'); if (hh) { hh.why.push(fbA ? 'للذكر مثل حظ الأنثيين فيما بقي بعد الجد' : (femaleDescPresent ? 'الباقي عصبة مع البنات (م 20)' : 'نصيبهن من الباقي بعد الجد')); addEv(hh, 'q4_176_two_sisters', 'law_19', 'law_20', 'law_22'); }
+      }
+      if ((pbA || psA) && !isZero(rest)) {
+        var pcap = null;
+        if (!pbA) { if (fsA && fs === 1 && !femaleDescPresent) pcap = fr(1, 6); else if (fsA && fs >= 2 && !femaleDescPresent) pcap = ZERO; else if (!fsA && !femaleDescPresent) pcap = ps === 1 ? fr(1, 2) : fr(2, 3); }
+        if (!(pcap && isZero(pcap))) {
+          give('paternalSibs', pbA && psA ? 'الإخوة والأخوات لأب' : pbA ? 'الإخوة لأب' : 'الأخوات لأب', pb + ps, { m: pbA ? pb : 0, f: psA ? ps : 0 }, pcap);
+          var ph2 = find('paternalSibs'); if (ph2) { ph2.why.push('ما بقي بعد الجد والأشقاء'); addEv(ph2, 'law_22', 'law_19'); }
+        }
+      }
+      if (!isZero(rest)) { // leftover goes back to the grandfather as asaba
+        G.asaba = add(G.asaba, rest); G.why.push('ويأخذ ما بقي بالتعصيب'); rest = ZERO;
+      }
+      R = ZERO;
+      if ((fb > 0 && !fbA) || false) {}
+      if (pb > 0 && !pbA) notes.push('الإخوة لأب محجوبون بالأخ الشقيق أو بالأخت الشقيقة العصبة مع البنات، فلا يُعتدّ بهم في المقاسمة (آخر م 22).');
+      if (ps > 0 && !psA) notes.push('الأخوات لأب محجوبات فلا يُعتدّ بهن في المقاسمة (م 22 و29).');
+      if (mb + ms > 0) {}
+    }
+
+    // awl
+    S = ZERO; heirs.forEach(function (h) { S = add(S, h.fard); });
+    var awl = cmp(S, ONE) > 0;
+    // if grandfather-sib case took asaba plus fards > 1 cannot happen since R>=0
+    if (awl) {
+      heirs.forEach(function (h) { h.fard = div(h.fard, S); h.asaba = div(h.asaba, S); if (h.subs) h.subs.forEach(function (s) { s.frac = div(s.frac, S); }); });
+      flags.awl = true;
+      notes.push('زادت الفروض على التركة فطُبّق العول: تُخفَّض الأنصبة بنسبة واحدة (م 15). مجموع الفروض قبل العول = ' + txt(S) + '.');
+      var af = find('daughters') || find('mother');
+    }
+    R = cmp(S, ONE) < 0 ? sub(ONE, S) : ZERO;
+    // asaba already assigned in sibCase
+    if (sibCase) R = ZERO;
+
+    // Mushtaraka (Art. 10 second case)
+    var musharaka = false;
+    if (!sibCase && mat && (mb + ms) >= 2 && fbA && isZero(R) && !awl) {
+      musharaka = true;
+      var mh = find('maternal');
+      var all = mb + ms + fb + fs;
+      var each = div(mh.fard, fr(mb + ms));
+      mh.fard = mul(each, fr(mb + ms));
+      // everybody shares the third equally
+      var third3 = fr(1, 3);
+      mh.fard = div(mul(third3, fr(mb + ms)), fr(all));
+      mh.subs = [{ label: 'لكل واحد (المشتركة)', count: mb + ms, frac: div(third3, fr(all)) }];
+      mh.why = ['الثلث بين الإخوة والأخوات لأم والإخوة الأشقاء بالتساوي (المسألة المشتركة، م 10)'];
+      mh.count = mb + ms;
+      var fh = H('fullSibs', fs > 0 ? 'الإخوة والأخوات الأشقاء' : 'الإخوة الأشقاء', fb + fs);
+      fh.fard = div(mul(third3, fr(fb + fs)), fr(all)); fh.why.push('يشاركون أولاد الأم في الثلث لأن الفروض استغرقت التركة (م 10)');
+      fh.subs = [{ label: 'لكل واحد (المشتركة)', count: fb + fs, frac: div(third3, fr(all)) }];
+      addEv(fh, 'law_10'); addEv(mh, 'law_10');
+      R = ZERO;
+      notes.push('مسألة مشتركة: استغرقت الفروض التركة، فيشارك الإخوة الأشقاء الإخوة لأم في الثلث بالتساوي (م 10).');
+    }
+
+    // asaba waterfall (non-grandfather-sibling case)
+    var asabaTaken = sibCase || musharaka;
+    if (!asabaTaken && !isZero(R)) {
+      if (sons > 0) {
+        var dh = find('daughters'); var sonsHeir = H('sons', sons > 1 ? 'الأبناء' : 'الابن', sons);
+        var uu = 2 * sons + dau;
+        // children share the remainder 2:1; daughters displayed separately
+        sonsHeir.asaba = mul(R, fr(2 * sons, uu)); sonsHeir.why.push('الباقي تعصيباً: للذكر مثل حظ الأنثيين'); addEv(sonsHeir, 'q4_11_children', 'law_17_18', 'law_19', 'h_bukhari_6732');
+        if (sons > 1) sonsHeir.subs = [{ label: 'لكل ابن', count: sons, frac: mul(div(R, fr(uu)), fr(2)) }];
+        if (dau > 0) {
+          if (!dh) dh = H('daughters', dau > 1 ? 'البنات' : 'البنت', dau);
+          dh.asaba = mul(R, fr(dau, uu)); dh.why.push('عصبة بأخيها: للذكر مثل حظ الأنثيين'); addEv(dh, 'q4_11_children', 'law_19');
+          dh.subs = dau > 1 ? [{ label: 'لكل بنت', count: dau, frac: div(R, fr(uu)) }] : null;
+        }
+        // father/mother fards remain; father gets no extra
+        R = ZERO; asabaTaken = true;
+      } else if (ss > 0) {
+        var ssH = H('sonsSons', ss > 1 ? 'أبناء الابن' : 'ابن الابن', ss);
+        var u3 = 2 * ss + sd;
+        ssH.asaba = mul(R, fr(2 * ss, u3)); ssH.why.push('الباقي تعصيباً لأنهم أقرب العصبات (م 17) ويعصّبون بنات الابن'); addEv(ssH, 'law_17_18', 'law_19', 'h_bukhari_6732');
+        if (ss > 1) ssH.subs = [{ label: 'لكل ابن ابن', count: ss, frac: mul(div(R, fr(u3)), fr(2)) }];
+        if (sd > 0) {
+          var sdH = find('sonsDaughters') || H('sonsDaughters', sd > 1 ? 'بنات الابن' : 'بنت الابن', sd);
+          sdH.asaba = mul(R, fr(sd, u3)); sdH.why.push('عصبة بأخيها ابن الابن: للذكر مثل حظ الأنثيين'); addEv(sdH, 'law_19');
+          sdH.subs = sd > 1 ? [{ label: 'لكل بنت ابن', count: sd, frac: div(R, fr(u3)) }] : null;
+        }
+        R = ZERO; asabaTaken = true;
+      } else if (father) {
+        var fh2 = find('father');
+        fh2.asaba = R;
+        fh2.why.push(desc ? 'ثم الباقي تعصيباً (م 21)' : 'الباقي تعصيباً لعدم وجود فرع وارث');
+        addEv(fh2, 'h_bukhari_6732', 'law_17_18', 'law_21', 'f_14045', 'f_14595'); R = ZERO; asabaTaken = true;
+      } else if (gf && !sibCase) {
+        var gh = find('grandfather');
+        gh.asaba = R; gh.why.push(desc ? 'ثم الباقي تعصيباً (م 21)' : 'الباقي تعصيباً لعدم وجود فرع وارث'); addEv(gh, 'h_bukhari_6732', 'law_17_18'); R = ZERO; asabaTaken = true;
+      } else if (fbA) {
+        var tot = 2 * fb + (fsA ? fs : 0);
+        var fh3 = H('fullSibs', fsA ? 'الإخوة والأخوات الأشقاء' : 'الإخوة الأشقاء', fb + (fsA ? fs : 0));
+        fh3.asaba = R; fh3.why.push('الباقي تعصيباً' + (fsA ? '، للذكر مثل حظ الأنثيين' : '')); addEv(fh3, 'law_17_18', 'law_19', 'q4_176_two_sisters', 'f_17317');
+        fh3.subs = [{ label: 'لكل أخ شقيق', count: fb, frac: mul(div(R, fr(tot)), fr(2)) }];
+        if (fsA) fh3.subs.push({ label: 'لكل أخت شقيقة', count: fs, frac: div(R, fr(tot)) });
+        R = ZERO; asabaTaken = true;
+      } else if (fsA && femaleDescPresent) {
+        var fh4 = H('fullSisters', fs > 1 ? 'الأخوات الشقيقات' : 'الأخت الشقيقة', fs);
+        fh4.asaba = R; fh4.why.push('الباقي عصبة مع البنات أو بنات الابن (م 20)'); addEv(fh4, 'h_bukhari_6736', 'law_20', 'f_12380');
+        if (fs > 1) fh4.subs = [{ label: 'لكل أخت', count: fs, frac: div(R, fr(fs)) }];
+        R = ZERO; asabaTaken = true;
+      } else if (pbA) {
+        var tot2 = 2 * pb + (psA ? ps : 0);
+        var ph3 = H('paternalSibs', psA ? 'الإخوة والأخوات لأب' : 'الإخوة لأب', pb + (psA ? ps : 0));
+        ph3.asaba = R; ph3.why.push('الباقي تعصيباً' + (psA ? '، للذكر مثل حظ الأنثيين' : '')); addEv(ph3, 'law_17_18', 'law_19', 'q4_176_two_sisters');
+        ph3.subs = [{ label: 'لكل أخ لأب', count: pb, frac: mul(div(R, fr(tot2)), fr(2)) }];
+        if (psA) ph3.subs.push({ label: 'لكل أخت لأب', count: ps, frac: div(R, fr(tot2)) });
+        R = ZERO; asabaTaken = true;
+      } else if (psA && femaleDescPresent && fs === 0) {
+        var ph4 = H('paternalSisters', ps > 1 ? 'الأخوات لأب' : 'الأخت لأب', ps);
+        ph4.asaba = R; ph4.why.push('الباقي عصبة مع البنات أو بنات الابن (م 20)'); addEv(ph4, 'law_20', 'h_bukhari_6736');
+        if (ps > 1) ph4.subs = [{ label: 'لكل أخت', count: ps, frac: div(R, fr(ps)) }];
+        R = ZERO; asabaTaken = true;
+      } else if (nephF > 0) {
+        var nh = H('nephewsFull', nephF > 1 ? 'أبناء الأخ الشقيق' : 'ابن الأخ الشقيق', nephF);
+        nh.asaba = R; nh.why.push('الباقي تعصيباً (جهة الإخوة، م 17)'); addEv(nh, 'law_17_18', 'h_bukhari_6732', 'f_17317', 'f_11269');
+        if (nephF > 1) nh.subs = [{ label: 'لكل ابن أخ', count: nephF, frac: div(R, fr(nephF)) }];
+        R = ZERO; asabaTaken = true;
+      } else if (nephP > 0) {
+        var nh2 = H('nephewsPaternal', nephP > 1 ? 'أبناء الأخ لأب' : 'ابن الأخ لأب', nephP);
+        nh2.asaba = R; nh2.why.push('الباقي تعصيباً (جهة الإخوة، م 17)'); addEv(nh2, 'law_17_18', 'h_bukhari_6732', 'f_13984');
+        if (nephP > 1) nh2.subs = [{ label: 'لكل ابن أخ', count: nephP, frac: div(R, fr(nephP)) }];
+        R = ZERO; asabaTaken = true;
+      } else if (uncF > 0) {
+        var uh = H('unclesFull', uncF > 1 ? 'الأعمام الأشقاء (أعمام الميت)' : 'العم الشقيق', uncF);
+        uh.asaba = R; uh.why.push('الباقي تعصيباً (جهة العمومة، م 17)'); addEv(uh, 'law_17_18', 'h_bukhari_6732');
+        if (uncF > 1) uh.subs = [{ label: 'لكل عم', count: uncF, frac: div(R, fr(uncF)) }];
+        R = ZERO; asabaTaken = true;
+      } else if (uncP > 0) {
+        var uh2 = H('unclesPaternal', uncP > 1 ? 'الأعمام لأب' : 'العم لأب', uncP);
+        uh2.asaba = R; uh2.why.push('الباقي تعصيباً (جهة العمومة، م 17)'); addEv(uh2, 'law_17_18', 'h_bukhari_6732');
+        if (uncP > 1) uh2.subs = [{ label: 'لكل عم', count: uncP, frac: div(R, fr(uncP)) }];
+        R = ZERO; asabaTaken = true;
+      } else if (cousF > 0) {
+        var ch = H('cousinsFull', cousF > 1 ? 'أبناء العم الشقيق' : 'ابن العم الشقيق', cousF);
+        ch.asaba = R; ch.why.push('الباقي تعصيباً (جهة العمومة، م 17)'); addEv(ch, 'law_17_18', 'h_bukhari_6732', 'f_11269');
+        if (cousF > 1) ch.subs = [{ label: 'لكل ابن عم', count: cousF, frac: div(R, fr(cousF)) }];
+        R = ZERO; asabaTaken = true;
+      }
+    }
+
+    // radd (Art. 30)
+    if (!isZero(R)) {
+      var nonSpouse = heirs.filter(function (h) { return h.key !== 'wife' && h.key !== 'husband' && cmp(h.fard, ZERO) > 0; });
+      if (nonSpouse.length) {
+        var tot3 = ZERO; nonSpouse.forEach(function (h) { tot3 = add(tot3, h.fard); });
+        nonSpouse.forEach(function (h) {
+          var extra = mul(R, div(h.fard, tot3));
+          h.fard = add(h.fard, extra); h.why.push('+ الرد (م 30)'); addEv(h, 'law_30');
+          if (h.subs) { h.subs.forEach(function (s) { s.frac = mul(s.frac, div(h.fard, sub(h.fard, extra))); }); }
+        });
+        flags.radd = true;
+        notes.push('بقي من التركة جزء بعد الفروض ولا يوجد عاصب، فرُدّ على أصحاب الفروض غير الزوجين بنسبة فروضهم (م 30).');
+        warnings.push('لو في ذوو أرحام (زي أولاد البنات أو الأخوال والعمات) هما بيسبقوا الزوج في الرد لكن بعد أصحاب الفروض النسبيين.');
+      } else if (spouseN > 0) {
+        var spH = find('wife') || find('husband');
+        spH.fard = add(spH.fard, R); spH.why.push('+ الرد على الزوج/الزوجة لعدم وجود وارث آخر (م 30)'); addEv(spH, 'law_30');
+        if (spH.subs) spH.subs[0].frac = div(spH.fard, fr(spH.count));
+        flags.radd = true;
+        warnings.push('الرد على أحد الزوجين مشروط بعدم وجود ذوي أرحام (أولاد البنات، الأخوال، العمات... إلخ)؛ لو في أي منهم يتغير التوزيع، اسأل دار الإفتاء.');
+      } else {
+        warnings.push('لا يوجد وارث من المدخلين. التركة تؤول لذوي الأرحام إن وُجدوا، وإلا فللخزانة العامة (م 4 و31).');
+      }
+    }
+
+    // validate the sum
+    var total = ZERO; heirs.forEach(function (h) { total = add(total, add(h.fard, h.asaba)); });
+    var out = [];
+    heirs.forEach(function (h) {
+      var sh = add(h.fard, h.asaba);
+      if (isZero(sh)) return;
+      var basis = !isZero(h.fard) && !isZero(h.asaba) ? 'both' : !isZero(h.fard) ? 'fard' : 'asaba';
+      out.push({ key: h.key, name: h.name, count: h.count, share: sh, shareText: txt(sh), percent: num(sh) * 100, basis: basis, why: h.why, evidence: h.ev, subs: h.subs });
+    });
+    // blocked list for display
+    var blocked = [];
+    function blk(cond, name, reason) { if (cond) blocked.push({ name: name, reason: reason }); }
+    blk(fb > 0 && !fbA, 'الإخوة الأشقاء', father ? 'محجوبون بالأب' : 'محجوبون بالابن أو ابن الابن');
+    blk(fs > 0 && !fsA, 'الأخوات الشقيقات', father ? 'محجوبات بالأب' : 'محجوبات بالابن أو ابن الابن');
+    blk(pb > 0 && !pbA && !sibCase, 'الإخوة لأب', 'محجوبون (بالأب أو الابن أو الأخ الشقيق أو الأخت الشقيقة العصبة مع البنات)');
+    blk(ps > 0 && !psA && !sibCase, 'الأخوات لأب', 'محجوبات (بالأب أو الابن أو الأخ الشقيق أو أختين شقيقتين أو أخت شقيقة عصبة مع البنات)');
+    var inheritedKeys = out.map(function (o) { return o.key; });
+    function chk(key, cond, name, reason) { if (cond && inheritedKeys.indexOf(key) < 0) blocked.push({ name: name, reason: reason }); }
+    if ((fsA && !find('fullSisters') && !find('fullSibs')) ) blocked.push({ name: 'الأخوات الشقيقات', reason: 'لم يبق لهن شيء بعد الفروض' });
+    if (fbA && !find('fullSibs')) blocked.push({ name: 'الإخوة الأشقاء', reason: 'لم يبق لهم شيء بعد الفروض' });
+    chk('nephewsFull', nephF > 0, 'أبناء الأخ الشقيق', 'محجوبون بعاصب أقرب (الأب أو الجد أو الابن أو الإخوة أو الأخوات العصبة مع البنات)');
+    chk('nephewsPaternal', nephP > 0, 'أبناء الأخ لأب', 'محجوبون بعاصب أقرب أو أقوى');
+    chk('unclesFull', uncF > 0, 'الأعمام الأشقاء', 'محجوبون بعاصب أقرب');
+    chk('unclesPaternal', uncP > 0, 'الأعمام لأب', 'محجوبون بعاصب أقرب أو أقوى');
+    chk('cousinsFull', cousF > 0, 'أبناء العم الشقيق', 'محجوبون بعاصب أقرب');
+    chk('sonsSons', ss > 0 && sons === 0, 'أبناء الابن', 'لم يبق لهم شيء');
+    if (ss > 0 && sons > 0) blocked.push({ name: 'أبناء الابن', reason: 'محجوبون بالابن' });
+    if (sd > 0 && sons > 0) blocked.push({ name: 'بنات الابن', reason: 'محجوبات بالابن' });
+    if (gmM && mother) blocked.push({ name: 'أم الأم', reason: 'محجوبة بالأم' });
+    if (gmP && (mother || father)) blocked.push({ name: 'أم الأب', reason: mother ? 'محجوبة بالأم' : 'محجوبة بالأب' });
+    if (gfIn && father) blocked.push({ name: 'الجد', reason: 'محجوب بالأب' });
+    if (mb + ms > 0 && !mat) blocked.push({ name: 'الإخوة والأخوات لأم', reason: father ? 'محجوبون بالأب' : gf ? 'محجوبون بالجد' : 'محجوبون بالفرع الوارث' });
+
+    // warnings
+    if (gf && sibCase) warnings.push('خلاف المذاهب: عند أبي حنيفة الجد يحجب الإخوة كالأب، وعند الصاحبين والجمهور (ومنه القانون المصري م 22) يرث الإخوة معه. الحاسبة تتبع القانون المصري.');
+    if (mother && (sibsAll >= 2) && (father || desc)) notes.push('الإخوة المحجوبون بالأب أو الفرع الوارث ما زالوا يُنقصون الأم من الثلث إلى السدس.');
+    warnings.push('لا تشمل الحاسبة: أولاد البنات وذوي الأرحام عموماً (الأخوال، العمات...)، والحمل، والمفقود، والخنثى، وموانع الإرث (القتل واختلاف الدين)، والعصبة السببية.');
+    if (desc === false) {}
+    warnings.push('الوصية الواجبة: لو أحد أبناء المتوفى مات في حياته وترك أولاداً، يستحق أولاده وصية واجبة بقدر نصيب أبيهم في حدود الثلث (قانون الوصية م 76) وتُخرج قبل القسمة. الحاسبة لا تحسبها.');
+
+    var evIds = [];
+    out.forEach(function (o) { o.evidence.forEach(function (e) { if (evIds.indexOf(e) < 0) evIds.push(e); }); });
+    ['law_4'].forEach(function (e) { evIds.push(e); });
+    return { heirs: out, blocked: blocked, notes: notes, warnings: warnings, awl: flags.awl, radd: flags.radd, musharaka: musharaka, total: total, totalOk: cmp(total, ONE) === 0, evidenceIds: evIds };
   }
+
+  var api = { compute: compute, frac: { fr: fr, add: add, sub: sub, mul: mul, div: div, txt: txt, num: num } };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.InhEngine = api;
+})(typeof window !== 'undefined' ? window : this);
+
+// UI glue for the inheritance panel. Needs engine.js + evidence.js loaded first, and the page helpers val(), show(), money().
+var INH_FIELDS = ['spouse','father','mother','grandfather','grandmotherM','grandmotherP','sons','daughters','sonsSons','sonsDaughters','fullBrothers','fullSisters','paternalBrothers','paternalSisters','maternalBrothers','maternalSisters','nephewsFull','nephewsPaternal','unclesFull','unclesPaternal','cousinsFull'];
+var INH_TYPE_LABEL = { quran: 'قرآن', hadith: 'سنة', law: 'القانون', fatwa: 'فتوى' };
+function inhSexChanged(){
+  var f = document.getElementById('inh-sex').value === 'f';
+  document.getElementById('inh-spouse-label').textContent = f ? 'الزوج حي؟ (0 أو 1)' : 'عدد الزوجات (0 إلى 4)';
+}
+function inhEsc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function inhBasis(b){ return b === 'fard' ? 'فرض' : b === 'asaba' ? 'تعصيب' : 'فرض وتعصيب'; }
+function inhEvidenceHtml(ids){
+  var E = InhEvidence.EVIDENCE, out = '';
+  ids.forEach(function(id){
+    var e = E[id]; if (!e) return;
+    var summary = (e.type === 'law' || e.type === 'fatwa');
+    out += '<li><span class="inh-tag inh-' + e.type + '">' + INH_TYPE_LABEL[e.type] + '</span> <a href="' + inhEsc(e.url) + '" rel="noopener" target="_blank">' + inhEsc(e.ref) + '</a><br><span class="inh-q">' + (summary ? 'ملخص: ' : '') + (e.type === 'quran' ? '﴿' + inhEsc(e.text) + '﴾' : inhEsc(e.text)) + '</span></li>';
+  });
+  return out ? '<details class="inh-ev"><summary>الدليل</summary><ul>' + out + '</ul></details>' : '';
+}
+function calcInheritance(){
+  var estate = val('inh-estate');
+  if (estate <= 0){ show('inh-result','<p class="warn">أدخل قيمة التركة.</p>'); return; }
+  var inp = { sex: document.getElementById('inh-sex').value };
+  INH_FIELDS.forEach(function(k){ inp[k] = val('inh-' + k); });
+  var r = InhEngine.compute(inp);
+  var html = '';
+  if (!r.heirs.length){
+    html += '<p class="warn">لا يوجد وارث من المدخلين.</p>';
+  } else {
+    html += '<table><tr><th>الوارث</th><th>النصيب</th><th>النسبة</th><th>من التركة</th></tr>';
+    var total = 0;
+    r.heirs.forEach(function(h){
+      var amount = estate * h.share[0] / h.share[1]; total += amount;
+      html += '<tr><td>' + inhEsc(h.name) + (h.count > 1 ? ' (' + h.count + ')' : '') + '<br><span class="inh-q">' + inhBasis(h.basis) + '</span></td><td><span class="num">' + h.shareText + '</span></td><td><span class="num">' + h.percent.toFixed(2) + '%</span></td><td>' + money(amount) + '</td></tr>';
+      var det = h.why.length ? '<div class="note" style="margin:0">' + h.why.map(inhEsc).join(' · ') + '</div>' : '';
+      var subs = '';
+      if (h.subs) subs = h.subs.map(function(s){ return inhEsc(s.label) + ': ' + money(estate * s.frac[0] / s.frac[1]); }).join(' · ');
+      html += '<tr class="inh-detail"><td colspan="4">' + det + (subs ? '<div class="note" style="margin:4px 0 0">' + subs + '</div>' : '') + inhEvidenceHtml(h.evidence) + '</td></tr>';
+    });
+    html += '<tr><th>الإجمالي</th><th></th><th></th><th>' + money(total) + '</th></tr></table>';
+  }
+  if (r.blocked.length){
+    html += '<p class="note"><strong>محجوبون ولا يرثون:</strong> ' + r.blocked.map(function(b){ return inhEsc(b.name) + ' (' + inhEsc(b.reason) + ')'; }).join('، ') + '</p>';
+  }
+  r.notes.forEach(function(n){ html += '<p class="note">' + inhEsc(n) + '</p>'; });
+  r.warnings.forEach(function(w){ html += '<p class="note warn">' + inhEsc(w) + '</p>'; });
+  html += '<details class="inh-ev"><summary>أدلة عامة: ترتيب العصبات وتأدية التركة</summary><ul>' + (function(){ var E = InhEvidence.EVIDENCE; return ['h_bukhari_6732','law_17_18','law_4'].map(function(id){ var e = E[id]; return '<li><span class="inh-tag inh-' + e.type + '">' + INH_TYPE_LABEL[e.type] + '</span> <a href="' + inhEsc(e.url) + '" rel="noopener" target="_blank">' + inhEsc(e.ref) + '</a><br><span class="inh-q">' + inhEsc(e.text) + '</span></li>'; }).join(''); })() + '</ul></details>';
   show('inh-result', html);
 }
 
