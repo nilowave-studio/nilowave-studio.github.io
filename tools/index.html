@@ -16,7 +16,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--ink);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
 a{text-decoration:none;color:inherit}
-.wrap{max-width:720px;margin:0 auto;padding:28px 20px 56px}
+.wrap{max-width:720px;margin:0 auto;padding:20px 20px 56px}
 .brand{display:flex;align-items:center;gap:10px;margin-bottom:34px}
 .brand span{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:24px;letter-spacing:.02em}
 .brand .back{margin-left:auto;font-size:13px;color:var(--mute);border-bottom:1px solid rgba(201,162,75,.35);padding-bottom:1px}
@@ -51,12 +51,21 @@ footer{margin-top:38px;text-align:center;font-size:12px;color:#6c768a}
 .tf-more:hover,.tf-chip:hover{border-color:#c9a24b}
 .tf-hide{display:none!important}
 </style>
-</head><body><div class="wrap">
-<div class="brand">
-<svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="10" fill="#C9A24B"/><path d="M6 40c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round"/><path d="M6 50c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round" opacity=".55"/></svg>
-<span>Nilowave</span>
-<a class="back" href="/">&larr; Back to the studio</a>
-</div>
+<link rel="stylesheet" href="/assets/nav/nav.css?v=1">
+</head><body class="nv-pad"><div class="wrap">
+<header class="nv">
+  <a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="10" fill="#C9A24B"/><path d="M6 40c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round"/><path d="M6 50c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round" opacity=".55"/></svg><span>Nilowave</span></a>
+  <nav class="nv-links" id="nv-links" aria-label="Main">
+    <a data-k="studio" href="/#about">Studio</a>
+    <a data-k="products" href="/#products">Products</a>
+    <a data-k="tools" href="/tools/">Free tools</a>
+    <a data-k="courses" href="/course/">Courses</a>
+    <a data-k="founder" href="/#founder">Founder</a>
+    <a class="lang" href="/ar/" hreflang="ar">عربي</a>
+    <a class="cta" href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">Shop</a>
+  </nav>
+  <button type="button" class="nv-burger" aria-expanded="false" aria-controls="nv-links" aria-label="Menu"><i></i><i></i><i></i></button>
+</header>
 <p class="eyebrow">Free tools</p>
 <h1>Small tools, real time saved.</h1>
 <p class="sub">Free, no signup, nothing to install. Built for freelancers and creators who would rather do the work than the math.</p>
@@ -111,4 +120,5 @@ chips.forEach(function(c){c.setAttribute("aria-pressed",c.getAttribute("data-f")
 chips.forEach(function(c){c.addEventListener("click",function(){cat=c.getAttribute("data-f");open=false;render()})});
 more.addEventListener("click",function(){open=!open;render()});render()})();
 </script>
+<script src="/assets/nav/nav.js?v=1" defer></script>
 </body></html>

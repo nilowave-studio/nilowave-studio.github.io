@@ -119,9 +119,10 @@ main.picked .back-bar{display:flex}
 main.picked .cats,main.picked .search-wrap,main.picked p.sub{display:none}
 .hint{display:block;font-size:.78rem;color:var(--mist);margin:-4px 0 6px}
 </style>
+<link rel="stylesheet" href="/assets/nav/nav.css?v=1">
 </head>
 <body>
-<header>
+<header class="nv">
   <a class="brand" href="/ar/">
     <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
       <circle cx="24" cy="20" r="9" fill="#c9a24b"/>
@@ -130,13 +131,16 @@ main.picked .cats,main.picked .search-wrap,main.picked p.sub{display:none}
     </svg>
     <span>Nilowave</span>
   </a>
-  <nav>
-    <a href="/ar/#products" class="sm-hide">المنتجات</a>
-    <span class="has-sub"><a href="/ar/tools/egypt-calculators/">الأدوات المجانية</a><button class="sub-toggle" aria-expanded="false" aria-haspopup="true" aria-label="قائمة الأدوات">▾</button><span class="sub" role="menu"><a class="sub-head" href="/ar/tools/egypt-calculators/">الحاسبات</a><span class="sub-group"><a href="/ar/tools/egypt-calculators/#cat-payroll">المرتبات والضرائب</a><a href="/ar/tools/egypt-calculators/#cat-finance">التمويل والمشروعات</a><a href="/ar/tools/egypt-calculators/#cat-invest">الاستثمار والعوائد</a><a href="/ar/tools/egypt-calculators/#cat-bills">الفواتير والمرافق</a><a href="/ar/tools/egypt-calculators/#cat-edu">التعليم</a><a href="/ar/tools/egypt-calculators/#cat-inheritance">المواريث</a><a href="/ar/tools/egypt-calculators/#cat-personal">حسابات شخصية</a><a href="/ar/tools/egypt-calculators/#cat-zakat">الزكاة</a></span></span></span>
-    <a href="/ar/#about" class="sm-hide">الاستوديو</a>
-    <a href="/">English</a>
+  <nav class="nv-links" id="nv-links" aria-label="القائمة الرئيسية">
+    <a data-k="studio" href="/ar/#about">الاستوديو</a>
+    <a data-k="products" href="/ar/#products">المنتجات</a>
+    <a data-k="tools" href="/ar/#tools">الأدوات المجانية</a>
+    <a data-k="courses" href="/course/">الكورسات</a>
+    <a data-k="founder" href="/ar/#founder">المؤسس</a>
+    <a class="lang" href="/" hreflang="en">English</a>
     <a class="cta" href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">المتجر</a>
   </nav>
+  <button type="button" class="nv-burger" aria-expanded="false" aria-controls="nv-links" aria-label="القائمة"><i></i><i></i><i></i></button>
 </header>
 
 <main class="wrap">
@@ -2376,5 +2380,6 @@ function calcKm(){
   show('km-result', html);
 }
 </script>
+<script src="/assets/nav/nav.js?v=1" defer></script>
 </body>
 </html>

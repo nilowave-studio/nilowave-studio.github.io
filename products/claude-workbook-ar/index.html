@@ -280,10 +280,11 @@
 
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+<link rel="stylesheet" href="/assets/nav/nav.css?v=1">
 </head>
 <body>
-<header>
-  <a class="brand" href="/">
+<header class="nv">
+  <a class="brand" href="/ar/">
     <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
       <circle cx="24" cy="20" r="9" fill="#c9a24b"/>
       <path d="M4 34c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/>
@@ -291,12 +292,16 @@
     </svg>
     <span>Nilowave</span>
   </a>
-  <nav>
-    <a href="/#products">Products</a>
-    <a href="/tools/">Free tools</a>
-    <a href="/#about">Studio</a>
-    <a class="cta" href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">Shop</a>
+  <nav class="nv-links" id="nv-links" aria-label="القائمة الرئيسية">
+    <a data-k="studio" href="/ar/#about">الاستوديو</a>
+    <a data-k="products" href="/ar/#products">المنتجات</a>
+    <a data-k="tools" href="/ar/#tools">الأدوات المجانية</a>
+    <a data-k="courses" href="/course/">الكورسات</a>
+    <a data-k="founder" href="/ar/#founder">المؤسس</a>
+    <a class="lang" href="/" hreflang="en">English</a>
+    <a class="cta" href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">المتجر</a>
   </nav>
+  <button type="button" class="nv-burger" aria-expanded="false" aria-controls="nv-links" aria-label="القائمة"><i></i><i></i><i></i></button>
 </header>
 <section class="product-page">
   <a class="back" href="/#products">→ كل المنتجات</a>
@@ -336,5 +341,6 @@
   </div>
   <p>© 2026 Nilowave · A digital products studio</p>
 </footer>
+<script src="/assets/nav/nav.js?v=1" defer></script>
 </body>
 </html>

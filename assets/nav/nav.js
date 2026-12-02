@@ -1,0 +1,18 @@
+(function(){var h=document.querySelector("header.nv");if(!h)return;
+var b=h.querySelector(".nv-burger"),n=h.querySelector(".nv-links");
+function setH(){document.documentElement.style.setProperty("--nvh",h.offsetHeight+"px")}setH();addEventListener("resize",setH);
+function close(){n.classList.remove("open");b.setAttribute("aria-expanded","false")}
+b.addEventListener("click",function(e){e.stopPropagation();var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false")});
+n.addEventListener("click",function(e){if(e.target.closest("a"))close()});
+document.addEventListener("click",function(e){if(!h.contains(e.target))close()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+var links={};[].forEach.call(n.querySelectorAll("a[data-k]"),function(a){links[a.getAttribute("data-k")]=a});
+function act(k){Object.keys(links).forEach(function(x){links[x].classList.toggle("active",x===k)})}
+var p=location.pathname;
+if(/^\/(ar\/)?tools\//.test(p))act("tools");else if(/^\/products\//.test(p))act("products");else if(/^\/course\//.test(p))act("courses");
+else if(/^\/(ar\/)?$/.test(p)&&"IntersectionObserver"in window){
+var map=[["products","products"],["tools","tools"],["about","studio"],["founder","founder"]],els=[];
+map.forEach(function(m){var e=document.getElementById(m[0]);if(e)els.push([e,m[1]])});
+function upd(){var y=innerHeight*0.35,cur=null;els.forEach(function(x){var r=x[0].getBoundingClientRect();if(r.top<=y&&r.bottom>y)cur=x[1]});act(cur)}
+addEventListener("scroll",upd,{passive:true});upd()}
+})();

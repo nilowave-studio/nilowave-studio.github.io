@@ -582,10 +582,11 @@
 .tf-more:hover,.tf-chip:hover{border-color:#c9a24b}
 .tf-hide{display:none!important}
 </style>
+<link rel="stylesheet" href="/assets/nav/nav.css?v=1">
 </head>
 <body>
 
-<header>
+<header class="nv">
   <a class="brand" href="#top">
     <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
       <circle cx="24" cy="20" r="9" fill="#c9a24b"/>
@@ -594,13 +595,16 @@
     </svg>
     <span>Nilowave</span>
   </a>
-  <nav>
-    <a href="#products">Products</a>
-    <a href="/tools/">Free tools</a>
-    <a href="#about">Studio</a>
-    <a href="/ar/">عربي</a>
+  <nav class="nv-links" id="nv-links" aria-label="Main">
+    <a data-k="studio" href="/#about">Studio</a>
+    <a data-k="products" href="/#products">Products</a>
+    <a data-k="tools" href="/tools/">Free tools</a>
+    <a data-k="courses" href="/course/">Courses</a>
+    <a data-k="founder" href="/#founder">Founder</a>
+    <a class="lang" href="/ar/" hreflang="ar">عربي</a>
     <a class="cta" href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">Shop</a>
   </nav>
+  <button type="button" class="nv-burger" aria-expanded="false" aria-controls="nv-links" aria-label="Menu"><i></i><i></i><i></i></button>
 </header>
 
 <section class="hero" id="top">
@@ -759,7 +763,7 @@
     <p class="serif-quote">"Distinctive enough that people choose us — honest enough that they come back."</p>
     <p>Nilowave started with one question: why do the most useful tools look the worst? We make digital products we'd want to buy — tested before they're sold, described honestly, and priced to be an easy yes. New products every month. From the land of the Nile to the world.</p>
   </div>
-  <div class="founder-inner reveal">
+  <div class="founder-inner reveal" id="founder">
     <p class="kicker">The Founder</p>
     <p class="founder-name">Mohamed AbdelRaheem</p>
     <p class="founder-bio">I am the founder of Nilowave, an independent digital studio that develops practical tools and structured courses for freelancers. My approach rests on clear project briefs, a single organised record of each client's context, and systematic verification of every deliverable before release. My courses present that workflow as it unfolds in real working sessions, including the instances in which the output requires correction. All Nilowave materials aim to be rigorous and candid about both the capabilities and the limitations of the tools they teach.</p>
@@ -839,5 +843,6 @@ chips.forEach(function(c){c.setAttribute("aria-pressed",c.getAttribute("data-f")
 chips.forEach(function(c){c.addEventListener("click",function(){cat=c.getAttribute("data-f");open=false;render()})});
 more.addEventListener("click",function(){open=!open;render()});render()})();
 </script>
+<script src="/assets/nav/nav.js?v=1" defer></script>
 </body>
 </html>

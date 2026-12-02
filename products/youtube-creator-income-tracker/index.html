@@ -282,9 +282,10 @@ Dashboard: income, costs, pro">
 
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+<link rel="stylesheet" href="/assets/nav/nav.css?v=1">
 </head>
 <body>
-<header>
+<header class="nv">
   <a class="brand" href="/">
     <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
       <circle cx="24" cy="20" r="9" fill="#c9a24b"/>
@@ -293,12 +294,16 @@ Dashboard: income, costs, pro">
     </svg>
     <span>Nilowave</span>
   </a>
-  <nav>
-    <a href="/#products">Products</a>
-    <a href="/tools/">Free tools</a>
-    <a href="/#about">Studio</a>
+  <nav class="nv-links" id="nv-links" aria-label="Main">
+    <a data-k="studio" href="/#about">Studio</a>
+    <a data-k="products" href="/#products">Products</a>
+    <a data-k="tools" href="/tools/">Free tools</a>
+    <a data-k="courses" href="/course/">Courses</a>
+    <a data-k="founder" href="/#founder">Founder</a>
+    <a class="lang" href="/ar/" hreflang="ar">عربي</a>
     <a class="cta" href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">Shop</a>
   </nav>
+  <button type="button" class="nv-burger" aria-expanded="false" aria-controls="nv-links" aria-label="Menu"><i></i><i></i><i></i></button>
 </header>
 <section class="product-page">
   <a class="back" href="/#products">← All products</a>
@@ -336,5 +341,6 @@ Dashboard: income, costs, pro">
   </div>
   <p>© 2026 Nilowave · A digital products studio</p>
 </footer>
+<script src="/assets/nav/nav.js?v=1" defer></script>
 </body>
 </html>
