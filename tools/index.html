@@ -42,7 +42,16 @@ h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:44px;line-he
 .note{font-size:12px;color:#6c768a;margin-top:10px}
 footer{margin-top:38px;text-align:center;font-size:12px;color:#6c768a}
 @media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:34px}}
-</style></head><body><div class="wrap">
+</style><style>
+.tf-chips{display:flex;gap:.4rem;overflow-x:auto;padding:.2rem 0 .9rem;margin:0 0 .4rem;scrollbar-width:none;max-width:100%}
+.tf-chips::-webkit-scrollbar{display:none}
+.tf-chip{flex:none;font:inherit;font-size:.8rem;color:#c9a24b;background:transparent;border:1px solid rgba(201,162,75,.35);border-radius:2rem;padding:.42rem .8rem;cursor:pointer;white-space:nowrap}
+.tf-chip[aria-pressed="true"]{background:#c9a24b;color:#0b1220;border-color:#c9a24b;font-weight:600}
+.tf-more{display:block;margin:1.2rem auto 0;font:inherit;font-size:.86rem;color:#c9a24b;background:transparent;border:1px solid rgba(201,162,75,.35);border-radius:2rem;padding:.55rem 1.4rem;cursor:pointer}
+.tf-more:hover,.tf-chip:hover{border-color:#c9a24b}
+.tf-hide{display:none!important}
+</style>
+</head><body><div class="wrap">
 <div class="brand">
 <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="10" fill="#C9A24B"/><path d="M6 40c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round"/><path d="M6 50c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round" opacity=".55"/></svg>
 <span>Nilowave</span>
@@ -51,33 +60,36 @@ footer{margin-top:38px;text-align:center;font-size:12px;color:#6c768a}
 <p class="eyebrow">Free tools</p>
 <h1>Small tools, real time saved.</h1>
 <p class="sub">Free, no signup, nothing to install. Built for freelancers and creators who would rather do the work than the math.</p>
-<div class="grid">
-<a class="card" href="/tools/rate-calculator/">
+<div class="tf-chips" role="group"><button type="button" class="tf-chip" data-f="all" aria-pressed="true">All</button><button type="button" class="tf-chip" data-f="f" aria-pressed="false">Freelancers</button><button type="button" class="tf-chip" data-f="a" aria-pressed="false">Architecture</button></div>
+<div class="grid" data-tf>
+<a class="card" data-cat="f" href="/tools/rate-calculator/">
 <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
 <h2>Hourly Rate Calculator</h2>
 <p>Your income goal, expenses, hours and time off become a minimum and a suggested hourly rate.</p>
 <div class="go">Open &rarr;</div></a>
-<a class="card" href="/tools/fee-calculator/">
+<a class="card" data-cat="f" href="/tools/fee-calculator/">
 <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.8" stroke-linecap="round"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg></div>
 <h2>Fee &amp; Net Payout Calculator</h2>
 <p>See what Gumroad, Payhip, Ko-fi, Etsy and PayPal actually take, and what lands in your pocket.</p>
 <div class="go">Open &rarr;</div></a>
-<a class="card" href="/utm/">
+<a class="card" data-cat="f" href="/utm/">
 <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></div>
 <h2>UTM Link Builder</h2>
 <p>Track which post, email or video actually sells. Build clean tagged links in seconds.</p>
 <div class="go">Open &rarr;</div></a>
-<a class="card" href="/invoice/">
+<a class="card" data-cat="f" href="/invoice/">
 <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.8" stroke-linecap="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></div>
 <h2>Invoice Generator</h2>
 <p>Professional invoices in English and Arabic, with tax and discounts. Print or save as PDF.</p>
 <div class="go">Open &rarr;</div></a>
-<a class="card" href="/tools/architect-calculator/">
+<a class="card" data-cat="a" href="/tools/architect-calculator/">
 <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.8" stroke-linecap="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/></svg></div>
 <h2>Architect Space Program &amp; Finishing Cost Calculator</h2>
 <p>Turn a brief into a space program and a finishing cost estimate. Access code required.</p>
 <div class="go">Open &rarr;</div></a>
 </div>
+<button type="button" class="tf-more" data-more="Show more" data-less="Show less" style="display:none">Show more</button>
+
 <div class="signup">
 <h2>Get the new tools first.</h2>
 <p>One short email when a new free tool or template drops. No noise, unsubscribe anytime.</p>
@@ -88,4 +100,15 @@ footer{margin-top:38px;text-align:center;font-size:12px;color:#6c768a}
 <p class="note">You will get a confirmation email first (double opt-in). Powered by Buttondown.</p>
 </div>
 <footer>Made by Nilowave &middot; <a href="/" style="color:var(--gold)">nilowave.pages.dev</a></footer>
-</div></body></html>
+</div><script>
+(function(){var box=document.querySelector("[data-tf]");if(!box)return;
+var items=[].slice.call(box.querySelectorAll("[data-cat]")),chips=[].slice.call(document.querySelectorAll(".tf-chip")),more=document.querySelector(".tf-more"),cat="all",open=false,LIM=3;
+function render(){var vis=items.filter(function(i){return cat==="all"||i.getAttribute("data-cat")===cat});
+items.forEach(function(i){i.classList.add("tf-hide")});
+vis.forEach(function(i,n){if(open||n<LIM)i.classList.remove("tf-hide")});
+var rest=vis.length-LIM;if(rest>0){more.style.display="";more.textContent=open?more.getAttribute("data-less"):more.getAttribute("data-more")+" ("+rest+")"}else more.style.display="none";
+chips.forEach(function(c){c.setAttribute("aria-pressed",c.getAttribute("data-f")===cat?"true":"false")})}
+chips.forEach(function(c){c.addEventListener("click",function(){cat=c.getAttribute("data-f");open=false;render()})});
+more.addEventListener("click",function(){open=!open;render()});render()})();
+</script>
+</body></html>
