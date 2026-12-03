@@ -5,10 +5,10 @@
   var STR = {
     en: { brand: 'Nilo Courses', eyebrow: 'Free courses by Nilowave', h: 'Learn at your own pace', sub: 'Watch the lessons, follow the key steps and tick them off. Your progress stays on this device.', start: 'Start course', resume: 'Resume', cont: 'Continue', lessons: 'lessons', of: 'of', done: 'completed', lesson: 'Lesson', summary: 'Summary', steps: 'Key steps', mark: 'I finished this lesson', prev: 'Previous', next: 'Next', back: 'All lessons', workbook: 'Free workbook', playlist: 'Open playlist on YouTube', watchYT: 'Watch on YouTube', offline: 'You are offline. The video needs a connection, but the summary and steps still work.', cert: 'Completion certificate', certLock: 'Finish all lessons to unlock your certificate.', certName: 'Your name (stays on this device)', print: 'Print or save as PDF', certTitle: 'Certificate of completion', certText: 'has completed the course', certNote: 'A personal record of course completion from Nilo Courses. It is not an accredited qualification.', reset: 'Reset progress', resetQ: 'Delete saved progress for this course on this device?', saved: 'Saved', apps: 'More from Nilowave', free: 'Free', more: 'More free courses will be added here.', videoLang: 'Lessons in', mit: 'Free and open source (MIT)', len: 'min', install: 'Install app', installHow: 'Install Nilo Courses', gotIt: 'Got it', installBanner: 'Install Nilo Courses on your home screen. It works offline.', later: 'Not now', ios1: 'In Safari, tap the Share button (the square with an arrow pointing up).', ios2: 'Scroll down and tap "Add to Home Screen".', ios3: 'Tap "Add" at the top. The app appears on your home screen.', gen1: 'Open the browser menu (three dots).', gen2: 'Tap "Install app" or "Add to Home screen".', gen3: 'Confirm. The app appears on your home screen.', updates: 'Updates', curVer: 'Current version', check: 'Check for updates', checking: 'Checking for updates...', latest: 'You have the latest version', avail: 'Update available', updNow: 'Update now', updErr: 'Could not check for updates', updWork: 'Updating...', whatsNew: "What's new",
       navHome: 'Home', navCourses: 'Courses', navSearch: 'Search', navProgress: 'Progress', navMore: 'More',
-      keepGoing: 'Continue learning', upNext: 'Up next', startLearning: 'Start learning', yourProgress: 'Your progress', lessonsDone: 'lessons completed', overall: 'Overall progress', allCourses: 'All courses', searchPh: 'Search lessons: titles, summaries, steps...', searchHint: 'Search runs in both Arabic and English.', noResults: 'No lessons match. Try another word.', resultsFor: 'results for', certUnlocked: 'Certificate unlocked', certProgress: 'certificate progress', viewCert: 'View certificate', openCourse: 'Open course', aboutApp: 'About this app', aboutText: 'Free courses by Nilowave Studio. No accounts and no tracking: your progress lives only in this browser.', links: 'Links' },
+      keepGoing: 'Continue learning', upNext: 'Up next', startLearning: 'Start learning', yourProgress: 'Your progress', lessonsDone: 'lessons completed', overall: 'Overall progress', allCourses: 'All courses', searchPh: 'Search lessons: titles, summaries, steps...', searchHint: 'Search runs in both Arabic and English.', noResults: 'No lessons match. Try another word.', resultsFor: 'results for', certUnlocked: 'Certificate unlocked', certProgress: 'certificate progress', viewCert: 'View certificate', openCourse: 'Open course', aboutApp: 'About this app', aboutText: 'Free courses by Nilowave Studio. No accounts and no tracking: your progress lives only in this browser.', links: 'Links', welcome: 'Welcome to Nilo Courses', welcomeSub: 'Free courses by Nilowave Studio. Everything works on your device: no accounts, no tracking.', qaCert: 'Certificate', qaWorkbook: 'Free workbook', qaAbout: 'About & updates', niloApps: 'More from Nilowave', latestUpd: 'Latest update', browse: 'Browse' },
     ar: { brand: 'Nilo Courses', eyebrow: 'دورات مجانية من Nilowave', h: 'تعلّم بالسرعة التي تناسبك', sub: 'شاهد الدروس واتبع الخطوات الأساسية وضع علامة عليها. يبقى تقدمك محفوظًا على هذا الجهاز.', start: 'ابدأ الدورة', resume: 'تابع من حيث توقفت', cont: 'متابعة', lessons: 'دروس', of: 'من', done: 'مكتمل', lesson: 'الدرس', summary: 'ملخص', steps: 'الخطوات الأساسية', mark: 'أنهيت هذا الدرس', prev: 'السابق', next: 'التالي', back: 'كل الدروس', workbook: 'الكتيّب المجاني', playlist: 'افتح قائمة التشغيل على يوتيوب', watchYT: 'شاهد على يوتيوب', offline: 'أنت غير متصل. الفيديو يحتاج اتصالًا، لكن الملخص والخطوات تعمل.', cert: 'شهادة إتمام', certLock: 'أنهِ كل الدروس لتفتح الشهادة.', certName: 'اسمك (يبقى على هذا الجهاز)', print: 'اطبع أو احفظ PDF', certTitle: 'شهادة إتمام', certText: 'أتمّ دورة', certNote: 'سجل شخصي لإتمام الدورة من Nilo Courses. وليست مؤهلًا معتمدًا.', reset: 'مسح التقدم', resetQ: 'حذف التقدم المحفوظ لهذه الدورة من هذا الجهاز؟', saved: 'تم الحفظ', apps: 'المزيد من Nilowave', free: 'مجاني', more: 'ستُضاف هنا دورات مجانية أخرى.', videoLang: 'لغة الدروس', mit: 'مجاني ومفتوح المصدر (MIT)', len: 'د', install: 'تثبيت التطبيق', installHow: 'تثبيت Nilo Courses', gotIt: 'فهمت', installBanner: 'ثبّت Nilo Courses على شاشتك الرئيسية. يعمل دون اتصال.', later: 'لاحقًا', ios1: 'في سفاري، اضغط زر المشاركة (مربع بداخله سهم لأعلى).', ios2: 'مرّر لأسفل واختر «إضافة إلى الشاشة الرئيسية».', ios3: 'اضغط «إضافة» في الأعلى، فيظهر التطبيق على شاشتك الرئيسية.', gen1: 'افتح قائمة المتصفح (النقاط الثلاث).', gen2: 'اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».', gen3: 'أكّد، فيظهر التطبيق على شاشتك الرئيسية.', updates: 'التحديثات', curVer: 'الإصدار الحالي', check: 'التحقق من التحديثات', checking: 'جارٍ التحقق من التحديثات...', latest: 'لديك أحدث إصدار', avail: 'تحديث متاح', updNow: 'حدّث الآن', updErr: 'تعذّر التحقق من التحديثات', updWork: 'جارٍ التحديث...', whatsNew: 'ما الجديد',
       navHome: 'الرئيسية', navCourses: 'الدورات', navSearch: 'البحث', navProgress: 'تقدمك', navMore: 'المزيد',
-      keepGoing: 'تابع التعلم', upNext: 'التالي لك', startLearning: 'ابدأ التعلم', yourProgress: 'تقدمك', lessonsDone: 'درسًا مكتملًا', overall: 'التقدم الكلي', allCourses: 'كل الدورات', searchPh: 'ابحث في الدروس: العناوين والملخصات والخطوات...', searchHint: 'البحث يعمل بالعربية والإنجليزية معًا.', noResults: 'لا توجد دروس مطابقة. جرّب كلمة أخرى.', resultsFor: 'نتيجة لـ', certUnlocked: 'الشهادة مفتوحة', certProgress: 'تقدم الشهادة', viewCert: 'اعرض الشهادة', openCourse: 'افتح الدورة', aboutApp: 'عن هذا التطبيق', aboutText: 'دورات مجانية من Nilowave Studio. بدون حسابات وبدون تتبع: تقدمك محفوظ على هذا المتصفح فقط.', links: 'روابط' }
+      keepGoing: 'تابع التعلم', upNext: 'التالي لك', startLearning: 'ابدأ التعلم', yourProgress: 'تقدمك', lessonsDone: 'درسًا مكتملًا', overall: 'التقدم الكلي', allCourses: 'كل الدورات', searchPh: 'ابحث في الدروس: العناوين والملخصات والخطوات...', searchHint: 'البحث يعمل بالعربية والإنجليزية معًا.', noResults: 'لا توجد دروس مطابقة. جرّب كلمة أخرى.', resultsFor: 'نتيجة لـ', certUnlocked: 'الشهادة مفتوحة', certProgress: 'تقدم الشهادة', viewCert: 'اعرض الشهادة', openCourse: 'افتح الدورة', aboutApp: 'عن هذا التطبيق', aboutText: 'دورات مجانية من Nilowave Studio. بدون حسابات وبدون تتبع: تقدمك محفوظ على هذا المتصفح فقط.', links: 'روابط', welcome: 'أهلًا بك في Nilo Courses', welcomeSub: 'دورات مجانية من Nilowave Studio. كل شيء يعمل على جهازك: بدون حسابات وبدون تتبع.', qaCert: 'الشهادة', qaWorkbook: 'الكتيّب المجاني', qaAbout: 'عن التطبيق والتحديثات', niloApps: 'المزيد من Nilowave', latestUpd: 'آخر تحديث', browse: 'تصفح' }
   };
   var LINKS = [['Nilo Freelance', 'https://nilowave-studio.github.io/nilo-freelance/'], ['Nilo Finishes', 'https://nilowave-studio.github.io/nilo-finishes/'], ['Nilowave', 'https://nilowave.pages.dev/']];
   var st = load();
@@ -74,7 +74,7 @@
       return '<a href="#/' + x[0] + '" class="' + (active === x[0] ? 'on' : '') + '">' + ic(x[1], 21) + '<span>' + x[2] + '</span></a>';
     }).join('') + '</nav>';
     return '<header class="top"><a class="brand" href="#/"><img src="icons/icon-192.png" alt="">' + t('brand') + '</a><span class="sp"></span>' +
-      (standalone() ? '' : '<button class="btn sm" id="ib" type="button">' + t('install') + '</button>') + '<div class="sw" role="group" aria-label="Language"><button data-lang="ar" class="' + (l === 'ar' ? 'on' : '') + '">عربي</button><button data-lang="en" class="' + (l === 'en' ? 'on' : '') + '">EN</button></div></header>' +
+      (standalone() ? '' : '<button class="btn sm" id="ib" type="button">' + t('install') + '</button>') + '<button class="langpill" id="lp" type="button" aria-label="Language">' + (l === 'ar' ? 'EN' : 'ع') + '</button></header>' +
       '<main class="wrap">' + (navigator.onLine ? '' : '<div class="offline noprint">' + t('offline') + '</div>') + body + '</main>' + nav;
   }
 
@@ -83,9 +83,9 @@
   var deferred = null, updState = '', refreshing = false;
   function updCard() {
     var log = (window.NILO_UPDATES || []).map(function (e) { return '<div class="upd-v"><b>v' + e.v + '</b> <small class="meta">' + e.date + '</small><ul class="steps">' + e[st.lang].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>'; }).join('');
-    return '<section class="card noprint"><h2>' + t('updates') + '</h2><p class="meta">' + t('curVer') + ': <b>v' + V + '</b></p><div id="upd-status" class="upd" ' + (updState ? '' : 'hidden') + '></div>' +
-      '<div class="row"><button class="btn ghost sm" id="upd-chk" type="button">' + t('check') + '</button><button class="btn sm" id="upd-now" type="button" hidden>' + t('updNow') + '</button></div>' +
-      '<h3 style="margin-top:14px">' + t('whatsNew') + '</h3>' + log + '</section>';
+    return '<section class="card noprint updc"><div class="card-h"><h2 style="margin:0">' + t('updates') + '</h2><span class="chip gold">v' + V + '</span></div><div id="upd-status" class="upd" ' + (updState ? '' : 'hidden') + '></div>' +
+      '<div class="row" style="margin-top:10px"><button class="btn ghost sm" id="upd-chk" type="button">' + t('check') + '</button><button class="btn sm" id="upd-now" type="button" hidden>' + t('updNow') + '</button></div>' +
+      '<details class="updlog"><summary>' + t('whatsNew') + '</summary>' + log + '</details></section>';
   }
   function setUpd(s) {
     updState = s; var el = document.getElementById('upd-status'); if (!el) return;
@@ -170,11 +170,21 @@
   }
 
   function home() {
-    var h = '<section class="hero"><div class="hero-c">' + cover('hero-g') + '<div class="hero-t"><div class="eyebrow">' + t('eyebrow') + '</div><h1>' + t('h') + '</h1><p>' + t('sub') + '</p></div></div></section>';
-    h += continueCard();
-    h += '<h2 class="sec">' + t('yourProgress') + '</h2>' + statCards();
-    h += '<h2 class="sec">' + t('allCourses') + '</h2>' + C.map(courseCard).join('');
-    h += '<p class="meta">' + t('more') + '</p>';
+    var c0 = C[0];
+    var h = '<section class="hero"><div class="hero-c">' + cover('hero-g') + '<div class="hero-t"><div class="eyebrow">' + t('eyebrow') + '</div><h1>' + t('welcome') + '</h1><p>' + t('welcomeSub') + '</p></div></div></section>';
+    h += '<div class="qsearch"><a href="#/search">' + ic('search', 20) + '<span>' + t('searchPh') + '</span></a></div>';
+    var tiles = [
+      ['courses', 'book', t('navCourses')],
+      ['search', 'search', t('navSearch')],
+      ['progress', 'chart', t('navProgress')],
+      ['course/' + c0.id + '/cert', 'award', t('qaCert')]
+    ];
+    h += '<div class="tiles">' + tiles.map(function (x) {
+      return '<a class="tile" href="#/' + x[0] + '"><span class="tile-ic">' + ic(x[1], 26) + '</span><b>' + x[2] + '</b></a>';
+    }).join('') + '<a class="tile" href="' + c0.workbook[st.lang] + '" target="_blank" rel="noopener"><span class="tile-ic">' + ic('down', 26) + '</span><b>' + t('qaWorkbook') + '</b></a></div>';
+    h += '<h2 class="sec">' + t('niloApps') + '</h2><div class="lnks cards-l">' + LINKS.map(function (x) { return '<a class="appr" href="' + x[1] + '" target="_blank" rel="noopener"><span class="tile-ic">' + ic('star', 20) + '</span><b>' + x[0] + '</b></a>'; }).join('') + '</div>';
+    var last = (window.NILO_UPDATES || [])[0];
+    h += '<a class="card cont" href="#/more" style="margin-top:16px"><div class="cont-t"><div class="eyebrow">' + t('qaAbout') + '</div><h3>' + t('updates') + ' · v' + V + '</h3>' + (last ? '<p class="meta">' + t('latestUpd') + ': ' + esc(last[st.lang][0]) + '</p>' : '') + '</div><span class="pbtn">' + ic('more', 26) + '</span></a>';
     return shell(h, '');
   }
   function courses() {
@@ -287,7 +297,7 @@
     bind(c, r);
   }
   function bind(c, r) {
-    Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (b) { b.onclick = function () { st.lang = b.getAttribute('data-lang'); save(); render(); }; });
+    var lp = document.getElementById('lp'); if (lp) lp.onclick = function () { st.lang = st.lang === 'ar' ? 'en' : 'ar'; save(); render(); };
     var q = document.getElementById('q');
     if (q) { var tm; q.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(function () { location.hash = '#/search/' + encodeURIComponent(q.value); }, 250); }); if (route()[0] === 'search' && !q.value) q.focus(); }
     var dn = document.getElementById('dn');
