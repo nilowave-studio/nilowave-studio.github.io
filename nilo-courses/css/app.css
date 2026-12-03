@@ -201,3 +201,10 @@ textarea.txt{resize:vertical;min-height:74px;font:inherit}
 .langseg span{min-width:30px;padding:4px 9px;border-radius:999px;font-size:.8rem;font-weight:700;line-height:1.3}
 .langseg span.on{background:var(--gold);color:var(--navy)}
 @media(max-width:480px){.top{gap:6px;padding-inline:10px}.top .brand{font-size:1rem}.top .btn.sm{padding:6px 10px;font-size:.78rem}.langseg span{min-width:22px;padding:3px 6px;font-size:.72rem}.top .devb{font-size:8px;padding:0 5px;margin-inline-start:2px}}
+
+/* animated app emblem (replaces the sun) */
+.nh-emb{position:relative;width:124px;height:124px;margin:0 auto 18px}
+.nh-emb svg{position:relative;display:block;width:100%;height:100%;overflow:visible}
+.nh-embglow{position:absolute;inset:-14px;background:radial-gradient(closest-side,rgba(201,162,75,.42),rgba(201,162,75,.1) 62%,transparent 80%);animation:embG 3.6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes embG{from{opacity:.55}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.nh-embglow{animation:none}}

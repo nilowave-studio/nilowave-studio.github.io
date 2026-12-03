@@ -1,6 +1,28 @@
 /* Nilo Courses v1.5.0 by Nilowave Studio. MIT. No accounts, no tracking: progress lives in this browser only. */
 (function () {
   'use strict';
+/* Nilowave app emblem: animated gold line symbol (SMIL, no filters). kind: book | brief | house | car */
+function niloEmblem(kind) {
+  var mo = true; try { mo = !matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var an = function (x) { return mo ? x : ''; };
+  var S = 'stroke="#C9A24B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+  var F = 'fill="rgba(201,162,75,.16)"';
+  var g = {
+    book: '<path d="M60 40C48 31 32 31 21 35V86C32 82 48 82 60 90C72 82 88 82 99 86V35C88 31 72 31 60 40Z" ' + S + ' ' + F + '/><path d="M60 40V90" ' + S + '/>' +
+      '<path d="M32 48C38 47 44 47 50 49M32 59C38 58 44 58 50 60M32 70C38 69 44 69 50 71" ' + S + ' stroke-width="2.4" opacity=".7"/>' +
+      '<path d="M70 49C76 47 82 47 88 48M70 60C76 58 82 58 88 59" ' + S + ' stroke-width="2.4" opacity=".7"/>' +
+      '<path d="M60 40C66 30 78 24 92 24" ' + S + ' stroke-width="2.4" stroke-dasharray="3 6">' + an('<animate attributeName="stroke-dashoffset" values="0;-18" dur="1.6s" repeatCount="indefinite"/>') + '</path>' +
+      '<circle cx="94" cy="22" r="3.2" fill="#fff2c4">' + an('<animate attributeName="opacity" values="1;.3;1" dur="1.8s" repeatCount="indefinite"/>') + '</circle>',
+    brief: '<rect x="26" y="46" width="68" height="42" rx="9" ' + S + ' ' + F + '/><path d="M47 46V40a6 6 0 016-6h14a6 6 0 016 6v6M26 64h68M55 64v6h10v-6" ' + S + '/>' +
+      '<g>' + an('<animateTransform attributeName="transform" type="translate" values="0 0;0 -7;0 0" dur="2s" repeatCount="indefinite"/>') + '<circle cx="60" cy="24" r="8.5" fill="rgba(201,162,75,.3)" stroke="#e8d5a3" stroke-width="2.6"/><path d="M60 20v8M57 22.5h5a1.6 1.6 0 010 3h-4" stroke="#fff2c4" stroke-width="1.8" stroke-linecap="round" fill="none"/></g>',
+    house: '<path d="M24 62L60 30L96 62" ' + S + '/><path d="M32 56V90H88V56" ' + S + ' ' + F + '/><path d="M52 90V70h16v20" ' + S + '/>' +
+      '<path d="M20 100H100" ' + S + ' stroke-width="2.6"/><path d="M28 100v-5M40 100v-3M52 100v-5M64 100v-3M76 100v-5M88 100v-3M100 100v-5" stroke="#C9A24B" stroke-width="2" stroke-linecap="round" opacity=".7">' + an('<animateTransform attributeName="transform" type="translate" values="0 0;-12 0" dur="1.8s" repeatCount="indefinite"/>') + '</path>',
+    car: '<path d="M16 76C13 76 12 73 12.5 70L15 63C16 61 19 60 22 59L50 56C56 50 64 47 74 47H86C94 47 101 51 106 55L112 56C115 57 117 61 117 66V70C117 73 115 76 112 76" ' + S + ' ' + F + '/><circle cx="36" cy="76" r="8" fill="#0B1220" ' + S + '/><circle cx="96" cy="76" r="8" fill="#0B1220" ' + S + '/>'
+  };
+  var ring = '<circle cx="60" cy="60" r="55" stroke="#C9A24B" stroke-width="1.6" stroke-dasharray="2 9" stroke-linecap="round" fill="none" opacity=".6">' + an('<animateTransform attributeName="transform" type="rotate" from="0 60 60" to="360 60 60" dur="40s" repeatCount="indefinite"/>') + '</circle>';
+  return '<div class="nh-emb" aria-hidden="true"><div class="nh-embglow"></div><svg viewBox="0 0 120 120" fill="none">' + ring + '<g>' + an('<animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="3.4s" repeatCount="indefinite"/>') + (g[kind] || g.book) + '</g></svg></div>';
+}
+
   var C = window.NILO_COURSES, V = window.NILO_VERSION, KEY = 'nilo-courses-v1';
   var STR = {
     en: { brand: 'Nilo Courses', eyebrow: 'Free courses by Nilowave', h: 'Learn at your own pace', sub: 'Watch the lessons, follow the key steps and tick them off. Your progress stays on this device.', start: 'Start course', resume: 'Resume', cont: 'Continue', lessons: 'lessons', of: 'of', done: 'completed', lesson: 'Lesson', summary: 'Summary', steps: 'Key steps', mark: 'I finished this lesson', prev: 'Previous', next: 'Next', back: 'All lessons', workbook: 'Free workbook', playlist: 'Open playlist on YouTube', watchYT: 'Watch on YouTube', offline: 'You are offline. The video needs a connection, but the summary and steps still work.', cert: 'Completion certificate', certLock: 'Finish all lessons to unlock your certificate.', certName: 'Your name (stays on this device)', print: 'Print or save as PDF', certTitle: 'Certificate of completion', certText: 'has completed the course', certNote: 'A personal record of course completion from Nilo Courses. It is not an accredited qualification.', reset: 'Reset progress', resetQ: 'Delete saved progress for this course on this device?', saved: 'Saved', apps: 'More from Nilowave', free: 'Free', more: 'More free courses will be added here.', videoLang: 'Lessons in', mit: 'Free and open source (MIT)', len: 'min', install: 'Install app', installHow: 'Install Nilo Courses', gotIt: 'Got it', installBanner: 'Install Nilo Courses on your home screen. It works offline.', later: 'Not now', ios1: 'In Safari, tap the Share button (the square with an arrow pointing up).', ios2: 'Scroll down and tap "Add to Home Screen".', ios3: 'Tap "Add" at the top. The app appears on your home screen.', gen1: 'Open the browser menu (three dots).', gen2: 'Tap "Install app" or "Add to Home screen".', gen3: 'Confirm. The app appears on your home screen.', updates: 'Updates', curVer: 'Current version', check: 'Check for updates', checking: 'Checking for updates...', latest: 'You have the latest version', avail: 'Update available', updNow: 'Update now', updErr: 'Could not check for updates', updWork: 'Updating...', whatsNew: "What's new",
@@ -186,7 +208,7 @@
 
   function home() {
     var c0 = C[0];
-    var h = '<section class="hero nh-hero"><div class="nh-sun-wrap"><div class="nh-rays"></div><div class="nh-sun"></div></div><div class="eyebrow">' + t('eyebrow') + '</div><h1 class="nh-title">' + t('welcome') + '</h1><p class="nh-tag">' + t('welcomeSub') + '</p>' + waves() + '</section>';
+    var h = '<section class="hero nh-hero">' + niloEmblem('book') + '<div class="eyebrow">' + t('eyebrow') + '</div><h1 class="nh-title">' + t('welcome') + '</h1><p class="nh-tag">' + t('welcomeSub') + '</p>' + waves() + '</section>';
     h += '<div class="qsearch"><a href="#/search">' + ic('search', 20) + '<span>' + t('searchPh') + '</span></a></div>';
     var tiles = [
       ['courses', 'book', t('navCourses')],
