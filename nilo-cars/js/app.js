@@ -1,4 +1,4 @@
-/* Nilo Cars v0.3.4 by Nilowave Studio. MIT. No accounts, no tracking: everything lives in this browser only. */
+/* Nilo Cars v0.4.0 by Nilowave Studio. MIT. No accounts, no tracking: everything lives in this browser only. */
 (function () {
   'use strict';
 function niloMini(kind, size) {
@@ -19,7 +19,7 @@ function niloMini(kind, size) {
 
   var FOUNDER_LINKS = [['WhatsApp', 'https://wa.me/201098905760', 'whatsapp'], ['Instagram', 'https://www.instagram.com/raheem_universe/', 'instagram'], ['LinkedIn', 'https://www.linkedin.com/in/mohamed-abdel-raheem-6b4094292/', 'linkedin']];
   function socIc(k, s) { return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' + BRAND_P[k] + '"/></svg>'; }
-  function blank() { return { lang: 'ar', cars: [], cur: '', svc: [], fuel: [], exp: [], docs: [], trips: [], chk: { buy: {}, sell: {} }, money: 'ج.م', notif: false, notified: {} }; }
+  function blank() { return { lang: 'ar', cars: [], cur: '', svc: [], fuel: [], exp: [], docs: [], trips: [], chk: { buy: {}, sell: {} }, money: 'ج.م', notif: false, notified: {}, budget: { total: '', fuel: '' } }; }
   function load() { try { var s = JSON.parse(localStorage.getItem(KEY)); if (s) { var b = blank(); for (var k in b) if (s[k] === undefined) s[k] = b[k]; return s; } } catch (e) {} return blank(); }
   var st = load();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
@@ -55,6 +55,7 @@ function niloMini(kind, size) {
       fuel: '<path d="M4 21V5a2 2 0 012-2h7a2 2 0 012 2v16" opacity=".45"/><path d="M3 21h13M7 8h5"/><path d="M15 9l3 2v6a1.5 1.5 0 003 0v-8l-3-3"/>',
       doc: '<path d="M7 2h7l5 5v13a2 2 0 01-2 2H7a2 2 0 01-2-2V4a2 2 0 012-2z" opacity=".45"/><path d="M14 2v5h5M9 13h6M9 17h4"/>',
       route: '<circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="6" r="2.4" opacity=".45"/><path d="M8.4 18H15a3 3 0 000-6H9a3 3 0 010-6h6.6"/>',
+      chart: '<path d="M4 3.5V20h16.5"/><rect x="7.5" y="12" width="3" height="5.5" rx="1" opacity=".45"/><rect x="12.5" y="8" width="3" height="9.5" rx="1"/><rect x="17.5" y="5" width="3" height="12.5" rx="1" opacity=".45"/>',
       calc: '<rect x="5" y="2.5" width="14" height="19" rx="2.5" opacity=".45"/><path d="M8.5 7h7M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>',
       check: '<circle cx="12" cy="12" r="9" opacity=".45"/><path d="M8 12.5l2.7 2.7L16.5 9"/>',
       alert: '<path d="M12 3l10 18H2z" opacity=".45"/><path d="M12 10v5M12 18h.01"/>',
@@ -119,6 +120,7 @@ function niloMini(kind, size) {
       });
       docList(c).forEach(function (d) { if (d.lvl) out.push({ lvl: d.lvl, car: c, txt: typeName(NC_DOC_TYPES, d.item.type) + ': ' + (d.dd < 0 ? L('منتهية منذ ', 'expired ') + num(-d.dd) + L(' يوم', ' d ago') : L('تنتهي بعد ', 'expires in ') + num(d.dd) + L(' يوم', ' d')), key: 'd' + d.item.id }); });
     });
+    var cc = car(); if (cc) budgetStatus(cc).forEach(function (x) { if (x.lvl) out.push({ lvl: x.lvl, car: cc, txt: x.label + ': ' + (x.lvl === 'red' ? L('تجاوزت السقف (', 'cap passed (') : L('وصلت إلى ', 'reached ')) + num(Math.round(x.pct)) + '%' + (x.lvl === 'red' ? ')' : ''), key: x.id + today().slice(0, 7) + x.lvl }); });
     return out.sort(function (a, b) { return a.lvl === b.lvl ? 0 : a.lvl === 'red' ? -1 : 1; });
   }
   function notify() {
@@ -322,6 +324,7 @@ function niloMini(kind, size) {
     var f = fuelStats(c), T = totals(c);
     h += carPick() + '<section class="card"><div class="card-h"><div><h2 style="margin:0">' + esc(c.name) + '</h2><small class="meta">' + (c.plate ? esc(c.plate) + ' · ' : '') + (c.year ? num(c.year) + ' · ' : '') + fmt(odo(c)) + KM() + '</small></div><button class="btn ghost sm" data-act="odo" type="button">' + L('تحديث العداد', 'Update km') + '</button></div>' +
       '<div class="stats3"><div class="stat"><b>' + (f.avg ? fmt(f.avg, 1) : '—') + '</b><span>L/100km</span></div><div class="stat"><b>' + (T.perKm ? fmt(T.perKm, 2) : '—') + '</b><span>' + L('تكلفة الكيلومتر', 'cost per km') + '</span></div><div class="stat"><b>' + fmt(T.all) + '</b><span>' + L('إجمالي الإنفاق', 'total spent') + '</span></div></div></section>';
+    var hsH = healthScore(c); h += '<a class="card cont" href="#/insights"><div class="cont-t"><div class="eyebrow">' + L('لوحة المؤشرات', 'Dashboard') + '</div><h3>' + L('درجة الصحة ', 'Health score ') + num(hsH.score) + ' / ' + num(100) + '</h3><small class="meta">' + L('رسوم الإنفاق والتقويم والميزانية', 'Charts, calendar and budgets') + '</small></div><span class="pbtn">' + ic('chart', 24) + '</span></a>';
     h += alertCard(alerts());
     var tiles = [['add:svc', 'wrench', L('إضافة صيانة', 'Add service')], ['add:fuel', 'fuel', L('إضافة وقود', 'Add fuel')], ['add:exp', 'wallet', L('إضافة مصروف', 'Add expense')], ['add:docs', 'doc', L('إضافة مستند', 'Add document')], ['add:trips', 'route', L('تسجيل رحلة', 'Log a trip')], ['go:report', 'down', L('التقرير', 'Report')]];
     h += '<h2 class="sec">' + L('إضافة سريعة', 'Quick add') + '</h2><div class="tiles">' + tiles.map(function (x) { return '<a class="tile" href="#/" data-act="' + x[0] + '"><span class="tile-ic">' + ic(x[1], 22) + '</span><b>' + x[2] + '</b></a>'; }).join('') + '</div>';
@@ -363,7 +366,7 @@ function niloMini(kind, size) {
     return shell(h + '</section>', 'docs');
   }
   function toolsView() {
-    var T = [['calc', 'calc', L('حاسبة تكلفة الامتلاك', 'Cost of ownership')], ['cmp', 'scale', L('مقارنة سيارتين', 'Compare two cars')], ['buy', 'check', L('قائمة فحص الشراء', 'Buying checklist')], ['sell', 'tag', L('قائمة تجهيز البيع', 'Selling checklist')], ['lights', 'alert', L('لمبات التحذير', 'Warning lights')], ['problems', 'wrench', L('أعطال شائعة', 'Common problems')], ['report', 'down', L('التقرير', 'Report')]];
+    var T = [['calc', 'calc', L('حاسبة تكلفة الامتلاك', 'Cost of ownership')], ['cmp', 'scale', L('مقارنة سيارتين', 'Compare two cars')], ['buy', 'check', L('قائمة فحص الشراء', 'Buying checklist')], ['sell', 'tag', L('قائمة تجهيز البيع', 'Selling checklist')], ['lights', 'alert', L('لمبات التحذير', 'Warning lights')], ['insights', 'chart', L('لوحة المؤشرات', 'Dashboard')], ['problems', 'wrench', L('أعطال شائعة', 'Common problems')], ['report', 'down', L('التقرير', 'Report')]];
     return shell('<h1 class="pg">' + L('أدوات', 'Tools') + '</h1><div class="tiles">' + T.map(function (x) { return '<a class="tile" href="#/' + x[0] + '"><span class="tile-ic">' + ic(x[1], 22) + '</span><b>' + x[2] + '</b></a>'; }).join('') + '</div>', 'tools');
   }
   /* cost of ownership */
@@ -477,12 +480,112 @@ function niloMini(kind, size) {
   }
 
   /* ---------- render and events ---------- */
+  /* ---------- v0.4 dashboard: health score, charts, calendar, budgets ---------- */
+  var calYear = new Date().getFullYear(), calSel = '';
+  function ymKey(d) { return String(d).slice(0, 7); }
+  function monthsBack(n) { var out = [], d = new Date(); d.setDate(1); for (var i = n - 1; i >= 0; i--) { var x = new Date(d.getFullYear(), d.getMonth() - i, 1); out.push(x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2)); } return out; }
+  function monthLabel(k) { var m = Number(k.slice(5, 7)) - 1; var ar = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'], en = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; return st.lang === 'ar' ? ar[m] : en[m]; }
+  function monthData(c, keys) {
+    var o = {}; keys.forEach(function (k) { o[k] = { svc: 0, fuel: 0, exp: 0, litres: 0 }; });
+    st.svc.forEach(function (x) { if (x.car === c.id && o[ymKey(x.date)]) o[ymKey(x.date)].svc += Number(x.cost) || 0; });
+    st.fuel.forEach(function (x) { if (x.car === c.id && o[ymKey(x.date)]) { o[ymKey(x.date)].fuel += Number(x.cost) || 0; o[ymKey(x.date)].litres += Number(x.l) || 0; } });
+    st.exp.forEach(function (x) { if (x.car === c.id && o[ymKey(x.date)]) o[ymKey(x.date)].exp += Number(x.amt) || 0; });
+    return o;
+  }
+  function healthScore(c) {
+    var s = 100, why = [], d = dueList(c), docs = docList(c);
+    var red = d.filter(function (x) { return x.lvl === 'red'; }).length + docs.filter(function (x) { return x.lvl === 'red'; }).length;
+    var amb = d.filter(function (x) { return x.lvl === 'amber'; }).length + docs.filter(function (x) { return x.lvl === 'amber'; }).length;
+    if (red) { s -= Math.min(60, red * 20); why.push([L('عناصر متأخرة أو منتهية', 'Overdue or expired items'), '-' + Math.min(60, red * 20)]); }
+    if (amb) { s -= Math.min(20, amb * 7); why.push([L('عناصر تقترب موعدها', 'Items coming due'), '-' + Math.min(20, amb * 7)]); }
+    var last = st.svc.filter(function (x) { return x.car === c.id; }).sort(byDate)[0];
+    if (!last) { s -= 15; why.push([L('لا توجد صيانة مسجلة', 'No service logged'), '-15']); }
+    else if (daysTo(last.date) < -365) { s -= 15; why.push([L('آخر صيانة منذ أكثر من سنة', 'Last service over a year ago'), '-15']); }
+    if (!docs.length) { s -= 5; why.push([L('لا توجد مستندات بتاريخ انتهاء', 'No documents with expiry dates'), '-5']); }
+    s = Math.max(0, Math.min(100, s));
+    return { score: s, why: why, lvl: s >= 80 ? 'green' : s >= 55 ? 'amber' : 'red' };
+  }
+  function gaugeSvg(sc, lvl) {
+    var col = lvl === 'green' ? '#C9A24B' : lvl === 'amber' ? '#E0A93B' : '#E5675A', C = 2 * Math.PI * 52, dash = C * sc / 100;
+    return '<svg viewBox="0 0 120 120" width="132" height="132" role="img" aria-label="' + sc + '/100"><circle cx="60" cy="60" r="52" fill="none" stroke="#1d2a44" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="' + col + '" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + dash.toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-size="30" font-weight="700" fill="#EAE6DA" font-family="Inter,Cairo,sans-serif">' + num(sc) + '</text><text x="60" y="84" text-anchor="middle" font-size="10" fill="#9aa6bd" font-family="Inter,Cairo,sans-serif">/ ' + num(100) + '</text></svg>';
+  }
+  function barChart(keys, series, colors, goal) {
+    var W = 320, H = 150, pl = 8, pb = 22, n = keys.length, bw = (W - pl * 2) / n, max = 0;
+    var tot = keys.map(function (k) { var t = 0; series.forEach(function (s) { t += s[k] || 0; }); if (t > max) max = t; return t; });
+    if (goal && goal > max) max = goal; if (!max) max = 1;
+    var h = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="chart" role="img">';
+    keys.forEach(function (k, i) {
+      var x = pl + i * bw + bw * .18, w = bw * .64, y = H - pb;
+      series.forEach(function (s, si) { var v = s[k] || 0, hh = v / max * (H - pb - 14); if (hh > 0) { y -= hh; h += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + hh.toFixed(1) + '" rx="3" fill="' + colors[si] + '"/>'; } });
+      h += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle" font-size="9" fill="#9aa6bd" font-family="Inter,Cairo,sans-serif">' + monthLabel(k) + '</text>';
+      if (tot[i] > 0) h += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (y - 3).toFixed(1) + '" text-anchor="middle" font-size="8.5" fill="#EAE6DA" font-family="Inter,sans-serif">' + num(Math.round(tot[i])) + '</text>';
+    });
+    if (goal) { var gy = H - pb - goal / max * (H - pb - 14); h += '<line x1="0" x2="' + W + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '" stroke="#E5675A" stroke-width="1.4" stroke-dasharray="5 4"/>'; }
+    return h + '</svg>';
+  }
+  function legend(items) { return '<div class="lgd">' + items.map(function (x) { return '<span><i style="background:' + x[1] + '"></i>' + x[0] + '</span>'; }).join('') + '</div>'; }
+  function budgetStatus(c) {
+    var k = today().slice(0, 7), md = monthData(c, [k])[k], b = st.budget || {}, out = [];
+    var tot = md.svc + md.fuel + md.exp;
+    if (nn(b.total) > 0) out.push({ id: 'bt', label: L('الميزانية الشهرية', 'Monthly budget'), used: tot, cap: nn(b.total) });
+    if (nn(b.fuel) > 0) out.push({ id: 'bf', label: L('ميزانية الوقود', 'Fuel budget'), used: md.fuel, cap: nn(b.fuel) });
+    out.forEach(function (x) { x.pct = x.used / x.cap * 100; x.lvl = x.pct >= 100 ? 'red' : x.pct >= 80 ? 'amber' : ''; });
+    return out;
+  }
+  var CAL_TYPES = { svc: ['#C9A24B', 'wrench'], fuel: ['#5FB0E8', 'fuel'], exp: ['#8FD0A0', 'wallet'], docs: ['#E5675A', 'doc'], trips: ['#B79BE8', 'route'] };
+  function calEvents(c) {
+    var ev = {}; var add = function (d, t, txt) { if (!d) return; (ev[d] = ev[d] || []).push({ t: t, txt: txt }); };
+    st.svc.forEach(function (x) { if (x.car === c.id) add(x.date, 'svc', typeName(NC_SERVICES, x.type) + (x.cost ? ' · ' + money(x.cost) : '')); });
+    st.fuel.forEach(function (x) { if (x.car === c.id) add(x.date, 'fuel', fmt(x.l, 1) + ' L' + (x.cost ? ' · ' + money(x.cost) : '')); });
+    st.exp.forEach(function (x) { if (x.car === c.id) add(x.date, 'exp', typeName(NC_EXP_CATS, x.cat) + ' · ' + money(x.amt)); });
+    st.docs.forEach(function (x) { if (x.car === c.id) add(x.exp, 'docs', typeName(NC_DOC_TYPES, x.type) + ' ' + L('(انتهاء)', '(expiry)')); });
+    st.svc.forEach(function (x) { if (x.car === c.id && x.nextDate) add(x.nextDate, 'docs', typeName(NC_SERVICES, x.type) + ' ' + L('(موعد قادم)', '(due)')); });
+    st.trips.forEach(function (x) { if (x.car === c.id) add(x.date, 'trips', (x.from || '') + ' → ' + (x.to || '')); });
+    return ev;
+  }
+  function calGrid(y, m, ev) {
+    var first = new Date(y, m, 1), dim = new Date(y, m + 1, 0).getDate(), off = first.getDay(), td = today(), h = '<div class="cm"><b>' + monthLabel(y + '-' + ('0' + (m + 1)).slice(-2)) + '</b><div class="cg">';
+    for (var i = 0; i < off; i++) h += '<span></span>';
+    for (var d = 1; d <= dim; d++) {
+      var iso = y + '-' + ('0' + (m + 1)).slice(-2) + '-' + ('0' + d).slice(-2), e = ev[iso], cls = 'cd' + (e ? ' has' : '') + (iso === td ? ' td' : '') + (iso === calSel ? ' sel' : '');
+      h += '<a href="#/insights" class="' + cls + '"' + (e ? ' data-act="cal:' + iso + '"' : '') + '>' + num(d) + (e ? '<i style="background:' + CAL_TYPES[e[0].t][0] + '"></i>' : '') + '</a>';
+    }
+    return h + '</div></div>';
+  }
+  function insightsView() {
+    var c = car(), h = '<h1 class="pg">' + L('لوحة المؤشرات', 'Dashboard') + '</h1>';
+    if (!c) return shell(h + noCar(), 'tools');
+    h += carPick();
+    var hs = healthScore(c), keys = monthsBack(6), md = monthData(c, keys), b = st.budget || {};
+    h += '<section class="card"><h2>' + L('درجة صحة السيارة', 'Car health score') + '</h2><div class="hs"><div>' + gaugeSvg(hs.score, hs.lvl) + '</div><div class="g">' +
+      (hs.why.length ? hs.why.map(function (w) { return '<div class="li" style="padding:6px 0"><div class="g"><small>' + esc(w[0]) + '</small></div><b class="tag ' + (hs.lvl === 'green' ? '' : hs.lvl) + '" dir="ltr">' + num(w[1]) + '</b></div>'; }).join('') : '<p class="meta" style="margin:0">' + L('لا خصومات. كل شيء في موعده.', 'No deductions. Everything is on schedule.') + '</p>') +
+      '</div></div><p class="meta" style="margin:8px 0 0">' + L('مؤشر محسوب من سجلاتك أنت (المواعيد والمستندات)، وليس فحصًا ميكانيكيًا للسيارة.', 'An indicator from your own records (due dates and documents), not a mechanical inspection.') + '</p></section>';
+    var sp = {}, fl = {}; keys.forEach(function (k) { sp[k] = md[k].svc; });
+    var s1 = {}, s2 = {}, s3 = {}, lt = {};
+    keys.forEach(function (k) { s1[k] = md[k].svc; s2[k] = md[k].fuel; s3[k] = md[k].exp; lt[k] = md[k].litres; });
+    h += '<section class="card"><h2>' + L('الإنفاق الشهري (آخر ٦ أشهر)', 'Monthly spend (last 6 months)') + '</h2>' + barChart(keys, [s1, s2, s3], ['#C9A24B', '#5FB0E8', '#8FD0A0'], nn(b.total) || 0) +
+      legend([[L('صيانة', 'Service'), '#C9A24B'], [L('وقود', 'Fuel'), '#5FB0E8'], [L('مصروفات', 'Expenses'), '#8FD0A0']]) + (nn(b.total) > 0 ? '<p class="meta" style="margin:6px 0 0">' + L('الخط المتقطع هو ميزانيتك الشهرية.', 'The dashed line is your monthly budget.') + '</p>' : '') + '</section>';
+    h += '<section class="card"><h2>' + L('الوقود الشهري (لترات)', 'Monthly fuel (litres)') + '</h2>' + barChart(keys, [lt], ['#5FB0E8']) + '</section>';
+    var bs = budgetStatus(c);
+    h += '<section class="card"><div class="card-h"><h2 style="margin:0">' + L('أهداف الميزانية الشهرية', 'Monthly budget goals') + '</h2><button class="btn ghost sm" type="button" data-act="budget">' + L('ضبط', 'Set') + '</button></div>' +
+      (bs.length ? bs.map(function (x) { return '<div style="margin:12px 0 4px"><div class="li" style="border:0;padding:0"><div class="g"><b>' + x.label + '</b><small>' + money(x.used) + ' / ' + money(x.cap) + '</small></div><span class="tag ' + x.lvl + '">' + num(Math.round(x.pct)) + '%</span></div><div class="bar"><i class="' + x.lvl + '" style="width:' + Math.min(100, x.pct).toFixed(0) + '%"></i></div></div>'; }).join('') : '<p class="meta">' + L('حدّد سقفًا شهريًا للإنفاق أو الوقود وسننبّهك عند ٨٠٪ وعند تجاوزه.', 'Set a monthly cap for spending or fuel. You are alerted at 80% and when it is passed.') + '</p>') + '</section>';
+    var ev = calEvents(c);
+    h += '<section class="card"><div class="card-h"><button class="btn ghost sm" type="button" data-act="calyr:-1" aria-label="prev">‹</button><h2 style="margin:0">' + L('تقويم السنة', 'Year calendar') + ' ' + num(calYear) + '</h2><button class="btn ghost sm" type="button" data-act="calyr:1" aria-label="next">›</button></div><div class="cal">';
+    for (var m = 0; m < 12; m++) h += calGrid(calYear, m, ev);
+    h += '</div>' + legend([[L('صيانة', 'Service'), '#C9A24B'], [L('وقود', 'Fuel'), '#5FB0E8'], [L('مصروف', 'Expense'), '#8FD0A0'], [L('مستند/موعد', 'Document/due'), '#E5675A'], [L('رحلة', 'Trip'), '#B79BE8']]);
+    if (calSel && ev[calSel]) h += '<div class="calsel"><b>' + num(calSel) + '</b>' + ev[calSel].map(function (e) { return '<div class="li" style="padding:7px 0"><span class="dot" style="background:' + CAL_TYPES[e.t][0] + '"></span><div class="g"><small>' + esc(e.txt) + '</small></div></div>'; }).join('') + '</div>';
+    return shell(h + '</section>', 'tools');
+  }
+  function budgetForm() {
+    var b = st.budget || {};
+    form(L('أهداف الميزانية الشهرية', 'Monthly budget goals'), [{ k: 'total', l: L('سقف الإنفاق الشهري (' + st.money + ')', 'Monthly spend cap (' + st.money + ')'), t: 'number' }, { k: 'fuel', l: L('سقف الوقود الشهري (' + st.money + ')', 'Monthly fuel cap (' + st.money + ')'), t: 'number' }], { total: b.total || '', fuel: b.fuel || '' }, function (o) { st.budget = { total: nn(o.total) || '', fuel: nn(o.fuel) || '' }; toast(L('تم الحفظ', 'Saved')); });
+  }
   function render() {
     var r = route(), app = document.getElementById('app'), v = r[0], html;
     if (v === '') html = home(); else if (v === 'log') html = logView(r[1]); else if (v === 'docs') html = docsView(); else if (v === 'tools') html = toolsView();
     else if (v === 'calc') html = calcView(); else if (v === 'cmp') html = cmpView(); else if (v === 'buy' || v === 'sell') html = checkView(v);
     else if (v === 'lights') html = lightsView(); else if (v === 'problems') html = problemsView(); else if (v === 'report') html = reportView();
-    else if (v === 'garage') html = garageView(); else if (v === 'more') html = moreView(); else if (v === 'about') html = aboutView(); else html = home();
+    else if (v === 'insights') html = insightsView(); else if (v === 'garage') html = garageView(); else if (v === 'more') html = moreView(); else if (v === 'about') html = aboutView(); else html = home();
     app.innerHTML = html; bind(); window.scrollTo(0, 0);
     if (document.title !== 'Nilo Cars') document.title = 'Nilo Cars';
   }
@@ -525,6 +628,9 @@ function niloMini(kind, size) {
     else if (a === 'car-use') { st.cur = p[1]; save(); render(); }
     else if (a === 'odo') { var c = car(); form(L('تحديث العداد', 'Update odometer'), [{ k: 'odo', l: L('قراءة العداد (كم)', 'Odometer (km)'), t: 'number' }], { odo: odo(c) }, function (o) { if (nn(o.odo) < odo(c)) return L('القراءة أقل من آخر قراءة مسجلة', 'Lower than the last recorded reading'); c.odo = nn(o.odo); toast(L('تم الحفظ', 'Saved')); }); }
     else if (a === 'chk-reset') { st.chk[p[1]] = {}; save(); render(); }
+    else if (a === 'budget') { e.preventDefault(); budgetForm(); }
+    else if (a === 'calyr') { calYear += Number(p[1]); render(); }
+    else if (a === 'cal') { e.preventDefault(); calSel = calSel === p[1] ? '' : p[1]; render(); }
     else if (a === 'print') window.print(); else if (a === 'csv') exportCsv();
     else if (a === 'bk-exp') { download('nilo-cars-backup-' + today() + '.json', 'application/json', JSON.stringify(st, null, 1)); toast(L('تم حفظ النسخة الاحتياطية', 'Backup saved')); }
     else if (a === 'prefill') {
