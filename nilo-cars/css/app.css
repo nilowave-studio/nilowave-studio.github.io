@@ -296,3 +296,15 @@ label.l{display:block;color:var(--mute);font-size:.88rem;margin-top:6px}
 .bg span{font-size:1.1rem;color:var(--gold)}
 .bg b{font-size:.72rem;font-weight:600;line-height:1.35}
 @media(max-width:420px){.bgs{grid-template-columns:repeat(2,1fr)}}
+
+/* v0.9.1 preview: headlight sweep on library + dashboard cards (gated: .fx-ok, reduced-motion off) */
+.card.libc,.card.cont{position:relative;overflow:hidden}
+.card.libc::after,.card.cont::after{content:"";position:absolute;top:-45%;bottom:-45%;left:-70%;right:-70%;pointer-events:none;opacity:0;
+ background:linear-gradient(105deg,transparent 42%,rgba(226,190,105,.07) 45%,rgba(243,203,109,.38) 48%,rgba(226,190,105,.07) 50%,rgba(243,203,109,.38) 52%,rgba(226,190,105,.07) 55%,transparent 58%);
+ transform:translateX(-115%) skewX(-10deg)}
+@media (prefers-reduced-motion: no-preference){
+ .fx-ok .card.libc:hover::after,.fx-ok .card.libc:focus-within::after,.fx-ok .card.libc:active::after,
+ .fx-ok .card.cont:hover::after,.fx-ok .card.cont:focus-within::after,.fx-ok .card.cont:active::after{
+  opacity:1;transform:translateX(115%) skewX(-10deg);
+  transition:transform .85s cubic-bezier(.25,.6,.25,1),opacity .15s ease-out}
+}
