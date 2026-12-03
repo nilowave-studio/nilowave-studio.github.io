@@ -5,10 +5,10 @@
   var STR = {
     en: { brand: 'Nilo Courses', eyebrow: 'Free courses by Nilowave', h: 'Learn at your own pace', sub: 'Watch the lessons, follow the key steps and tick them off. Your progress stays on this device.', start: 'Start course', resume: 'Resume', cont: 'Continue', lessons: 'lessons', of: 'of', done: 'completed', lesson: 'Lesson', summary: 'Summary', steps: 'Key steps', mark: 'I finished this lesson', prev: 'Previous', next: 'Next', back: 'All lessons', workbook: 'Free workbook', playlist: 'Open playlist on YouTube', watchYT: 'Watch on YouTube', offline: 'You are offline. The video needs a connection, but the summary and steps still work.', cert: 'Completion certificate', certLock: 'Finish all lessons to unlock your certificate.', certName: 'Your name (stays on this device)', print: 'Print or save as PDF', certTitle: 'Certificate of completion', certText: 'has completed the course', certNote: 'A personal record of course completion from Nilo Courses. It is not an accredited qualification.', reset: 'Reset progress', resetQ: 'Delete saved progress for this course on this device?', saved: 'Saved', apps: 'More from Nilowave', free: 'Free', more: 'More free courses will be added here.', videoLang: 'Lessons in', mit: 'Free and open source (MIT)', len: 'min', install: 'Install app', installHow: 'Install Nilo Courses', gotIt: 'Got it', installBanner: 'Install Nilo Courses on your home screen. It works offline.', later: 'Not now', ios1: 'In Safari, tap the Share button (the square with an arrow pointing up).', ios2: 'Scroll down and tap "Add to Home Screen".', ios3: 'Tap "Add" at the top. The app appears on your home screen.', gen1: 'Open the browser menu (three dots).', gen2: 'Tap "Install app" or "Add to Home screen".', gen3: 'Confirm. The app appears on your home screen.', updates: 'Updates', curVer: 'Current version', check: 'Check for updates', checking: 'Checking for updates...', latest: 'You have the latest version', avail: 'Update available', updNow: 'Update now', updErr: 'Could not check for updates', updWork: 'Updating...', whatsNew: "What's new",
       navHome: 'Home', navCourses: 'Courses', navSearch: 'Search', navProgress: 'Progress', navMore: 'More',
-      keepGoing: 'Continue learning', upNext: 'Up next', startLearning: 'Start learning', yourProgress: 'Your progress', lessonsDone: 'lessons completed', overall: 'Overall progress', allCourses: 'All courses', searchPh: 'Search lessons: titles, summaries, steps...', searchHint: 'Search runs in both Arabic and English.', noResults: 'No lessons match. Try another word.', resultsFor: 'results for', certUnlocked: 'Certificate unlocked', certProgress: 'certificate progress', viewCert: 'View certificate', openCourse: 'Open course', aboutApp: 'About this app', aboutText: 'Free courses by Nilowave Studio. No accounts and no tracking: your progress lives only in this browser.', links: 'Links', welcome: 'Welcome to Nilo Courses', welcomeSub: 'Free courses by Nilowave Studio. Everything works on your device: no accounts, no tracking.', qaCert: 'Certificate', qaWorkbook: 'Free workbook', qaAbout: 'About & updates', niloApps: 'More from Nilowave', latestUpd: 'Latest update', browse: 'Browse', devBadge: 'Under development', follow: 'Follow Nilowave', theStudio: 'The studio', studioAbout: "Nilowave started with one question: why do the most useful tools look the worst? We make digital products we'd want to buy - tested before they're sold, described honestly, and priced to be an easy yes. New products every month. From the land of the Nile to the world.", whatApp: 'Nilo Courses is a free learning app from Nilowave: short, structured courses you follow lesson by lesson, with a summary and key steps for each lesson and a completion certificate when you finish.', privacyLine: 'Everything is free, with no accounts and no tracking. Your progress and the name on your certificate are stored only in this browser on this device; nothing is sent anywhere.', versionL: 'Version', feedbackL: 'Questions or feedback:' },
+      keepGoing: 'Continue learning', upNext: 'Up next', startLearning: 'Start learning', yourProgress: 'Your progress', lessonsDone: 'lessons completed', overall: 'Overall progress', allCourses: 'All courses', searchPh: 'Search lessons: titles, summaries, steps...', searchHint: 'Search runs in both Arabic and English.', noResults: 'No lessons match. Try another word.', resultsFor: 'results for', certUnlocked: 'Certificate unlocked', certProgress: 'certificate progress', viewCert: 'View certificate', openCourse: 'Open course', aboutApp: 'About this app', aboutText: 'Free courses by Nilowave Studio. No accounts and no tracking: your progress lives only in this browser.', links: 'Links', welcome: 'Welcome to Nilo Courses', welcomeSub: 'Free courses by Nilowave Studio. Everything works on your device: no accounts, no tracking.', qaCert: 'Certificate', qaWorkbook: 'Free workbook', qaAbout: 'About & updates', niloApps: 'More from Nilowave', latestUpd: 'Latest update', browse: 'Browse', devBadge: 'Under development', follow: 'Follow Nilowave', theStudio: 'The studio', studioAbout: "Nilowave started with one question: why do the most useful tools look the worst? We make digital products we'd want to buy - tested before they're sold, described honestly, and priced to be an easy yes. New products every month. From the land of the Nile to the world.", whatApp: 'Nilo Courses is a free learning app from Nilowave: short, structured courses you follow lesson by lesson, with a summary and key steps for each lesson and a completion certificate when you finish.', privacyLine: 'Everything is free, with no accounts and no tracking. Your progress and the name on your certificate are stored only in this browser on this device; nothing is sent anywhere.', versionL: 'Version', feedbackL: 'Questions or feedback:', backup: 'Backup', backupText: 'Export your progress, notes and certificate name as one file, and restore it on this or any other device.', exportB: 'Export backup', restoreB: 'Restore backup', restored: 'Backup restored', badFile: 'That file is not a valid Nilo Courses backup.', notes: 'Your notes', notesPh: 'Write your own notes for this lesson here. They stay on this device.', quiz: 'Self-check quiz', quizSub: 'Check my answers', quizPass: 'All correct - the lesson is marked done.', quizTry: 'correct. Review the summary and try again.', ansAll: 'Answer every question first.', shareImg: 'Share as image', imgSaved: 'Certificate image downloaded' },
     ar: { brand: 'Nilo Courses', eyebrow: 'دورات مجانية من Nilowave', h: 'تعلّم بالسرعة التي تناسبك', sub: 'شاهد الدروس واتبع الخطوات الأساسية وضع علامة عليها. يبقى تقدمك محفوظًا على هذا الجهاز.', start: 'ابدأ الدورة', resume: 'تابع من حيث توقفت', cont: 'متابعة', lessons: 'دروس', of: 'من', done: 'مكتمل', lesson: 'الدرس', summary: 'ملخص', steps: 'الخطوات الأساسية', mark: 'أنهيت هذا الدرس', prev: 'السابق', next: 'التالي', back: 'كل الدروس', workbook: 'الكتيّب المجاني', playlist: 'افتح قائمة التشغيل على يوتيوب', watchYT: 'شاهد على يوتيوب', offline: 'أنت غير متصل. الفيديو يحتاج اتصالًا، لكن الملخص والخطوات تعمل.', cert: 'شهادة إتمام', certLock: 'أنهِ كل الدروس لتفتح الشهادة.', certName: 'اسمك (يبقى على هذا الجهاز)', print: 'اطبع أو احفظ PDF', certTitle: 'شهادة إتمام', certText: 'أتمّ دورة', certNote: 'سجل شخصي لإتمام الدورة من Nilo Courses. وليست مؤهلًا معتمدًا.', reset: 'مسح التقدم', resetQ: 'حذف التقدم المحفوظ لهذه الدورة من هذا الجهاز؟', saved: 'تم الحفظ', apps: 'المزيد من Nilowave', free: 'مجاني', more: 'ستُضاف هنا دورات مجانية أخرى.', videoLang: 'لغة الدروس', mit: 'مجاني ومفتوح المصدر (MIT)', len: 'د', install: 'تثبيت التطبيق', installHow: 'تثبيت Nilo Courses', gotIt: 'فهمت', installBanner: 'ثبّت Nilo Courses على شاشتك الرئيسية. يعمل دون اتصال.', later: 'لاحقًا', ios1: 'في سفاري، اضغط زر المشاركة (مربع بداخله سهم لأعلى).', ios2: 'مرّر لأسفل واختر «إضافة إلى الشاشة الرئيسية».', ios3: 'اضغط «إضافة» في الأعلى، فيظهر التطبيق على شاشتك الرئيسية.', gen1: 'افتح قائمة المتصفح (النقاط الثلاث).', gen2: 'اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».', gen3: 'أكّد، فيظهر التطبيق على شاشتك الرئيسية.', updates: 'التحديثات', curVer: 'الإصدار الحالي', check: 'التحقق من التحديثات', checking: 'جارٍ التحقق من التحديثات...', latest: 'لديك أحدث إصدار', avail: 'تحديث متاح', updNow: 'حدّث الآن', updErr: 'تعذّر التحقق من التحديثات', updWork: 'جارٍ التحديث...', whatsNew: 'ما الجديد',
       navHome: 'الرئيسية', navCourses: 'الدورات', navSearch: 'البحث', navProgress: 'تقدمك', navMore: 'المزيد',
-      keepGoing: 'تابع التعلم', upNext: 'التالي لك', startLearning: 'ابدأ التعلم', yourProgress: 'تقدمك', lessonsDone: 'درسًا مكتملًا', overall: 'التقدم الكلي', allCourses: 'كل الدورات', searchPh: 'ابحث في الدروس: العناوين والملخصات والخطوات...', searchHint: 'البحث يعمل بالعربية والإنجليزية معًا.', noResults: 'لا توجد دروس مطابقة. جرّب كلمة أخرى.', resultsFor: 'نتيجة لـ', certUnlocked: 'الشهادة مفتوحة', certProgress: 'تقدم الشهادة', viewCert: 'اعرض الشهادة', openCourse: 'افتح الدورة', aboutApp: 'عن هذا التطبيق', aboutText: 'دورات مجانية من Nilowave Studio. بدون حسابات وبدون تتبع: تقدمك محفوظ على هذا المتصفح فقط.', links: 'روابط', welcome: 'أهلًا بك في Nilo Courses', welcomeSub: 'دورات مجانية من Nilowave Studio. كل شيء يعمل على جهازك: بدون حسابات وبدون تتبع.', qaCert: 'الشهادة', qaWorkbook: 'الكتيّب المجاني', qaAbout: 'عن التطبيق والتحديثات', niloApps: 'المزيد من Nilowave', latestUpd: 'آخر تحديث', browse: 'تصفح', devBadge: 'قيد التطوير', follow: 'تابع Nilowave', theStudio: 'الستوديو', studioAbout: 'بدأت Nilowave بسؤال واحد: لماذا تبدو أكثر الأدوات فائدة بأسوأ شكل؟ نصنع منتجات رقمية نود أن نشتريها بأنفسنا - مُختبَرة قبل بيعها، وموصوفة بصدق، ومُسعَّرة لتكون موافقة سهلة. منتجات جديدة كل شهر. من أرض النيل إلى العالم.', whatApp: 'Nilo Courses تطبيق تعلّم مجاني من Nilowave: دورات قصيرة منظمة تتابعها درسًا درسًا، مع ملخص وخطوات أساسية لكل درس، وشهادة إتمام عند الانتهاء.', privacyLine: 'كل شيء مجاني، بلا حسابات وبلا تتبع. يُحفَظ تقدمك والاسم على شهادتك في متصفحك على هذا الجهاز فقط، ولا يُرسَل أي شيء إلى أي مكان.', versionL: 'الإصدار', feedbackL: 'للأسئلة أو الملاحظات:' }
+      keepGoing: 'تابع التعلم', upNext: 'التالي لك', startLearning: 'ابدأ التعلم', yourProgress: 'تقدمك', lessonsDone: 'درسًا مكتملًا', overall: 'التقدم الكلي', allCourses: 'كل الدورات', searchPh: 'ابحث في الدروس: العناوين والملخصات والخطوات...', searchHint: 'البحث يعمل بالعربية والإنجليزية معًا.', noResults: 'لا توجد دروس مطابقة. جرّب كلمة أخرى.', resultsFor: 'نتيجة لـ', certUnlocked: 'الشهادة مفتوحة', certProgress: 'تقدم الشهادة', viewCert: 'اعرض الشهادة', openCourse: 'افتح الدورة', aboutApp: 'عن هذا التطبيق', aboutText: 'دورات مجانية من Nilowave Studio. بدون حسابات وبدون تتبع: تقدمك محفوظ على هذا المتصفح فقط.', links: 'روابط', welcome: 'أهلًا بك في Nilo Courses', welcomeSub: 'دورات مجانية من Nilowave Studio. كل شيء يعمل على جهازك: بدون حسابات وبدون تتبع.', qaCert: 'الشهادة', qaWorkbook: 'الكتيّب المجاني', qaAbout: 'عن التطبيق والتحديثات', niloApps: 'المزيد من Nilowave', latestUpd: 'آخر تحديث', browse: 'تصفح', devBadge: 'قيد التطوير', follow: 'تابع Nilowave', theStudio: 'الستوديو', studioAbout: 'بدأت Nilowave بسؤال واحد: لماذا تبدو أكثر الأدوات فائدة بأسوأ شكل؟ نصنع منتجات رقمية نود أن نشتريها بأنفسنا - مُختبَرة قبل بيعها، وموصوفة بصدق، ومُسعَّرة لتكون موافقة سهلة. منتجات جديدة كل شهر. من أرض النيل إلى العالم.', whatApp: 'Nilo Courses تطبيق تعلّم مجاني من Nilowave: دورات قصيرة منظمة تتابعها درسًا درسًا، مع ملخص وخطوات أساسية لكل درس، وشهادة إتمام عند الانتهاء.', privacyLine: 'كل شيء مجاني، بلا حسابات وبلا تتبع. يُحفَظ تقدمك والاسم على شهادتك في متصفحك على هذا الجهاز فقط، ولا يُرسَل أي شيء إلى أي مكان.', versionL: 'الإصدار', feedbackL: 'للأسئلة أو الملاحظات:', backup: 'النسخ الاحتياطي', backupText: 'صدّر تقدمك وملاحظاتك واسم الشهادة في ملف واحد واسترجعه على هذا الجهاز أو أي جهاز آخر.', exportB: 'تصدير نسخة احتياطية', restoreB: 'استرجاع نسخة', restored: 'تم استرجاع النسخة الاحتياطية', badFile: 'هذا الملف ليس نسخة احتياطية صالحة من Nilo Courses.', notes: 'ملاحظاتك', notesPh: 'اكتب ملاحظاتك عن هذا الدرس هنا. تبقى على جهازك.', quiz: 'اختبر نفسك', quizSub: 'تحقق من إجاباتي', quizPass: 'كل الإجابات صحيحة - تم تسجيل الدرس كمكتمل.', quizTry: 'إجابة صحيحة. راجع الملخص وحاول مرة أخرى.', ansAll: 'أجب عن كل الأسئلة أولًا.', shareImg: 'شاركها كصورة', imgSaved: 'تم تنزيل صورة الشهادة' },
   };
   var LINKS = [['Nilo Freelance', 'https://nilowave-studio.github.io/nilo-freelance/'], ['Nilo Finishes', 'https://nilowave-studio.github.io/nilo-finishes/'], ['Nilowave', 'https://nilowave.pages.dev/']];
   var SOCIALS = [['YouTube', 'https://www.youtube.com/@Nilowave', 'youtube'], ['Instagram', 'https://www.instagram.com/nilowave.studio/', 'instagram'], ['TikTok', 'https://www.tiktok.com/@nilowave.studio', 'tiktok'], ['Gumroad', 'https://nilowave.gumroad.com/', 'gumroad'], ['Payhip', 'https://payhip.com/Nilowave', 'payhip'], ['Ko-fi', 'https://ko-fi.com/nilowave', 'kofi']];
@@ -20,7 +20,7 @@
     return '<div class="waves" aria-hidden="true"><svg class="wave-track" viewBox="0 0 1440 60" fill="none" preserveAspectRatio="none"><path d="' + w1 + '" stroke="#3f7d8c" stroke-width="2" opacity=".55"/><path d="' + w2 + '" stroke="#c9a24b" stroke-width="2" opacity=".35"/><path d="' + w3 + '" stroke="#e8d5a3" stroke-width="1.5" opacity=".25"/></svg></div>';
   }
   var st = load();
-  function load() { try { var s = JSON.parse(localStorage.getItem(KEY)); if (s) return s; } catch (e) {} return { lang: (navigator.language || '').indexOf('ar') === 0 ? 'ar' : 'en', p: {}, last: {}, name: '' }; }
+  function load() { try { var s = JSON.parse(localStorage.getItem(KEY)); if (s) { if (!s.n) s.n = {}; return s; } } catch (e) {} return { lang: (navigator.language || '').indexOf('ar') === 0 ? 'ar' : 'en', p: {}, last: {}, name: '', n: {} }; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   function t(k) { return STR[st.lang][k]; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -244,6 +244,7 @@
     var h = '<h1 class="pg">' + t('navMore') + '</h1>';
     h += '<a class="card cont" href="#/about"><div class="cont-t"><div class="eyebrow">' + t('aboutApp') + '</div><h3>' + t('theStudio') + ' · v' + V + '</h3><p class="meta">' + t('aboutText') + '</p></div><span class="pbtn">' + ic('more', 26) + '</span></a>';
     h += updCard();
+    h += '<section class="card"><h2>' + t('backup') + '</h2><p class="meta">' + t('backupText') + '</p><div class="row"><button class="btn ghost" id="bk-exp">' + t('exportB') + '</button><label class="btn ghost" style="cursor:pointer">' + t('restoreB') + '<input type="file" id="bk-imp" accept="application/json,.json" hidden></label></div></section>';
     h += '<section class="card"><h2>' + t('links') + '</h2><div class="lnks">' + LINKS.map(function (x) { return '<a href="' + x[1] + '">' + x[0] + '</a>'; }).join('') + '</div></section>';
     return shell(h, 'more');
   }
@@ -272,7 +273,18 @@
       '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + vid + '?rel=0&modestbranding=1" title="' + esc(L.title) + '" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
       '<p class="meta"><a href="https://youtu.be/' + vid + '" target="_blank" rel="noopener">' + t('watchYT') + '</a></p>' +
       '<div class="card"><h3>' + t('summary') + '</h3><p>' + esc(L.summary) + '</p><h3>' + t('steps') + '</h3><ul class="steps">' + L.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' + (L.note ? '<p class="meta">' + esc(L.note) + '</p>' : '') + '</div>' +
-      '<label class="chk"><input type="checkbox" id="dn" ' + (dn ? 'checked' : '') + '><span>' + t('mark') + '</span></label>' +
+      (function () {
+      var qz = (window.NILO_QUIZ || {})[c.id + '-' + n], qzH = '';
+      if (qz) {
+        var QQ = qz[st.lang] || qz.en;
+        qzH = '<div class="card quiz"><h3>' + t('quiz') + '</h3>' + QQ.map(function (q, qi) {
+          return '<div class="qz-q"><p><b>' + num(qi + 1) + '.</b> ' + esc(q.q) + '</p>' + q.o.map(function (o, oi) {
+            return '<label class="qz-o"><input type="radio" name="q' + qi + '" value="' + oi + '"><span>' + esc(o) + '</span></label>';
+          }).join('') + '</div>';
+        }).join('') + '<button class="btn ghost sm" id="qz-go">' + t('quizSub') + '</button><p class="meta" id="qz-res"></p></div>';
+      }
+      return qzH + '<div class="card"><h3>' + t('notes') + '</h3><textarea class="txt" id="nt" rows="3" placeholder="' + esc(t('notesPh')) + '">' + esc(st.n[pk(c) + '-' + n] || '') + '</textarea></div>';
+    })() + '<label class="chk"><input type="checkbox" id="dn" ' + (dn ? 'checked' : '') + '><span>' + t('mark') + '</span></label>' +
       '<div class="nav2">' + (n > 1 ? '<a class="btn ghost" href="#/course/' + c.id + '/' + (n - 1) + '">' + t('prev') + '</a>' : '<span></span>') +
       (n < c.lessons.length ? '<a class="btn" href="#/course/' + c.id + '/' + (n + 1) + '">' + t('next') + '</a>' : '<a class="btn" href="#/course/' + c.id + '/cert">' + t('cert') + '</a>') + '</div>';
     return shell(h, 'courses');
@@ -284,7 +296,7 @@
     if (!ok) return shell(h + '<div class="card"><p>' + t('certLock') + '</p><div class="bar"><i style="width:' + pct(c) + '%"></i></div><a class="btn" href="#/course/' + c.id + '/' + (st.last[pk(c)] || 1) + '">' + t('resume') + '</a></div>', 'progress');
     h += '<div class="card noprint"><label class="meta" for="nm">' + t('certName') + '</label><br><input class="txt" id="nm" value="' + esc(st.name || '') + '" maxlength="60"></div>' +
       '<div class="cert"><img src="icons/icon-192.png" alt=""><h1>' + t('certTitle') + '</h1><p>' + (st.lang === 'ar' ? 'تشهد Nilowave Studio بأن' : 'Nilowave Studio certifies that') + '</p><div class="who" id="who">' + esc(st.name || '…') + '</div><p>' + t('certText') + '</p><h2>' + esc(c.title[st.lang]) + '</h2><p>' + num(c.lessons.length) + ' ' + t('lessons') + '<br>' + d + '</p><p class="small">' + t('certNote') + '<br>nilowave.pages.dev</p></div>' +
-      '<div class="row noprint"><button class="btn" id="pr">' + t('print') + '</button></div>';
+      '<div class="row noprint"><button class="btn" id="pr">' + t('print') + '</button><button class="btn ghost" id="ci">' + t('shareImg') + '</button></div>';
     return shell(h, 'progress');
   }
 
@@ -326,6 +338,75 @@
     var un = document.getElementById('upd-now'); if (un) un.onclick = applyUpdate;
     if (updState) setUpd(updState);
     var pr = document.getElementById('pr'); if (pr) pr.onclick = function () { window.print(); };
+    var nt = document.getElementById('nt'); if (nt) nt.oninput = function () { st.n[pk(c) + '-' + parseInt(r[2] || r[1], 10)] = nt.value; save(); };
+    var qg = document.getElementById('qz-go'); if (qg) qg.onclick = function () {
+      var qz = (window.NILO_QUIZ || {})[c.id + '-' + parseInt(r[2] || r[1], 10)], QQ = qz[st.lang] || qz.en, right = 0, answered = 0, res = document.getElementById('qz-res');
+      QQ.forEach(function (q, qi) { var sel = document.querySelector('input[name="q' + qi + '"]:checked'); if (sel) { answered++; if (parseInt(sel.value, 10) === q.a) right++; } });
+      if (answered < QQ.length) { res.textContent = t('ansAll'); return; }
+      if (right === QQ.length) {
+        res.textContent = t('quizPass');
+        var k = pk(c), nn = parseInt(r[2] || r[1], 10), a = st.p[k] || [];
+        if (a.indexOf(nn) < 0) { a.push(nn); st.p[k] = a.sort(function (x, y) { return x - y; }); save(); }
+        var cb = document.getElementById('dn'); if (cb) cb.checked = true;
+        var bb = document.querySelector('.bar>i'); if (bb) bb.style.width = pct(c) + '%';
+      } else res.textContent = num(right) + ' / ' + num(QQ.length) + ' ' + t('quizTry');
+    };
+    var be = document.getElementById('bk-exp'); if (be) be.onclick = function () {
+      var blob = new Blob([JSON.stringify({ app: 'nilo-courses', v: V, exported: new Date().toISOString(), data: { p: st.p, last: st.last, name: st.name, n: st.n } }, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'nilo-courses-backup-' + new Date().toISOString().slice(0, 10) + '.json'; a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    };
+    var bi = document.getElementById('bk-imp'); if (bi) bi.onchange = function () {
+      var f = bi.files[0]; if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () {
+        try {
+          var j = JSON.parse(rd.result);
+          if (!j || j.app !== 'nilo-courses' || !j.data || typeof j.data.p !== 'object') throw 0;
+          st.p = j.data.p || {}; st.last = j.data.last || {}; st.name = j.data.name || ''; st.n = j.data.n || {};
+          save(); toast(t('restored')); render();
+        } catch (e) { toast(t('badFile')); }
+      };
+      rd.readAsText(f);
+    };
+    var ci = document.getElementById('ci'); if (ci) ci.onclick = function () {
+      var cv = document.createElement('canvas'); cv.width = 1200; cv.height = 1500;
+      var x = cv.getContext('2d'), rtl = st.lang === 'ar';
+      function wrap(text, cx, y, maxW, lh) {
+        var words = String(text).split(' '), line = '', lines = [];
+        words.forEach(function (w) { var tt = line ? line + ' ' + w : w; if (x.measureText(tt).width > maxW && line) { lines.push(line); line = w; } else line = tt; });
+        if (line) lines.push(line);
+        lines.forEach(function (l, i) { x.fillText(l, cx, y + i * lh); });
+      }
+      x.fillStyle = '#0B1220'; x.fillRect(0, 0, 1200, 1500);
+      x.strokeStyle = '#C9A24B'; x.lineWidth = 4; x.strokeRect(36, 36, 1128, 1428);
+      x.strokeStyle = 'rgba(201,162,75,.45)'; x.lineWidth = 1.5; x.strokeRect(52, 52, 1096, 1396);
+      x.direction = rtl ? 'rtl' : 'ltr'; x.textAlign = 'center';
+      x.fillStyle = '#C9A24B'; x.font = '600 44px "Cormorant Garamond", serif';
+      x.fillText('Nilo Courses', 600, 170);
+      x.strokeStyle = '#3f7d8c'; x.lineWidth = 3; x.beginPath();
+      for (var i = 0; i <= 600; i += 6) { var y = 230 + Math.sin(i / 60) * 14; if (i) x.lineTo(300 + i, y); else x.moveTo(300, y); } x.stroke();
+      x.fillStyle = '#e9e4d6'; x.font = '700 72px "Cormorant Garamond", serif';
+      x.fillText(t('certTitle'), 600, 360);
+      x.fillStyle = '#9aa4b8'; x.font = '34px Inter, sans-serif';
+      x.fillText(rtl ? 'تشهد Nilowave Studio بأن' : 'Nilowave Studio certifies that', 600, 440);
+      x.fillStyle = '#C9A24B'; x.font = '700 88px "Cormorant Garamond", serif';
+      x.fillText(st.name || '…', 600, 580);
+      x.fillStyle = '#e9e4d6'; x.font = '36px Inter, sans-serif';
+      x.fillText(t('certText'), 600, 660);
+      x.font = '600 52px "Cormorant Garamond", serif';
+      wrap(c.title[st.lang], 600, 780, 980, 62);
+      x.fillStyle = '#9aa4b8'; x.font = '32px Inter, sans-serif';
+      x.fillText(num(c.lessons.length) + ' ' + t('lessons') + ' · ' + new Date().toLocaleDateString(rtl ? 'ar-EG' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' }), 600, 920);
+      x.font = '26px Inter, sans-serif';
+      wrap(t('certNote'), 600, 1020, 900, 36);
+      x.fillStyle = '#C9A24B'; x.font = '30px "Cormorant Garamond", serif';
+      x.fillText('nilowave.pages.dev', 600, 1400);
+      cv.toBlob(function (b) {
+        var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'nilo-courses-certificate.png'; a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); toast(t('imgSaved'));
+      });
+    };
     var rs = document.querySelector('[data-reset]'); if (rs) rs.onclick = function () { if (confirm(t('resetQ'))) { delete st.p[pk(c)]; delete st.last[pk(c)]; save(); render(); } };
   }
   addEventListener('hashchange', render);
