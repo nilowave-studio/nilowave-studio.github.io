@@ -1,6 +1,9 @@
 /* Nilo Cars reference data. General guidance only: always follow your car's owner manual. */
-window.NILO_VERSION = "0.4.1";
-window.NILO_UPDATES = [{ v: "0.4.1", date: "2026-12-03",
+window.NILO_VERSION = "0.5.0";
+window.NILO_UPDATES = [{ v: "0.5.0", date: "2026-12-03",
+  ar: ["العناية والصيانة: عمر الإطارات وضغطها، عدّاد زيت ذكي من استخدامك الفعلي، قائمة فحص قبل الرحلة، ومخالفات ورسوم التجديد ضمن المستندات"],
+  en: ["Care and maintenance: tyre age and pressure, a smart oil counter from your actual use, a pre-trip checklist, and fines and renewal fees inside Documents"] },
+{ v: "0.4.1", date: "2026-12-03",
   ar: ["مكتبة السيارات (عيّنة للمراجعة): ٨ سيارات بنبذة وصورة ومصدر وترخيص لكل صورة، مع شريط بحث"],
   en: ["Cars library (review sample): 8 cars with blurb, photo, source and per-photo licence, plus a search bar"] },
 { v: "0.4.0", date: "2026-12-03",
@@ -50,7 +53,7 @@ window.NC_SERVICES = [
 
 window.NC_EXP_CATS = [["fine", "مخالفات", "Fines"], ["park", "ركن وبوابات", "Parking and tolls"], ["wash", "غسيل وعناية", "Washing and care"], ["repair", "إصلاحات", "Repairs"], ["ins", "تأمين", "Insurance"], ["lic", "ترخيص ورسوم", "Licence and fees"], ["acc", "إكسسوارات", "Accessories"], ["other", "أخرى", "Other"]];
 
-window.NC_DOC_TYPES = [["dl", "رخصة القيادة", "Driving licence"], ["cl", "رخصة السيارة", "Car licence"], ["ins1", "تأمين إجباري", "Compulsory insurance"], ["ins2", "تأمين شامل", "Comprehensive insurance"], ["insp", "فحص فني", "Technical inspection"], ["other", "أخرى", "Other"]];
+window.NC_DOC_TYPES = [["dl", "رخصة القيادة", "Driving licence"], ["cl", "رخصة السيارة", "Car licence"], ["ins1", "تأمين إجباري", "Compulsory insurance"], ["ins2", "تأمين شامل", "Comprehensive insurance"], ["insp", "فحص فني", "Technical inspection"], ["fines", "مخالفات مستحقة السداد", "Fines to pay"], ["fees", "رسوم وضرائب التجديد", "Renewal fees and taxes"], ["other", "أخرى", "Other"]];
 
 window.NC_BUY = [
   ["اطلب رخصة السيارة وتأكد أن بيانات الشاسيه والموتور تطابق السيارة", "Ask for the car licence and check that chassis and engine numbers match the car"],
@@ -109,4 +112,17 @@ window.NC_PROBLEMS = [
   ["المكيف لا يبرد", "AC not cooling", "افحص فلتر المكيف ومروحة الكوندنسر. ضعف التبريد التدريجي قد يعني نقص غاز بسبب تسريب، ويحتاج فنيًا.", "Check the cabin filter and condenser fan. Gradual weak cooling may mean low gas from a leak, which needs a technician."],
   ["اهتزاز أو طرق من العفشة", "Suspension knock or vibration", "الطرق على المطبات غالبًا من مساعدين أو جلب أو مقصات. افحص الإطارات وجنوط الإطار أيضًا.", "Knocking over bumps is often shocks, bushes or links. Check tires and wheels too."],
   ["استهلاك وقود مرتفع", "High fuel use", "افحص ضغط الإطارات وفلتر الهواء والبوجيهات، وقلل الحمل والسرعة العالية. تابع استهلاكك في تبويب الوقود لتعرف إن تغير.", "Check tire pressure, air filter and spark plugs, and reduce load and high speed. Track your use in the Fuel tab to see if it changed."]
+];
+
+window.NC_TRIP = [
+  ["اضغط الإطارات بما فيها الاحتياطي وافحص عدم وجود تشققات أو مسامير", "Check tyre pressures including the spare, and look for cracks or nails"],
+  ["افحص مستوى زيت المحرك وسائل التبريد وماء الزجاج", "Check engine oil, coolant and washer fluid levels"],
+  ["جرّب الأضواء الأمامية والخلفية والفرامل والإشارات", "Test headlights, tail lights, brake lights and indicators"],
+  ["افحص المساحات وصلاحيتها", "Check the wipers"],
+  ["تأكد من وقود يكفي للرحلة وأقرب محطة على الطريق", "Make sure there is enough fuel and know the nearest station on the route"],
+  ["راجع أن الرخص والتأمين سارية ومعك نسخها", "Check that licences and insurance are valid and carry them"],
+  ["معك مثلث التحذير وطفاية الحريق وحقيبة إسعافات أولية", "Carry a warning triangle, fire extinguisher and first-aid kit"],
+  ["معك كابلات الشحن وعدة تغيير الإطار والعفريتة", "Carry jump leads, the wheel-change kit and a jack"],
+  ["معك ماء وشاحن هاتف، وأبلغ أحدًا بخط سيرك", "Carry water and a phone charger, and tell someone your route"],
+  ["لا ازدحام أو إغلاقات على الطريق قبل الانطلاق", "Check the route for closures before leaving"]
 ];

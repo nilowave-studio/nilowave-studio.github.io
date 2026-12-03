@@ -1,4 +1,4 @@
-/* Nilo Cars v0.4.1 by Nilowave Studio. MIT. No accounts, no tracking: everything lives in this browser only. */
+/* Nilo Cars v0.5.0 by Nilowave Studio. MIT. No accounts, no tracking: everything lives in this browser only. */
 (function () {
   'use strict';
 function niloMini(kind, size) {
@@ -120,6 +120,7 @@ function niloMini(kind, size) {
       });
       docList(c).forEach(function (d) { if (d.lvl) out.push({ lvl: d.lvl, car: c, txt: typeName(NC_DOC_TYPES, d.item.type) + ': ' + (d.dd < 0 ? L('منتهية منذ ', 'expired ') + num(-d.dd) + L(' يوم', ' d ago') : L('تنتهي بعد ', 'expires in ') + num(d.dd) + L(' يوم', ' d')), key: 'd' + d.item.id }); });
     });
+    st.cars.forEach(function (c0) { tyreStatus(c0).forEach(function (x) { if (x.lvl) out.push({ lvl: x.lvl, car: c0, txt: x.txt, key: x.id + c0.id + (x.lvl) }); }); });
     var cc = car(); if (cc) budgetStatus(cc).forEach(function (x) { if (x.lvl) out.push({ lvl: x.lvl, car: cc, txt: x.label + ': ' + (x.lvl === 'red' ? L('تجاوزت السقف (', 'cap passed (') : L('وصلت إلى ', 'reached ')) + num(Math.round(x.pct)) + '%' + (x.lvl === 'red' ? ')' : ''), key: x.id + today().slice(0, 7) + x.lvl }); });
     return out.sort(function (a, b) { return a.lvl === b.lvl ? 0 : a.lvl === 'red' ? -1 : 1; });
   }
@@ -366,7 +367,7 @@ function niloMini(kind, size) {
     return shell(h + '</section>', 'docs');
   }
   function toolsView() {
-    var T = [['calc', 'calc', L('حاسبة تكلفة الامتلاك', 'Cost of ownership')], ['cmp', 'scale', L('مقارنة سيارتين', 'Compare two cars')], ['buy', 'check', L('قائمة فحص الشراء', 'Buying checklist')], ['sell', 'tag', L('قائمة تجهيز البيع', 'Selling checklist')], ['lights', 'alert', L('لمبات التحذير', 'Warning lights')], ['insights', 'chart', L('لوحة المؤشرات', 'Dashboard')], ['library', 'book', L('مكتبة السيارات (عيّنة)', 'Cars library (sample)')], ['problems', 'wrench', L('أعطال شائعة', 'Common problems')], ['report', 'down', L('التقرير', 'Report')]];
+    var T = [['calc', 'calc', L('حاسبة تكلفة الامتلاك', 'Cost of ownership')], ['cmp', 'scale', L('مقارنة سيارتين', 'Compare two cars')], ['buy', 'check', L('قائمة فحص الشراء', 'Buying checklist')], ['sell', 'tag', L('قائمة تجهيز البيع', 'Selling checklist')], ['lights', 'alert', L('لمبات التحذير', 'Warning lights')], ['insights', 'chart', L('لوحة المؤشرات', 'Dashboard')], ['care', 'wrench', L('العناية والصيانة', 'Care and maintenance')], ['library', 'book', L('مكتبة السيارات (عيّنة)', 'Cars library (sample)')], ['problems', 'wrench', L('أعطال شائعة', 'Common problems')], ['report', 'down', L('التقرير', 'Report')]];
     return shell('<h1 class="pg">' + L('أدوات', 'Tools') + '</h1><div class="tiles">' + T.map(function (x) { return '<a class="tile" href="#/' + x[0] + '"><span class="tile-ic">' + ic(x[1], 22) + '</span><b>' + x[2] + '</b></a>'; }).join('') + '</div>', 'tools');
   }
   /* cost of ownership */
@@ -401,8 +402,8 @@ function niloMini(kind, size) {
     return '<b>' + (a.yr < b.yr ? L('السيارة أ أرخص', 'Car A is cheaper') : L('السيارة ب أرخص', 'Car B is cheaper')) + '</b><p class="meta" style="margin:4px 0 0">' + L('الفرق ', 'Difference ') + money(d) + L(' سنويًا، ', ' per year, ') + money(d / 12) + L(' شهريًا.', ' per month.') + '</p>';
   }
   function checkView(kind) {
-    var D = kind === 'buy' ? NC_BUY : NC_SELL, S = st.chk[kind], n = 0; D.forEach(function (x, i) { if (S[i]) n++; });
-    var h = '<h1 class="pg">' + (kind === 'buy' ? L('قائمة فحص الشراء', 'Buying checklist') : L('قائمة تجهيز البيع', 'Selling checklist')) + '</h1><section class="card"><div class="card-h"><b>' + num(n) + ' / ' + num(D.length) + '</b><button class="btn ghost sm" data-act="chk-reset:' + kind + '" type="button">' + L('إعادة ضبط', 'Reset') + '</button></div><div class="bar"><i style="width:' + Math.round(n / D.length * 100) + '%"></i></div>' +
+    var D = kind === 'buy' ? NC_BUY : kind === 'trip' ? NC_TRIP : NC_SELL; if (!st.chk[kind]) st.chk[kind] = {}; var S = st.chk[kind], n = 0; D.forEach(function (x, i) { if (S[i]) n++; });
+    var h = '<h1 class="pg">' + (kind === 'buy' ? L('قائمة فحص الشراء', 'Buying checklist') : kind === 'trip' ? L('قائمة فحص قبل الرحلة', 'Pre-trip checklist') : L('قائمة تجهيز البيع', 'Selling checklist')) + '</h1><section class="card"><div class="card-h"><b>' + num(n) + ' / ' + num(D.length) + '</b><button class="btn ghost sm" data-act="chk-reset:' + kind + '" type="button">' + L('إعادة ضبط', 'Reset') + '</button></div><div class="bar"><i style="width:' + Math.round(n / D.length * 100) + '%"></i></div>' +
       D.map(function (x, i) { return '<label class="chkrow"><input type="checkbox" data-chk="' + kind + ':' + i + '"' + (S[i] ? ' checked' : '') + '><span>' + esc(st.lang === 'ar' ? x[0] : x[1]) + '</span></label>'; }).join('') + '</section><p class="meta ph">' + L('إرشادات عامة. اعرض السيارة على فني موثوق قبل الشراء.', 'General guidance. Have a trusted mechanic inspect a car before buying.') + '</p>';
     return shell(h, 'tools');
   }
@@ -606,12 +607,56 @@ function niloMini(kind, size) {
     var list = LIB.cars.filter(function (c) { if (!q) return true; var t = (c.name + ' ' + c.makers.map(function (m) { return (m.en || '') + ' ' + (m.ar || ''); }).join(' ') + ' ' + (c.blurb.ar || '') + ' ' + c.blurb.en).toLowerCase(); return t.indexOf(q) >= 0; });
     return list.length ? list.map(libCard).join('') : '<p class="meta">' + L('لا نتائج.', 'No results.') + '</p>';
   }
+  /* ---------- v0.5 maintenance care: tyres, smart oil, pre-trip ---------- */
+  function dotYear(dot) { var m = String(dot || '').replace(/\D/g, ''); if (m.length !== 4) return null; var w = Number(m.slice(0, 2)), y = 2000 + Number(m.slice(2)); if (w < 1 || w > 53 || y > new Date().getFullYear()) return null; return { w: w, y: y, ageY: ((new Date()) - new Date(y, 0, 1 + (w - 1) * 7)) / 31557600000 }; }
+  function kmPerDay(c) {
+    var pts = []; st.svc.concat(st.fuel).forEach(function (x) { if (x.car === c.id && Number(x.km) > 0 && x.date) pts.push([x.date, Number(x.km)]); });
+    if (c.odo) pts.push([today(), Number(c.odo)]);
+    if (pts.length < 2) return null; pts.sort(function (a, b) { return a[0] < b[0] ? -1 : 1; });
+    var a = pts[0], z = pts[pts.length - 1], days = (new Date(z[0] + 'T00:00:00') - new Date(a[0] + 'T00:00:00')) / 86400000, km = z[1] - a[1];
+    return days >= 14 && km > 0 ? km / days : null;
+  }
+  function oilEstimate(c) {
+    var last = st.svc.filter(function (x) { return x.car === c.id && x.type === 'oil' && x.nextKm; }).sort(byDate)[0], kpd = kmPerDay(c);
+    if (!last) return null; var left = Number(last.nextKm) - odo(c), out = { last: last, left: left, kpd: kpd };
+    if (kpd && left > 0) { out.days = Math.round(left / kpd); var d = new Date(); d.setDate(d.getDate() + out.days); out.date = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+    return out;
+  }
+  function tyreStatus(c) {
+    var t = c.tyre || {}, out = [], dy = dotYear(t.dot);
+    if (dy) { var a = dy.ageY; out.push({ lvl: a >= 10 ? 'red' : a >= 6 ? 'amber' : '', id: 'ty-age', txt: L('عمر الإطارات ', 'Tyre age ') + num(r1(a)) + L(' سنة', ' years') + (a >= 10 ? L(' (استبدلها)', ' (replace)') : a >= 6 ? L(' (افحصها عند فني)', ' (have them inspected)') : '') }); }
+    if (t.pDate) { var dd = -daysTo(t.pDate); out.push({ lvl: dd > 45 ? 'amber' : '', id: 'ty-p', txt: L('آخر قياس للضغط منذ ', 'Last pressure check ') + num(dd) + L(' يوم', ' days ago') }); }
+    else out.push({ lvl: '', id: 'ty-p0', txt: L('لم تسجل قياس ضغط بعد', 'No pressure reading logged yet') });
+    return out;
+  }
+  function careView() {
+    var c = car(), h = '<h1 class="pg">' + L('العناية والصيانة', 'Care and maintenance') + '</h1>'; if (!c) return shell(h + noCar(), 'tools'); h += carPick();
+    var t = c.tyre || {}, ts = tyreStatus(c), dy = dotYear(t.dot);
+    h += '<section class="card"><div class="card-h"><h2 style="margin:0">' + L('الإطارات', 'Tyres') + '</h2><button class="btn ghost sm" type="button" data-act="tyre">' + L('تعديل', 'Edit') + '</button></div>' +
+      '<div class="stats3"><div class="stat"><b>' + (dy ? num(r1(dy.ageY)) : '—') + '</b><span>' + L('العمر (سنة)', 'age (years)') + '</span></div><div class="stat"><b>' + (t.readF ? num(t.readF) + '/' + num(t.readR || t.readF) : '—') + '</b><span>' + L('الضغط أمامي/خلفي', 'psi front/rear') + '</span></div><div class="stat"><b>' + (t.recF ? num(t.recF) + '/' + num(t.recR || t.recF) : '—') + '</b><span>' + L('الموصى به', 'recommended') + '</span></div></div>' +
+      ts.map(function (x) { return '<div class="li lt-' + x.lvl + '"><div class="g"><small>' + esc(x.txt) + '</small></div><span class="tag ' + (x.lvl || 'green') + '">' + (x.lvl === 'red' ? L('عاجل', 'Urgent') : x.lvl === 'amber' ? L('قريبًا', 'Soon') : 'OK') + '</span></div>'; }).join('') +
+      (t.readF && t.recF && Math.abs(Number(t.readF) - Number(t.recF)) > 3 ? '<p class="meta" style="color:#E0A93B">' + L('ضغط الأمامي بعيد عن الموصى به بأكثر من ٣ psi.', 'Front pressure is more than 3 psi from recommended.') + '</p>' : '') +
+      '<p class="meta" style="margin:8px 0 0;font-size:.74rem">' + L('كود DOT: آخر ٤ أرقام على جدار الإطار (أسبوع ثم سنة، مثل ٢٤٢٣ = الأسبوع ٢٤ من ٢٠٢٣). عمر الإطار إرشاد عام: افحصه من ٦ سنوات، واتبع تعليمات الشركة المصنّعة.', 'DOT code: the last 4 digits on the tyre wall (week then year, e.g. 2423 = week 24 of 2023). Age limits are general guidance: have tyres inspected from 6 years and follow the tyre maker.') + '</p></section>';
+    var oe = oilEstimate(c);
+    h += '<section class="card"><h2>' + L('عدّاد الزيت الذكي', 'Smart oil counter') + '</h2>' + (oe ? '<div class="stats3"><div class="stat"><b>' + fmt(Math.max(0, oe.left)) + '</b><span>' + L('كم متبقي', 'km left') + '</span></div><div class="stat"><b>' + (oe.kpd ? fmt(oe.kpd, 1) : '—') + '</b><span>' + L('كم/يوم فعلي', 'km/day actual') + '</span></div><div class="stat"><b>' + (oe.days != null ? num(oe.days) : '—') + '</b><span>' + L('يوم تقريبًا', 'days (est.)') + '</span></div></div><p class="meta">' +
+      (oe.left <= 0 ? L('تجاوزت موعد التغيير.', 'The change is overdue.') : oe.date ? L('تغيير الزيت المتوقع حوالي ', 'Expected oil change around ') + num(oe.date) + L(' بحسب استخدامك الفعلي.', ' based on your actual use.') : L('نحتاج قراءتين للعداد بينهما ١٤ يومًا على الأقل لحساب معدل استخدامك.', 'We need two odometer readings at least 14 days apart to estimate your use.')) + '</p>' : '<p class="meta">' + L('سجّل تغيير زيت واحدًا مع العداد والفاصل لنقدّر الموعد.', 'Log one oil change with odometer and interval to get an estimate.') + '</p>') + '</section>';
+    var S = st.chk.trip || {}, n = 0; NC_TRIP.forEach(function (x, i) { if (S[i]) n++; });
+    h += '<a class="card cont" href="#/trip"><div class="cont-t"><div class="eyebrow">' + L('قبل السفر', 'Before a trip') + '</div><h3>' + L('قائمة فحص ما قبل الرحلة', 'Pre-trip checklist') + '</h3><small class="meta">' + num(n) + ' / ' + num(NC_TRIP.length) + '</small></div><span class="pbtn">' + ic('check', 24) + '</span></a>';
+    h += '<a class="card cont" href="#/docs"><div class="cont-t"><div class="eyebrow">' + L('تذكيرات', 'Reminders') + '</div><h3>' + L('الرخص والمخالفات والرسوم', 'Licences, fines and fees') + '</h3><small class="meta">' + L('تُضاف في المستندات مع تاريخ الاستحقاق', 'Add them in Documents with a due date') + '</small></div><span class="pbtn">' + ic('doc', 24) + '</span></a>';
+    return shell(h, 'tools');
+  }
+  function tyreForm() {
+    var c = car(), t = c.tyre || {};
+    form(L('الإطارات', 'Tyres'), [{ k: 'dot', l: L('كود DOT (٤ أرقام، مثل 2423)', 'DOT code (4 digits, e.g. 2423)'), t: 'text' }, { k: 'recF', l: L('الضغط الموصى به أمامي (psi)', 'Recommended front (psi)'), t: 'number' }, { k: 'recR', l: L('الضغط الموصى به خلفي (psi)', 'Recommended rear (psi)'), t: 'number' }, { k: 'readF', l: L('آخر قياس أمامي (psi)', 'Last reading front (psi)'), t: 'number' }, { k: 'readR', l: L('آخر قياس خلفي (psi)', 'Last reading rear (psi)'), t: 'number' }, { k: 'pDate', l: L('تاريخ القياس', 'Reading date'), t: 'date' }],
+      { dot: t.dot || '', recF: t.recF || '', recR: t.recR || '', readF: t.readF || '', readR: t.readR || '', pDate: t.pDate || today() },
+      function (o) { if (o.dot && !dotYear(o.dot)) return L('كود DOT غير صحيح (٤ أرقام: أسبوع ثم سنة)', 'Invalid DOT code (4 digits: week then year)'); c.tyre = { dot: o.dot.replace(/\D/g, ''), recF: nn(o.recF) || '', recR: nn(o.recR) || '', readF: nn(o.readF) || '', readR: nn(o.readR) || '', pDate: o.pDate }; toast(L('تم الحفظ', 'Saved')); });
+  }
   function render() {
     var r = route(), app = document.getElementById('app'), v = r[0], html;
     if (v === '') html = home(); else if (v === 'log') html = logView(r[1]); else if (v === 'docs') html = docsView(); else if (v === 'tools') html = toolsView();
     else if (v === 'calc') html = calcView(); else if (v === 'cmp') html = cmpView(); else if (v === 'buy' || v === 'sell') html = checkView(v);
     else if (v === 'lights') html = lightsView(); else if (v === 'problems') html = problemsView(); else if (v === 'report') html = reportView();
-    else if (v === 'library') html = libView(); else if (v === 'insights') html = insightsView(); else if (v === 'garage') html = garageView(); else if (v === 'more') html = moreView(); else if (v === 'about') html = aboutView(); else html = home();
+    else if (v === 'care') html = careView(); else if (v === 'trip') html = checkView('trip'); else if (v === 'library') html = libView(); else if (v === 'insights') html = insightsView(); else if (v === 'garage') html = garageView(); else if (v === 'more') html = moreView(); else if (v === 'about') html = aboutView(); else html = home();
     app.innerHTML = html; bind(); window.scrollTo(0, 0);
     if (document.title !== 'Nilo Cars') document.title = 'Nilo Cars';
   }
@@ -655,6 +700,7 @@ function niloMini(kind, size) {
     else if (a === 'car-use') { st.cur = p[1]; save(); render(); }
     else if (a === 'odo') { var c = car(); form(L('تحديث العداد', 'Update odometer'), [{ k: 'odo', l: L('قراءة العداد (كم)', 'Odometer (km)'), t: 'number' }], { odo: odo(c) }, function (o) { if (nn(o.odo) < odo(c)) return L('القراءة أقل من آخر قراءة مسجلة', 'Lower than the last recorded reading'); c.odo = nn(o.odo); toast(L('تم الحفظ', 'Saved')); }); }
     else if (a === 'chk-reset') { st.chk[p[1]] = {}; save(); render(); }
+    else if (a === 'tyre') { e.preventDefault(); tyreForm(); }
     else if (a === 'budget') { e.preventDefault(); budgetForm(); }
     else if (a === 'calyr') { calYear += Number(p[1]); render(); }
     else if (a === 'cal') { e.preventDefault(); calSel = calSel === p[1] ? '' : p[1]; render(); }
