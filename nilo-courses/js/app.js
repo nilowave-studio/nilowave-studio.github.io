@@ -74,7 +74,7 @@
     var h = '<p class="noprint"><a href="#/' + c.id + '">← ' + t('back') + '</a></p><h1 class="noprint">' + t('cert') + '</h1>';
     if (!ok) return shell(h + '<div class="card"><p>' + t('certLock') + '</p><div class="bar"><i style="width:' + pct(c) + '%"></i></div><a class="btn" href="#/' + c.id + '/' + (st.last[pk(c)] || 1) + '">' + t('resume') + '</a></div>');
     h += '<div class="card noprint"><label class="meta" for="nm">' + t('certName') + '</label><br><input class="txt" id="nm" value="' + esc(st.name || '') + '" maxlength="60"></div>' +
-      '<div class="cert"><img src="icons/icon-192.png" alt=""><h1>' + t('certTitle') + '</h1><p>' + (st.lang === 'ar' ? 'تشهد Nilowave Studio بأن' : 'Nilowave Studio certifies that') + '</p><div class="who" id="who">' + esc(st.name || '…') + '</div><p>' + t('certText') + '</p><h2>' + esc(c.title[st.lang]) + '</h2><p>' + num(c.lessons.length) + ' ' + t('lessons') + ' · ' + d + '</p><p class="small">' + t('certNote') + '<br>nilowave.pages.dev</p></div>' +
+      '<div class="cert"><img src="icons/icon-192.png" alt=""><h1>' + t('certTitle') + '</h1><p>' + (st.lang === 'ar' ? 'تشهد Nilowave Studio بأن' : 'Nilowave Studio certifies that') + '</p><div class="who" id="who">' + esc(st.name || '…') + '</div><p>' + t('certText') + '</p><h2>' + esc(c.title[st.lang]) + '</h2><p>' + num(c.lessons.length) + ' ' + t('lessons') + '<br>' + d + '</p><p class="small">' + t('certNote') + '<br>nilowave.pages.dev</p></div>' +
       '<div class="row noprint"><button class="btn" id="pr">' + t('print') + '</button></div>';
     return shell(h);
   }
