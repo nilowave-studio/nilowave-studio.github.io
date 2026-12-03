@@ -52,6 +52,13 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Project Cost and Quote Calculator for Business Clients", "description": "Work out a fixed project quote from hours, rate, costs, buffer, margin and tax. Runs in your browser.", "url": "https://nilowave.pages.dev/tools/project-cost/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Nilowave", "url": "https://nilowave.pages.dev/"}}</script>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0B1220">
+<link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nilowave">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 </head>
 
 <body class="nv-pad"><div class="wrap">
@@ -82,4 +89,5 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
 function calc(){const labour=n('h')*n('r'),buf=labour*n('b')/100,cost=labour+buf+n('c'),mg=Math.min(n('mg'),90),price=cost/(1-mg/100),tax=price*n('t')/100,tot=price+tax;
 $('res').innerHTML='<div class="lab">Quote to the client</div><div class="big">'+m(tot)+'</div><div class="min">'+(n('t')>0?'incl. '+m(tax)+' tax':'before tax')+'</div><div class="meta"><div><span>Labour</span><span>'+m(labour)+'</span></div><div><span>Risk buffer</span><span>'+m(buf)+'</span></div><div><span>Direct costs</span><span>'+m(n('c'))+'</span></div><div><span>Profit ('+mg+'% of price)</span><span>'+m(price-cost)+'</span></div><div><span><b>Price before tax</b></span><span><b>'+m(price)+'</b></span></div></div>'}
 document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();</script><script src="/assets/nav/nav.js?v=2" defer></script>
+<script src="/assets/pwa/install.js" defer></script>
 </body></html>

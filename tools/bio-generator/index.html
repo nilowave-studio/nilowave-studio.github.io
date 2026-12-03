@@ -52,6 +52,13 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Freelancer Bio Generator", "description": "Turn a few facts into a short professional bio for LinkedIn, Upwork or your site. Template based, runs in your browser.", "url": "https://nilowave.pages.dev/tools/bio-generator/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Nilowave", "url": "https://nilowave.pages.dev/"}}</script>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0B1220">
+<link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nilowave">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 </head>
 
 <body class="nv-pad"><div class="wrap">
@@ -90,4 +97,5 @@ const l=m+' '+(nm?'Get in touch to talk about your project.':'Get in touch to ta
 const c=t=>'<div class="box">'+t.replace(/</g,'&lt;')+'</div><button class="btn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent)">Copy</button>';
 $('out').innerHTML='<p class="lab" style="margin-top:20px">One line</p>'+c(s)+'<p class="lab" style="margin-top:20px">Short</p>'+c(m)+'<p class="lab" style="margin-top:20px">With a call to action</p>'+c(l)}
 document.querySelectorAll('input').forEach(i=>i.addEventListener('input',up));up();</script><script src="/assets/nav/nav.js?v=2" defer></script>
+<script src="/assets/pwa/install.js" defer></script>
 </body></html>

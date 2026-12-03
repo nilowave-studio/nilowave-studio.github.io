@@ -51,6 +51,13 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
 <meta property="og:image" content="https://nilowave.pages.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Freelance Contract Generator, English and Arabic", "description": "Free bilingual service agreement template for freelancers. Fill it in, preview in English and Arabic, save as PDF. Not legal advice.", "url": "https://nilowave.pages.dev/tools/contract-generator/"}</script>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0B1220">
+<link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nilowave">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 </head>
 
 <body class="nv-pad"><div class="wrap">
@@ -110,4 +117,5 @@ const ar=['<h3>اتفاقية تقديم خدمة</h3><p>التاريخ: '+d+'</
 $('doc').innerHTML='<div class="cl"><div>'+en+'</div><div class="ar">'+ar+'</div></div>'}
 document.querySelectorAll('input,textarea').forEach(i=>i.addEventListener('input',up));up();
 $('pr_btn').onclick=()=>window.print();</script><script src="/assets/nav/nav.js?v=2" defer></script>
+<script src="/assets/pwa/install.js" defer></script>
 </body></html>

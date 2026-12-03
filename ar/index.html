@@ -628,6 +628,13 @@
 html[lang="ar"] .tool strong{font-family:inherit;font-size:1.05rem;font-weight:700;line-height:1.4}
 .tool span span{display:block;color:#a9b5c9;font-size:.84rem;line-height:1.5}
 </style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0B1220">
+<link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nilowave">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 </head>
 <body>
 
@@ -918,5 +925,6 @@ chips.forEach(function(c){c.addEventListener("click",function(){cat=c.getAttribu
 more.addEventListener("click",function(){open=!open;render()});render()})();
 </script>
 <script src="/assets/nav/nav.js?v=2" defer></script>
+<script src="/assets/pwa/install.js" defer></script>
 </body>
 </html>
