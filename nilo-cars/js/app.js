@@ -1,4 +1,4 @@
-/* Nilo Cars v0.3.2 by Nilowave Studio. MIT. No accounts, no tracking: everything lives in this browser only. */
+/* Nilo Cars v0.3.4 by Nilowave Studio. MIT. No accounts, no tracking: everything lives in this browser only. */
 (function () {
   'use strict';
 function niloMini(kind, size) {
@@ -286,13 +286,13 @@ function niloMini(kind, size) {
     var mo = true; try { mo = !matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     var an = function (x) { return mo ? x : ''; };
     var wheel = function (cx) { return '<g>' + an('<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' 66" to="360 ' + cx + ' 66" dur="0.7s" repeatCount="indefinite"/>') + '<circle cx="' + cx + '" cy="66" r="11" fill="#0B1220" stroke="#C9A24B" stroke-width="3"/><path d="M' + cx + ' 56v20M' + (cx - 10) + ' 66h20M' + (cx - 7) + ' 59l14 14M' + (cx + 7) + ' 59l-14 14" stroke="#C9A24B" stroke-width="1.6" opacity=".8"/></g>'; };
-    var spd = function (x1, x2, y, d) { return '<line x1="' + x1 + '" y1="' + y + '" x2="' + x2 + '" y2="' + y + '" stroke="#C9A24B" stroke-width="2" stroke-linecap="round" opacity="' + (mo ? 0 : .5) + '">' + an('<animate attributeName="opacity" values="0;0.7;0" dur="1.1s" begin="' + d + 's" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="14 0;-22 0" dur="1.1s" begin="' + d + 's" repeatCount="indefinite"/>') + '</line>'; };
+    var spd = function (x1, x2, y, d) { return '<line x1="' + x1 + '" y1="' + y + '" x2="' + x2 + '" y2="' + y + '" stroke="#C9A24B" stroke-width="2" stroke-linecap="round" opacity="' + .5 + '">' + an('<animateTransform attributeName="transform" type="translate" values="14 0;-22 0" dur="1.1s" begin="' + d + 's" repeatCount="indefinite"/>') + '</line>'; };
     var body = 'M32 66C26 66 24 62 25 57L28 50C30 47 34 46 40 45L84 40C96 31 112 27 128 27L150 28C164 30 178 38 192 42L214 47C224 49 230 54 230 60V64C230 66 228 66 226 66';
     return '<div class="nc-stage" aria-hidden="true"><div class="nc-glow"></div><svg class="nc-car" viewBox="0 0 240 92" fill="none"><defs><linearGradient id="ncg" x1="0" x2="1"><stop offset="0" stop-color="#e8d5a3"/><stop offset=".55" stop-color="#C9A24B"/><stop offset="1" stop-color="#a8863c"/></linearGradient><linearGradient id="ncb" x1="0" x2="1"><stop offset="0" stop-color="#C9A24B" stop-opacity="0"/><stop offset="1" stop-color="#e8d5a3" stop-opacity=".75"/></linearGradient></defs>' +
       spd(40, 14, 34, 0) + spd(34, 4, 46, 0.35) + spd(42, 20, 58, 0.7) +
       '<g>' + an('<animateTransform attributeName="transform" type="translate" values="0 0;0 -1.6;0 0" dur="1.2s" repeatCount="indefinite"/>') +
-      '<path d="M228 50L240 40V68L228 58z" fill="url(#ncb)">' + an('<animate attributeName="opacity" values="0.55;1;0.55" dur="2.4s" repeatCount="indefinite"/>') + '</path>' +
-      '<path d="' + body + '" stroke="#C9A24B" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity=".22">' + an('<animate attributeName="opacity" values="0.14;0.34;0.14" dur="3.2s" repeatCount="indefinite"/>') + '</path>' +
+      '<path d="M228 50L240 40V68L228 58z" fill="url(#ncb)">' + "" + '</path>' +
+      '<path d="' + body + '" stroke="#C9A24B" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity=".22">' + "" + '</path>' +
       '<path d="' + body + '" stroke="url(#ncg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="rgba(201,162,75,.14)"/>' +
       '<path d="M92 41C102 34 114 31 126 31L146 32C156 34 164 38 172 42z" fill="rgba(11,18,32,.85)" stroke="#C9A24B" stroke-width="2" stroke-linejoin="round"/>' +
       '<path d="M30 46L25 39H46" stroke="#C9A24B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +

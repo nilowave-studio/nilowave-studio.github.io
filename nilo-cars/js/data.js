@@ -1,6 +1,9 @@
 /* Nilo Cars reference data. General guidance only: always follow your car's owner manual. */
-window.NILO_VERSION = "0.3.3";
-window.NILO_UPDATES = [{ v: "0.3.3", date: "2026-12-03",
+window.NILO_VERSION = "0.3.4";
+window.NILO_UPDATES = [{ v: "0.3.4", date: "2026-12-03",
+  ar: ["إصلاح اختفاء الشعارات والرسوم: إزالة حركات الشفافية والضبابية"],
+  en: ["Fix for logos and animations disappearing: removed opacity and blur effects"] },
+{ v: "0.3.3", date: "2026-12-03",
   ar: ["شعار الشريط العلوي: سيارة صغيرة مع الموجة الذهبية"],
   en: ["Header logo is now a small car over the gold wave"] },
 { v: "0.3.2", date: "2026-12-03",
