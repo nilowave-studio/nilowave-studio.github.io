@@ -1,6 +1,17 @@
 /* Nilo Cars v0.3.2 by Nilowave Studio. MIT. No accounts, no tracking: everything lives in this browser only. */
 (function () {
   'use strict';
+function niloMini(kind, size) {
+  var S = 'fill="none" stroke="#C9A24B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"', F = ' fill="rgba(201,162,75,.2)"';
+  var g = {
+    book: '<path d="M32 14C26 9 17 9 10 11V38C17 36 26 36 32 41C38 36 47 36 54 38V11C47 9 38 9 32 14Z" ' + S + F + '/><path d="M32 14V41" ' + S + '/>',
+    brief: '<rect x="11" y="18" width="42" height="26" rx="5" ' + S + F + '/><path d="M24 18v-3a4 4 0 014-4h8a4 4 0 014 4v3M11 30h42" ' + S + '/>',
+    house: '<path d="M8 28L32 9L56 28" ' + S + '/><path d="M15 25V44H49V25" ' + S + F + '/><path d="M27 44V33h10v11" ' + S + '/>',
+    car: '<path d="M4 38C3 38 2.5 36 3 34L5 30C6 28 8 28 10 27L24 25C28 21 33 19 38 19H44C49 19 53 22 57 25L60 26C62 27 62 30 62 33V36C62 37 61 38 60 38" ' + S + F + '/><circle cx="17" cy="38" r="5" fill="#0B1220" ' + S + '/><circle cx="49" cy="38" r="5" fill="#0B1220" ' + S + '/>'
+  };
+  return '<svg class="mini-logo" viewBox="0 0 64 64" width="' + size + '" height="' + size + '" aria-hidden="true">' + g[kind] + '<path d="M5 54c6-5 12-5 18 0s12 5 18 0 12-5 18 0" ' + S + ' opacity=".9"/></svg>';
+}
+
   var V = window.NILO_VERSION, KEY = 'nilo-cars-v1';
   var LINKS = [['Nilo Freelance', 'https://nilowave-studio.github.io/nilo-freelance/', 'briefcase'], ['Nilo Finishes', 'https://nilowave-studio.github.io/nilo-finishes/', 'ruler'], ['Nilo Courses', 'https://nilowave-studio.github.io/nilo-courses/', 'book'], ['Nilowave', 'https://nilowave.pages.dev/', 'globe']];
   var SOCIALS = [['YouTube', 'https://www.youtube.com/@Nilowave', 'youtube'], ['Instagram', 'https://www.instagram.com/nilowave.studio/', 'instagram'], ['TikTok', 'https://www.tiktok.com/@nilowave.studio', 'tiktok'], ['Gumroad', 'https://nilowave.gumroad.com/', 'gumroad'], ['Payhip', 'https://payhip.com/Nilowave', 'payhip'], ['Ko-fi', 'https://ko-fi.com/nilowave', 'kofi']];
@@ -130,7 +141,7 @@
     document.documentElement.lang = st.lang; document.documentElement.dir = st.lang === 'ar' ? 'rtl' : 'ltr';
     var tabs = [['', 'home', L('الرئيسية', 'Home')], ['log', 'wrench', L('السجل', 'Log')], ['docs', 'doc', L('المستندات', 'Documents')], ['tools', 'calc', L('أدوات', 'Tools')], ['more', 'more', L('المزيد', 'More')]];
     var nav = '<nav class="bnav" aria-label="Main">' + tabs.map(function (x) { return '<a href="#/' + x[0] + '" class="' + (active === x[0] ? 'on' : '') + '">' + ic(x[1], 21) + '<span>' + x[2] + '</span></a>'; }).join('') + '</nav>';
-    return '<header class="top"><a class="brand" href="#/"><img src="icons/icon-192.png" alt="">Nilo Cars</a><span class="devb">' + L('قيد التطوير', 'IN DEVELOPMENT') + '</span><span class="sp"></span>' +
+    return '<header class="top"><a class="brand" href="#/">' + niloMini('car', 32) + 'Nilo Cars</a><span class="devb">' + L('قيد التطوير', 'IN DEVELOPMENT') + '</span><span class="sp"></span>' +
       (standalone() ? '' : '<button class="btn sm" id="ib" type="button">' + L('تثبيت', 'Install') + '</button>') + '<button class="langseg" id="lp" type="button" aria-label="Language" dir="ltr"><span class="' + (st.lang === 'ar' ? 'on' : '') + '">ع</span><span class="' + (st.lang === 'en' ? 'on' : '') + '">EN</span></button></header>' +
       '<main class="wrap">' + (navigator.onLine ? '' : '<div class="offline noprint">' + L('أنت غير متصل. التطبيق يعمل بالكامل دون إنترنت.', 'You are offline. The app works fully without internet.') + '</div>') + body + '</main>' + nav;
   }
