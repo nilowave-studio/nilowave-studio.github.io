@@ -1,6 +1,9 @@
 /* Nilo Cars reference data. General guidance only: always follow your car's owner manual. */
-window.NILO_VERSION = "0.6.0";
-window.NILO_UPDATES = [{ v: "0.6.0", date: "2026-12-03",
+window.NILO_VERSION = "0.7.0";
+window.NILO_UPDATES = [{ v: "0.7.0", date: "2026-12-03",
+  ar: ["الأمان والسجلات: وضع الطوارئ ببطاقة سيارة جاهزة للمشاركة وأرقام اتصال بضغطة، كشف سجل الصيانة للطباعة أو حفظ PDF، ألبوم صور بالتاريخ على الجهاز بحد ٦٠ م.ب، ومساعد أعطال يبدأ من العَرَض الذي تلاحظه"],
+  en: ["Safety and records: an emergency mode with a shareable car sheet and one-tap call numbers, a service history sheet to print or save as PDF, a dated photo album on the device capped at 60 MB, and a fault assistant that starts from the symptom you notice"] },
+{ v: "0.6.0", date: "2026-12-03",
   ar: ["الورش والمال: سجل الورش مع الاسم والسعر والتقييم والهاتف ومقارنة عروض الأسعار، تقدير إعادة البيع من أرقامك، حاسبة الأقساط (متناقصة أو ثابتة)، ومخطط رحلة بتكلفة الوقود والطريق"],
   en: ["Workshops and money: workshop log with name, price, rating and phone plus quote comparison, a resale estimate from your own figures, an instalment calculator (reducing or flat), and a trip planner with fuel and road cost"] },
 { v: "0.5.1", date: "2026-12-03",
@@ -131,4 +134,59 @@ window.NC_TRIP = [
   ["معك كابلات الشحن وعدة تغيير الإطار والعفريتة", "Carry jump leads, the wheel-change kit and a jack"],
   ["معك ماء وشاحن هاتف، وأبلغ أحدًا بخط سيرك", "Carry water and a phone charger, and tell someone your route"],
   ["لا ازدحام أو إغلاقات على الطريق قبل الانطلاق", "Check the route for closures before leaving"]
+];
+
+/* v0.7: fault assistant by symptom. lvl: stop = do not keep driving, soon = check within days, watch = monitor. */
+window.NC_FAULTS = [
+  ["السيارة لا تدور", "Car will not start", [
+    ["stop", "بطارية ضعيفة أو أقطاب مفكوكة", "Weak battery or loose terminals", ["جرّب الأنوار: خفيفة جدًا أو لا تعمل يعني بطارية", "افحص أقطاب البطارية ونظّفها وأعد ربطها", "جرّب كابلات تشغيل من سيارة أخرى ثم اتركها تعمل ١٥ دقيقة"], ["Try the lights: very dim or dead means the battery", "Check, clean and re-tighten the terminals", "Use jump leads from another car, then keep it running 15 minutes"]],
+    ["soon", "لا يصل وقود للمحرك", "Fuel is not reaching the engine", ["تأكد أن الخزان ليس فارغًا وأن المؤشر يعمل", "اسمع صوت طرمبة البنزين لحظة فتح الكونتاكت", "إن دار المحرك ولم يشتغل فالأقرب الوقود أو الشرارة"], ["Make sure the tank is not empty and the gauge works", "Listen for the fuel pump when you switch the ignition on", "If it cranks but never fires, suspect fuel or spark"]],
+    ["soon", "مارش أو دينامو", "Starter or alternator", ["الطقطقة السريعة مع أنوار قوية تشير للمارش", "إن كانت البطارية جديدة وتفرغ بسرعة افحص الدينامو", "اطلب اختبار شحن وبطارية عند كهربائي سيارات"], ["Fast clicking with strong lights points to the starter", "If a new battery keeps draining, check the alternator", "Ask an auto electrician for a charging and battery test"]]
+  ]],
+  ["ارتفاع الحرارة", "Overheating", [
+    ["stop", "نقص سائل التبريد أو تسريب", "Low coolant or a leak", ["أوقف السيارة وأطفئ المحرك فورًا ولا تفتح الغطاء وهو ساخن", "انتظر حتى يبرد تمامًا ثم افحص مستوى السائل", "ابحث عن أثر تسريب أو بقعة تحت السيارة"], ["Stop and switch off at once; never open the cap hot", "Wait until fully cool, then check the coolant level", "Look for a leak trail or a puddle under the car"]],
+    ["stop", "المروحة أو الترموستات", "Fan or thermostat", ["إن سخنت في الزحام وبردت على الطريق فالأقرب المروحة", "اسمع المروحة تعمل عند ارتفاع الحرارة", "لا تكمل القيادة إن عادت الحرارة للارتفاع"], ["If it overheats in traffic and cools on the move, suspect the fan", "Listen for the fan running when hot", "Do not drive on if the temperature climbs again"]],
+    ["soon", "غطاء الردياتير أو الخراطيم", "Radiator cap or hoses", ["افحص الخراطيم بحثًا عن تشقق أو انتفاخ", "افحص الغطاء وحلقة الإحكام", "استخدم سائل التبريد الموصى به في دليل السيارة"], ["Check hoses for cracks or swelling", "Check the cap and its seal", "Use the coolant type your manual specifies"]]
+  ]],
+  ["صوت في الفرامل", "Brake noise", [
+    ["soon", "تيل الفرامل قارب على النهاية", "Brake pads are nearly worn", ["الصرير الخفيف عند الفرملة الخفيفة يعني التيل قريب", "افحص سُمك التيل من خلال الجنط", "لا تؤجل الفحص أكثر من أيام"], ["A light squeal on light braking usually means worn pads", "Check pad thickness through the wheel", "Do not put the check off more than a few days"]],
+    ["stop", "صوت معدني خشن أو دواسة ترتجف", "Harsh metal grinding or a pulsing pedal", ["الصوت المعدني يعني أن التيل انتهى وقد يتلف الديسك", "الدواسة التي ترتجف تشير إلى ديسك غير مستوٍ", "توقف عن القيادة واذهب للورشة بأقرب طريقة آمنة"], ["Metal grinding means the pads are finished and may score the disc", "A pulsing pedal points to a warped disc", "Stop driving and get to a workshop safely"]],
+    ["watch", "صوت بعد وقوف طويل أو مطر", "Noise after standing or rain", ["صدأ سطحي يزول بعد أول فرملتين", "إن استمر الصوت أكثر من يومين فافحصه", "لا تغسل الجنوط وهي ساخنة"], ["Surface rust clears after a couple of brake applications", "If it lasts more than two days, get it checked", "Do not wash hot wheels"]]
+  ]],
+  ["اهتزاز أو انحراف", "Vibration or pulling", [
+    ["soon", "ضغط إطارات مختلف", "Uneven tyre pressure", ["اقرأ الضغط البارد في الأربعة وقارنه بالموصى به", "اضبط الضغط ثم أعد التجربة", "افحص وجود مسامير أو تشققات"], ["Read cold pressure on all four and compare with the spec", "Correct the pressure and drive again", "Look for nails or cracks"]],
+    ["soon", "ترصيص أو ميزان", "Wheel balance or alignment", ["اهتزاز الدريكسيون عند سرعة معينة غالبًا ترصيص", "انحراف مستمر لجهة واحدة مع دريكسيون مائل غالبًا ميزان", "اعمل الترصيص والميزان عند محل إطارات"], ["Steering shake at one speed is usually balance", "A steady pull with an off-centre wheel is usually alignment", "Have balance and alignment done at a tyre shop"]],
+    ["stop", "فرامل عالقة أو عفشة", "A sticking brake or suspension wear", ["إن سخن جنط واحد أكثر من الباقي فقد تكون الفرملة عالقة", "افحص صوت طقطقة عند المطبات", "لا تسافر قبل الفحص"], ["If one wheel runs much hotter, a brake may be dragging", "Listen for knocking over bumps", "Do not take a long trip before the check"]]
+  ]],
+  ["لمبة تحذير على الطابلو", "Warning light on the dash", [
+    ["stop", "لمبة حمراء (زيت، حرارة، فرامل، شحن)", "A red light (oil, temperature, brake, charging)", ["توقف في مكان آمن وأطفئ المحرك", "افحص مستوى الزيت بعد دقيقة من التوقف", "لا تكمل القيادة ولمبة الزيت أو الحرارة حمراء"], ["Stop somewhere safe and switch off", "Check the oil level a minute after stopping", "Do not drive on with a red oil or temperature light"]],
+    ["soon", "لمبة برتقالية (فحص المحرك)", "An amber light (check engine)", ["إن كانت اللمبة ثابتة والسيارة طبيعية فاذهب لفحص قريب", "إن كانت تومض أو شعرت بفقد قوة فتوقف", "الفحص بالكمبيوتر يحدد الرمز بدقة"], ["A steady light with normal driving means book a scan soon", "A flashing light, or a loss of power, means stop", "A diagnostic scan reads the exact code"]],
+    ["watch", "لمبة إطارات أو خدمة", "Tyre pressure or service light", ["اضبط ضغط الإطارات ثم أعد ضبط اللمبة إن كان الدليل يسمح", "لمبة الخدمة تعني موعد صيانة وليس عطلًا", "راجع دليل السيارة لطريقة إعادة الضبط"], ["Correct the tyre pressures, then reset if the manual allows", "A service light means a service is due, not a fault", "Check the manual for the reset procedure"]]
+  ]],
+  ["دخان أو رائحة غريبة", "Smoke or a strange smell", [
+    ["stop", "دخان من تحت الكبوت", "Smoke from under the bonnet", ["توقف فورًا وأطفئ المحرك وابتعد عن السيارة", "لا تفتح الكبوت إن رأيت لهبًا أو دخانًا كثيفًا", "اتصل بالدفاع المدني إن كان هناك لهب"], ["Stop at once, switch off and step away", "Do not open the bonnet if you see flames or heavy smoke", "Call the fire service if there is flame"]],
+    ["soon", "رائحة احتراق أو بلاستيك", "A burning or plastic smell", ["قد يكون عزلًا كهربيًا أو فرامل عالقة", "لا تستخدم السيارة حتى الفحص", "اذكر الرائحة ومكانها للفني"], ["It may be wiring insulation or a dragging brake", "Do not use the car until it is checked", "Tell the mechanic where the smell came from"]],
+    ["watch", "دخان أبيض خفيف عند بدء الصباح", "Light white smoke on a cold start", ["بخار ماء يزول بعد دقائق عادة", "الدخان الأزرق المستمر يعني احتراق زيت", "راقب مستوى الزيت شهريًا"], ["Water vapour usually clears in minutes", "Continuing blue smoke means burning oil", "Check the oil level monthly"]]
+  ]],
+  ["التكييف ضعيف", "Weak air conditioning", [
+    ["soon", "نقص غاز التبريد", "Low refrigerant", ["إن كان الهواء باردًا قليلًا فالأقرب نقص غاز", "اطلب فحص تسريب قبل التعبئة", "التعبئة دون إصلاح التسريب تتكرر"], ["Cool but not cold usually means low refrigerant", "Ask for a leak test before regassing", "Regassing without fixing a leak only repeats"]],
+    ["soon", "فلتر مكيف مسدود", "A clogged cabin filter", ["ضعف تدفق الهواء مع برودة معقولة يشير للفلتر", "غيّر فلتر المكيف حسب الدليل", "افحص مداخل الهواء من أوراق الشجر"], ["Weak airflow with some cooling points to the filter", "Replace the cabin filter as the manual says", "Clear leaves from the air intakes"]],
+    ["watch", "ضغط المروحة أو الكمبروسور", "Fan or compressor", ["صوت غير طبيعي مع عدم برودة يعني الكمبروسور", "افحص تشغيل مروحة التكييف", "كهربائي تكييف يحدد السبب بجهاز قياس"], ["Odd noises with no cooling point to the compressor", "Check that the AC fan runs", "An AC technician can measure the pressures"]]
+  ]],
+  ["صوت في العفشة", "Suspension noise", [
+    ["soon", "مساعدين أو مقصات", "Shock absorbers or arms", ["طقطقة عند المطبات مع ثبات جيد غالبًا كاوتش مقص", "اهتزاز السيارة بعد المطب يعني مساعدًا ضعيفًا", "افحص الكاوتشات والمقصات عند عفشجي"], ["Knocking over bumps with good stability is often arm bushes", "The car bouncing after a bump suggests a weak shock", "Have the bushes and arms checked"]],
+    ["watch", "أجزاء بلاستيك أو غطاء", "Plastic parts or a cover", ["صوت خفيف في مطبات صغيرة قد يكون غطاءً مفكوكًا", "افحص تثبيت الأغطية في الصندوق والرفرف", "لا حاجة لورشة إن كان الصوت سطحيًا"], ["A light rattle over small bumps can be a loose cover", "Check covers in the boot and under the wings", "No workshop needed if the noise is superficial"]],
+    ["stop", "صوت مع انحراف أو فرملة غريبة", "Noise with pulling or odd braking", ["توقف عن السفر الطويل", "افحص فورًا إن صاحب الصوت انحراف", "قد يكون تلفًا في تثبيت العفشة"], ["Do not take a long trip", "Get it checked at once if the car also pulls", "It may be a suspension mounting fault"]]
+  ]]
+];
+
+window.NC_ACCIDENT = [
+  ["أوقف السيارة في مكان آمن إن أمكن، وشغّل أنوار الخطر", "Stop somewhere safe if you can, and switch on the hazard lights"],
+  ["انزل من جهة الرصيف وضع مثلث التحذير خلف السيارة", "Get out on the pavement side and put the warning triangle behind the car"],
+  ["اتصل بالطوارئ إن كان هناك مصاب أو خطر على الطريق", "Call the emergency services if anyone is hurt or the road is unsafe"],
+  ["لا تحرّك مصابًا إلا لخطر مباشر", "Do not move an injured person unless there is immediate danger"],
+  ["صوّر السيارات واللوحات وموضع الحادث قبل تحريك أي شيء", "Photograph the cars, plates and positions before anything is moved"],
+  ["خذ اسم ورقم وهوية الطرف الآخر وبيانات تأمينه", "Take the other party's name, phone, ID and insurance details"],
+  ["أبلغ شركة التأمين وأرسل لها الصور ورقم الحادث", "Tell your insurer and send the photos and the case number"],
+  ["لا توقّع على أي ورقة لا تفهمها، وارجع للشرطة أو التأمين", "Do not sign anything you do not understand; go through the police or your insurer"]
 ];
