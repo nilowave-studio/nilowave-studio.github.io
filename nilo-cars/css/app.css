@@ -250,3 +250,6 @@ label.l{display:block;color:var(--mute);font-size:.88rem;margin-top:6px}
 .cd.td{outline:1px solid #C9A24B}.cd.sel{background:#1d2a44}
 .calsel{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.dot{width:9px;height:9px;border-radius:50%;flex:none}
 @media(min-width:560px){.cal{grid-template-columns:repeat(3,1fr)}}
+
+.libimg{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#111b33;display:block;margin-bottom:10px}
+#libq{margin:10px 0}

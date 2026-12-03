@@ -1,4 +1,4 @@
-/* Nilo Cars v0.4.0 by Nilowave Studio. MIT. No accounts, no tracking: everything lives in this browser only. */
+/* Nilo Cars v0.4.1 by Nilowave Studio. MIT. No accounts, no tracking: everything lives in this browser only. */
 (function () {
   'use strict';
 function niloMini(kind, size) {
@@ -366,7 +366,7 @@ function niloMini(kind, size) {
     return shell(h + '</section>', 'docs');
   }
   function toolsView() {
-    var T = [['calc', 'calc', L('حاسبة تكلفة الامتلاك', 'Cost of ownership')], ['cmp', 'scale', L('مقارنة سيارتين', 'Compare two cars')], ['buy', 'check', L('قائمة فحص الشراء', 'Buying checklist')], ['sell', 'tag', L('قائمة تجهيز البيع', 'Selling checklist')], ['lights', 'alert', L('لمبات التحذير', 'Warning lights')], ['insights', 'chart', L('لوحة المؤشرات', 'Dashboard')], ['problems', 'wrench', L('أعطال شائعة', 'Common problems')], ['report', 'down', L('التقرير', 'Report')]];
+    var T = [['calc', 'calc', L('حاسبة تكلفة الامتلاك', 'Cost of ownership')], ['cmp', 'scale', L('مقارنة سيارتين', 'Compare two cars')], ['buy', 'check', L('قائمة فحص الشراء', 'Buying checklist')], ['sell', 'tag', L('قائمة تجهيز البيع', 'Selling checklist')], ['lights', 'alert', L('لمبات التحذير', 'Warning lights')], ['insights', 'chart', L('لوحة المؤشرات', 'Dashboard')], ['library', 'book', L('مكتبة السيارات (عيّنة)', 'Cars library (sample)')], ['problems', 'wrench', L('أعطال شائعة', 'Common problems')], ['report', 'down', L('التقرير', 'Report')]];
     return shell('<h1 class="pg">' + L('أدوات', 'Tools') + '</h1><div class="tiles">' + T.map(function (x) { return '<a class="tile" href="#/' + x[0] + '"><span class="tile-ic">' + ic(x[1], 22) + '</span><b>' + x[2] + '</b></a>'; }).join('') + '</div>', 'tools');
   }
   /* cost of ownership */
@@ -580,17 +580,44 @@ function niloMini(kind, size) {
     var b = st.budget || {};
     form(L('أهداف الميزانية الشهرية', 'Monthly budget goals'), [{ k: 'total', l: L('سقف الإنفاق الشهري (' + st.money + ')', 'Monthly spend cap (' + st.money + ')'), t: 'number' }, { k: 'fuel', l: L('سقف الوقود الشهري (' + st.money + ')', 'Monthly fuel cap (' + st.money + ')'), t: 'number' }], { total: b.total || '', fuel: b.fuel || '' }, function (o) { st.budget = { total: nn(o.total) || '', fuel: nn(o.fuel) || '' }; toast(L('تم الحفظ', 'Saved')); });
   }
+  /* ---------- v0.4.1 library sample (review only) ---------- */
+  var LIB = null, libQ = '';
+  function libLoad() { if (LIB !== null) return; LIB = 'loading'; fetch('lib/sample.json').then(function (r) { return r.json(); }).then(function (j) { LIB = j; if (route()[0] === 'library') render(); }).catch(function () { LIB = 'err'; if (route()[0] === 'library') render(); }); }
+  function libCard(c) {
+    var mk = c.makers.map(function (m) { return st.lang === 'ar' ? (m.ar || m.en) : (m.en || m.ar); }).filter(Boolean).join(' / ');
+    var bl = st.lang === 'ar' ? (c.blurb.ar || c.blurb.en) : c.blurb.en, na = L('غير متاح في العينة', 'Not in sample');
+    var enNote = st.lang === 'ar' && !c.blurb.ar ? ' <small class="meta">(English)</small>' : '';
+    var ph = c.credit.author ? esc(c.credit.author) : '—';
+    return '<section class="card libc"><img class="libimg" src="' + esc(c.img) + '" alt="' + esc(c.name) + '" width="240" height="180" loading="lazy"><h2>' + esc(c.name) + '</h2><p class="meta" style="margin:0 0 8px">' + esc(bl) + enNote + '</p>' +
+      tbl([L('المواصفة', 'Spec'), L('القيمة', 'Value')], [[L('الشركة', 'Maker'), esc(mk) || na], [L('أول إنتاج', 'First year'), c.yearFrom ? num(c.yearFrom) : na], [L('المحرك والقدرة', 'Engine and power'), na], [L('ناقل الحركة', 'Transmission'), na]]) +
+      '<p class="meta" style="font-size:.72rem;margin:8px 0 0">' + L('الصورة: ', 'Photo: ') + ph + ' · <a href="' + esc(c.credit.file) + '" target="_blank" rel="noopener">' + esc(c.credit.license || '') + '</a> · Wikimedia Commons<br>' + L('النص: ', 'Text: ') + '<a href="' + esc(st.lang === 'ar' && c.blurb.ar && c.text.arPage ? c.text.arPage : c.text.page) + '" target="_blank" rel="noopener">Wikipedia</a> · <a href="' + esc(c.text.licenseUrl) + '" target="_blank" rel="noopener">' + esc(c.text.license) + '</a> · Wikidata ' + esc(c.wikidata) + '</p></section>';
+  }
+  function libView() {
+    libLoad();
+    var h = '<h1 class="pg">' + L('مكتبة السيارات', 'Cars library') + ' <span class="chip gold">' + L('عيّنة', 'sample') + '</span></h1>';
+    h += '<section class="card"><p class="meta" style="margin:0">' + L('هذه عيّنة صغيرة للمراجعة فقط: ٨ سيارات من مصادر حرة. المكتبة الكاملة ستُبنى على مراحل، وما لا نجده في مصدر موثّق يظهر «غير متاح» بدل التخمين.', 'A small sample for review only: 8 cars from free sources. The full library will be built in stages, and anything we cannot find in a verified source shows "Not in sample" instead of a guess.') + '</p></section>';
+    if (LIB === 'err') return shell(h + '<p class="meta">' + L('تعذر تحميل العيّنة.', 'Could not load the sample.') + '</p>', 'tools');
+    if (!LIB || LIB === 'loading') return shell(h + '<p class="meta">…</p>', 'tools');
+    h += '<input class="fld" id="libq" type="search" dir="auto" placeholder="' + L('ابحث بالاسم أو الشركة', 'Search by name or maker') + '" value="' + esc(libQ) + '" autocomplete="off"><div id="libl">' + libList() + '</div>';
+    return shell(h, 'tools');
+  }
+  function libList() {
+    var q = libQ.trim().toLowerCase();
+    var list = LIB.cars.filter(function (c) { if (!q) return true; var t = (c.name + ' ' + c.makers.map(function (m) { return (m.en || '') + ' ' + (m.ar || ''); }).join(' ') + ' ' + (c.blurb.ar || '') + ' ' + c.blurb.en).toLowerCase(); return t.indexOf(q) >= 0; });
+    return list.length ? list.map(libCard).join('') : '<p class="meta">' + L('لا نتائج.', 'No results.') + '</p>';
+  }
   function render() {
     var r = route(), app = document.getElementById('app'), v = r[0], html;
     if (v === '') html = home(); else if (v === 'log') html = logView(r[1]); else if (v === 'docs') html = docsView(); else if (v === 'tools') html = toolsView();
     else if (v === 'calc') html = calcView(); else if (v === 'cmp') html = cmpView(); else if (v === 'buy' || v === 'sell') html = checkView(v);
     else if (v === 'lights') html = lightsView(); else if (v === 'problems') html = problemsView(); else if (v === 'report') html = reportView();
-    else if (v === 'insights') html = insightsView(); else if (v === 'garage') html = garageView(); else if (v === 'more') html = moreView(); else if (v === 'about') html = aboutView(); else html = home();
+    else if (v === 'library') html = libView(); else if (v === 'insights') html = insightsView(); else if (v === 'garage') html = garageView(); else if (v === 'more') html = moreView(); else if (v === 'about') html = aboutView(); else html = home();
     app.innerHTML = html; bind(); window.scrollTo(0, 0);
     if (document.title !== 'Nilo Cars') document.title = 'Nilo Cars';
   }
   function bind() {
     var g = function (id) { return document.getElementById(id); };
+    if (g('libq')) g('libq').oninput = function () { libQ = this.value; var t = g('libl'); if (t) t.innerHTML = libList(); };
     if (g('lp')) g('lp').onclick = function () { st.lang = st.lang === 'ar' ? 'en' : 'ar'; save(); render(); };
     if (g('ib')) g('ib').onclick = installNow;
     if (g('upd-chk')) g('upd-chk').onclick = checkUpdates;

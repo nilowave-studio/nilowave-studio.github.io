@@ -1,6 +1,9 @@
 /* Nilo Cars reference data. General guidance only: always follow your car's owner manual. */
-window.NILO_VERSION = "0.4.0";
-window.NILO_UPDATES = [{ v: "0.4.0", date: "2026-12-03",
+window.NILO_VERSION = "0.4.1";
+window.NILO_UPDATES = [{ v: "0.4.1", date: "2026-12-03",
+  ar: ["مكتبة السيارات (عيّنة للمراجعة): ٨ سيارات بنبذة وصورة ومصدر وترخيص لكل صورة، مع شريط بحث"],
+  en: ["Cars library (review sample): 8 cars with blurb, photo, source and per-photo licence, plus a search bar"] },
+{ v: "0.4.0", date: "2026-12-03",
   ar: ["لوحة المؤشرات: درجة صحة السيارة، مخططات الإنفاق والوقود الشهرية، تقويم السنة بكل التواريخ، وأهداف ميزانية شهرية مع تنبيهات عند ٨٠٪ وعند التجاوز"],
   en: ["Dashboard: car health score, monthly spend and fuel charts, a year calendar of every date, and monthly budget goals with alerts at 80% and when passed"] },
 { v: "0.3.4", date: "2026-12-03",
