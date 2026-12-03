@@ -66,8 +66,8 @@
     ctx.fillStyle = glow;
     ctx.beginPath(); ctx.arc(sunX, sunY, sunR * 3.4, 0, Math.PI * 2); ctx.fill();
     var disc = ctx.createRadialGradient(sunX, sunY - sunR * 0.25, sunR * 0.1, sunX, sunY, sunR);
-    disc.addColorStop(0, rgba([240, 214, 150], 0.85));
-    disc.addColorStop(1, rgba(mix(GOLD, EMBER, p), 0.75));
+    disc.addColorStop(0, rgba([240, 214, 150], 0.60));
+    disc.addColorStop(1, rgba(mix(GOLD, EMBER, p), 0.52));
     ctx.fillStyle = disc;
     ctx.beginPath(); ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2); ctx.fill();
     // Nile shimmer: a thin gold band at the horizon under the sun, late in the scroll
