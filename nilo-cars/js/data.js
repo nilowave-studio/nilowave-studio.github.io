@@ -1,6 +1,9 @@
 /* Nilo Cars reference data. General guidance only: always follow your car's owner manual. */
-window.NILO_VERSION = "0.5.0";
-window.NILO_UPDATES = [{ v: "0.5.0", date: "2026-12-03",
+window.NILO_VERSION = "0.5.1";
+window.NILO_UPDATES = [{ v: "0.5.1", date: "2026-12-03",
+  ar: ["مكتبة السيارات المرحلة ١: ١٣٩ طرازًا من ٣٩ شركة بنبذة وصورة ومواصفات متاحة ونسب لكل صورة، مع بحث وتصفية بالشركة وحد ١٥٠ م.ب للصور المحفوظة وزر مسح"],
+  en: ["Cars library Stage 1: 139 model lines from 39 makes with blurb, photo, available specs and per-photo credit, search, make filter, a 150 MB photo cap and a clear button"] },
+{ v: "0.5.0", date: "2026-12-03",
   ar: ["العناية والصيانة: عمر الإطارات وضغطها، عدّاد زيت ذكي من استخدامك الفعلي، قائمة فحص قبل الرحلة، ومخالفات ورسوم التجديد ضمن المستندات"],
   en: ["Care and maintenance: tyre age and pressure, a smart oil counter from your actual use, a pre-trip checklist, and fines and renewal fees inside Documents"] },
 { v: "0.4.1", date: "2026-12-03",
