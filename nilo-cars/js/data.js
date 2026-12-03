@@ -1,6 +1,9 @@
 /* Nilo Cars reference data. General guidance only: always follow your car's owner manual. */
-window.NILO_VERSION = "0.3.0";
-window.NILO_UPDATES = [{ v: "0.3.0", date: "2026-12-03",
+window.NILO_VERSION = "0.3.1";
+window.NILO_UPDATES = [{ v: "0.3.1", date: "2026-12-03",
+  ar: ["إصلاح: حركة السيارة والطريق كانت تختفي بعد لحظات على بعض الهواتف"],
+  en: ["Fix: the car and road animation could vanish after a moment on some phones"] },
+{ v: "0.3.0", date: "2026-12-03",
   ar: ["أيقونات للروابط، وقسم المؤسس في صفحة عن التطبيق، وزر جديد لتبديل اللغة (ع | EN)"],
   en: ["Link icons, a founder section on the About page, and a new language switch (ع | EN)"] },
 { v: "0.2.0", date: "2026-12-03",

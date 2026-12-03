@@ -1,4 +1,4 @@
-/* Nilo Cars v0.3.0 by Nilowave Studio. MIT. No accounts, no tracking: everything lives in this browser only. */
+/* Nilo Cars v0.3.1 by Nilowave Studio. MIT. No accounts, no tracking: everything lives in this browser only. */
 (function () {
   'use strict';
   var V = window.NILO_VERSION, KEY = 'nilo-cars-v1';
@@ -270,11 +270,18 @@
 
   /* ---------- views ---------- */
   function heroCar() {
-    var wheel = function (cx) { return '<g class="nc-whl"><circle cx="' + cx + '" cy="66" r="12" fill="#0B1220" stroke="#C9A24B" stroke-width="3"/><path d="M' + cx + ' 56v20M' + (cx - 10) + ' 66h20M' + (cx - 7) + ' 59l14 14M' + (cx + 7) + ' 59l-14 14" stroke="#C9A24B" stroke-width="1.6" opacity=".8"/></g>'; };
+    /* SMIL animation inside the SVG (no CSS filter or transform animation on SVG parts): stays visible on iOS Safari and Android WebViews. */
+    var mo = true; try { mo = !matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    var an = function (x) { return mo ? x : ''; };
+    var wheel = function (cx) { return '<g>' + an('<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' 66" to="360 ' + cx + ' 66" dur="0.7s" repeatCount="indefinite"/>') + '<circle cx="' + cx + '" cy="66" r="12" fill="#0B1220" stroke="#C9A24B" stroke-width="3"/><path d="M' + cx + ' 56v20M' + (cx - 10) + ' 66h20M' + (cx - 7) + ' 59l14 14M' + (cx + 7) + ' 59l-14 14" stroke="#C9A24B" stroke-width="1.6" opacity=".8"/></g>'; };
+    var spd = function (x1, x2, y, d) { return '<line x1="' + x1 + '" y1="' + y + '" x2="' + x2 + '" y2="' + y + '" stroke="#C9A24B" stroke-width="2" stroke-linecap="round" opacity="' + (mo ? 0 : .5) + '">' + an('<animate attributeName="opacity" values="0;0.7;0" dur="1.1s" begin="' + d + 's" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="14 0;-22 0" dur="1.1s" begin="' + d + 's" repeatCount="indefinite"/>') + '</line>'; };
+    var body = 'M44 66c-8 0-12-3-12-10v-8c0-5 3-8 8-9l22-5 20-17c3-3 6-4 10-4h50c5 0 9 2 12 5l17 16 20 4c6 1 9 5 9 10v8c0 5-3 10-8 10';
     return '<div class="nc-stage" aria-hidden="true"><div class="nc-glow"></div><svg class="nc-car" viewBox="0 0 240 92" fill="none"><defs><linearGradient id="ncg" x1="0" x2="1"><stop offset="0" stop-color="#e8d5a3"/><stop offset=".55" stop-color="#C9A24B"/><stop offset="1" stop-color="#a8863c"/></linearGradient><linearGradient id="ncb" x1="0" x2="1"><stop offset="0" stop-color="#C9A24B" stop-opacity="0"/><stop offset="1" stop-color="#e8d5a3" stop-opacity=".75"/></linearGradient></defs>' +
-      '<g class="nc-spd"><line x1="40" y1="34" x2="14" y2="34"/><line x1="34" y1="46" x2="4" y2="46"/><line x1="42" y1="58" x2="20" y2="58"/></g>' +
-      '<g class="nc-body"><path class="nc-beam" d="M214 52L240 40V70L214 60z" fill="url(#ncb)"/>' +
-      '<path d="M44 66c-8 0-12-3-12-10v-8c0-5 3-8 8-9l22-5 20-17c3-3 6-4 10-4h50c5 0 9 2 12 5l17 16 20 4c6 1 9 5 9 10v8c0 5-3 10-8 10" stroke="url(#ncg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="rgba(201,162,75,.14)"/>' +
+      spd(40, 14, 34, 0) + spd(34, 4, 46, 0.35) + spd(42, 20, 58, 0.7) +
+      '<g>' + an('<animateTransform attributeName="transform" type="translate" values="0 0;0 -1.6;0 0" dur="1.2s" repeatCount="indefinite"/>') +
+      '<path d="M214 52L240 40V70L214 60z" fill="url(#ncb)">' + an('<animate attributeName="opacity" values="0.55;1;0.55" dur="2.4s" repeatCount="indefinite"/>') + '</path>' +
+      '<path d="' + body + '" stroke="#C9A24B" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity=".22">' + an('<animate attributeName="opacity" values="0.14;0.34;0.14" dur="3.2s" repeatCount="indefinite"/>') + '</path>' +
+      '<path d="' + body + '" stroke="url(#ncg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="rgba(201,162,75,.14)"/>' +
       '<path d="M82 40l14-14c2-2 4-3 7-3h24v17zM134 23h14c3 0 5 1 7 3l14 14h-35z" fill="rgba(11,18,32,.85)" stroke="#C9A24B" stroke-width="2" stroke-linejoin="round"/>' +
       '<rect x="206" y="46" width="9" height="6" rx="3" fill="#fff6d6"/><rect x="34" y="46" width="7" height="5" rx="2" fill="#e07a6a"/>' +
       '<path d="M60 66h108" stroke="#C9A24B" stroke-width="3" stroke-linecap="round" opacity=".5"/>' + wheel(70) + wheel(180) + '</g></svg></div>';
