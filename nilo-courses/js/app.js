@@ -425,9 +425,9 @@
       x.fillStyle = GOLD2; x.font = '30px Inter, sans-serif';
       x.fillText(num(c.lessons.length) + ' ' + t('lessons') + ' · ' + new Date().toLocaleDateString(rtl ? 'ar-EG' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' }), 600, 905);
       /* seal: sun with rays over waves, ribbon tails */
-      var sx = 600, sy = 1115;
+      var sx = 600, sy = 1040;
       x.fillStyle = '#a8863c';
-      [[-38, 1], [38, -1]].forEach(function (r) { x.save(); x.translate(sx + r[0], sy + 70); x.rotate(r[1] * .22); x.beginPath(); x.moveTo(-26, 0); x.lineTo(26, 0); x.lineTo(26, 120); x.lineTo(0, 98); x.lineTo(-26, 120); x.closePath(); x.fill(); x.restore(); });
+      [[-38, 1], [38, -1]].forEach(function (r) { x.save(); x.translate(sx + r[0], sy + 70); x.rotate(r[1] * .22); x.beginPath(); x.moveTo(-26, 0); x.lineTo(26, 0); x.lineTo(26, 95); x.lineTo(0, 76); x.lineTo(-26, 95); x.closePath(); x.fill(); x.restore(); });
       x.fillStyle = GOLD; x.beginPath();
       for (i = 0; i < 48; i++) { var ang = i / 48 * Math.PI * 2, rr = i % 2 ? 84 : 98; x.lineTo(sx + Math.cos(ang) * rr, sy + Math.sin(ang) * rr); }
       x.closePath(); x.fill();
@@ -441,11 +441,11 @@
       x.restore();
       /* honest note + footer */
       x.fillStyle = '#9aa4b8'; x.font = '25px Inter, sans-serif';
-      wrap(t('certNote'), 600, 1320, 900, 35);
+      wrap(t('certNote'), 600, 1290, 900, 35);
       x.fillStyle = GOLD; x.font = 'italic 30px "Cormorant Garamond", serif';
-      x.fillText(rtl ? 'من أرض النيل إلى العالم' : 'From the land of the Nile to the world', 600, 1410);
+      x.fillText(rtl ? 'من أرض النيل إلى العالم' : 'From the land of the Nile to the world', 600, 1385);
       x.fillStyle = 'rgba(201,162,75,.7)'; x.font = '24px Inter, sans-serif';
-      x.fillText('nilowave.pages.dev', 600, 1442);
+      x.fillText('nilowave.pages.dev', 600, 1428);
       cv.toBlob(function (b) {
         var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'nilo-courses-certificate.png'; a.click();
         setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); toast(t('imgSaved'));
