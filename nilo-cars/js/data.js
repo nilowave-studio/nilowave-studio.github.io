@@ -1,6 +1,9 @@
 /* Nilo Cars reference data. General guidance only: always follow your car's owner manual. */
-window.NILO_VERSION = "0.7.0";
-window.NILO_UPDATES = [{ v: "0.7.0", date: "2026-12-03",
+window.NILO_VERSION = "0.8.0";
+window.NILO_UPDATES = [{ v: "0.8.0", date: "2026-12-03",
+  ar: ["الناس والأسطول: سائقون متعددون مع نسبة السجلات لكل سائق، بطاقة سيارة بكود QR وملف سيارة للتصدير والاستقبال، وضع الأسطول لثلاث سيارات فأكثر، نقاط وشارات للقيادة الاقتصادية من سجل الوقود، ودليل شراء سيارة مستعملة"],
+  en: ["People and fleet: multiple drivers with each driver's share of the records, a car card with a QR code and a car file to export and receive, fleet mode for three cars or more, eco-driving points and badges from the fuel log, and a used-car buying guide"] },
+{ v: "0.7.0", date: "2026-12-03",
   ar: ["الأمان والسجلات: وضع الطوارئ ببطاقة سيارة جاهزة للمشاركة وأرقام اتصال بضغطة، كشف سجل الصيانة للطباعة أو حفظ PDF، ألبوم صور بالتاريخ على الجهاز بحد ٦٠ م.ب، ومساعد أعطال يبدأ من العَرَض الذي تلاحظه"],
   en: ["Safety and records: an emergency mode with a shareable car sheet and one-tap call numbers, a service history sheet to print or save as PDF, a dated photo album on the device capped at 60 MB, and a fault assistant that starts from the symptom you notice"] },
 { v: "0.6.0", date: "2026-12-03",
@@ -189,4 +192,67 @@ window.NC_ACCIDENT = [
   ["خذ اسم ورقم وهوية الطرف الآخر وبيانات تأمينه", "Take the other party's name, phone, ID and insurance details"],
   ["أبلغ شركة التأمين وأرسل لها الصور ورقم الحادث", "Tell your insurer and send the photos and the case number"],
   ["لا توقّع على أي ورقة لا تفهمها، وارجع للشرطة أو التأمين", "Do not sign anything you do not understand; go through the police or your insurer"]
+];
+
+/* v0.8: used-car buying guide. General guidance only. */
+window.NC_BUYGUIDE = [
+  ["قبل أن تتحرك", "Before you go", [
+    "اسأل عن سعر السوق لثلاث سيارات مشابهة قبل أن ترى السيارة",
+    "اطلب صورًا للعداد ولرخصة السيارة وللشاسيه قبل الزيارة",
+    "اتفق على أن الفحص عند فني تختاره أنت شرط للشراء",
+    "اذهب نهارًا ومعك شخص ثانٍ"
+  ], [
+    "Check the asking price of three similar cars before you view this one",
+    "Ask for photos of the odometer, the car licence and the chassis plate before the visit",
+    "Agree in advance that an inspection by a mechanic you choose is a condition of buying",
+    "Go in daylight and take a second person"
+  ]],
+  ["الأوراق", "The papers", [
+    "طابق رقم الشاسيه والموتور في الرخصة مع الأرقام على السيارة",
+    "تأكد أن الرخصة سارية ولا توجد مخالفات أو حجز",
+    "راجع عقد البيع واسم المالك المسجل",
+    "لا تدفع عربونًا قبل مراجعة الأوراق"
+  ], [
+    "Match the chassis and engine numbers on the licence with the car itself",
+    "Check the licence is valid and there are no unpaid fines or holds",
+    "Read the sale contract and the registered owner name",
+    "Do not pay a deposit before the papers are checked"
+  ]],
+  ["الفحص الظاهر", "The visible check", [
+    "افحص فروق الطلاء ولون البراغي في الكبوت والرفارف بحثًا عن إصلاح قديم",
+    "افحص الإطارات: عمر DOT متساوٍ أم لا، وسُمك النقشة",
+    "افحص الزجاج الأمامي والشقوق الصغيرة",
+    "افحص تسريب الزيت تحت السيارة وعلى المحرك",
+    "افحص أرضية الصندوق والشنطة بحثًا عن لحام أو صدأ"
+  ], [
+    "Look for paint shade differences and moved bolts on the bonnet and wings, signs of old repair",
+    "Check the tyres: even DOT ages, and tread depth",
+    "Check the windscreen and any small chips",
+    "Check for oil leaks under the car and around the engine",
+    "Check the boot floor and sills for welding or rust"
+  ]],
+  ["التجربة", "The test drive", [
+    "جرّب السيارة من البارد، لا بعد أن يكون المالك قد سخّنها",
+    "جرّب الفرملة القوية في مكان آمن وافحص انحراف السيارة",
+    "جرّب المطبات واسمتع لأي طقطقة",
+    "جرّب التكييف والكهرباء وكل الأزرار",
+    "امشِ على سرعة ٨٠ إلى ١٠٠ كم/ساعة وراقب الاهتزاز"
+  ], [
+    "Start it cold, not after the owner has warmed it up",
+    "Brake firmly in a safe place and check the car does not pull",
+    "Drive over bumps and listen for knocking",
+    "Test the air conditioning, the electrics and every switch",
+    "Drive at 80 to 100 km/h and watch for vibration"
+  ]],
+  ["بعد الفحص", "After the inspection", [
+    "اطلب تقرير الفحص مكتوبًا واذكر الأعمال المطلوبة",
+    "قدّر تكلفة الإصلاحات واطرحها من السعر",
+    "اتفق على نقل الملكية ومن يدفع الرسوم قبل الدفع",
+    "خذ إيصالًا لكل مبلغ تدفعه"
+  ], [
+    "Ask for the inspection report in writing with the work needed",
+    "Price the repairs and take them off the asking price",
+    "Agree who handles the ownership transfer and the fees before paying",
+    "Take a receipt for every amount you pay"
+  ]]
 ];
