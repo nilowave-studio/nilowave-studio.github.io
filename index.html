@@ -298,6 +298,12 @@
     .product-page{padding-top:7rem}
   }
 
+
+  #nilo-liquid{
+    position:fixed;inset:0;width:100%;height:100%;
+    z-index:60;pointer-events:none;
+  }
+  @media (prefers-reduced-motion: reduce){ #nilo-liquid{display:none} }
 </style>
 <noscript><style>
 
@@ -613,6 +619,8 @@ html[lang="ar"] .tool strong{font-family:inherit;font-size:1.05rem;font-weight:7
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 </head>
 <body>
+<canvas id="nilo-liquid" aria-hidden="true"></canvas>
+
 
 <header class="nv">
   <a class="brand" href="#top">
@@ -884,6 +892,7 @@ chips.forEach(function(c){c.setAttribute("aria-pressed",c.getAttribute("data-f")
 chips.forEach(function(c){c.addEventListener("click",function(){cat=c.getAttribute("data-f");open=false;render()})});
 more.addEventListener("click",function(){open=!open;render()});render()})();
 </script>
+<script src="/assets/liquid-cursor.js?v=1" defer></script>
 <script src="/assets/nav/nav.js?v=2" defer></script>
 <script src="/assets/pwa/install.js" defer></script>
 </body>
