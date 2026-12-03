@@ -1,6 +1,9 @@
 /* Nilo Cars reference data. General guidance only: always follow your car's owner manual. */
-window.NILO_VERSION = "0.8.0";
-window.NILO_UPDATES = [{ v: "0.8.0", date: "2026-12-03",
+window.NILO_VERSION = "0.8.1";
+window.NILO_UPDATES = [{ v: "0.8.1", date: "2026-12-03",
+  ar: ["أيقونة التطبيق: العربية بخط ذهبي واضح على خلفية كحلي، مع نسخة مخصصة للشاشة الرئيسية على أندرويد وآيفون"],
+  en: ["App icon: the gold car mark on the navy background, with dedicated home-screen and apple-touch versions"] },
+{ v: "0.8.0", date: "2026-12-03",
   ar: ["الناس والأسطول: سائقون متعددون مع نسبة السجلات لكل سائق، بطاقة سيارة بكود QR وملف سيارة للتصدير والاستقبال، وضع الأسطول لثلاث سيارات فأكثر، نقاط وشارات للقيادة الاقتصادية من سجل الوقود، ودليل شراء سيارة مستعملة"],
   en: ["People and fleet: multiple drivers with each driver's share of the records, a car card with a QR code and a car file to export and receive, fleet mode for three cars or more, eco-driving points and badges from the fuel log, and a used-car buying guide"] },
 { v: "0.7.0", date: "2026-12-03",
