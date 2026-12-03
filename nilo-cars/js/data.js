@@ -1,6 +1,9 @@
 /* Nilo Cars reference data. General guidance only: always follow your car's owner manual. */
-window.NILO_VERSION = "0.1.0";
-window.NILO_UPDATES = [{ v: "0.1.0", date: "2026-12-03",
+window.NILO_VERSION = "0.2.0";
+window.NILO_UPDATES = [{ v: "0.2.0", date: "2026-12-03",
+  ar: ["واجهة جديدة: سيارة ذهبية متوهجة متحركة على طريق، وأيقونة تطبيق وأيقونات داخلية جديدة"],
+  en: ["New look: a glowing animated car on a road, a new app icon and refreshed in-app icons"] },
+{ v: "0.1.0", date: "2026-12-03",
   ar: ["الإصدار الأول: سجل الصيانة مع تذكيرات، الوقود والمصروفات، المستندات والتجديدات، الرحلات، قوائم فحص الشراء والبيع، حاسبة تكلفة الامتلاك، دليل لمبات التحذير، تقرير PDF وExcel، ونسخة احتياطية"],
   en: ["First release: maintenance log with reminders, fuel and expenses, documents and renewals, trips, buy/sell checklists, cost-of-ownership calculator, warning-lights guide, PDF and Excel report, and backup"] }];
 

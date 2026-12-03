@@ -1,4 +1,4 @@
-/* Nilo Cars v0.1.0 by Nilowave Studio. MIT. No accounts, no tracking: everything lives in this browser only. */
+/* Nilo Cars v0.2.0 by Nilowave Studio. MIT. No accounts, no tracking: everything lives in this browser only. */
 (function () {
   'use strict';
   var V = window.NILO_VERSION, KEY = 'nilo-cars-v1';
@@ -46,14 +46,15 @@
       calc: '<rect x="5" y="2.5" width="14" height="19" rx="2.5" opacity=".45"/><path d="M8.5 7h7M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>',
       check: '<circle cx="12" cy="12" r="9" opacity=".45"/><path d="M8 12.5l2.7 2.7L16.5 9"/>',
       alert: '<path d="M12 3l10 18H2z" opacity=".45"/><path d="M12 10v5M12 18h.01"/>',
-      car: '<path d="M4 16v-4l2-5a2 2 0 011.9-1.3h8.2A2 2 0 0118 7l2 5v4" opacity=".45"/><path d="M3 16h18v2.5a.5.5 0 01-.5.5H18v-1.5H6V19H3.5a.5.5 0 01-.5-.5z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/>',
+      car: '<path d="M3.5 16.5v-3.2c0-.8.3-1.5.8-2.1L6.3 8c.5-1 1.4-1.6 2.5-1.6h6.4c1.1 0 2 .6 2.5 1.6l2 3.2c.5.6.8 1.3.8 2.1v3.2" opacity=".45"/><path d="M3.5 16.5h17v2h-3v-1.2H6.5v1.2h-3z"/><path d="M7 11h10"/><circle cx="7.2" cy="13.8" r="1" fill="#C9A24B" stroke="none"/><circle cx="16.8" cy="13.8" r="1" fill="#C9A24B" stroke="none"/>',
       more: '<circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2" opacity=".45"/><circle cx="19" cy="12" r="2"/>',
       wallet: '<rect x="3" y="6" width="18" height="14" rx="3" opacity=".45"/><path d="M3 10h18M16 15h2"/><path d="M5 6l11-3v3"/>',
       scale: '<path d="M12 3v18M6 21h12"/><path d="M5 7h14" opacity=".45"/><path d="M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z"/>',
       bell: '<path d="M6 16V11a6 6 0 0112 0v5l2 2H4z" opacity=".45"/><path d="M10 21h4"/>',
       down: '<path d="M12 3v12" opacity=".45"/><path d="M6 10l6 6 6-6"/><path d="M4 21h16"/>'
     };
-    return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[name] || P.car) + '</svg>';
+    var body = (P[name] || P.car).replace(/ opacity="\.45"/g, ' fill="#C9A24B" fill-opacity=".2" stroke-opacity=".75"');
+    return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
   }
 
   /* ---------- derived data ---------- */
@@ -262,6 +263,17 @@
   }
 
   /* ---------- views ---------- */
+  function heroCar() {
+    var wheel = function (cx) { return '<g class="nc-whl"><circle cx="' + cx + '" cy="66" r="12" fill="#0B1220" stroke="#C9A24B" stroke-width="3"/><path d="M' + cx + ' 56v20M' + (cx - 10) + ' 66h20M' + (cx - 7) + ' 59l14 14M' + (cx + 7) + ' 59l-14 14" stroke="#C9A24B" stroke-width="1.6" opacity=".8"/></g>'; };
+    return '<div class="nc-stage" aria-hidden="true"><div class="nc-glow"></div><svg class="nc-car" viewBox="0 0 240 92" fill="none"><defs><linearGradient id="ncg" x1="0" x2="1"><stop offset="0" stop-color="#e8d5a3"/><stop offset=".55" stop-color="#C9A24B"/><stop offset="1" stop-color="#a8863c"/></linearGradient><linearGradient id="ncb" x1="0" x2="1"><stop offset="0" stop-color="#C9A24B" stop-opacity="0"/><stop offset="1" stop-color="#e8d5a3" stop-opacity=".75"/></linearGradient></defs>' +
+      '<g class="nc-spd"><line x1="40" y1="34" x2="14" y2="34"/><line x1="34" y1="46" x2="4" y2="46"/><line x1="42" y1="58" x2="20" y2="58"/></g>' +
+      '<g class="nc-body"><path class="nc-beam" d="M214 52L240 40V70L214 60z" fill="url(#ncb)"/>' +
+      '<path d="M44 66c-8 0-12-3-12-10v-8c0-5 3-8 8-9l22-5 20-17c3-3 6-4 10-4h50c5 0 9 2 12 5l17 16 20 4c6 1 9 5 9 10v8c0 5-3 10-8 10" stroke="url(#ncg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="rgba(201,162,75,.14)"/>' +
+      '<path d="M82 40l14-14c2-2 4-3 7-3h24v17zM134 23h14c3 0 5 1 7 3l14 14h-35z" fill="rgba(11,18,32,.85)" stroke="#C9A24B" stroke-width="2" stroke-linejoin="round"/>' +
+      '<rect x="206" y="46" width="9" height="6" rx="3" fill="#fff6d6"/><rect x="34" y="46" width="7" height="5" rx="2" fill="#e07a6a"/>' +
+      '<path d="M60 66h108" stroke="#C9A24B" stroke-width="3" stroke-linecap="round" opacity=".5"/>' + wheel(70) + wheel(180) + '</g></svg></div>';
+  }
+  function heroRoad() { return '<div class="nc-road" aria-hidden="true"><div class="nc-lane"></div></div>'; }
   function noCar() {
     return '<section class="card"><div style="text-align:center;padding:10px 0">' + ic('car', 44) + '<h2 style="margin:10px 0 4px">' + L('ابدأ بإضافة سيارتك', 'Start by adding your car') + '</h2><p class="meta">' + L('كل بياناتك تبقى على هذا الجهاز فقط.', 'All your data stays on this device only.') + '</p><button class="btn" data-act="car-add" type="button">' + L('إضافة سيارة', 'Add a car') + '</button></div></section>';
   }
@@ -276,7 +288,7 @@
     }).join('') + '</section>';
   }
   function home() {
-    var c = car(), h = '<section class="card"><div class="eyebrow">Nilo Cars</div><h1 class="pg" style="margin:4px 0 6px">' + L('سيارتك تحت السيطرة', 'Your car, under control') + '</h1><p class="meta" style="margin:0">' + L('صيانة ووقود ومصروفات ومستندات في تطبيق واحد يعمل دون إنترنت.', 'Maintenance, fuel, expenses and documents in one offline app.') + '</p></section>';
+    var c = car(), h = '<section class="nc-hero"><div class="eyebrow">Nilo Cars</div>' + heroCar() + '<h1 class="nh-title">' + L('سيارتك تحت السيطرة', 'Your car, under control') + '</h1><p class="nh-tag" style="padding-bottom:16px">' + L('صيانة ووقود ومصروفات ومستندات في تطبيق واحد يعمل دون إنترنت.', 'Maintenance, fuel, expenses and documents in one offline app.') + '</p>' + heroRoad() + '</section>';
     if (!c) return shell(h + noCar(), '');
     var f = fuelStats(c), T = totals(c);
     h += carPick() + '<section class="card"><div class="card-h"><div><h2 style="margin:0">' + esc(c.name) + '</h2><small class="meta">' + (c.plate ? esc(c.plate) + ' · ' : '') + (c.year ? num(c.year) + ' · ' : '') + fmt(odo(c)) + KM() + '</small></div><button class="btn ghost sm" data-act="odo" type="button">' + L('تحديث العداد', 'Update km') + '</button></div>' +
