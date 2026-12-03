@@ -252,4 +252,5 @@ window.NILO_COURSES=[
   ]
  }
 ];
-window.NILO_VERSION="1.0.0";
+window.NILO_VERSION="1.1.0";
+window.NILO_UPDATES=[{"v":"1.1.0","date":"2026-12-03","en":["Install button in the header and a home-screen banner (Android prompt, iOS steps)","Updates card: current version, check for updates, update now, what's new"],"ar":["زر تثبيت في الأعلى وشريط تثبيت (نافذة التثبيت على أندرويد وخطوات على آيفون)","بطاقة التحديثات: الإصدار الحالي والتحقق من التحديثات والتحديث الآن وما الجديد"]},{"v":"1.0.0","date":"2026-12-03","en":["First release: free course The Claude-Powered Freelancer, 8 lessons in Arabic and English, progress on your device, completion certificate"],"ar":["الإصدار الأول: دورة الفريلانسر و Claude المجانية، 8 دروس بالعربية والإنجليزية، التقدم محفوظ على جهازك وشهادة إتمام"]}];

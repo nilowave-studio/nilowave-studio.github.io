@@ -1,29 +1,97 @@
-/* Nilowave: service worker registration + install banner (Android prompt, iOS hint). AR + EN. */
+/* Nilowave: service worker, install (header button, banner, iOS/other steps) and update flow. AR + EN. */
 (function () {
-  if ('serviceWorker' in navigator) addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+  var VERSION = '1.1.0';
   var ar = (document.documentElement.lang || '').indexOf('ar') === 0;
-  var T = ar ? { t: 'ثبّت تطبيق Nilowave', d: 'أدوات مجانية بنقرة واحدة من شاشتك الرئيسية، وتعمل دون اتصال.', i: 'تثبيت', x: 'لاحقًا', ios: 'في Safari: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».' }
-                  : { t: 'Install the Nilowave app', d: 'Free tools one tap from your home screen, working offline.', i: 'Install', x: 'Not now', ios: 'In Safari: tap the Share button, then "Add to Home Screen".' };
+  var T = ar ? { t: 'ثبّت تطبيق Nilowave', d: 'أدوات مجانية بنقرة واحدة من شاشتك الرئيسية، وتعمل دون اتصال.', i: 'تثبيت', x: 'لاحقًا', btn: 'تثبيت التطبيق', how: 'تثبيت Nilowave', got: 'فهمت',
+      ios: ['في Safari: اضغط زر المشاركة (مربع بداخله سهم لأعلى).', 'مرّر لأسفل واختر «إضافة إلى الشاشة الرئيسية».', 'اضغط «إضافة» في الأعلى.'],
+      gen: ['افتح قائمة المتصفح (النقاط الثلاث).', 'اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».', 'أكّد، فيظهر التطبيق على شاشتك الرئيسية.'],
+      ver: 'إصدار التطبيق', chk: 'التحقق من التحديثات', checking: 'جارٍ التحقق...', latest: 'لديك أحدث إصدار', err: 'تعذّر التحقق', avail: 'إصدار جديد متاح', now: 'حدّث الآن', work: 'جارٍ التحديث...' }
+    : { t: 'Install the Nilowave app', d: 'Free tools one tap from your home screen, working offline.', i: 'Install', x: 'Not now', btn: 'Install app', how: 'Install Nilowave', got: 'Got it',
+      ios: ['In Safari, tap the Share button (the square with an arrow pointing up).', 'Scroll down and tap "Add to Home Screen".', 'Tap "Add" at the top.'],
+      gen: ['Open the browser menu (three dots).', 'Tap "Install app" or "Add to Home screen".', 'Confirm. The app appears on your home screen.'],
+      ver: 'App version', chk: 'Check for updates', checking: 'Checking...', latest: 'You have the latest version', err: 'Could not check', avail: 'New version available', now: 'Update now', work: 'Updating...' };
   var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  if (standalone) return;
-  try { if (localStorage.getItem('nilowave-install-dismissed') === '1') return; } catch (e) {}
   var ua = navigator.userAgent, ios = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  var deferred = null, bar = null;
-  function esc(s) { return s; }
-  function show(hint) {
-    if (bar) return;
-    bar = document.createElement('div');
-    bar.setAttribute('role', 'dialog'); bar.setAttribute('aria-label', T.t); bar.dir = ar ? 'rtl' : 'ltr';
-    bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9999;max-width:460px;margin:0 auto;background:#111a2e;color:#e9e4d6;border:1px solid #c9a24b;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.45);font:14px/1.5 system-ui,Cairo,sans-serif';
-    bar.innerHTML = '<div style="font-weight:700;color:#c9a24b;margin-bottom:2px">' + T.t + '</div><div style="opacity:.85">' + (hint ? T.ios : T.d) + '</div><div style="display:flex;gap:8px;margin-top:10px;justify-content:flex-end">' +
-      '<button type="button" data-x style="background:none;border:1px solid #3a4560;color:#e9e4d6;border-radius:8px;padding:7px 14px;cursor:pointer;font:inherit">' + T.x + '</button>' +
-      (hint ? '' : '<button type="button" data-i style="background:#c9a24b;border:0;color:#0b1220;border-radius:8px;padding:7px 16px;font:inherit;font-weight:700;cursor:pointer">' + T.i + '</button>') + '</div>';
-    document.body.appendChild(bar);
-    bar.querySelector('[data-x]').onclick = function () { try { localStorage.setItem('nilowave-install-dismissed', '1'); } catch (e) {} bar.remove(); };
-    var b = bar.querySelector('[data-i]');
-    if (b) b.onclick = function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function () { deferred = null; bar.remove(); }); };
+  var deferred = null, bar = null, refreshing = false;
+  var css = document.createElement('style');
+  css.textContent = '.nw-box{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9999;max-width:460px;margin:0 auto;background:#111a2e;color:#e9e4d6;border:1px solid #c9a24b;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.45);font:14px/1.5 system-ui,"Noto Sans Arabic",sans-serif}.nw-box b{color:#c9a24b}.nw-row{display:flex;gap:8px;margin-top:10px;justify-content:flex-end;align-items:center}.nw-b{background:#c9a24b;border:0;color:#0b1220;border-radius:8px;padding:7px 16px;font:inherit;font-weight:700;cursor:pointer}.nw-g{background:none;border:1px solid #3a4560;color:#e9e4d6;border-radius:8px;padding:7px 14px;cursor:pointer;font:inherit}.nw-ver{margin-top:10px;font-size:12px;color:#8693aa;text-align:center}.nw-ver button{background:none;border:0;color:#c9a24b;cursor:pointer;font:inherit;text-decoration:underline;padding:0 4px}header.nv .nv-links a.nw-inst{border:1px solid #c9a24b;border-radius:2rem;padding:.3rem .85rem;font-size:.85rem;color:#c9a24b}header.nv .nv-links a.nw-inst::after{display:none}';
+  document.head.appendChild(css);
+  function box(html) { var d = document.createElement('div'); d.className = 'nw-box'; d.setAttribute('role', 'dialog'); d.dir = ar ? 'rtl' : 'ltr'; d.innerHTML = html; document.body.appendChild(d); return d; }
+
+  /* ---- install ---- */
+  function steps() {
+    var l = ios ? T.ios : T.gen;
+    var d = box('<b>' + T.how + '</b><ol style="margin:8px 0 0;padding-inline-start:20px">' + l.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol><div class="nw-row"><button class="nw-b" type="button">' + T.got + '</button></div>');
+    d.querySelector('button').onclick = function () { d.remove(); };
   }
-  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; setTimeout(function () { show(false); }, 4000); });
-  addEventListener('appinstalled', function () { if (bar) bar.remove(); });
-  if (ios) addEventListener('load', function () { setTimeout(function () { show(true); }, 6000); });
+  function installNow() {
+    if (deferred) { var d = deferred; deferred = null; d.prompt(); if (d.userChoice) d.userChoice.then(function (r) { if (r && r.outcome === 'accepted' && bar) bar.remove(); }); return; }
+    if (bar) bar.remove(); steps();
+  }
+  function banner(hint) {
+    if (bar || standalone) return;
+    try { if (localStorage.getItem('nilowave-install-dismissed') === '1') return; } catch (e) {}
+    bar = box('<b>' + T.t + '</b><div style="opacity:.85">' + (hint ? T.ios[0] + ' ' + T.ios[1] : T.d) + '</div><div class="nw-row"><button class="nw-g" data-x type="button">' + T.x + '</button>' + (hint ? '' : '<button class="nw-b" data-i type="button">' + T.i + '</button>') + '</div>');
+    bar.querySelector('[data-x]').onclick = function () { try { localStorage.setItem('nilowave-install-dismissed', '1'); } catch (e) {} bar.remove(); };
+    var b = bar.querySelector('[data-i]'); if (b) b.onclick = installNow;
+  }
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; setTimeout(function () { banner(false); }, 4000); });
+  addEventListener('appinstalled', function () { deferred = null; if (bar) bar.remove(); var h = document.querySelector('.nw-inst'); if (h) h.remove(); });
+  if (ios && !standalone) addEventListener('load', function () { setTimeout(function () { banner(true); }, 6000); });
+
+  /* ---- permanent header button ---- */
+  function headerBtn() {
+    if (standalone) return;
+    var nav = document.querySelector('header.nv .nv-links'); if (!nav || nav.querySelector('.nw-inst')) return;
+    var a = document.createElement('a'); a.href = '#'; a.className = 'nw-inst'; a.textContent = T.btn;
+    a.onclick = function (e) { e.preventDefault(); installNow(); };
+    var lang = nav.querySelector('a.lang'); nav.insertBefore(a, lang || nav.firstChild);
+  }
+
+  /* ---- version + updates ---- */
+  var st = null;
+  function footerRow() {
+    var f = document.querySelector('footer'); if (!f || f.querySelector('.nw-ver')) return;
+    var d = document.createElement('div'); d.className = 'nw-ver'; d.dir = ar ? 'rtl' : 'ltr';
+    d.innerHTML = T.ver + ' ' + VERSION + ' · <button type="button" data-c>' + T.chk + '</button><span data-s></span> <button type="button" data-u hidden>' + T.now + '</button>';
+    f.appendChild(d); st = d;
+    d.querySelector('[data-c]').onclick = check; d.querySelector('[data-u]').onclick = apply;
+  }
+  function say(m, avail) { if (!st) return; st.querySelector('[data-s]').textContent = m ? ' ' + m : ''; st.querySelector('[data-u]').hidden = !avail; }
+  function apply() {
+    say(T.work, false);
+    navigator.serviceWorker.getRegistration().then(function (reg) {
+      if (reg && reg.waiting) { refreshing = true; reg.waiting.postMessage('SKIP_WAITING'); setTimeout(function () { location.reload(); }, 6000); } else location.reload();
+    }).catch(function () { location.reload(); });
+  }
+  var upd = null;
+  function updBanner() {
+    say(T.avail, true);
+    if (upd) return;
+    upd = box('<b>' + T.avail + '</b><div class="nw-row"><button class="nw-b" type="button">' + T.now + '</button></div>');
+    upd.style.bottom = 'calc(max(12px,env(safe-area-inset-bottom)) + 0px)'; upd.style.zIndex = 10000;
+    upd.querySelector('button').onclick = apply;
+  }
+  function watch(reg) {
+    if (!reg) return;
+    if (reg.waiting && navigator.serviceWorker.controller) updBanner();
+    reg.addEventListener('updatefound', function () { var w = reg.installing; if (!w) return; w.addEventListener('statechange', function () { if (w.state === 'installed' && navigator.serviceWorker.controller) updBanner(); }); });
+  }
+  function check() {
+    if (!('serviceWorker' in navigator)) { say(T.err, false); return; }
+    say(T.checking, false);
+    navigator.serviceWorker.getRegistration().then(function (reg) {
+      if (!reg) { say(T.err, false); return; }
+      return reg.update().then(function () { setTimeout(function () { if (reg.waiting) updBanner(); else if (!reg.installing) say(T.latest, false); }, 1500); });
+    }).catch(function () { say(T.err, false); });
+  }
+  if ('serviceWorker' in navigator) {
+    addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js').then(function (reg) { watch(reg); reg.update().catch(function () {}); }).catch(function () {});
+    });
+    navigator.serviceWorker.addEventListener('controllerchange', function () { if (refreshing) location.reload(); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update().catch(function () {}); }).catch(function () {}); });
+  }
+  function init() { headerBtn(); footerRow(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
