@@ -1,6 +1,9 @@
 /* Nilo Cars reference data. General guidance only: always follow your car's owner manual. */
-window.NILO_VERSION = "0.5.1";
-window.NILO_UPDATES = [{ v: "0.5.1", date: "2026-12-03",
+window.NILO_VERSION = "0.6.0";
+window.NILO_UPDATES = [{ v: "0.6.0", date: "2026-12-03",
+  ar: ["الورش والمال: سجل الورش مع الاسم والسعر والتقييم والهاتف ومقارنة عروض الأسعار، تقدير إعادة البيع من أرقامك، حاسبة الأقساط (متناقصة أو ثابتة)، ومخطط رحلة بتكلفة الوقود والطريق"],
+  en: ["Workshops and money: workshop log with name, price, rating and phone plus quote comparison, a resale estimate from your own figures, an instalment calculator (reducing or flat), and a trip planner with fuel and road cost"] },
+{ v: "0.5.1", date: "2026-12-03",
   ar: ["مكتبة السيارات المرحلة ١: ١٣٩ طرازًا من ٣٩ شركة بنبذة وصورة ومواصفات متاحة ونسب لكل صورة، مع بحث وتصفية بالشركة وحد ١٥٠ م.ب للصور المحفوظة وزر مسح"],
   en: ["Cars library Stage 1: 139 model lines from 39 makes with blurb, photo, available specs and per-photo credit, search, make filter, a 150 MB photo cap and a clear button"] },
 { v: "0.5.0", date: "2026-12-03",

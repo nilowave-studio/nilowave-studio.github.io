@@ -1,4 +1,4 @@
-/* Nilo Cars v0.5.1 by Nilowave Studio. MIT. No accounts, no tracking: everything lives in this browser only. */
+/* Nilo Cars v0.6.0 by Nilowave Studio. MIT. No accounts, no tracking: everything lives in this browser only. */
 (function () {
   'use strict';
 function niloMini(kind, size) {
@@ -19,7 +19,7 @@ function niloMini(kind, size) {
 
   var FOUNDER_LINKS = [['WhatsApp', 'https://wa.me/201098905760', 'whatsapp'], ['Instagram', 'https://www.instagram.com/raheem_universe/', 'instagram'], ['LinkedIn', 'https://www.linkedin.com/in/mohamed-abdel-raheem-6b4094292/', 'linkedin']];
   function socIc(k, s) { return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' + BRAND_P[k] + '"/></svg>'; }
-  function blank() { return { lang: 'ar', cars: [], cur: '', svc: [], fuel: [], exp: [], docs: [], trips: [], chk: { buy: {}, sell: {} }, money: 'ج.م', notif: false, notified: {}, budget: { total: '', fuel: '' } }; }
+  function blank() { return { lang: 'ar', cars: [], cur: '', svc: [], fuel: [], exp: [], docs: [], trips: [], chk: { buy: {}, sell: {} }, money: 'ج.م', notif: false, notified: {}, shops: [], w: { res: {}, fin: { mode: 'annuity' }, trip: { round: '1', pax: 1 } }, budget: { total: '', fuel: '' } }; }
   function load() { try { var s = JSON.parse(localStorage.getItem(KEY)); if (s) { var b = blank(); for (var k in b) if (s[k] === undefined) s[k] = b[k]; return s; } } catch (e) {} return blank(); }
   var st = load();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
@@ -252,6 +252,9 @@ function niloMini(kind, size) {
     docs: { arr: 'docs', title: function () { return L('مستند', 'Document'); },
       fields: function () { return [{ k: 'type', l: L('نوع المستند', 'Type'), t: 'select', o: NC_DOC_TYPES.map(function (s) { return [s[0], st.lang === 'ar' ? s[1] : s[2]]; }) }, { k: 'exp', l: L('تاريخ الانتهاء', 'Expiry date'), t: 'date' }, { k: 'note', l: L('ملاحظة أو رقم', 'Note or number'), t: 'text' }]; },
       defaults: function () { return { type: 'cl' }; }, ok: function (o) { return !!o.exp; } },
+    shops: { arr: 'shops', title: function () { return L('ورشة', 'Workshop entry'); },
+      fields: function () { return [{ k: 'name', l: L('اسم الورشة', 'Workshop name'), t: 'text' }, { k: 'phone', l: L('الهاتف', 'Phone'), t: 'tel' }, { k: 'kind', l: L('النوع', 'Type'), t: 'select', o: [['done', L('عمل تم', 'Work done')], ['quote', L('عرض سعر', 'Quote')]] }, { k: 'date', l: L('التاريخ', 'Date'), t: 'date' }, { k: 'work', l: L('العمل المطلوب', 'Work'), t: 'text' }, { k: 'price', l: L('السعر', 'Price'), t: 'number' }, { k: 'rating', l: L('التقييم من ١ إلى ٥ (للأعمال المنجزة)', 'Rating 1 to 5 (for work done)'), t: 'number' }, { k: 'note', l: L('ملاحظة', 'Note'), t: 'text' }]; },
+      defaults: function () { return { date: today(), kind: 'done' }; }, ok: function (o) { return !!o.name && !!o.date && nn(o.price) > 0 && (!o.rating || (nn(o.rating) >= 1 && nn(o.rating) <= 5)); } },
     trips: { arr: 'trips', title: function () { return L('رحلة', 'Trip'); },
       fields: function () { return [{ k: 'date', l: L('التاريخ', 'Date'), t: 'date' }, { k: 'from', l: L('من', 'From'), t: 'text' }, { k: 'to', l: L('إلى', 'To'), t: 'text' }, { k: 'startKm', l: L('عداد البداية', 'Start odometer'), t: 'number' }, { k: 'endKm', l: L('عداد النهاية', 'End odometer'), t: 'number' }, { k: 'purpose', l: L('الغرض', 'Purpose'), t: 'select', o: [['work', L('عمل', 'Work')], ['personal', L('شخصي', 'Personal')], ['travel', L('سفر', 'Travel')]] }]; },
       defaults: function () { var c = car(); return { date: today(), startKm: c ? odo(c) || '' : '', purpose: 'personal' }; }, ok: function (o) { return !!o.date && nn(o.endKm) > nn(o.startKm); } }
@@ -367,7 +370,7 @@ function niloMini(kind, size) {
     return shell(h + '</section>', 'docs');
   }
   function toolsView() {
-    var T = [['calc', 'calc', L('حاسبة تكلفة الامتلاك', 'Cost of ownership')], ['cmp', 'scale', L('مقارنة سيارتين', 'Compare two cars')], ['buy', 'check', L('قائمة فحص الشراء', 'Buying checklist')], ['sell', 'tag', L('قائمة تجهيز البيع', 'Selling checklist')], ['lights', 'alert', L('لمبات التحذير', 'Warning lights')], ['insights', 'chart', L('لوحة المؤشرات', 'Dashboard')], ['care', 'wrench', L('العناية والصيانة', 'Care and maintenance')], ['library', 'book', L('مكتبة السيارات', 'Cars library')], ['problems', 'wrench', L('أعطال شائعة', 'Common problems')], ['report', 'down', L('التقرير', 'Report')]];
+    var T = [['calc', 'calc', L('حاسبة تكلفة الامتلاك', 'Cost of ownership')], ['cmp', 'scale', L('مقارنة سيارتين', 'Compare two cars')], ['buy', 'check', L('قائمة فحص الشراء', 'Buying checklist')], ['sell', 'tag', L('قائمة تجهيز البيع', 'Selling checklist')], ['lights', 'alert', L('لمبات التحذير', 'Warning lights')], ['insights', 'chart', L('لوحة المؤشرات', 'Dashboard')], ['shops', 'tag', L('سجل الورش وعروض الأسعار', 'Workshops and quotes')], ['resale', 'scale', L('تقدير سعر إعادة البيع', 'Resale estimate')], ['finance', 'calc', L('حاسبة الأقساط', 'Finance calculator')], ['tripplan', 'route', L('مخطط الرحلة', 'Trip planner')], ['care', 'wrench', L('العناية والصيانة', 'Care and maintenance')], ['library', 'book', L('مكتبة السيارات', 'Cars library')], ['problems', 'wrench', L('أعطال شائعة', 'Common problems')], ['report', 'down', L('التقرير', 'Report')]];
     return shell('<h1 class="pg">' + L('أدوات', 'Tools') + '</h1><div class="tiles">' + T.map(function (x) { return '<a class="tile" href="#/' + x[0] + '"><span class="tile-ic">' + ic(x[1], 22) + '</span><b>' + x[2] + '</b></a>'; }).join('') + '</div>', 'tools');
   }
   /* cost of ownership */
@@ -662,17 +665,70 @@ function niloMini(kind, size) {
       { dot: t.dot || '', recF: t.recF || '', recR: t.recR || '', readF: t.readF || '', readR: t.readR || '', pDate: t.pDate || today() },
       function (o) { if (o.dot && !dotYear(o.dot)) return L('كود DOT غير صحيح (٤ أرقام: أسبوع ثم سنة)', 'Invalid DOT code (4 digits: week then year)'); c.tyre = { dot: o.dot.replace(/\D/g, ''), recF: nn(o.recF) || '', recR: nn(o.recR) || '', readF: nn(o.readF) || '', readR: nn(o.readR) || '', pDate: o.pDate }; toast(L('تم الحفظ', 'Saved')); });
   }
+  /* ---------- v0.6 workshops and money ---------- */
+  function stars(n) { n = Math.round(n); return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); }
+  function shopsView() {
+    var c = car(), h = '<h1 class="pg">' + L('سجل الورش وعروض الأسعار', 'Workshops and quotes') + '</h1>'; if (!c) return shell(h + noCar(), 'tools'); h += carPick();
+    var all = mine(st.shops).sort(byDate);
+    h += '<button class="btn" data-act="add:shops" type="button" style="width:100%;margin-bottom:10px">+ ' + L('إضافة ورشة أو عرض سعر', 'Add workshop or quote') + '</button>';
+    var q = all.filter(function (x) { return x.kind === 'quote'; }), g = {};
+    q.forEach(function (x) { var k = String(x.work || '').trim().toLowerCase(); if (k) (g[k] = g[k] || []).push(x); });
+    var gk = Object.keys(g).filter(function (k) { return g[k].length > 1; });
+    if (gk.length) h += '<section class="card"><h2>' + L('مقارنة العروض', 'Quote comparison') + '</h2>' + gk.map(function (k) { var l = g[k].slice().sort(function (a, b) { return nn(a.price) - nn(b.price); }), lo = nn(l[0].price); return '<div style="margin:8px 0"><b>' + esc(l[0].work) + '</b>' + l.map(function (x, i) { return '<div class="li" style="padding:6px 0"><div class="g"><small>' + esc(x.name) + '</small></div><b>' + money(x.price) + '</b>' + (i === 0 ? '<span class="tag green">' + L('الأرخص', 'Lowest') + '</span>' : '<span class="tag">+' + fmt((nn(x.price) - lo) / lo * 100) + '%</span>') + '</div>'; }).join('') + '</div>'; }).join('') + '</section>';
+    var done = all.filter(function (x) { return x.kind !== 'quote'; }), by = {};
+    done.forEach(function (x) { var k = x.name.trim().toLowerCase(); (by[k] = by[k] || { name: x.name, phone: x.phone, n: 0, sum: 0, rs: 0, rn: 0 }); var b = by[k]; b.n++; b.sum += nn(x.price); if (nn(x.rating) > 0) { b.rs += nn(x.rating); b.rn++; } if (x.phone) b.phone = x.phone; });
+    var bl = Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return (b.rn ? b.rs / b.rn : 0) - (a.rn ? a.rs / a.rn : 0); });
+    if (bl.length) h += '<section class="card"><h2>' + L('الورش التي تعاملت معها', 'Workshops you used') + '</h2>' + bl.map(function (b) { return '<div class="li"><div class="g"><b>' + esc(b.name) + '</b><small>' + num(b.n) + L(' مرة · متوسط ', ' visits · avg ') + money(b.sum / b.n) + (b.rn ? ' · ' + stars(b.rs / b.rn) : '') + '</small></div>' + (b.phone ? '<a class="btn ghost sm" href="tel:' + esc(b.phone) + '">' + L('اتصال', 'Call') + '</a>' : '') + '</div>'; }).join('') + '</section>';
+    h += '<section class="card"><h2>' + L('السجل', 'History') + '</h2>' + (all.length ? all.map(function (x) { return liRow('shops', x, esc(x.name) + ' · ' + esc(x.work || ''), num(x.date) + ' · ' + money(x.price) + (x.rating ? ' · ' + stars(nn(x.rating)) : ''), '<span class="tag ' + (x.kind === 'quote' ? 'amber' : 'green') + '">' + (x.kind === 'quote' ? L('عرض', 'Quote') : L('تم', 'Done')) + '</span>'); }).join('') : '<p class="meta">' + L('لا يوجد شيء بعد.', 'Nothing yet.') + '</p>') + '</section>';
+    return shell(h, 'tools');
+  }
+  function wIn(sec, k, l, ph, step) { var v = (st.w[sec] || {})[k]; return '<label class="l">' + l + '</label><input class="fld" type="number" inputmode="decimal" step="any" min="0" data-w="' + sec + ':' + k + '" value="' + esc(v == null ? '' : v) + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + '>'; }
+  function resCalc(o) {
+    var ref = nn(o.ref), age = nn(o.age), km = nn(o.km), cond = nn(o.cond) || 3; if (!(ref > 0)) return '<p class="meta">' + L('أدخل سعر سيارة مشابهة من إعلانات السوق.', 'Enter the price of a similar car from market ads.') + '</p>';
+    var exp = age * 15000, diff = km - exp, adj = -diff / 1000 * 0.006; adj = Math.max(-0.3, Math.min(0.15, adj));
+    var cf = { 1: -0.15, 2: -0.07, 3: 0, 4: 0.04, 5: 0.07 }[Math.round(cond)] || 0, mid = ref * (1 + adj + cf);
+    return '<div class="stats3"><div class="stat"><b>' + fmt(mid * .93) + '</b><span>' + L('الأدنى', 'low') + '</span></div><div class="stat"><b>' + fmt(mid) + '</b><span>' + L('المتوقع', 'likely') + '</span></div><div class="stat"><b>' + fmt(mid * 1.07) + '</b><span>' + L('الأعلى', 'high') + '</span></div></div><p class="meta" style="font-size:.74rem">' + L('تقدير من الأرقام التي أدخلتها: تعديل على السعر المرجعي حسب الكيلومترات مقارنة بـ ١٥٠٠٠ كم/سنة، وحسب الحالة. ليس تقييمًا للسوق ولا يعرف أسعار اليوم.', 'An estimate from the figures you enter: the reference price adjusted for km versus 15,000 km/year, and for condition. It is not a market valuation and does not know today\'s prices.') + '</p>';
+  }
+  function resaleView() {
+    var h = '<h1 class="pg">' + L('تقدير سعر إعادة البيع', 'Resale estimate') + '</h1><section class="card">' + wIn('res', 'ref', L('سعر سيارة مشابهة في إعلانات السوق (' + st.money + ')', 'Price of a similar car in market ads (' + st.money + ')')) + wIn('res', 'age', L('عمر سيارتك (سنوات)', 'Your car age (years)')) + wIn('res', 'km', L('كيلومترات سيارتك', 'Your car km')) + wIn('res', 'cond', L('الحالة من ١ (ضعيفة) إلى ٥ (ممتازة)', 'Condition 1 (poor) to 5 (excellent)'), '3') + '<div id="w-res" style="margin-top:12px">' + resCalc(st.w.res) + '</div></section>';
+    return shell(h, 'tools');
+  }
+  function finCalc(o) {
+    var price = nn(o.price), down = nn(o.down), n = nn(o.months), rate = nn(o.rate), loan = price - down; if (!(loan > 0 && n > 0)) return '<p class="meta">' + L('أدخل السعر والمقدم وعدد الأشهر.', 'Enter price, down payment and months.') + '</p>';
+    var m, tot; if (o.mode === 'flat') { tot = loan * (1 + rate / 100 * n / 12); m = tot / n; } else { var i = rate / 100 / 12; m = i > 0 ? loan * i / (1 - Math.pow(1 + i, -n)) : loan / n; tot = m * n; }
+    return '<div class="stats3"><div class="stat"><b>' + fmt(m) + '</b><span>' + L('القسط الشهري', 'monthly') + '</span></div><div class="stat"><b>' + fmt(tot - loan) + '</b><span>' + L('إجمالي الفوائد', 'total interest') + '</span></div><div class="stat"><b>' + fmt(tot + down) + '</b><span>' + L('إجمالي ما تدفعه', 'total paid') + '</span></div></div><p class="meta" style="font-size:.74rem">' + L('حساب تقريبي من الأرقام المدخلة. عقدك الفعلي قد يضيف رسومًا وتأمينًا ومصاريف إدارية، فراجع الجدول الرسمي من الجهة الممولة.', 'An approximation from the numbers you enter. Your real contract may add fees, insurance and admin charges, so check the lender\'s official schedule.') + '</p>';
+  }
+  function financeView() {
+    var f = st.w.fin, h = '<h1 class="pg">' + L('حاسبة الأقساط والتمويل', 'Instalment and finance calculator') + '</h1><section class="card"><label class="l">' + L('طريقة حساب الفائدة', 'Interest method') + '</label><select class="sel" data-w="fin:mode"><option value="annuity"' + (f.mode !== 'flat' ? ' selected' : '') + '>' + L('متناقصة (قسط ثابت)', 'Reducing balance (fixed instalment)') + '</option><option value="flat"' + (f.mode === 'flat' ? ' selected' : '') + '>' + L('ثابتة على أصل المبلغ (Flat)', 'Flat rate on the original amount') + '</option></select>' +
+      wIn('fin', 'price', L('سعر السيارة (' + st.money + ')', 'Car price (' + st.money + ')')) + wIn('fin', 'down', L('المقدم', 'Down payment')) + wIn('fin', 'rate', L('الفائدة السنوية %', 'Annual interest %')) + wIn('fin', 'months', L('عدد الأشهر', 'Number of months')) + '<div id="w-fin" style="margin-top:12px">' + finCalc(f) + '</div></section>';
+    return shell(h, 'tools');
+  }
+  function tripCalc(o) {
+    var d = nn(o.km), cons = nn(o.cons), fp = nn(o.fuelP); if (!(d > 0 && cons > 0 && fp > 0)) return '<p class="meta">' + L('أدخل المسافة والاستهلاك وسعر اللتر.', 'Enter distance, consumption and fuel price.') + '</p>';
+    var rt = o.round !== '0', dist = d * (rt ? 2 : 1), fuel = dist * cons / 100 * fp, tolls = nn(o.tolls) * (rt ? 2 : 1), tot = fuel + tolls, pax = Math.max(1, nn(o.pax) || 1);
+    return '<div class="stats3"><div class="stat"><b>' + fmt(dist * cons / 100, 1) + '</b><span>' + L('لتر', 'litres') + '</span></div><div class="stat"><b>' + fmt(fuel) + '</b><span>' + L('الوقود', 'fuel') + '</span></div><div class="stat"><b>' + fmt(tot) + '</b><span>' + L('الإجمالي مع الطريق', 'total with tolls') + '</span></div></div><p class="meta">' + L('نصيب الفرد: ', 'Per person: ') + '<b>' + money(tot / pax) + '</b> (' + num(pax) + L(' أشخاص', ' people') + ')</p>';
+  }
+  function tripPlanView() {
+    var c = car(), t = st.w.trip, f = c ? fuelStats(c) : { avg: null }; if (!t.cons && f.avg) t.cons = r1(f.avg); if (!t.fuelP && c && f.litres > 0 && f.cost > 0) t.fuelP = r2(f.cost / f.litres);
+    var h = '<h1 class="pg">' + L('مخطط الرحلة', 'Trip planner') + '</h1><section class="card">' + wIn('trip', 'km', L('المسافة في اتجاه واحد (كم)', 'One-way distance (km)')) + wIn('trip', 'cons', L('الاستهلاك (لتر/١٠٠ كم)', 'Consumption (L/100 km)')) + wIn('trip', 'fuelP', L('سعر اللتر (' + st.money + ')', 'Fuel price per litre (' + st.money + ')')) + wIn('trip', 'tolls', L('رسوم الطريق في اتجاه واحد', 'Tolls one way')) + wIn('trip', 'pax', L('عدد الأشخاص', 'People')) +
+      '<label class="l">' + L('الذهاب والعودة', 'Round trip') + '</label><select class="sel" data-w="trip:round"><option value="1"' + (t.round !== '0' ? ' selected' : '') + '>' + L('نعم', 'Yes') + '</option><option value="0"' + (t.round === '0' ? ' selected' : '') + '>' + L('اتجاه واحد', 'One way') + '</option></select><div id="w-trip" style="margin-top:12px">' + tripCalc(t) + '</div></section><p class="meta">' + L('الاستهلاك وسعر اللتر يُملآن من سجل الوقود إن وُجد. المسافة ورسوم الطريق تدخلها أنت، فالتطبيق لا يعرف الخرائط.', 'Consumption and fuel price are filled from your fuel log if available. You enter distance and tolls, because the app has no maps.') + '</p>';
+    return shell(h, 'tools');
+  }
   function render() {
     var r = route(), app = document.getElementById('app'), v = r[0], html;
     if (v === '') html = home(); else if (v === 'log') html = logView(r[1]); else if (v === 'docs') html = docsView(); else if (v === 'tools') html = toolsView();
     else if (v === 'calc') html = calcView(); else if (v === 'cmp') html = cmpView(); else if (v === 'buy' || v === 'sell') html = checkView(v);
     else if (v === 'lights') html = lightsView(); else if (v === 'problems') html = problemsView(); else if (v === 'report') html = reportView();
-    else if (v === 'care') html = careView(); else if (v === 'trip') html = checkView('trip'); else if (v === 'library') html = libView(); else if (v === 'insights') html = insightsView(); else if (v === 'garage') html = garageView(); else if (v === 'more') html = moreView(); else if (v === 'about') html = aboutView(); else html = home();
+    else if (v === 'shops') html = shopsView(); else if (v === 'resale') html = resaleView(); else if (v === 'finance') html = financeView(); else if (v === 'tripplan') html = tripPlanView(); else if (v === 'care') html = careView(); else if (v === 'trip') html = checkView('trip'); else if (v === 'library') html = libView(); else if (v === 'insights') html = insightsView(); else if (v === 'garage') html = garageView(); else if (v === 'more') html = moreView(); else if (v === 'about') html = aboutView(); else html = home();
     app.innerHTML = html; bind(); window.scrollTo(0, 0);
     if (document.title !== 'Nilo Cars') document.title = 'Nilo Cars';
   }
   function bind() {
     var g = function (id) { return document.getElementById(id); };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-w]'), function (el) {
+      var ev = function () { var p = el.getAttribute('data-w').split(':'); st.w[p[0]][p[1]] = el.value; save(); var t = g('w-' + p[0]); if (t) t.innerHTML = p[0] === 'res' ? resCalc(st.w.res) : p[0] === 'fin' ? finCalc(st.w.fin) : tripCalc(st.w.trip); };
+      el.oninput = ev; el.onchange = ev;
+    });
     if (g('libq')) g('libq').oninput = function () { libQ = this.value; libShown = 24; var t = g('libl'); if (t) t.innerHTML = libList(); };
     if (g('libmk')) g('libmk').onchange = function () { libMake = this.value; libShown = 24; var t = g('libl'); if (t) t.innerHTML = libList(); };
     if (g('lp')) g('lp').onclick = function () { st.lang = st.lang === 'ar' ? 'en' : 'ar'; save(); render(); };
