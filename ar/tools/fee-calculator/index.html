@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة رسوم المنصات وصافي ما تستلمه | Nilowave</title>
+<meta name="description" content="حاسبة مجانية: اعرف الرسوم وصافي ما تستلمه من مبيعاتك على Gumroad وPayhip وKo-fi وPayPal.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B1220;--panel:#111A2E;--line:#243049;--gold:#C9A24B;--text:#EAE6DA;--mute:#9AA3B5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding:28px 20px 48px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.brand span{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:24px;letter-spacing:.02em}
+h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:38px;line-height:1.1;margin:0 0 10px;color:#fff}
+h1 em{color:var(--gold);font-style:normal}
+.sub{color:var(--mute);margin:0 0 26px}
+form{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+label{display:block;font-size:13px;font-weight:500;color:var(--mute);margin:0 0 6px}
+.f{margin-bottom:16px}
+.in{display:flex;align-items:center;background:var(--ink);border:1px solid var(--line);border-radius:10px}
+.in:focus-within{border-color:var(--gold)}
+.in i{font-style:normal;color:var(--gold);padding:0 0 0 14px}
+.in b{font-weight:400;color:var(--mute);padding:0 14px 0 0;font-size:13px}
+input{flex:1;width:0;min-width:0;background:none;border:0;color:var(--text);font:inherit;font-size:17px;padding:13px 12px;outline:none}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.res{margin-top:22px;border:1px solid var(--gold);border-radius:14px;padding:22px;background:linear-gradient(180deg,#141d33,var(--panel))}
+.lab{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.big{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:54px;line-height:1.05;color:var(--gold);margin:2px 0 4px}
+.min{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:30px;color:#fff;margin:2px 0 14px}
+.meta{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+.meta div{display:flex;justify-content:space-between;padding:2px 0}
+select{flex:1;min-width:0;background:none;border:0;color:var(--text);font:inherit;font-size:16px;padding:13px 12px;outline:none}select option{background:#0B1220}.chk{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--text);margin:0 0 16px}.chk input{flex:none;width:18px;height:18px;padding:0;accent-color:#C9A24B}.src{margin-top:16px;font-size:11.5px;color:#6c768a;line-height:1.5}.src a{color:var(--mute)}.err{color:#e8a87c;font-size:14px}
+.cta{margin-top:22px;text-align:center;font-size:13px;color:var(--mute)}
+.cta a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,162,75,.4)}
+footer{margin-top:34px;text-align:center;font-size:12px;color:#6c768a}
+@media(max-width:380px){.row{grid-template-columns:1fr}h1{font-size:32px}}
+</style><link rel="stylesheet" href="/assets/nav/nav.css?v=2">
+  <link rel="stylesheet" href="/assets/css/vision.css?v=1">
+<link rel="canonical" href="https://nilowave.pages.dev/ar/tools/fee-calculator/">
+<link rel="alternate" hreflang="ar" href="https://nilowave.pages.dev/ar/tools/fee-calculator/">
+<link rel="alternate" hreflang="en" href="https://nilowave.pages.dev/tools/fee-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://nilowave.pages.dev/tools/fee-calculator/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Nilowave">
+<meta property="og:title" content="حاسبة رسوم المنصات وصافي ما تستلمه | Nilowave">
+<meta property="og:description" content="حاسبة مجانية: اعرف الرسوم وصافي ما تستلمه من مبيعاتك على Gumroad وPayhip وKo-fi وPayPal.">
+<meta property="og:url" content="https://nilowave.pages.dev/ar/tools/fee-calculator/"><meta property="og:locale" content="ar_AR">
+<meta property="og:image" content="https://nilowave.pages.dev/assets/og/ar/fee-calculator.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "حاسبة رسوم المنصات وصافي ما تستلمه", "description": "حاسبة مجانية: اعرف الرسوم وصافي ما تستلمه من مبيعاتك على Gumroad وPayhip وKo-fi وPayPal.", "url": "https://nilowave.pages.dev/ar/tools/fee-calculator/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Nilowave", "url": "https://nilowave.pages.dev/"}, "inLanguage": "ar"}</script>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0B1220">
+<link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nilowave">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<style>
+body{font-family:"Noto Sans Arabic",Inter,system-ui,sans-serif}h1,.big,.lab{font-family:"Noto Sans Arabic","Cormorant Garamond",serif}h1{line-height:1.35;font-size:32px}
+.in i{padding:0 14px 0 0}.in b{padding:0 0 0 14px}
+.tbl th,.tbl td{text-align:right}
+input[type=number]{direction:ltr;text-align:right}input[type=email],input[type=url]{direction:ltr;text-align:right}
+select{direction:rtl}
+.big,.min,td:nth-child(n+2){unicode-bidi:plaintext}
+</style>
+</head>
+
+<body class="nv-pad"><div class="wrap">
+<header class="nv">
+  <a class="brand" href="/ar/"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="10" fill="#C9A24B"/><path d="M6 40c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round"/><path d="M6 50c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round" opacity=".55"/></svg><span>Nilowave</span></a>
+  <nav class="nv-links" id="nv-links" aria-label="القائمة الرئيسية">
+    <a data-k="studio" href="/ar/#about">الاستوديو</a>
+    <a data-k="products" href="/ar/#products">المنتجات</a>
+    <a data-k="tools" href="/ar/#tools">الأدوات المجانية</a>
+    <a data-k="courses" href="/course/">الكورسات</a>
+    <a data-k="founder" href="/ar/#founder">المؤسس</a>
+    <a class="lang" href="/tools/fee-calculator/" hreflang="en">English</a>
+    <a class="cta" href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">المتجر</a>
+  </nav>
+  <button type="button" class="nv-burger" aria-expanded="false" aria-controls="nv-links" aria-label="القائمة"><i></i><i></i><i></i></button>
+</header>
+<h1>كم <em>تحتفظ به فعلًا</em> من كل عملية بيع؟</h1>
+<p class="sub">اختر المنصة وأدخل السعر لترى الرسوم وصافي ما تستلمه. لا يُحفظ شيء ولا يُرسل إلى أي مكان.</p>
+<form onsubmit="return false" novalidate>
+<div class="f"><label for="price">سعر البيع (دولار أمريكي)</label><div class="in"><i>$</i><input id="price" type="number" inputmode="decimal" min="0" value="20"></div></div>
+<div class="f"><label for="plat">المنصة</label><div class="in"><select id="plat">
+<option value="gr">Gumroad، رابط مباشر أو صفحتك</option>
+<option value="gd">Gumroad، سوق Discover</option>
+<option value="ph">Payhip، الخطة المجانية (الدفع عبر PayPal)</option>
+<option value="kf">متجر Ko-fi (الدفع عبر PayPal)</option>
+<option value="pp">PayPal فقط (الدفع المباشر)</option></select></div></div>
+<label class="chk" id="intlw"><input id="intl" type="checkbox"> المشتري في دولة أخرى (يضيف PayPal ‎1.50%‎)</label>
+<div class="f"><label for="rate">اختياري: تحويل إلى العملة المحلية</label>
+<div class="row"><div class="in"><input id="rate" type="number" inputmode="decimal" min="0" placeholder="السعر، مثال 48.5"><b>لكل 1$</b></div>
+<div class="in"><input id="cur" type="text" maxlength="4" value="EGP" aria-label="رمز العملة" style="text-transform:uppercase"></div></div></div>
+<div class="f"><label for="spr">هامش التحويل (الفرق بين السعرين)</label><div class="in"><input id="spr" type="number" inputmode="decimal" min="0" max="20" value="4"><b>%</b></div></div>
+</form>
+<div class="res" id="res" aria-live="polite"></div>
+<p class="src"><b>المصادر</b>، روجعت في 30 نوفمبر 2026. Gumroad: ‎10% + 0.50$‎ للبيع المباشر، و‎30%‎ لـ Discover شاملة المعالجة، ومعالجة البطاقة ‎2.9% + 0.30$‎ إضافية (<a href="https://gumroad.com/help/article/66-gumroads-fees" target="_blank" rel="noopener">gumroad.com/help</a>). خطة Payhip المجانية ‎5%‎ مع رسوم PayPal أو Stripe (<a href="https://payhip.com/pricing" target="_blank" rel="noopener">payhip.com/pricing</a>). متجر Ko-fi ‎5%‎ مع رسوم المعالجة المعتادة (<a href="https://help.ko-fi.com/hc/en-us/articles/360002506494-Does-Ko-fi-take-a-fee" target="_blank" rel="noopener">ko-fi.com/help</a>). PayPal: ‎3.49% + 0.49$‎ للحسابات الأمريكية، و‎+1.50%‎ للدولي، وهامش تحويل عملة ‎4.00%‎ (<a href="https://www.paypal.com/us/business/paypal-business-fees" target="_blank" rel="noopener">paypal.com</a>). قد تختلف نسب حسابك، ولا تشمل الأرقام ضريبة المبيعات. تقديرات فقط.</p>
+<p class="cta">تسعّر منتجاتك؟ جرّب <a href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">Rate &amp; Quote Calculator</a> من Nilowave.</p>
+<footer>&copy; Nilowave. ليست نصيحة مالية أو ضريبية.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id),n=id=>parseFloat($(id).value)||0;
+const m=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){
+ const p=n('price'),k=$('plat').value,intl=$('intl').checked;
+ $('intlw').style.display=(k==='ph'||k==='kf'||k==='pp')?'flex':'none';
+ const r=$('res');
+ if(p<=0){r.innerHTML='<div class="err">أدخل سعر البيع لتظهر الرسوم.</div>';return}
+ const pay=(p*(0.0349+(intl?0.015:0))+0.49);
+ let rows=[],fee=0;
+ if(k==='gr'){const a=p*.10+.5,b=p*.029+.3;rows=[['رسوم Gumroad (10% + 0.50$)',a],['معالجة البطاقة (2.9% + 0.30$)',b]];fee=a+b}
+ else if(k==='gd'){fee=p*.30;rows=[['رسوم Discover (30% شاملة)',fee]]}
+ else if(k==='ph'){const a=p*.05;rows=[['رسوم Payhip (5%)',a],['رسوم PayPal ('+(intl?'5.00':'3.49')+'% + 0.49$)',pay]];fee=a+pay}
+ else if(k==='kf'){const a=p*.05;rows=[['رسوم Ko-fi (5%)',a],['رسوم PayPal ('+(intl?'5.00':'3.49')+'% + 0.49$)',pay]];fee=a+pay}
+ else{rows=[['رسوم PayPal ('+(intl?'5.00':'3.49')+'% + 0.49$)',pay]];fee=pay}
+ fee=Math.min(fee,p);const net=p-fee,pct=net/p*100;
+ let h='<div class="lab">صافي ما تستلمه</div><div class="big">'+m(net)+'</div><div class="min">'+pct.toFixed(1)+'% من السعر</div>'+
+ '<div class="meta"><div><span><b>إجمالي الرسوم</b></span><span><b>'+m(fee)+'</b></span></div>'+rows.map(x=>'<div><span>'+x[0]+'</span><span>'+m(x[1])+'</span></div>').join('');
+ const rt=n('rate');
+ if(rt>0){const sp=Math.min(n('spr'),20),loc=net*rt*(1-sp/100),c=($('cur').value||'').toUpperCase().trim()||'محلي';
+  h+='<div style="display:block;margin-top:8px;padding-top:8px;border-top:1px solid #243049"><span>بعد التحويل بسعر '+rt+' '+c+' لكل 1$ وهامش '+sp+'%</span><div style="color:#C9A24B;font-family:\'Cormorant Garamond\',serif;font-size:26px;font-weight:700">'+loc.toLocaleString('en-US',{maximumFractionDigits:2})+' '+c+'</div></div>'}
+ r.innerHTML=h+'</div>';
+}
+document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',calc));calc();
+</script><script src="/assets/nav/nav.js?v=2" defer></script>
+<script src="/assets/pwa/install.js" defer></script>
+</body></html>
