@@ -53,6 +53,16 @@ footer{margin-top:38px;text-align:center;font-size:12px;color:#6c768a}
 </style>
 <link rel="stylesheet" href="/assets/nav/nav.css?v=2">
   <link rel="stylesheet" href="/assets/css/vision.css?v=1">
+<style id="tool-polish">.grid{gap:16px}
+.card{position:relative;overflow:hidden;border-radius:18px;padding:24px;border:1px solid rgba(201,162,75,.22);background:linear-gradient(160deg,#17223d,#0f1830 70%);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 12px 30px -18px rgba(0,0,0,.8);transition:transform .25s,border-color .25s,box-shadow .25s}
+.card::before{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#c9a24b 40%,#e6c87a 60%,transparent);opacity:.55}
+.card:hover{border-color:rgba(201,162,75,.7);box-shadow:0 16px 36px -16px rgba(201,162,75,.3),0 1px 0 rgba(255,255,255,.05) inset}
+.card .ic{width:52px;height:52px;border-radius:15px;border:1px solid rgba(201,162,75,.45);background:radial-gradient(circle at 30% 25%,rgba(230,200,122,.28),rgba(201,162,75,.08) 70%);box-shadow:0 0 0 4px rgba(201,162,75,.06),0 6px 16px -8px rgba(201,162,75,.45);margin-bottom:16px;transition:transform .25s}
+.card:hover .ic{transform:scale(1.06) rotate(-3deg)}
+.card h2{font-size:27px;letter-spacing:.005em}
+.card p{font-size:14px;line-height:1.55;color:#a9b5c9}
+.card .go{margin-top:14px;font-weight:600;letter-spacing:.16em}
+</style>
 </head><body class="nv-pad"><div class="wrap">
 <header class="nv">
   <a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="10" fill="#C9A24B"/><path d="M6 40c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round"/><path d="M6 50c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round" opacity=".55"/></svg><span>Nilowave</span></a>
@@ -74,64 +84,69 @@ footer{margin-top:38px;text-align:center;font-size:12px;color:#6c768a}
 <div class="tf-chips" role="group"><button type="button" class="tf-chip" data-f="all" aria-pressed="true">All</button><button type="button" class="tf-chip" data-f="f" aria-pressed="false">Freelancers</button><button type="button" class="tf-chip" data-f="a" aria-pressed="false">Architecture</button></div>
 <div class="grid" data-tf>
 <a class="card" data-cat="f" href="/tools/rate-calculator/">
-<div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+<div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8" fill="#C9A24B" fill-opacity=".18"/><path d="M12 9v4.2l2.8 1.8M9.5 2.5h5M12 5V2.5"/><path d="M18.5 5.2l1.3 1.3" /></svg></div>
 <h2>Hourly Rate Calculator</h2>
 <p>Your income goal, expenses, hours and time off become a minimum and a suggested hourly rate.</p>
 <div class="go">Open &rarr;</div></a>
 <a class="card" data-cat="f" href="/tools/fee-calculator/">
-<div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.8" stroke-linecap="round"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg></div>
+<div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.5V4.5h8l9 9-8 8z" fill="#C9A24B" fill-opacity=".18"/><circle cx="8" cy="9" r="1.3"/><path d="M12 17l4.5-4.5"/></svg></div>
 <h2>Fee &amp; Net Payout Calculator</h2>
 <p>See what Gumroad, Payhip, Ko-fi, Etsy and PayPal actually take, and what lands in your pocket.</p>
 <div class="go">Open &rarr;</div></a>
 <a class="card" data-cat="f" href="/utm/">
-<div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg></div>
+<div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="10" height="6" rx="3" fill="#C9A24B" fill-opacity=".18" transform="rotate(-35 8 12)"/><rect x="11" y="9" width="10" height="6" rx="3" fill="#C9A24B" fill-opacity=".18" transform="rotate(-35 16 12)"/><path d="M9.5 14.5l5-5"/></svg></div>
 <h2>UTM Link Builder</h2>
 <p>Track which post, email or video actually sells. Build clean tagged links in seconds.</p>
 <div class="go">Open &rarr;</div></a>
 <a class="card" data-cat="f" href="/invoice/">
-<div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.8" stroke-linecap="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></div>
+<div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z" fill="#C9A24B" fill-opacity=".18"/><path d="M15 3v4h4M9 11.5h7M9 15h7M9 18.5h4"/></svg></div>
 <h2>Invoice Generator</h2>
 <p>Professional invoices in English and Arabic, with tax and discounts. Print or save as PDF.</p>
 <div class="go">Open &rarr;</div></a>
 <a class="card" data-cat="a" href="/tools/architect-calculator/">
-<div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.8" stroke-linecap="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/></svg></div>
+<div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 21h17M5.5 21V9l6.5-5.5L18.5 9v12" fill="#C9A24B" fill-opacity=".18"/><path d="M10 21v-6h4v6M9 11.5h1.5M13.5 11.5H15"/></svg></div>
 <h2>Architect Space Program &amp; Finishing Cost Calculator</h2>
 <p>Turn a brief into a space program and a finishing cost estimate. Access code required.</p>
 <div class="go">Open &rarr;</div></a>
 <a class="card" data-cat="a" href="https://nilowave-studio.github.io/nilo-finishes/">
-<div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg></div>
+<div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.2" fill="#C9A24B" fill-opacity=".18"/><rect x="13" y="4" width="7" height="7" rx="1.2"/><rect x="4" y="13" width="7" height="7" rx="1.2"/><rect x="13" y="13" width="7" height="7" rx="1.2" fill="#C9A24B" fill-opacity=".18"/></svg></div>
 <h2>Nilo Finishes - Finishing Materials &amp; Budgets (Arabic)</h2>
 <p>Library of Egyptian finishing materials with dated EGP prices, per-item quantity calculators, project budgets with PDF/Excel export, and every finishing tool in one place.</p>
 <div class="go">Open &rarr;</div></a>
 <a class="card" data-cat="f" href="https://nilowave-studio.github.io/nilo-freelance/">
-<div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="14" rx="2"/><path d="M8 21h8M12 18v3M8 8h8M8 12h5"/></svg></div>
+<div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="12.5" rx="2" fill="#C9A24B" fill-opacity=".18"/><path d="M8 21h8M12 16.5V21M7.5 13l3-3.2 2.6 2 3.4-4.3"/></svg></div>
 <h2>Nilo Freelance - Clients, Invoices, Time &amp; Money in One App</h2>
 <p>Run your whole freelance business: clients, projects, invoices, agreements, time tracking, taxes and reports. 12 languages, free and open-source, your data stays on your device.</p>
 <div class="go">Open &rarr;</div></a>
 <a class="card" data-cat="f" href="/tools/platform-compare/">
-<div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5"/></svg></div>
+<div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="11" width="4.5" height="9.5" rx="1" fill="#C9A24B" fill-opacity=".18"/><rect x="9.8" y="4.5" width="4.5" height="16" rx="1" fill="#C9A24B" fill-opacity=".18"/><rect x="16.1" y="8" width="4.5" height="12.5" rx="1" fill="#C9A24B" fill-opacity=".18"/></svg></div>
 <h2>Platform Fee Comparison</h2>
 <p>See what you keep from the same sale on Gumroad, Payhip, Ko-fi and PayPal, side by side.</p>
 <div class="go">Open &rarr;</div></a>
 <a class="card" data-cat="f" href="/tools/project-cost/">
-<div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5"/></svg></div>
+<div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.2" fill="#C9A24B" fill-opacity=".18"/><path d="M8.5 7.5h7M8.5 12h2M13.5 12h2M8.5 16h2M13.5 16h2"/></svg></div>
 <h2>Project Cost &amp; Quote Calculator</h2>
 <p>Hours, rate, costs, buffer, margin and tax become a fixed quote for a business client.</p>
 <div class="go">Open &rarr;</div></a>
 <a class="card" data-cat="f" href="/tools/email-signature/">
-<div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5"/></svg></div>
+<div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.2" fill="#C9A24B" fill-opacity=".18"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></div>
 <h2>Email Signature Generator</h2>
 <p>Build a clean HTML signature, preview it and copy it. Runs in your browser.</p>
 <div class="go">Open &rarr;</div></a>
 <a class="card" data-cat="f" href="/tools/bio-generator/">
-<div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5"/></svg></div>
+<div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4" fill="#C9A24B" fill-opacity=".18"/><path d="M4.5 20c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/></svg></div>
 <h2>Freelancer Bio Generator</h2>
 <p>Turn a few facts into a one-line, short and call-to-action bio to edit.</p>
 <div class="go">Open &rarr;</div></a>
 <a class="card" data-cat="f" href="/quote/">
-<div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5"/></svg></div>
+<div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z" fill="#C9A24B" fill-opacity=".18"/><path d="M15 3v4h4"/><path d="M9 13.5c0-1.4.8-2.3 2-2.5M13.5 13.5c0-1.4.8-2.3 2-2.5"/><path d="M9 13.5h2v2.3H9zM13.5 13.5h2v2.3h-2z"/></svg></div>
 <h2>Quote Generator (English &amp; Arabic)</h2>
 <p>Build a clean quote with items, tax and validity date, preview it live and save as PDF.</p>
+<div class="go">Open &rarr;</div></a>
+<a class="card" data-cat="f" href="/tools/contract-generator/">
+<div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z" fill="#C9A24B" fill-opacity=".18"/><path d="M15 3v4h4M9 11h7M9 14.5h4"/><path d="M9.5 19c1-1.6 1.8-1.6 2.4-.4s1.3 1 2.1-.5"/></svg></div>
+<h2>Bilingual Contract Generator</h2>
+<p>A plain freelance service agreement in English and Arabic side by side. Template only, not legal advice.</p>
 <div class="go">Open &rarr;</div></a>
 </div>
 <button type="button" class="tf-more" data-more="Show more" data-less="Show less" style="display:none">Show more</button>
