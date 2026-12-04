@@ -312,6 +312,8 @@ function niloEmblem(kind) {
   }
   function moreView() {
     var h = '<h1 class="pg">' + t('navMore') + '</h1>';
+    var arH = document.documentElement.lang === 'ar';
+    h += '<a class="card cont" href="#/howto"><div class="cont-t"><div class="eyebrow">' + (arH ? 'دليل الاستخدام' : 'HOW TO') + '</div><h3>' + (arH ? 'كيف تستخدم التطبيق' : 'How to use the app') + '</h3></div><span class="pbtn">' + ic('play', 26) + '</span></a>';
     h += '<a class="card cont" href="#/about"><div class="cont-t"><div class="eyebrow">' + t('aboutApp') + '</div><h3>' + t('theStudio') + ' · v' + V + '</h3><p class="meta">' + t('aboutText') + '</p></div><span class="pbtn">' + ic('more', 26) + '</span></a>';
     h += updCard();
     h += '<section class="card"><h2>' + t('backup') + '</h2><p class="meta">' + t('backupText') + '</p><div class="row"><button class="btn ghost" id="bk-exp">' + t('exportB') + '</button><label class="btn ghost" style="cursor:pointer">' + t('restoreB') + '<input type="file" id="bk-imp" accept="application/json,.json" hidden></label></div></section>';
@@ -370,6 +372,30 @@ function niloEmblem(kind) {
     return shell(h, 'progress');
   }
 
+  /* ---------- how to: short silent walkthrough video + written steps ---------- */
+  function howtoView() {
+    var ar = document.documentElement.lang === 'ar';
+    var code = ar ? 'ar' : 'en';
+    var steps = ar ? [
+      'اختر الدورة من «الدورات»، ثم افتح الدرس الأول. كل درس فيه فيديو من قناة Nilowave وملخص وخطوات أساسية.',
+      'ضع علامة «أنهيت هذا الدرس» بعد المشاهدة، والتطبيق يحفظ تقدمك على جهازك.',
+      'تابع تقدمك من تبويب «تقدمك»، وابحث في الدروس بالعربية أو الإنجليزية من تبويب البحث.',
+      'بعد إنهاء كل الدروس تُفتح الشهادة باسمك، ويمكنك طباعتها أو حفظها PDF.'
+    ] : [
+      'Pick a course from Courses, then open the first lesson. Each lesson has a video from the Nilowave channel, a summary and key steps.',
+      'Tap "I finished this lesson" after watching, and the app saves your progress on this device.',
+      'Follow your progress on the Progress tab, and search the lessons in Arabic or English from the Search tab.',
+      'When every lesson is done the certificate unlocks with your name, ready to print or save as PDF.'
+    ];
+    var h = '<h1 class="pg">' + (ar ? 'دليل الاستخدام' : 'How to use') + '</h1>' +
+      '<section class="card"><div class="nc-vid"><video id="nc-v" controls playsinline preload="none" poster="media/howto-' + code + '.jpg" width="540" height="1168">' +
+      '<source src="media/howto-' + code + '.mp4" type="video/mp4">' + (ar ? 'متصفحك لا يستطيع تشغيل الفيديو.' : 'Your browser cannot play this video.') + '</video></div>' +
+      '<p class="meta">' + (ar ? 'فيديو قصير بلا صوت: من اختيار الدورة إلى الشهادة. أقل من نصف دقيقة.' : 'A short silent video: from picking a course to the certificate. Under half a minute.') + '</p></section>' +
+      '<section class="card"><h2>' + (ar ? 'أربع خطوات' : 'Four steps') + '</h2><ol class="nc-steps">' +
+      steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></section>';
+    return shell(h, 'more');
+  }
+
   function render() {
     var r = route(), h, c = null;
     if (!r[0]) h = home();
@@ -378,6 +404,7 @@ function niloEmblem(kind) {
     else if (r[0] === 'progress') h = progressView();
     else if (r[0] === 'more') h = moreView();
     else if (r[0] === 'about') h = aboutView();
+    else if (r[0] === 'howto') h = howtoView();
     else if (r[0] === 'course' && r[1]) {
       c = C.filter(function (x) { return x.id === r[1]; })[0];
       if (!c) h = home();

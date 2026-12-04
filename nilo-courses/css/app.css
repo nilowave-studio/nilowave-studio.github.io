@@ -232,3 +232,9 @@ html[dir="rtl"] #app.pg-in{animation-name:pgWipeRtl}
   box-shadow:0 0 10px rgba(201,162,75,.45);
   animation:pgEdge .55s cubic-bezier(.3,.7,.2,1) both}
 @media (prefers-reduced-motion:reduce){#app.pg-in{animation:none}.pg-edge{display:none}}
+
+/* ---------- how to: silent walkthrough video + steps ---------- */
+.nc-vid{position:relative;max-width:400px;margin:0 auto;border:1px solid rgba(201,162,75,.45);border-radius:16px;overflow:hidden;background:#0B1220;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.nc-vid video{display:block;width:100%;height:auto;aspect-ratio:540/1168;object-fit:contain;background:#0B1220}
+.nc-steps{margin:0;padding-inline-start:22px;display:grid;gap:10px;line-height:1.65}
+.nc-steps li::marker{color:#C9A24B;font-weight:700}
