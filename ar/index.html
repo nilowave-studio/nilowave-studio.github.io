@@ -659,15 +659,16 @@ html[lang="ar"] .tool strong{font-family:inherit;font-size:1.05rem;font-weight:7
 @media (prefers-reduced-motion:reduce){.ns-sun{animation:none;opacity:1;transform:none}.ns-wave{animation:none;stroke-dashoffset:0}.ns-word,.ns-tag{animation:none;opacity:1}#nilo-boot{transition:none}}
 </style>
 <style id="hdr-fx-css">
-/* header icon motion: the mark breathes, the waves drift, the menu bars answer the pointer */
-@keyframes nvSunPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@keyframes nvWaveDrift{0%,100%{transform:translateX(0)}50%{transform:translateX(2.6px)}}
-@keyframes nvWaveDriftBack{0%,100%{transform:translateX(0)}50%{transform:translateX(-2.6px)}}
-header.nv .brand svg circle{transform-box:fill-box;transform-origin:center;animation:nvSunPulse 4.6s ease-in-out infinite}
-header.nv .brand svg path{transform-box:fill-box;animation:nvWaveDrift 6.4s ease-in-out infinite}
-header.nv .brand svg path+path{animation-name:nvWaveDriftBack;animation-duration:8s}
-header.nv .brand:hover svg path{animation-duration:2.4s}
-header.nv .brand:hover svg circle{animation-duration:1.6s}
+/* header mark motion: waves clearly flow, the sun breathes, and a small safe motion stays on for Reduce Motion */
+@keyframes nvSunPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes nvWaveFlow{0%{transform:translateX(-3.5px)}50%{transform:translateX(3.5px)}100%{transform:translateX(-3.5px)}}
+@keyframes nvWaveFlowBack{0%{transform:translateX(3.5px)}50%{transform:translateX(-3.5px)}100%{transform:translateX(3.5px)}}
+@keyframes nvWaveCalm{0%,100%{transform:translateX(-1.4px)}50%{transform:translateX(1.4px)}}
+header.nv .brand svg circle{transform-box:fill-box;transform-origin:center;animation:nvSunPulse 3.4s ease-in-out infinite}
+header.nv .brand svg path{transform-box:fill-box;animation:nvWaveFlow 3.8s ease-in-out infinite}
+header.nv .brand svg path+path{animation-name:nvWaveFlowBack;animation-duration:4.6s}
+header.nv .brand:hover svg path{animation-duration:1.8s}
+header.nv .brand:hover svg circle{animation-duration:1.4s}
 header.nv .nv-burger i{transition:transform .28s ease,opacity .2s,width .28s ease}
 header.nv .nv-burger:hover i:nth-child(1),header.nv .nv-burger:focus-visible i:nth-child(1){transform:translateX(-2.5px)}
 header.nv .nv-burger:hover i:nth-child(3),header.nv .nv-burger:focus-visible i:nth-child(3){transform:translateX(2.5px)}
@@ -682,8 +683,12 @@ header.nv .nv-burger:hover i:nth-child(2),header.nv .nv-burger:focus-visible i:n
 #toTop.on{opacity:1;visibility:visible;transform:none}
 #toTop:hover,#toTop:focus-visible{border-color:#c9a24b;background:#101a30}
 #toTop svg{width:18px;height:18px;display:block}
+
 @media (prefers-reduced-motion:reduce){
-  header.nv .brand svg circle,header.nv .brand svg path{animation:none}
+  /* no scale pulse; the waves keep a small, slow drift so the mark still reads as alive */
+  header.nv .brand svg circle{animation:none}
+  header.nv .brand svg path{animation:nvWaveCalm 9s ease-in-out infinite}
+  header.nv .brand svg path+path{animation-name:nvWaveCalm;animation-duration:11s;animation-direction:reverse}
   header.nv .nv-burger i{transition:none}
   #toTop{transition:none}
 }
