@@ -500,6 +500,12 @@ function niloMini(kind, size) {
     h += '<section class="card"><div class="card-h"><h2 style="margin:0">' + L('المصوّرون والرخص', 'Photographers and licences') + '</h2><small class="meta">' + num(list.length) + '</small></div>' + rows + '</section>';
     return shell(h, 'more');
   }
+  function legalLinks() {
+    var a = st.lang === 'ar';
+    var rows = [['الخصوصية', 'Privacy', 'privacy'], ['الشروط', 'Terms', 'terms'], ['الاسترداد', 'Refunds', 'refunds'], ['الكوكيز', 'Cookies', 'cookies']];
+    return rows.map(function (x) { return '<a href="' + (a ? '/ar/' : '/') + x[2] + '/" target="_blank" rel="noopener">' + (a ? x[0] : x[1]) + '</a>'; }).join('') +
+      '<a href="mailto:nilowave.studio@outlook.com">' + (a ? 'راسلنا' : 'Contact') + '</a>';
+  }
   function aboutView() {
     var h = '<h1 class="pg">' + L('عن التطبيق', 'About') + '</h1>';
     h += '<section class="card"><h2>Nilowave Studio</h2><p class="meta">' + L('Nilowave Studio استوديو مستقل يصنع أدوات وتطبيقات مجانية. شعارنا: من أرض النيل إلى العالم.', 'Nilowave Studio is an independent studio making free tools and apps. From the land of the Nile to the world.') + '</p></section>';
@@ -507,7 +513,7 @@ function niloMini(kind, size) {
     h += '<section class="card"><h2>Nilo Cars</h2><p class="meta">' + L('تطبيق شامل لصاحب السيارة: صيانة وتذكيرات، وقود ومصروفات، مستندات وتجديدات، رحلات، قوائم شراء وبيع، حاسبة تكلفة، ودليل لمبات التحذير. يعمل دون إنترنت.', 'An all-in-one car owner app: maintenance and reminders, fuel and expenses, documents and renewals, trips, buy and sell checklists, a cost calculator and a warning-lights guide. Works offline.') + '</p><p class="meta">' + L('لا حسابات ولا تتبع: بياناتك محفوظة في هذا المتصفح فقط. الإرشادات عامة ولا تغني عن دليل سيارتك أو فني مختص.', 'No accounts, no tracking: your data stays in this browser only. Guidance is general and does not replace your car manual or a qualified mechanic.') + '</p><div class="row" style="margin-top:10px"><a class="btn ghost" href="#/credits">' + L('نسب الصور والرخص', 'Photo credits and licences') + '</a></div></section>';
     h += '<section class="card"><h2>' + L('تطبيقات Nilowave', 'Nilowave apps') + '</h2>' + lkRows(true) + '</section>';
     h += '<section class="card"><h2>' + L('تابعنا', 'Follow us') + '</h2><div class="soc-row">' + SOCIALS.map(function (x) { return '<a class="socchip" href="' + x[1] + '" target="_blank" rel="noopener">' + socIc(x[2], 16) + '<span>' + x[0] + '</span></a>'; }).join('') + '</div></section>';
-    h += '<section class="card"><h2>' + L('بياناتك', 'Your data') + '</h2><p class="meta">' + L('كل ما تحفظه يبقى على هذا الجهاز وحده، ولا يذهب إلى أي مكان. ويمكنك حذفه كله الآن.', 'Everything you save stays on this device only and goes nowhere else. You can delete all of it now.') + '</p><div class="row"><button class="btn ghost" data-act="del-data" type="button">' + L('احذف بياناتي', 'Delete my data') + '</button></div></section>';
+    h += '<section class="card"><h2>' + L('بياناتك', 'Your data') + '</h2><p class="meta">' + L('كل ما تحفظه يبقى على هذا الجهاز وحده، ولا يذهب إلى أي مكان. ويمكنك حذفه كله الآن.', 'Everything you save stays on this device only and goes nowhere else. You can delete all of it now.') + '</p><div class="row"><button class="btn ghost" data-act="del-data" type="button">' + L('احذف بياناتي', 'Delete my data') + '</button></div><div class="af-legal">' + legalLinks() + '</div></section>';
     h += '<section class="card"><h2>' + L('الإصدار', 'Version') + '</h2><p class="meta">v' + V + ' · ' + L('رخصة MIT', 'MIT licence') + '</p><a class="lk" href="mailto:nilowave.studio@outlook.com"><span class="tile-ic">' + ic('mail', 20) + '</span><b>' + L('للملاحظات: ', 'Feedback: ') + 'nilowave.studio@outlook.com</b><span class="lk-go" aria-hidden="true">›</span></a></section>';
     return shell(h, 'more');
   }
