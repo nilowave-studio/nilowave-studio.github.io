@@ -459,3 +459,9 @@ body.has-update .tabbar a[href="#/more"]::after,body.has-update .side a[href="#/
   100%{transform:translate3d(var(--dx,0),var(--dy,-50px),0) scale(1);opacity:0}
 }
 @media (prefers-reduced-motion:reduce){.nilo-fx-layer{display:none}}
+
+/* ---------- how to: silent walkthrough video + steps ---------- */
+.nl-vid{position:relative;max-width:400px;margin:0 auto;border:1px solid rgba(201,162,75,.45);border-radius:16px;overflow:hidden;background:#0b1220;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.nl-vid video{display:block;width:100%;height:auto;aspect-ratio:540/1168;object-fit:contain;background:#0b1220}
+.nl-steps{margin:0;padding-inline-start:22px;display:grid;gap:10px;line-height:1.7}
+.nl-steps li::marker{color:#c9a24b;font-weight:700}

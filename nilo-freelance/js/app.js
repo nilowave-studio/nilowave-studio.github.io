@@ -87,7 +87,7 @@ var LOGO = niloMini('brief', 30);
     ['subs', 'coins'], ['savings', 'coins'],
     ['focus', 'clock'], ['deadlines', 'cal'], ['sources', 'target'], ['raise', 'coins'], ['samples', 'globe'], ['lessons', 'doc'], ['vacation', 'sun'],
     ['team', 'users'],
-    ['reports', 'chart'], ['tools', 'calc'], ['portfolio', 'globe'], ['settings', 'gear'], ['about', 'info']
+    ['reports', 'chart'], ['tools', 'calc'], ['portfolio', 'globe'], ['howto', 'info'], ['settings', 'gear'], ['about', 'info']
   ];
   var MOBILE_NAV = ['documents', 'time', 'home', 'money']; /* v7.1: Home sits in the middle of the 5-tab bar */
   /* v5: sections of the app, used by the sidebar, the mobile drawer and search pages. */
@@ -97,7 +97,7 @@ var LOGO = niloMini('brief', 30);
     ['grpMoney', ['money', 'subs', 'savings', 'raise', 'reports']],
     ['clients', ['clients', 'projects', 'leads', 'briefs', 'dormant', 'sources']],
     ['more', ['tools', 'team', 'portfolio', 'samples', 'lessons', 'vacation']],
-    ['', ['settings', 'about']]
+    ['', ['settings', 'about', 'howto']]
   ];
   function navGrouped(route, cls) {
     return NAV_GROUPS.map(function (g) {

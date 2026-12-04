@@ -258,6 +258,9 @@
   /* ---------- In-app updates ---------- */
   var refreshing = false;
   var UPDATES_LOG = [
+    { v: '9.8.8', date: '2026-12-04',
+      en: ['How-to page: a short silent walkthrough video and four written steps, in the app language'],
+      ar: ['صفحة دليل الاستخدام: فيديو قصير بلا صوت وأربع خطوات مكتوبة، بلغة التطبيق'] },
     { v: '9.8.7', date: '2026-12-04',
       en: ['Finishing a task (moving it to Done or saving it as done) sends a few gold flecks drifting up from the card'],
       ar: ['إتمام مهمة (نقلها إلى «تم» أو حفظها كمنتهية) يُطلق شرارات ذهبية خفيفة تنساب من البطاقة'] },
