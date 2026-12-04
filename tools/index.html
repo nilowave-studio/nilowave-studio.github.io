@@ -9,8 +9,7 @@
 <meta property="og:image" content="https://nilowave.pages.dev/og.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='22' r='10' fill='%23C9A24B'/><path d='M6 40c6-6 12-6 18 0s12 6 18 0 12-6 16 0' fill='none' stroke='%23C9A24B' stroke-width='4' stroke-linecap='round'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
 :root{--ink:#0B1220;--panel:#111A2E;--line:#243049;--gold:#C9A24B;--text:#EAE6DA;--mute:#9AA3B5}
 *{box-sizing:border-box}
@@ -42,6 +41,7 @@ h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:44px;line-he
 .note{font-size:12px;color:#6c768a;margin-top:10px}
 footer{margin-top:38px;text-align:center;font-size:12px;color:#6c768a}
 @media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:34px}}
+.signup-note{margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--mute)}.signup-note a{color:var(--gold);text-decoration:underline}
 </style><style>
 .tf-chips{display:flex;gap:.4rem;overflow-x:auto;padding:.2rem 0 .9rem;margin:0 0 .4rem;scrollbar-width:none;max-width:100%}
 .tf-chips::-webkit-scrollbar{display:none}
@@ -202,6 +202,7 @@ footer{margin-top:38px;text-align:center;font-size:12px;color:#6c768a}
 <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
 <button type="submit">Subscribe</button>
 </form>
+<p class="signup-note">We use your address for this newsletter only, and nothing else. <a href="/privacy/">Privacy notice</a>.</p>
 <p class="note">You will get a confirmation email first (double opt-in). Powered by Buttondown.</p>
 </div>
 </div>

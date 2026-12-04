@@ -30,6 +30,8 @@
   }
   function banner(hint) {
     if (bar || standalone) return;
+    /* keep the legal pages clear: the banner would sit over the policy links */
+    if (/^\/(ar\/)?(privacy|terms|refunds|cookies)\//.test(location.pathname)) return;
     try { if (localStorage.getItem('nilowave-install-dismissed') === '1') return; } catch (e) {}
     bar = box('<b>' + T.t + '</b><div style="opacity:.85">' + (hint ? T.ios[0] + ' ' + T.ios[1] : T.d) + '</div><div class="nw-row"><button class="nw-g" data-x type="button">' + T.x + '</button>' + (hint ? '' : '<button class="nw-b" data-i type="button">' + T.i + '</button>') + '</div>');
     bar.querySelector('[data-x]').onclick = function () { try { localStorage.setItem('nilowave-install-dismissed', '1'); } catch (e) {} bar.remove(); };
