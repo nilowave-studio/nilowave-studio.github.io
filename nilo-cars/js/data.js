@@ -1,6 +1,9 @@
 /* Nilo Cars reference data. General guidance only: always follow your car's owner manual. */
-window.NILO_VERSION = "0.9.3";
-window.NILO_UPDATES = [{ v: "0.9.0", date: "2026-12-04",
+window.NILO_VERSION = "0.9.4";
+window.NILO_UPDATES = [{ v: "0.9.4", date: "2026-12-04",
+  ar: ["دليل الاستخدام داخل التطبيق: فيديو قصير بالعربية والإنجليزية مع أربع خطوات مكتوبة، بلا صوت وبلا حساب"],
+  en: ["How-to section inside the app: a short silent video in Arabic and English with four written steps"] },
+{ v: "0.9.0", date: "2026-12-04",
   ar: ["مكتبة السيارات — المرحلة ٢: ٤٠١ طرازًا من ٥٧ شركة، من أقدم السيارات (١٨٨٦) حتى اليوم، مع فلتر حسب الحقبة ومواصفات أوسع لكل سيارة"],
   en: ["Cars library Stage 2: 401 model lines from 57 makes, from the earliest cars (1886) to today, with an era filter and wider specs for each car"] },
 { v: "0.8.1", date: "2026-12-03",
