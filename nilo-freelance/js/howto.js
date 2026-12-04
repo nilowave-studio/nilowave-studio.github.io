@@ -23,7 +23,7 @@
 
   U.views.howto = function () {
     var t = U.t, esc = U.esc;
-    var lang = (document.documentElement.lang || 'en').slice(0, 2);
+    var lang = ((NiloStore.state && NiloStore.state.settings && NiloStore.state.settings.lang) || 'en').slice(0, 2);
     var code = lang === 'ar' ? 'ar' : 'en';
     var steps = [t('howtoS1'), t('howtoS2'), t('howtoS3'), t('howtoS4')];
     var h = '<div class="page-h"><h1>' + esc(t('howto')) + '</h1></div>' +
