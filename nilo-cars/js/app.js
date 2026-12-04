@@ -614,6 +614,7 @@ function niloMini(kind, size) {
     form(L('أهداف الميزانية الشهرية', 'Monthly budget goals'), [{ k: 'total', l: L('سقف الإنفاق الشهري (' + st.money + ')', 'Monthly spend cap (' + st.money + ')'), t: 'number' }, { k: 'fuel', l: L('سقف الوقود الشهري (' + st.money + ')', 'Monthly fuel cap (' + st.money + ')'), t: 'number' }], { total: b.total || '', fuel: b.fuel || '' }, function (o) { st.budget = { total: nn(o.total) || '', fuel: nn(o.fuel) || '' }; toast(L('تم الحفظ', 'Saved')); });
   }
   /* ---------- v0.5.1 cars library, Stage 1 ---------- */
+  var SEP = '<span class="credsep"> · </span>';
   var LIB = null, libQ = '', libMake = '', libEra = '', libShown = 24, libMB = null;
   function libLoad() { if (LIB !== null) return; LIB = 'loading'; fetch('lib/s1/index.json').then(function (r) { return r.json(); }).then(function (j) { LIB = j; var rt = route()[0]; if (rt === 'library' || rt === 'credits') render(); }).catch(function () { LIB = 'err'; var rt = route()[0]; if (rt === 'library' || rt === 'credits') render(); }); }
   function libSize() {
@@ -632,7 +633,13 @@ function niloMini(kind, size) {
     SPEC_K.forEach(function (k) { rows.push([L(SPEC_L[k][0], SPEC_L[k][1]), c.specs[k] ? '<span dir="ltr" style="unicode-bidi:plaintext">' + esc(c.specs[k]) + '</span>' : na]); });
     return '<section class="card libc"><img class="libimg" src="' + esc(c.img) + '" alt="' + esc(c.name) + '" width="240" height="180" loading="lazy"><h2>' + esc(c.name) + '</h2><p class="meta" style="margin:0 0 8px">' + esc(bl) + enNote + '</p>' +
       tbl([L('المواصفة', 'Spec'), L('القيمة', 'Value')], rows) +
-      '<p class="meta" style="font-size:.72rem;margin:8px 0 0">' + L('الصورة: ', 'Photo: ') + (c.credit.author ? esc(c.credit.author) : '—') + ' · <a href="' + esc(c.credit.file) + '" target="_blank" rel="noopener">' + esc(c.credit.license || '') + '</a> · Wikimedia Commons · ' + L('معدّلة: مقصوصة ومحوّلة إلى webp', 'modified: cropped and converted to webp') + '<br>' + L('النص: ', 'Text: ') + '<a href="' + esc(st.lang === 'ar' && c.blurb.ar && c.src.ar ? c.src.ar : c.src.en) + '" target="_blank" rel="noopener">Wikipedia</a> · CC BY-SA 4.0 · Wikidata ' + esc(c.wd) + '</p></section>';
+      '<p class="meta credline" style="font-size:.72rem;margin:8px 0 0">' +
+        '<bdi>' + L('الصورة:', 'Photo:') + '</bdi> <bdi>' + (c.credit.author ? esc(c.credit.author) : '—') + '</bdi>' + SEP +
+        '<bdi><a href="' + esc(c.credit.file) + '" target="_blank" rel="noopener">' + esc(c.credit.license || '') + '</a></bdi>' + SEP +
+        '<bdi>Wikimedia Commons</bdi>' + SEP +
+        '<bdi>' + L('معدّلة: مقصوصة ومحوّلة إلى', 'modified: cropped and converted to') + ' webp</bdi>' + '<br>' +
+        '<bdi>' + L('النص:', 'Text:') + '</bdi> <bdi><a href="' + esc(st.lang === 'ar' && c.blurb.ar && c.src.ar ? c.src.ar : c.src.en) + '" target="_blank" rel="noopener">Wikipedia</a></bdi>' + SEP +
+        '<bdi>CC BY-SA 4.0</bdi>' + SEP + '<bdi>Wikidata ' + esc(c.wd) + '</bdi></p></section>';
   }
   function libFiltered() {
     var q = libQ.trim().toLowerCase();
