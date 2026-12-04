@@ -674,6 +674,14 @@ header.nv .nv-burger:hover i:nth-child(2),header.nv .nv-burger:focus-visible i:n
   header.nv .nv-burger i{transition:none}
   #toTop{transition:none}
 }
+<style id="updates-css">
+#updates .up-list{list-style:none;margin:0;padding:0;display:grid;gap:1px;background:rgba(201,162,75,.14);border:1px solid rgba(201,162,75,.14);border-radius:1.1rem;overflow:hidden}
+#updates .up{background:var(--ink-2);padding:1.1rem 1.3rem;display:grid;grid-template-columns:8.5rem 1fr;gap:1.2rem;align-items:start}
+#updates .up-date{color:var(--gold);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;padding-top:.4rem}
+#updates .up strong{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.3rem;color:var(--white);display:block;margin-bottom:.3rem;line-height:1.2}
+#updates .up em{font-style:normal;font-family:'Inter',sans-serif;font-size:.68rem;color:var(--gold);letter-spacing:.06em;border:1px solid rgba(201,162,75,.35);border-radius:999px;padding:.1rem .45rem;margin-inline-start:.45rem;vertical-align:.12rem;white-space:nowrap}
+#updates .up p{margin:0;color:var(--mist);font-size:.92rem;line-height:1.65}
+@media(max-width:640px){#updates .up{grid-template-columns:1fr;gap:.35rem}#updates .up-date{padding-top:0}}
 </style>
 </head>
 <body>
@@ -700,6 +708,7 @@ header.nv .nv-burger:hover i:nth-child(2),header.nv .nv-burger:focus-visible i:n
     <a data-k="products" href="/#products">Products</a>
     <a data-k="tools" href="/tools/">Free tools</a>
     <a data-k="courses" href="/course/">Courses</a>
+    <a data-k="updates" href="/#updates">Updates</a>
     <a data-k="founder" href="/#founder">Founder</a>
     <a class="lang" href="/ar/" hreflang="ar">عربي</a>
     <a class="cta" href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">Shop</a>
@@ -868,6 +877,19 @@ header.nv .nv-burger:hover i:nth-child(2),header.nv .nv-burger:focus-visible i:n
     </a>
 </div>
 <button type="button" class="tf-more" data-more="Show more" data-less="Show less" style="display:none">Show more</button>
+</section>
+
+<section id="updates">
+  <p class="kicker reveal">Updates</p>
+  <h2 class="reveal d1">What we shipped this week.</h2>
+  <p class="lede reveal d2">Quiet improvements to the apps and the site. Newest first.</p>
+  <ul class="up-list reveal d2">
+    <li class="up"><span class="up-date">4 Dec 2026</span><div><strong>Nilo Cars <em>v0.9.5</em></strong><p>A new loading screen: the gold tachometer sweeps as the app opens.</p></div></li>
+    <li class="up"><span class="up-date">4 Dec 2026</span><div><strong>Nilo Finishes <em>v1.25.9</em></strong><p>The cursor is a paint roller now. It leaves wet paint strokes that dry and fade, and the app opens on a matching loading screen.</p></div></li>
+    <li class="up"><span class="up-date">4 Dec 2026</span><div><strong>Nilo Freelance <em>v9.8.9</em></strong><p>A new loading screen: a gold ring closes around the briefcase mark.</p></div></li>
+    <li class="up"><span class="up-date">4 Dec 2026</span><div><strong>Nilo Courses <em>v1.5.6</em></strong><p>A new loading screen: an open book with a gold bar filling under it.</p></div></li>
+    <li class="up"><span class="up-date">4 Dec 2026</span><div><strong>Nilowave site <em>1.1.1</em></strong><p>A sun-over-waves loading screen on both home pages, and the same mark in the footer of every app.</p></div></li>
+  </ul>
 </section>
 
 <section class="about" id="about">
