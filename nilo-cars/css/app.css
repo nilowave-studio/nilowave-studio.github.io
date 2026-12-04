@@ -334,3 +334,29 @@ label.l{display:block;color:var(--mute);font-size:.88rem;margin-top:6px}
 .afoot .af-tag{margin:4px 0 8px;color:var(--gold);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase}
 .afoot .af-by{margin:0;font-size:.72rem}
 .afoot .af-by a{color:var(--gold);text-decoration:none}
+
+/* v0.9.5 — boot loader: a gold tach sweep while the app opens */
+#boot{position:fixed;inset:0;z-index:200;display:grid;place-items:center;
+  background:radial-gradient(120% 90% at 50% 0%,#122036 0%,#0B1220 62%);
+  transition:opacity .38s ease,visibility .38s}
+#boot.boot-out{opacity:0;visibility:hidden}
+.boot-in{display:flex;flex-direction:column;align-items:center;gap:12px;transform:translateY(-2vh)}
+.boot-gauge{width:132px;height:132px;display:block}
+.boot-rim{fill:none;stroke:#1b2740;stroke-width:2}
+.boot-arc{fill:none;stroke:#C9A24B;stroke-width:6;stroke-linecap:round;
+  stroke-dasharray:352;stroke-dashoffset:352;animation:bootFill 1.35s cubic-bezier(.4,0,.2,1) forwards}
+.boot-ticks line{stroke:#3a4a6b;stroke-width:4;stroke-linecap:round}
+.boot-needle{transform-origin:100px 100px;transform:rotate(-120deg);
+  animation:bootNeedle 1.35s cubic-bezier(.35,0,.15,1) forwards}
+.boot-needle line{stroke:#E0BF72;stroke-width:5;stroke-linecap:round}
+.boot-hub{fill:#C9A24B}
+.boot-brand{font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:#f5f7fb;letter-spacing:.04em}
+.boot-tag{font-size:.8rem;letter-spacing:0;color:#C9A24B}
+.boot-tag-en{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase}
+@keyframes bootFill{to{stroke-dashoffset:0}}
+@keyframes bootNeedle{0%{transform:rotate(-120deg)}55%{transform:rotate(118deg)}72%{transform:rotate(94deg)}100%{transform:rotate(104deg)}}
+@media (prefers-reduced-motion:reduce){
+  .boot-arc{animation:none;stroke-dashoffset:96}
+  .boot-needle{animation:none;transform:rotate(104deg)}
+  #boot{transition:none}
+}
