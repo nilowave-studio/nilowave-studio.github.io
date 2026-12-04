@@ -1,5 +1,5 @@
 /* Nilo Cars reference data. General guidance only: always follow your car's owner manual. */
-window.NILO_VERSION = "0.9.5";
+window.NILO_VERSION = "0.9.6";
 window.NILO_UPDATES = [{ v: "0.9.5", date: "2026-12-04",
   ar: ["شاشة تحميل جديدة: عدّاد ذهبي يستقر مع فتح التطبيق"],
   en: ["New opening screen: a gold tachometer sweep while the app opens"] },
