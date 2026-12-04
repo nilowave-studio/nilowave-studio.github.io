@@ -34,8 +34,8 @@
         y: y + (burst ? (Math.random() - 0.5) * 26 : (Math.random() - 0.5) * 10),
         vx: (Math.random() - 0.5) * (burst ? 1.6 : 0.5),
         vy: -0.25 - Math.random() * 0.45,
-        r: 2.4 + Math.random() * 2.6,
-        life: 1, ttl: 0.012 + Math.random() * 0.006,
+        r: 3.6 + Math.random() * 3.4,
+        life: 1, ttl: 0.011 + Math.random() * 0.006,
         spin: Math.random() * Math.PI
       });
     }
@@ -43,7 +43,7 @@
   function onMove(e) {
     if (dead) return;
     var now = Date.now();
-    if (now - last < 38) return;
+    if (now - last < 30) return;
     last = now;
     var t = e.touches ? e.touches[0] : e;
     spawn(t.clientX, t.clientY, false);
@@ -72,13 +72,23 @@
       c.life -= c.ttl;
       if (c.life <= 0) { coins.splice(i, 1); continue; }
       var a = Math.max(0, Math.min(1, c.life));
-      var g = ctx.createRadialGradient(c.x - c.r * 0.3, c.y - c.r * 0.3, c.r * 0.15, c.x, c.y, c.r);
-      g.addColorStop(0, 'rgba(232,200,118,' + (0.95 * a) + ')');
-      g.addColorStop(0.72, 'rgba(201,162,75,' + (0.85 * a) + ')');
-      g.addColorStop(1, 'rgba(168,134,60,' + (0.35 * a) + ')');
+      var g = ctx.createRadialGradient(c.x - c.r * 0.34, c.y - c.r * 0.34, c.r * 0.12, c.x, c.y, c.r);
+      g.addColorStop(0, 'rgba(255,240,196,' + (1 * a) + ')');
+      g.addColorStop(0.5, 'rgba(226,190,104,' + (0.98 * a) + ')');
+      g.addColorStop(0.88, 'rgba(201,162,75,' + (0.92 * a) + ')');
+      g.addColorStop(1, 'rgba(150,116,48,' + (0.5 * a) + ')');
+      var ry = c.r * (0.74 + 0.26 * Math.abs(Math.cos(c.spin += 0.05)));
+      ctx.save();
+      ctx.shadowColor = 'rgba(232,200,118,' + (0.55 * a) + ')';
+      ctx.shadowBlur = c.r * 1.6;
       ctx.beginPath();
-      ctx.ellipse(c.x, c.y, c.r, c.r * (0.72 + 0.28 * Math.abs(Math.cos(c.spin += 0.05))), 0, 0, Math.PI * 2);
+      ctx.ellipse(c.x, c.y, c.r, ry, 0, 0, Math.PI * 2);
       ctx.fillStyle = g; ctx.fill();
+      ctx.restore();
+      ctx.beginPath();
+      ctx.ellipse(c.x, c.y, c.r * 0.98, ry * 0.98, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(140,108,44,' + (0.55 * a) + ')';
+      ctx.lineWidth = 0.9; ctx.stroke();
     }
     raf = requestAnimationFrame(tick);
   }
