@@ -1,0 +1,45 @@
+{
+  "name": "Nilo Freelance",
+  "short_name": "Nilo Freelance",
+  "description": "Offline freelancer app: clients, proposals, invoices, retainers, time, income and expenses. 12 languages.",
+  "id": "/nilo-freelance/",
+  "start_url": "/nilo-freelance/",
+  "scope": "/nilo-freelance/",
+  "display": "standalone",
+  "background_color": "#0B1220",
+  "theme_color": "#0B1220",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Start timer",
+      "url": "./index.html?go=timer"
+    },
+    {
+      "name": "Add expense",
+      "url": "./index.html?go=expense"
+    },
+    {
+      "name": "New invoice",
+      "url": "./index.html?go=invoice"
+    }
+  ]
+}

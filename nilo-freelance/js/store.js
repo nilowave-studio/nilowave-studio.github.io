@@ -1,0 +1,121 @@
+/* Local-only storage: IndexedDB with localStorage fallback. No network. */
+(function (root) {
+  var C = root.NiloCore;
+  var DB_NAME = 'nilo-freelance', STORE = 'kv', KEY = 'state', LS_KEY = 'nilo-freelance-state';
+
+  function defaultSettings() {
+    return {
+      lang: 'ar', theme: 'dark', digits: 'latin', businessName: '', email: '', phone: '', address: '', taxId: '', website: '',
+      logo: '', baseCurrency: 'EGP', usdRate: 50, rates: Object.assign({}, root.NiloData.RATES), ratesDate: '',
+      defaultTax: 0, defaultTaxName: '', taxPreset: 'none', defaultWithholding: 0, defaultDueDays: 14,
+      lateFeeType: 'percent', lateFeeValue: 0,
+      invoicePrefix: 'INV', quotePrefix: 'QT', defaultNotes: '', paymentDetails: '', payMethods: [], docLang: 'ar',
+      template: 'modern', accent: '#C9A24B',
+      goalMonthly: 0, taxEstRate: 20, mileageRate: 0, bio: '', services: '', portfolioLang: 'en',
+      goalYearly: 0, savingsMonthly: 0, budgetItems: [], budgetDaily: 0, profession: '', notify: false, lock: null, logoSize: 'md',
+      profile2: { enabled: false, businessName: '', logo: '', email: '', phone: '', address: '', website: '', taxId: '', paymentDetails: '' }
+    };
+  }
+  function emptyState() {
+    return {
+      version: 4, settings: defaultSettings(),
+      clients: [], projects: [], documents: [], timeEntries: [], transactions: [],
+      tasks: [], leads: [], agreements: [], testimonials: [], portfolio: [], recurring: [], proposals: [], briefs: [], subs: [], pomos: {}, team: [], savings: [], samples: [], lessons: []
+    };
+  }
+  /* Bring an older backup (v1.x / v2.x) up to the current shape without losing anything. */
+  function migrate(v) {
+    var base = defaultSettings(), old = v.settings || {};
+    var hadRates = old.rates && typeof old.rates === 'object';
+    v.settings = Object.assign(base, old);
+    if (!hadRates) { v.settings.rates = Object.assign({}, root.NiloData.RATES); if (Number(old.usdRate) > 0) v.settings.rates.EGP = Number(old.usdRate); }
+    ['tasks', 'leads', 'agreements', 'testimonials', 'portfolio', 'recurring', 'proposals', 'briefs', 'subs', 'team', 'savings', 'samples', 'lessons'].forEach(function (k) { if (!Array.isArray(v[k])) v[k] = []; });
+    if (!v.pomos || typeof v.pomos !== 'object' || Array.isArray(v.pomos)) v.pomos = {};
+    if (!Array.isArray(v.settings.budgetItems)) v.settings.budgetItems = [];
+    if (!v.settings.profile2 || typeof v.settings.profile2 !== 'object') v.settings.profile2 = { enabled: false, businessName: '', logo: '', email: '', phone: '', address: '', website: '', taxId: '', paymentDetails: '' };
+    v.documents.forEach(function (d) { if (!d.payments) d.payments = []; });
+    v.version = 4;
+    return v;
+  }
+
+  function idbOpen() {
+    return new Promise(function (res, rej) {
+      if (!root.indexedDB) return rej(new Error('no idb'));
+      var r = root.indexedDB.open(DB_NAME, 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore(STORE); };
+      r.onsuccess = function () { res(r.result); };
+      r.onerror = function () { rej(r.error); };
+    });
+  }
+  function idbGet() {
+    return idbOpen().then(function (db) {
+      return new Promise(function (res, rej) {
+        var q = db.transaction(STORE).objectStore(STORE).get(KEY);
+        q.onsuccess = function () { res(q.result); }; q.onerror = function () { rej(q.error); };
+      });
+    });
+  }
+  function idbPut(val) {
+    return idbOpen().then(function (db) {
+      return new Promise(function (res, rej) {
+        var tx = db.transaction(STORE, 'readwrite');
+        tx.objectStore(STORE).put(val, KEY);
+        tx.oncomplete = function () { res(); }; tx.onerror = function () { rej(tx.error); };
+      });
+    });
+  }
+
+  var Store = {
+    state: emptyState(),
+    emptyState: emptyState,
+    migrate: migrate,
+    listeners: [],
+    onChange: function (fn) { this.listeners.push(fn); },
+    load: function () {
+      var self = this;
+      return idbGet().catch(function () { return null; }).then(function (v) {
+        if (!v) { try { var raw = root.localStorage.getItem(LS_KEY); if (raw) v = JSON.parse(raw); } catch (e) {} }
+        if (v && C.validateState(v)) {
+          self.state = migrate(v);
+        }
+        if (root.navigator && root.navigator.storage && root.navigator.storage.persist) {
+          try { root.navigator.storage.persist(); } catch (e) {}
+        }
+      });
+    },
+    _t: null,
+    save: function () {
+      var self = this;
+      clearTimeout(this._t);
+      this._t = setTimeout(function () { self.flush(); }, 250);
+    },
+    flush: function () {
+      var snapshot = JSON.parse(JSON.stringify(this.state));
+      if (this.afterFlush) { try { this.afterFlush(); } catch (e) {} }
+      return idbPut(snapshot).catch(function () {
+        try { root.localStorage.setItem(LS_KEY, JSON.stringify(snapshot)); } catch (e) {}
+      });
+    },
+    replace: function (s) { this.state = s; this.flush(); },
+    find: function (coll, id) {
+      var a = this.state[coll];
+      for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i];
+      return null;
+    },
+    upsert: function (coll, obj) {
+      var a = this.state[coll];
+      if (!obj.id) { obj.id = C.uid(); a.push(obj); }
+      else {
+        var i = a.findIndex(function (x) { return x.id === obj.id; });
+        if (i >= 0) a[i] = obj; else a.push(obj);
+      }
+      this.save();
+      return obj;
+    },
+    remove: function (coll, id) {
+      this.state[coll] = this.state[coll].filter(function (x) { return x.id !== id; });
+      this.save();
+    }
+  };
+  root.NiloStore = Store;
+})(self);
