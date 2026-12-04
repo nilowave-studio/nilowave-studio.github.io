@@ -253,3 +253,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .ht-steps{margin:0;padding-inline-start:22px;display:grid;gap:10px;line-height:1.65}
 .ht-steps li{padding-inline-start:2px}
 .ht-steps li::marker{color:var(--gold);font-weight:700}
+
+/* Selection colour: keep the browser default blue off the navy/gold identity */
+::selection{background:rgba(201,162,75,.38);color:#0B1220}
+::-moz-selection{background:rgba(201,162,75,.38);color:#0B1220}
