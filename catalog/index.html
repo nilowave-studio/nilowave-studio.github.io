@@ -2,7 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>document.documentElement.className+=" js";</script>
+<script>if('IntersectionObserver' in window){document.documentElement.className+=" js";}</script>
+<script>/* if the reveal observer ever fails, show everything anyway */
+function nfRevealAll(){try{var e=document.getElementsByClassName('reveal');for(var i=0;i<e.length;i++){if(e[i].className.indexOf(' in')<0)e[i].className+=' in'}}catch(x){}}
+setTimeout(nfRevealAll,2600);
+window.addEventListener('load',function(){setTimeout(nfRevealAll,1200)});
+document.addEventListener('DOMContentLoaded',function(){setTimeout(nfRevealAll,3000)});</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="p:domain_verify" content="3db19292a3224a2cbb433c042c8e911e">
 <title>Catalog — Nilowave</title>
@@ -626,10 +631,12 @@ html[lang="ar"] .tool strong{font-family:inherit;font-size:1.05rem;font-weight:7
 <meta name="apple-mobile-web-app-title" content="Nilowave">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style id="nilo-boot-css">
-#nilo-boot{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#0B1220;transition:opacity .32s ease}
-#nilo-boot.is-gone{opacity:0;pointer-events:none}
-#nilo-boot{animation:niloBootAuto 4.2s ease forwards}
-@keyframes niloBootAuto{0%,82%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}
+#nilo-boot{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#0B1220;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .32s ease}
+#nilo-boot.is-gone{opacity:0;visibility:hidden;pointer-events:none}
+/* starts hidden and only shows while this animation runs, so a device that never runs CSS animations
+   (or has them switched off) sees the page instead of a navy screen */
+#nilo-boot{animation:niloBootIn 4.2s ease forwards}
+@keyframes niloBootIn{0%,82%{opacity:1;visibility:visible;pointer-events:auto}100%{opacity:0;visibility:hidden;pointer-events:none}}
 .ns-in{display:flex;flex-direction:column;align-items:center;gap:12px}
 .ns-mark{width:132px;height:106px;display:block;overflow:visible}
 .ns-sun{opacity:0;transform:translateY(26px);transform-origin:70px 52px;animation:nsRise 1.05s cubic-bezier(.3,0,.2,1) forwards}
