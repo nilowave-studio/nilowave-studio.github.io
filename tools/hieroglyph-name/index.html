@@ -5,40 +5,51 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>اسمك بالهيروغليفي | Your name in hieroglyphs - Nilowave</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230b1220'/%3E%3Ccircle cx='24' cy='18' r='8' fill='%23c9a24b'/%3E%3Cpath d='M6 32c5-6 9-6 14 0s9 6 14 0 9-6 12 0' stroke='%233f7d8c' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M6 39c5-6 9-6 14 0s9 6 14 0 9-6 12 0' stroke='%23c9a24b' stroke-width='3' fill='none' stroke-linecap='round' opacity='.65'/%3E%3C/svg%3E">
-<meta name="description" content="Write your name in hieroglyphs inside a cartouche. Free, bilingual, download SVG or PNG. اكتب اسمك بالهيروغليفي داخل خرطوش وحمّله مجانا.">
+<meta name="description" content="Write your name in hieroglyphs inside a cartouche. Free, bilingual, download SVG or PNG. اكتب اسمك بالهيروغليفي ليُوضع داخل خرطوش ملكي، ونزّله مجانًا.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@300;400;500;600&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0B1F3A;--navy2:#13305A;--gold:#C8A24A;--gold2:#E6C873;--ink:#F4EBD3}
+:root{--bg:#0B1220;--bg2:#0E1830;--card:#101A30;--line:rgba(201,162,75,.14);--gold:#C9A24B;--gold2:#E8D5A3;--gold3:#D4AE56;--body:#F4F1E8;--head:#F1E6CB;--muted:#93A1B8;--muted2:#A9B5C9;--teal:#3F7D8C;--shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 28px -16px rgba(0,0,0,.7)}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#173a6b 0%,var(--navy) 60%);color:var(--ink);font-family:'Noto Kufi Arabic','Segoe UI',Tahoma,system-ui,sans-serif;min-height:100vh}
+body{margin:0;background:radial-gradient(1100px 560px at 50% -12%,var(--bg2) 0%,var(--bg) 62%);color:var(--body);font-family:'Inter','Noto Sans Arabic',system-ui,sans-serif;font-weight:400;min-height:100vh}
+html[lang=ar] body{font-family:'Noto Sans Arabic','Inter',system-ui,sans-serif}
 .wrap{max-width:900px;margin:0 auto;padding:28px 18px 60px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:inline-flex;align-items:center;gap:8px}.brand svg{width:26px;height:26px;flex:0 0 auto}.brand{font-weight:700;letter-spacing:.5px;color:var(--gold2);font-family:system-ui,sans-serif;font-size:18px}
-.lang{background:none;border:1px solid var(--gold);color:var(--gold2);border-radius:20px;padding:6px 14px;cursor:pointer;font:inherit;font-size:13px}
-h1{font-size:clamp(26px,5vw,40px);margin:26px 0 6px;color:var(--gold2);line-height:1.3}
-p.sub{margin:0 0 22px;color:#d8cfb6;line-height:1.8}
-.card{background:rgba(255,255,255,.04);border:1px solid rgba(200,162,74,.35);border-radius:18px;padding:18px}
-input[type=text]{width:100%;font:inherit;font-size:22px;padding:14px 16px;border-radius:12px;border:1px solid var(--gold);background:#0a1a31;color:#fff;outline:none}
-input[type=text]:focus{box-shadow:0 0 0 3px rgba(200,162,74,.35)}
+.brand{display:inline-flex;align-items:center;gap:8px}.brand svg{width:26px;height:26px;flex:0 0 auto}.brand{font-weight:600;letter-spacing:.22em;color:var(--gold);font-size:14px;font-family:'Inter',sans-serif}
+.lang{background:var(--card);border:1px solid var(--line);color:var(--gold2);border-radius:.8rem;padding:7px 15px;cursor:pointer;font:inherit;font-size:13px;box-shadow:var(--shadow)}
+.lang:hover{border-color:rgba(201,162,75,.4)}
+h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(34px,6vw,52px);margin:30px 0 8px;color:var(--head);line-height:1.15;letter-spacing:.01em}
+html[lang=ar] h1{font-family:'Noto Sans Arabic',sans-serif;font-weight:700;font-size:clamp(28px,5vw,42px);line-height:1.4}
+p.sub{margin:0 0 24px;color:var(--muted2);line-height:1.85;font-weight:300;font-size:16px}
+html[lang=ar] p.sub{font-weight:400}
+.card{background:var(--card);border:1px solid var(--line);border-radius:2rem;padding:20px;box-shadow:var(--shadow)}
+input[type=text]{width:100%;font:inherit;font-size:22px;padding:15px 18px;border-radius:1.1rem;border:1px solid var(--line);background:var(--bg);color:var(--body);outline:none}
+input[type=text]::placeholder{color:var(--muted)}
+input[type=text]:focus{border-color:rgba(201,162,75,.55);box-shadow:0 0 0 3px rgba(201,162,75,.15)}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
-.seg{display:inline-flex;border:1px solid var(--gold);border-radius:999px;overflow:hidden}
-.seg button{background:none;border:0;color:var(--ink);padding:8px 14px;cursor:pointer;font:inherit;font-size:13px}
-.seg button.on{background:var(--gold);color:var(--navy);font-weight:700}
-label.chk{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:#d8cfb6;cursor:pointer}
-.stage{margin-top:18px;background:#101A30;border:1px solid rgba(201,162,75,.14);border-radius:1.1rem;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 28px -16px rgba(0,0,0,.7);padding:22px;display:flex;justify-content:center;min-height:200px;align-items:center}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:.9rem;overflow:hidden}
+.seg button{background:none;border:0;color:var(--muted2);padding:8px 14px;cursor:pointer;font:inherit;font-size:13px}
+.seg button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--bg);font-weight:600}
+label.chk{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--muted2);cursor:pointer}
+label.chk input{accent-color:var(--gold)}
+.stage{margin-top:18px;background:var(--bg);border:1px solid var(--line);border-radius:1.1rem;padding:24px;display:flex;justify-content:center;min-height:200px;align-items:center;box-shadow:var(--shadow)}
 .stage svg{max-width:100%;max-height:340px;width:100%;height:auto}
 .stage.v svg{width:auto;height:340px}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.btn{background:var(--gold);color:var(--navy);border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;font-size:14px}
-.btn.ghost{background:none;border:1px solid var(--gold);color:var(--gold2)}
+.btn{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--bg);border:0;border-radius:.9rem;padding:9px 20px;font:inherit;font-weight:600;cursor:pointer;font-size:14px;line-height:1.25;box-shadow:0 10px 28px -16px rgba(0,0,0,.7)}
+.btn:hover{background:linear-gradient(135deg,#F2E3B6,var(--gold3))}
+.btn .fmt{display:block;font-family:'Inter',sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.16em;opacity:.72;margin-top:3px;direction:ltr;unicode-bidi:isolate}
+.btn.ghost{background:var(--bg);border:1px solid var(--line);color:var(--gold2);box-shadow:none}
+.btn.ghost:hover{border-color:rgba(201,162,75,.4);background:var(--bg2)}
 .signs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.chip{background:rgba(255,255,255,.06);border:1px solid rgba(200,162,74,.3);border-radius:12px;padding:8px 10px;text-align:center;min-width:84px}
-.chip svg{height:44px;width:auto;display:block;margin:0 auto 4px}
-.chip b{display:block;color:var(--gold2);font-family:system-ui,sans-serif;font-size:15px}
-.chip small{color:#cfc6ac;font-size:11px}
-.note{margin-top:22px;font-size:13px;line-height:1.9;color:#cfc6ac;border-inline-start:3px solid var(--gold);padding:4px 14px}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:.9rem;padding:9px 11px;text-align:center;min-width:84px}
+.chip svg{height:44px;width:auto;display:block;margin:0 auto 5px}
+.chip b{display:block;color:var(--gold2);font-family:'Inter',sans-serif;font-weight:600;font-size:15px}
+.chip small{color:var(--muted);font-size:11px}
+.note{margin-top:22px;font-size:13px;line-height:1.9;color:var(--muted2);background:var(--card);border:1px solid var(--line);border-inline-start:3px solid var(--gold);border-radius:1.1rem;padding:12px 16px;box-shadow:var(--shadow)}
 .cta{margin-top:26px;text-align:center;display:none}
-footer{margin-top:34px;text-align:center;font-size:12px;color:#9fa9ba}
-.err{color:#ffb4a8;font-size:13px;margin-top:8px;min-height:18px}
+footer{margin-top:34px;text-align:center;font-size:12px;color:var(--muted);letter-spacing:.04em}
+.err{color:#d9a38f;font-size:13px;margin-top:8px;min-height:18px}
 @media(max-width:520px){.stage{padding:12px}}
 </style>
 </head>
@@ -57,7 +68,7 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:#9fa9ba}
     <label class="chk"><input type="checkbox" id="full"><span id="fullL"></span></label>
   </div>
   <div class="stage" id="stage"></div>
-  <div class="btns"><button class="btn" id="dlSvg"></button><button class="btn" id="dlPng"></button><button class="btn ghost" id="rand"></button></div>
+  <div class="btns"><button class="btn" id="dlSvg"><span id="dlSvgL"></span><span class="fmt" dir="ltr">SVG</span></button><button class="btn" id="dlPng"><span id="dlPngL"></span><span class="fmt" dir="ltr">PNG</span></button><button class="btn ghost" id="rand"></button></div>
   <div class="signs" id="signs"></div>
 </div>
 <div class="note" id="note"></div>
@@ -124,7 +135,7 @@ function glyphBox(k){var b=SG[k].b,w=b[2]-b[0],h=b[3]-b[1],s=Math.min(1,880/w,10
 function frameW(n){return n}
 // returns {w,h,body}; opt: dir 'ltr'|'rtl', orient 'h'|'v', style 'line'|'solid', fill
 function build(keys,opt){
-  opt=opt||{};var rtl=opt.dir==='rtl',vert=opt.orient==='v',style=opt.style||'line',fill=opt.fill||'#C8A24A';
+  opt=opt||{};var rtl=opt.dir==='rtl',vert=opt.orient==='v',style=opt.style||'line',fill=opt.fill||'#C9A24B';
   var gap=110,pad=190,wall=62,CELL=1060;
   var items=keys.map(function(k){var g=glyphBox(k);return{k:k,w:g.w*g.s,h:g.h*g.s,s:g.s};});
   if(rtl&&!vert)items.reverse();
@@ -191,26 +202,26 @@ if(typeof module!=='undefined')module.exports=api;else root.HG=api;
 <script>
 var PACK_URL=''; // set to the store link once the pack is published
 var T={
-ar:{h1:'اكتب اسمك بالهيروغليفي',sub:'اكتب اسمك بالعربي أو بالإنجليزي، وهيتحط في خرطوش زي الملوك. حمّله مجانا SVG أو PNG.',ph:'اكتب اسمك هنا',style:['خطوط','مصمت'],ori:['أفقي','رأسي'],col:['ذهبي','أبيض','على الذهب'],full:'اكتب الحروف المتحركة كلها',svg:'تحميل SVG',png:'تحميل PNG',rand:'اسم عشوائي',note:'ملحوظة بأمانة: المصريين القدماء مكانوش بيكتبوا بحروف زي بتاعتنا. الكتابة كانت بتعتمد على علامات للأصوات وعلامات للمعاني، ومكانتش بتكتب الحروف المتحركة القصيرة. اللي بتشوفه هنا تقريب حديث بيطابق صوت كل حرف في اسمك بأقرب علامة صوتية، مش نطق الاسم زي ما كان بيتقال في زمن الفراعنة.',cta:'عايز ملفات القص لـ Cricut والليزر وكروت الحروف؟',foot:'نيلوويف - من أرض النيل للعالم',empty:'اكتب حرف على الأقل',none:'مفيش علامات مطابقة للحروف دي'},
-en:{h1:'Your name in hieroglyphs',sub:'Type your name in Arabic or English and it is set inside a royal cartouche. Download it free as SVG or PNG.',ph:'Type your name here',style:['Line art','Solid'],ori:['Horizontal','Vertical'],col:['Gold','White','On gold'],full:'Write every vowel',svg:'Download SVG',png:'Download PNG',rand:'Random name',note:'An honest note: ancient Egyptians did not spell with an alphabet like ours. Their writing used signs for sounds and signs for ideas, and it left out short vowels. What you see here is a modern approximation that matches each sound in your name to the closest sound sign. It is not how your name would have been pronounced in the time of the pharaohs.',cta:'Want cut files for Cricut and laser, plus letter cards?',foot:'Nilowave - from the land of the Nile to the world',empty:'Type at least one letter',none:'No matching signs for these letters'}
+ar:{h1:'اكتب اسمك بالهيروغليفي',sub:'اكتب اسمك بالعربية أو الإنجليزية ليُوضع داخل خرطوش ملكي، ثم نزّله مجانًا.',ph:'اكتب اسمك هنا',style:['خطوط','مصمت'],ori:['أفقي','رأسي'],col:['ذهبي','كريمي','على الذهب'],full:'كتابة جميع الحروف المتحركة',svg:'تنزيل',png:'تنزيل',rand:'اسم عشوائي',note:'ملاحظة: لم يكتب المصريون القدماء بأبجدية كأبجديتنا. اعتمدت كتابتهم على علامات للأصوات وأخرى للمعاني، وكانت الحركات القصيرة تُهمل في الغالب. ما يظهر هنا تقريب حديث يربط كل صوت في اسمك بأقرب علامة صوتية، وليس هو نطق الاسم في زمن الفراعنة.',cta:'هل تريد ملفات القص لماكينات Cricut والليزر مع بطاقات الحروف؟',foot:'نايلو ويف، من أرض النيل إلى العالم',empty:'اكتب حرفًا واحدًا على الأقل',none:'لا توجد علامات مطابقة لهذه الحروف'},
+en:{h1:'Your name in hieroglyphs',sub:'Type your name in Arabic or English and it is set inside a royal cartouche. Download it free as SVG or PNG.',ph:'Type your name here',style:['Line art','Solid'],ori:['Horizontal','Vertical'],col:['Gold','Cream','On gold'],full:'Write every vowel',svg:'Download',png:'Download',rand:'Random name',note:'An honest note: ancient Egyptians did not spell with an alphabet like ours. Their writing used signs for sounds and signs for ideas, and it left out short vowels. What you see here is a modern approximation that matches each sound in your name to the closest sound sign. It is not how your name would have been pronounced in the time of the pharaohs.',cta:'Want cut files for Cricut and laser, plus letter cards?',foot:'Nilowave - from the land of the Nile to the world',empty:'Type at least one letter',none:'No matching signs for these letters'}
 };
 var st={lang:'ar',style:'line',ori:'h',col:'gold',full:false};
 var $=function(i){return document.getElementById(i)};
 var names=['Mohamed','محمد','Sara','نور','Layla','Omar','مريم','Youssef','Hana','Khaled','Nefertari','Ahmed','Salma'];
-function colors(){return st.col==='white'?{fill:'#FFFFFF',bg:null}:st.col==='onGold'?{fill:'#0B1F3A',bg:'#C8A24A'}:{fill:'#C8A24A',bg:null}}
+function colors(){return st.col==='white'?{fill:'#F4F1E8',bg:null}:st.col==='onGold'?{fill:'#0B1220',bg:'#C9A24B'}:{fill:'#C9A24B',bg:null}}
 function render(){
   var name=$('name').value.trim(),keys=name?HG.keysFor(name,st.full):[];
   $('err').textContent=!name?'':(keys.length?'':T[st.lang].none);
   var c=colors(),opt={dir:HG.isArabic(name)?'rtl':'ltr',orient:st.ori,style:st.style,fill:c.fill,bg:c.bg,bgRx:60};
   var stage=$('stage');stage.className='stage'+(st.ori==='v'?' v':'');
-  if(!keys.length){stage.innerHTML='<span style="color:#9fb0c8">'+T[st.lang].empty+'</span>';$('signs').innerHTML='';return}
+  if(!keys.length){stage.innerHTML='<span style="color:#93A1B8">'+T[st.lang].empty+'</span>';$('signs').innerHTML='';return}
   var html=HG.svg(keys,opt);
   if(st.col==='onGold'){stage.style.background='#0E1830'}
   stage.innerHTML=html;
   var rtl=opt.dir==='rtl',list=rtl?keys:keys;
-  $('signs').innerHTML=list.map(function(k){var s=HG.SG[k];var one=HG.svg([k],{style:'solid',fill:'#C8A24A',orient:'h'});
-    var b=HG.build([k],{style:'solid',fill:'#C8A24A'});
-    return '<div class="chip"><svg viewBox="0 0 '+(s.b[2]-s.b[0]+100)+' '+(s.b[3]-s.b[1]+100)+'"><path transform="translate('+(50-s.b[0])+' '+(s.b[3]+50)+') scale(1 -1)" d="'+s.solid+'" fill="#C8A24A" fill-rule="evenodd"/></svg><b>'+s.tr+'</b><small>'+(st.lang==='ar'?s.ar:s.en)+'</small></div>'}).join('');
+  $('signs').innerHTML=list.map(function(k){var s=HG.SG[k];var one=HG.svg([k],{style:'solid',fill:'#C9A24B',orient:'h'});
+    var b=HG.build([k],{style:'solid',fill:'#C9A24B'});
+    return '<div class="chip"><svg viewBox="0 0 '+(s.b[2]-s.b[0]+100)+' '+(s.b[3]-s.b[1]+100)+'"><path transform="translate('+(50-s.b[0])+' '+(s.b[3]+50)+') scale(1 -1)" d="'+s.solid+'" fill="#C9A24B" fill-rule="evenodd"/></svg><b>'+s.tr+'</b><small>'+(st.lang==='ar'?s.ar:s.en)+'</small></div>'}).join('');
   last=html;
 }
 var last='';
@@ -224,8 +235,8 @@ function pngOut(){
 function applyLang(){
   var t=T[st.lang];document.documentElement.lang=st.lang;document.documentElement.dir=st.lang==='ar'?'rtl':'ltr';
   $('h1').textContent=t.h1;$('sub').textContent=t.sub;$('name').placeholder=t.ph;$('fullL').textContent=t.full;
-  $('dlSvg').textContent=t.svg;$('dlPng').textContent=t.png;$('rand').textContent=t.rand;$('note').textContent=t.note;$('foot').textContent=t.foot;
-  $('langBtn').textContent=st.lang==='ar'?'English':'عربي';
+  $('dlSvgL').textContent=t.svg;$('dlPngL').textContent=t.png;$('rand').textContent=t.rand;$('note').textContent=t.note;$('foot').textContent=t.foot;
+  $('langBtn').textContent=st.lang==='ar'?'English':'العربية';
   [['segStyle','style'],['segOri','ori'],['segCol','col']].forEach(function(p){[].forEach.call($(p[0]).children,function(b,i){b.textContent=t[p[1]][i]})});
   if(PACK_URL){$('cta').style.display='block';$('ctaA').href=PACK_URL;$('ctaA').textContent=t.cta}
   render();
