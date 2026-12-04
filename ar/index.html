@@ -661,9 +661,9 @@ html[lang="ar"] .tool strong{font-family:inherit;font-size:1.05rem;font-weight:7
 <style id="hdr-fx-css">
 /* header mark motion: waves clearly flow, the sun breathes, and a small safe motion stays on for Reduce Motion */
 @keyframes nvSunPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
-@keyframes nvWaveFlow{0%{transform:translateX(-3.5px)}50%{transform:translateX(3.5px)}100%{transform:translateX(-3.5px)}}
-@keyframes nvWaveFlowBack{0%{transform:translateX(3.5px)}50%{transform:translateX(-3.5px)}100%{transform:translateX(3.5px)}}
-@keyframes nvWaveCalm{0%,100%{transform:translateX(-1.4px)}50%{transform:translateX(1.4px)}}
+@keyframes nvWaveFlow{0%{transform:translate(-4px,1.4px)}50%{transform:translate(4px,-1.4px)}100%{transform:translate(-4px,1.4px)}}
+@keyframes nvWaveFlowBack{0%{transform:translate(4px,-1.2px)}50%{transform:translate(-4px,1.2px)}100%{transform:translate(4px,-1.2px)}}
+@keyframes nvWaveCalm{0%,100%{transform:translate(-1.6px,.5px)}50%{transform:translate(1.6px,-.5px)}}
 header.nv .brand svg circle{transform-box:fill-box;transform-origin:center;animation:nvSunPulse 3.4s ease-in-out infinite}
 header.nv .brand svg path{transform-box:fill-box;animation:nvWaveFlow 3.8s ease-in-out infinite}
 header.nv .brand svg path+path{animation-name:nvWaveFlowBack;animation-duration:4.6s}
