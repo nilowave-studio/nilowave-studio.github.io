@@ -324,3 +324,13 @@ label.l{display:block;color:var(--mute);font-size:.88rem;margin-top:6px}
  .fx-ok .card.libc.fx-tap::before{animation:none}
  .card.libc::before{transition:none}
 }
+/* app footer */
+.afoot{margin:36px -16px 0;text-align:center;color:var(--mist,#93a1b8);font-size:.78rem}
+.afoot .af-art{line-height:0}
+.afoot .af-art svg{display:block;width:100%;height:64px}
+.afoot .af-body{padding:14px 16px 4px}
+.afoot .af-brand{display:inline-flex;align-items:center;gap:8px}
+.afoot .af-brand b{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;letter-spacing:.04em;color:#f5f7fb}
+.afoot .af-tag{margin:4px 0 8px;color:var(--gold);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase}
+.afoot .af-by{margin:0;font-size:.72rem}
+.afoot .af-by a{color:var(--gold);text-decoration:none}
