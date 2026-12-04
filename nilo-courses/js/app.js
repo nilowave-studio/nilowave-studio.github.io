@@ -312,7 +312,7 @@ function niloEmblem(kind) {
   }
   function moreView() {
     var h = '<h1 class="pg">' + t('navMore') + '</h1>';
-    var arH = document.documentElement.lang === 'ar';
+    var arH = st.lang === 'ar';
     h += '<a class="card cont" href="#/howto"><div class="cont-t"><div class="eyebrow">' + (arH ? 'دليل الاستخدام' : 'HOW TO') + '</div><h3>' + (arH ? 'كيف تستخدم التطبيق' : 'How to use the app') + '</h3></div><span class="pbtn">' + ic('play', 26) + '</span></a>';
     h += '<a class="card cont" href="#/about"><div class="cont-t"><div class="eyebrow">' + t('aboutApp') + '</div><h3>' + t('theStudio') + ' · v' + V + '</h3><p class="meta">' + t('aboutText') + '</p></div><span class="pbtn">' + ic('more', 26) + '</span></a>';
     h += updCard();
@@ -374,7 +374,7 @@ function niloEmblem(kind) {
 
   /* ---------- how to: short silent walkthrough video + written steps ---------- */
   function howtoView() {
-    var ar = document.documentElement.lang === 'ar';
+    var ar = st.lang === 'ar';
     var code = ar ? 'ar' : 'en';
     var steps = ar ? [
       'اختر الدورة من «الدورات»، ثم افتح الدرس الأول. كل درس فيه فيديو من قناة Nilowave وملخص وخطوات أساسية.',
