@@ -35,6 +35,29 @@ function niloEmblem(kind) {
 }
 
   var C = window.NILO_COURSES, V = window.NILO_VERSION, KEY = 'nilo-courses-v1';
+
+  /* v1.5.6 — effect gate. The lesson page-turn reveal runs only where it is safe:
+     motion allowed, a device that can hold it, and not on a low battery.
+     ?fx=force runs it anywhere (for checking), ?fx=off turns it off. */
+  var FX = { on: false, why: 'default' };
+  try {
+    var fq = (location.search.match(/[?&]fx=([a-z]+)/) || [])[1] || '';
+    var frm = false;
+    try { frm = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    var fhc = navigator.hardwareConcurrency || 4;
+    var fdm = navigator.deviceMemory || 4;
+    if (fq === 'force') FX = { on: true, why: 'force' };
+    else if (fq === 'off') FX = { on: false, why: 'off' };
+    else if (frm) FX = { on: false, why: 'reduced-motion' };
+    else if (fhc < 4 || fdm < 4) FX = { on: false, why: 'weak-device' };
+    else FX = { on: true, why: 'ok' };
+  } catch (e) { FX = { on: false, why: 'error' }; }
+  window.NiloFX = FX;
+  try {
+    if (navigator.getBattery) navigator.getBattery().then(function (b) {
+      if (b && !b.charging && b.level < 0.2 && FX.why !== 'force') { FX.on = false; FX.why = 'battery-low'; }
+    });
+  } catch (e) {}
   var STR = {
     en: { brand: 'Nilo Courses', eyebrow: 'Free courses by Nilowave', h: 'Learn at your own pace', sub: 'Watch the lessons, follow the key steps and tick them off. Your progress stays on this device.', start: 'Start course', resume: 'Resume', cont: 'Continue', lessons: 'lessons', of: 'of', done: 'completed', lesson: 'Lesson', summary: 'Summary', steps: 'Key steps', mark: 'I finished this lesson', prev: 'Previous', next: 'Next', back: 'All lessons', workbook: 'Free workbook', playlist: 'Open playlist on YouTube', watchYT: 'Watch on YouTube', offline: 'You are offline. The video needs a connection, but the summary and steps still work.', cert: 'Completion certificate', certLock: 'Finish all lessons to unlock your certificate.', certName: 'Your name (stays on this device)', print: 'Print or save as PDF', certTitle: 'Certificate of completion', certText: 'has completed the course', certNote: 'A personal record of course completion from Nilo Courses. It is not an accredited qualification.', reset: 'Reset progress', resetQ: 'Delete saved progress for this course on this device?', saved: 'Saved', apps: 'More from Nilowave', free: 'Free', more: 'More free courses will be added here.', videoLang: 'Lessons in', mit: 'Free and open source (MIT)', len: 'min', install: 'Install app', installHow: 'Install Nilo Courses', gotIt: 'Got it', installBanner: 'Install Nilo Courses on your home screen. It works offline.', later: 'Not now', ios1: 'In Safari, tap the Share button (the square with an arrow pointing up).', ios2: 'Scroll down and tap "Add to Home Screen".', ios3: 'Tap "Add" at the top. The app appears on your home screen.', gen1: 'Open the browser menu (three dots).', gen2: 'Tap "Install app" or "Add to Home screen".', gen3: 'Confirm. The app appears on your home screen.', updates: 'Updates', curVer: 'Current version', check: 'Check for updates', checking: 'Checking for updates...', latest: 'You have the latest version', avail: 'Update available', updNow: 'Update now', updErr: 'Could not check for updates', updWork: 'Updating...', whatsNew: "What's new",
       navHome: 'Home', navCourses: 'Courses', navSearch: 'Search', navProgress: 'Progress', navMore: 'More',
@@ -370,8 +393,32 @@ function niloEmblem(kind) {
       else h = lesson(c, parseInt(r[1], 10));
     }
     document.getElementById('app').innerHTML = h;
+    revealLesson();
     if (r[0] !== 'search') window.scrollTo(0, 0);
     bind(c, r);
+  }
+  /* v1.5.6 — opening a lesson reveals the page like a turning sheet: a gold-edged wipe from the reading edge. */
+  function revealLesson() {
+    if (!FX.on || !document.getElementById('dn')) return;
+    var appEl = document.getElementById('app');
+    var rtl = document.documentElement.dir === 'rtl';
+    appEl.classList.remove('pg-in');
+    void appEl.offsetWidth;
+    appEl.classList.add('pg-in');
+    var rc = appEl.getBoundingClientRect();
+    var eg = null;
+    if (rc.width > 60 && rc.height > 60) {
+      eg = document.createElement('div');
+      eg.className = 'pg-edge';
+      eg.style.top = rc.top + 'px';
+      eg.style.height = rc.height + 'px';
+      eg.style.left = (rtl ? rc.right : rc.left) + 'px';
+      eg.style.setProperty('--w', rc.width + 'px');
+      eg.style.setProperty('--dir', rtl ? '-1' : '1');
+      document.body.appendChild(eg);
+    }
+    setTimeout(function () { appEl.classList.remove('pg-in'); }, 900);
+    if (eg) setTimeout(function () { if (eg.parentNode) eg.parentNode.removeChild(eg); }, 900);
   }
   function bind(c, r) {
     var lp = document.getElementById('lp'); if (lp) lp.onclick = function () { st.lang = st.lang === 'ar' ? 'en' : 'ar'; save(); render(); };
