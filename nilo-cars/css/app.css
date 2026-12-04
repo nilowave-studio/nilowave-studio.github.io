@@ -360,3 +360,11 @@ label.l{display:block;color:var(--mute);font-size:.88rem;margin-top:6px}
   .boot-needle{animation:none;transform:rotate(104deg)}
   #boot{transition:none}
 }
+
+
+/* ---------- how to: silent walkthrough video + steps ---------- */
+.ht-vid{position:relative;max-width:400px;margin:0 auto;border:1px solid rgba(201,162,75,.45);border-radius:16px;overflow:hidden;background:#0B1220;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.ht-vid video{display:block;width:100%;height:auto;aspect-ratio:540/1168;object-fit:contain;background:#0B1220}
+.ht-steps{margin:0;padding-inline-start:22px;display:grid;gap:10px;line-height:1.65}
+.ht-steps li{padding-inline-start:2px}
+.ht-steps li::marker{color:var(--gold);font-weight:700}

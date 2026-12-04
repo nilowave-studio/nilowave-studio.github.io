@@ -469,6 +469,7 @@ function niloMini(kind, size) {
   function moreView() {
     var h = '<h1 class="pg">' + L('المزيد', 'More') + '</h1>';
     h += '<a class="card cont" href="#/garage"><div class="cont-t"><div class="eyebrow">' + L('الجراج', 'Garage') + '</div><h3>' + L('سياراتي', 'My cars') + ': ' + num(st.cars.length) + '</h3></div><span class="pbtn">' + ic('car', 26) + '</span></a>';
+    h += '<a class="card cont" href="#/howto"><div class="cont-t"><div class="eyebrow">' + L('دليل الاستخدام', 'HOW TO') + '</div><h3>' + L('كيف تستخدم التطبيق', 'How to use the app') + '</h3></div><span class="pbtn">' + ic('book', 26) + '</span></a>';
     h += '<a class="card cont" href="#/about"><div class="cont-t"><div class="eyebrow">' + L('عن التطبيق', 'About') + '</div><h3>Nilowave Studio · v' + V + '</h3></div><span class="pbtn">' + ic('more', 26) + '</span></a>';
     var np = 'Notification' in window ? Notification.permission : 'unsupported';
     h += '<section class="card"><h2>' + L('الإعدادات', 'Settings') + '</h2><label class="l" for="cur">' + L('رمز العملة', 'Currency label') + '</label><input class="fld" id="cur" value="' + esc(st.money) + '" maxlength="8">' +
@@ -1030,12 +1031,36 @@ function niloMini(kind, size) {
     return shell(h, 'tools');
   }
 
+  /* ---------- how to: short silent walkthrough video + written steps ---------- */
+  function howtoView() {
+    var code = st.lang === 'ar' ? 'ar' : 'en';
+    var steps = st.lang === 'ar' ? [
+      'أضف سيارتك مرة واحدة: الاسم ورقم اللوحة وسنة الصنع وقراءة العداد.',
+      'سجّل كل صيانة وتعبئة وقود ومصروف أولًا بأول من الشاشة الرئيسية أو من «السجل».',
+      'يحسب التطبيق موعد الصيانة القادمة والمسافة المتبقية وتكلفة الكيلومتر من سجلاتك.',
+      'افتح «أدوات» للقوائم والحاسبات والتقارير. كل بياناتك تبقى على جهازك.'
+    ] : [
+      'Add your car once: name, plate, year and current odometer.',
+      'Log every service, fill-up and expense as it happens, from the home screen or the Log tab.',
+      'The app works out the next service date and distance, and your cost per kilometre, from your own records.',
+      'Open Tools for checklists, calculators and reports. Everything stays on your device.'
+    ];
+    var h = '<h1 class="pg">' + L('دليل الاستخدام', 'How to use') + '</h1>';
+    h += '<section class="card"><div class="ht-vid"><video id="ht-v" controls playsinline preload="none" poster="media/howto-' + code + '.jpg" width="540" height="1168">' +
+      '<source src="media/howto-' + code + '.mp4" type="video/mp4">' +
+      L('متصفحك لا يستطيع تشغيل الفيديو.', 'Your browser cannot play this video.') + '</video></div>' +
+      '<p class="meta">' + L('فيديو قصير بلا صوت: من إضافة السيارة إلى التقرير. مدة أقل من نصف دقيقة.', 'A short silent video: from adding your car to the report. Under half a minute.') + '</p></section>';
+    h += '<section class="card"><h2>' + L('أربع خطوات', 'Four steps') + '</h2><ol class="ht-steps">' +
+      steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></section>';
+    return shell(h, 'more');
+  }
+
   function render() {
     var r = route(), app = document.getElementById('app'), v = r[0], html;
     if (v === '') html = home(); else if (v === 'log') html = logView(r[1]); else if (v === 'docs') html = docsView(); else if (v === 'tools') html = toolsView();
     else if (v === 'calc') html = calcView(); else if (v === 'cmp') html = cmpView(); else if (v === 'buy' || v === 'sell') html = checkView(v);
     else if (v === 'lights') html = lightsView(); else if (v === 'problems') html = problemsView(); else if (v === 'report') html = reportView();
-    else if (v === 'shops') html = shopsView(); else if (v === 'resale') html = resaleView(); else if (v === 'finance') html = financeView(); else if (v === 'tripplan') html = tripPlanView(); else if (v === 'emergency') html = emergencyView(); else if (v === 'cert') html = sheetView(); else if (v === 'album') html = albumView(r[1]); else if (v === 'fault') html = faultView(r[1]); else if (v === 'people') html = peopleView(); else if (v === 'fleet') html = fleetView(); else if (v === 'eco') html = ecoView(); else if (v === 'buyguide') html = buyGuideView(); else if (v === 'care') html = careView(); else if (v === 'trip') html = checkView('trip'); else if (v === 'library') html = libView(); else if (v === 'insights') html = insightsView(); else if (v === 'garage') html = garageView(); else if (v === 'more') html = moreView(); else if (v === 'about') html = aboutView(); else html = home();
+    else if (v === 'shops') html = shopsView(); else if (v === 'resale') html = resaleView(); else if (v === 'finance') html = financeView(); else if (v === 'tripplan') html = tripPlanView(); else if (v === 'emergency') html = emergencyView(); else if (v === 'cert') html = sheetView(); else if (v === 'album') html = albumView(r[1]); else if (v === 'fault') html = faultView(r[1]); else if (v === 'people') html = peopleView(); else if (v === 'fleet') html = fleetView(); else if (v === 'eco') html = ecoView(); else if (v === 'buyguide') html = buyGuideView(); else if (v === 'care') html = careView(); else if (v === 'trip') html = checkView('trip'); else if (v === 'library') html = libView(); else if (v === 'insights') html = insightsView(); else if (v === 'garage') html = garageView(); else if (v === 'more') html = moreView(); else if (v === 'about') html = aboutView(); else if (v === 'howto') html = howtoView(); else html = home();
     app.innerHTML = html; bind(); if (v === 'album') { albSize(); albPaint(); } window.scrollTo(0, 0);
     if (document.title !== 'Nilo Cars') document.title = 'Nilo Cars';
   }
