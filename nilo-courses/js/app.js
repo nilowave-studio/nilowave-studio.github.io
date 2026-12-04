@@ -285,6 +285,7 @@ function niloEmblem(kind) {
     h += '<section class="card"><h2>' + t('theStudio') + '</h2><p class="meta">' + t('studioAbout') + '</p></section>';
     h += '<section class="card"><h2>' + t('aboutApp') + '</h2><p class="meta">' + t('whatApp') + '</p><p class="meta">' + t('privacyLine') + '</p></section>';
     h += '<section class="card"><div class="f-top"><span class="tile-ic">' + ic('user', 22) + '</span><div><div class="eyebrow" style="margin:0">' + (st.lang === 'ar' ? 'المؤسس' : 'The founder') + '</div><h2 style="margin:2px 0 0">Mohamed AbdelRaheem</h2></div></div><p class="meta" style="margin-top:10px">' + (st.lang === 'ar' ? 'أنا مؤسس Nilowave، ستوديو رقمي مستقل يطوّر أدوات عملية ودورات منظمة للمستقلين. يقوم أسلوبي على وصف واضح لكل مشروع، وسجل واحد منظم لسياق كل عميل، ومراجعة منهجية لكل عمل قبل إطلاقه. وتهدف كل مواد Nilowave إلى أن تكون دقيقة وصريحة حول قدرات الأدوات التي تعلّمها وحدودها معًا.' : 'I am the founder of Nilowave, an independent digital studio that develops practical tools and structured courses for freelancers. My approach rests on clear project briefs, a single organised record of each client\'s context, and systematic verification of every deliverable before release. All Nilowave materials aim to be rigorous and candid about both the capabilities and the limitations of the tools they teach.') + '</p><h3 style="margin:12px 0 6px;font-size:.9rem;color:var(--gold)">' + (st.lang === 'ar' ? 'تواصل' : 'Contact') + '</h3><div class="soc-row">' + FOUNDER_LINKS.map(function (x) { return '<a class="socchip" href="' + x[1] + '" target="_blank" rel="noopener">' + socIc(x[2], 16) + '<span>' + x[0] + '</span></a>'; }).join('') + '</div></section>';
+    h += '<section class="card"><h2>' + (st.lang === 'ar' ? 'بياناتك' : 'Your data') + '</h2><p class="meta">' + (st.lang === 'ar' ? 'كل ما تحفظه يبقى على هذا الجهاز وحده، ولا يذهب إلى أي مكان. ويمكنك حذفه كله الآن.' : 'Everything you save stays on this device only and goes nowhere else. You can delete all of it now.') + '</p><div class="row"><button class="btn ghost" id="del-data">' + (st.lang === 'ar' ? 'احذف بياناتي' : 'Delete my data') + '</button></div></section>';
     h += '<section class="card"><h2>' + t('niloApps') + '</h2>' + lkRows(true) + '</section>';
     h += '<section class="card"><h2>' + t('follow') + '</h2><div class="soc-row">' + SOCIALS.map(function (x) { return '<a class="socchip" href="' + x[1] + '" target="_blank" rel="noopener">' + socIc(x[2], 16) + '<span>' + x[0] + '</span></a>'; }).join('') + '</div></section>';
     h += '<section class="card"><h2>' + t('versionL') + '</h2><p class="meta">v' + V + ' · ' + t('mit') + '</p><p class="meta">' + t('feedbackL') + ' <a href="mailto:nilowave.studio@outlook.com">nilowave.studio@outlook.com</a></p></section>';
@@ -405,6 +406,11 @@ function niloEmblem(kind) {
       var blob = new Blob([JSON.stringify({ app: 'nilo-courses', v: V, exported: new Date().toISOString(), data: { p: st.p, last: st.last, name: st.name, n: st.n } }, null, 2)], { type: 'application/json' });
       var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'nilo-courses-backup-' + new Date().toISOString().slice(0, 10) + '.json'; a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    };
+    var dd = document.getElementById('del-data'); if (dd) dd.onclick = function () {
+      if (!confirm(st.lang === 'ar' ? 'سيُحذف تقدمك وملاحظاتك واسم شهادتك من هذا الجهاز. هل تريد المتابعة؟' : 'This deletes your progress, notes and certificate name from this device. Continue?')) return;
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      location.reload();
     };
     var bi = document.getElementById('bk-imp'); if (bi) bi.onchange = function () {
       var f = bi.files[0]; if (!f) return;
