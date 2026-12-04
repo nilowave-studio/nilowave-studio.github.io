@@ -321,6 +321,10 @@
 
   header{gap:.8rem}nav a,.has-sub>a{white-space:nowrap}.brand{flex-shrink:0}
   @media(max-width:640px){header{padding:.8rem 4vw}.brand svg{height:28px}.brand span{font-size:1.2rem}.sub-toggle{min-width:32px;padding:.35rem .2rem}}
+
+/* legal pages: the cursor canvas must never take layout space */
+canvas#nilo-liquid{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.legal-wrap,footer{position:relative;z-index:1}
 </style>
 <noscript><style>
 
