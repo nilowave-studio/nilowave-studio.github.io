@@ -636,7 +636,7 @@ function niloMini(kind, size) {
       '<p class="meta credline" style="font-size:.72rem;margin:8px 0 0">' +
         '<bdi>' + L('الصورة:', 'Photo:') + '</bdi> <bdi>' + (c.credit.author ? esc(c.credit.author) : '—') + '</bdi>' + SEP +
         '<bdi><a href="' + esc(c.credit.file) + '" target="_blank" rel="noopener">' + esc(c.credit.license || '') + '</a></bdi>' + SEP +
-        '<bdi>Wikimedia Commons</bdi>' + SEP +
+        '<bdi>Wikimedia Commons</bdi>' + '<br>' +
         '<bdi>' + L('معدّلة: مقصوصة ومحوّلة إلى', 'modified: cropped and converted to') + ' webp</bdi>' + '<br>' +
         '<bdi>' + L('النص:', 'Text:') + '</bdi> <bdi><a href="' + esc(st.lang === 'ar' && c.blurb.ar && c.src.ar ? c.src.ar : c.src.en) + '" target="_blank" rel="noopener">Wikipedia</a></bdi>' + SEP +
         '<bdi>CC BY-SA 4.0</bdi>' + SEP + '<bdi>Wikidata ' + esc(c.wd) + '</bdi></p></section>';
