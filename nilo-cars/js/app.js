@@ -1,6 +1,8 @@
 /* Nilo Cars v0.9.0 by Nilowave Studio. MIT. No accounts, no tracking: everything lives in this browser only. */
 (function () {
   'use strict';
+var NILO_MARK = function (s) { return '<svg class="mini-logo" viewBox="0 0 48 48" width="' + s + '" height="' + s + '" aria-hidden="true"><circle cx="24" cy="20" r="9" fill="#c9a24b"/><path d="M4 34c5-6 9-6 14 0s9 6 14 0 9-6 12 0" fill="none" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/><path d="M4 41c5-6 9-6 14 0s9 6 14 0 9-6 12 0" fill="none" stroke="#c9a24b" stroke-width="3" stroke-linecap="round" opacity=".65"/></svg>'; };
+
 function niloMini(kind, size) {
   var S = 'fill="none" stroke="#C9A24B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"', F = ' fill="rgba(201,162,75,.2)"';
   var g = {
@@ -145,7 +147,7 @@ function niloMini(kind, size) {
     document.documentElement.lang = st.lang; document.documentElement.dir = st.lang === 'ar' ? 'rtl' : 'ltr';
     var tabs = [['', 'home', L('الرئيسية', 'Home')], ['log', 'wrench', L('السجل', 'Log')], ['docs', 'doc', L('المستندات', 'Documents')], ['tools', 'calc', L('أدوات', 'Tools')], ['more', 'more', L('المزيد', 'More')]];
     var nav = '<nav class="bnav" aria-label="Main">' + tabs.map(function (x) { return '<a href="#/' + x[0] + '" class="' + (active === x[0] ? 'on' : '') + '">' + ic(x[1], 21) + '<span>' + x[2] + '</span></a>'; }).join('') + '</nav>';
-    return '<header class="top"><a class="brand" href="#/">' + niloMini('car', 32) + 'Nilo Cars</a><span class="devb">' + L('قيد التطوير', 'IN DEVELOPMENT') + '</span><span class="sp"></span>' +
+    return '<header class="top"><a class="brand" href="#/">' + NILO_MARK(30) + 'Nilo Cars</a><span class="devb">' + L('قيد التطوير', 'IN DEVELOPMENT') + '</span><span class="sp"></span>' +
       (standalone() ? '' : '<button class="btn sm" id="ib" type="button">' + L('تثبيت', 'Install') + '</button>') + '<button class="langseg" id="lp" type="button" aria-label="Language" dir="ltr"><span class="' + (st.lang === 'ar' ? 'on' : '') + '">ع</span><span class="' + (st.lang === 'en' ? 'on' : '') + '">EN</span></button></header>' +
       '<main class="wrap">' + (navigator.onLine ? '' : '<div class="offline noprint">' + L('أنت غير متصل. التطبيق يعمل بالكامل دون إنترنت.', 'You are offline. The app works fully without internet.') + '</div>') + body + footHtml() + '</main>' + nav;
   }

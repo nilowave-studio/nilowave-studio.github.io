@@ -1,6 +1,8 @@
 /* Nilo Courses v1.5.0 by Nilowave Studio. MIT. No accounts, no tracking: progress lives in this browser only. */
 (function () {
   'use strict';
+var NILO_MARK = function (s) { return '<svg class="mini-logo" viewBox="0 0 48 48" width="' + s + '" height="' + s + '" aria-hidden="true"><circle cx="24" cy="20" r="9" fill="#c9a24b"/><path d="M4 34c5-6 9-6 14 0s9 6 14 0 9-6 12 0" fill="none" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/><path d="M4 41c5-6 9-6 14 0s9 6 14 0 9-6 12 0" fill="none" stroke="#c9a24b" stroke-width="3" stroke-linecap="round" opacity=".65"/></svg>'; };
+
 function niloMini(kind, size) {
   var S = 'fill="none" stroke="#C9A24B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"', F = ' fill="rgba(201,162,75,.2)"';
   var g = {
@@ -121,7 +123,7 @@ function niloEmblem(kind) {
     var nav = '<nav class="bnav" aria-label="Main">' + tabs.map(function (x) {
       return '<a href="#/' + x[0] + '" class="' + (active === x[0] ? 'on' : '') + '">' + ic(x[1], 21) + '<span>' + x[2] + '</span></a>';
     }).join('') + '</nav>';
-    return '<header class="top"><a class="brand" href="#/">' + niloMini('book', 30) + '' + t('brand') + '</a><span class="devb">' + t('devBadge') + '</span><span class="sp"></span>' +
+    return '<header class="top"><a class="brand" href="#/">' + NILO_MARK(30) + '' + t('brand') + '</a><span class="devb">' + t('devBadge') + '</span><span class="sp"></span>' +
       (standalone() ? '' : '<button class="btn sm" id="ib" type="button">' + t('install') + '</button>') + '<button class="langseg" id="lp" type="button" aria-label="Language" dir="ltr"><span class="' + (l === 'ar' ? 'on' : '') + '">ع</span><span class="' + (l === 'en' ? 'on' : '') + '">EN</span></button></header>' +
       '<main class="wrap">' + (navigator.onLine ? '' : '<div class="offline noprint">' + t('offline') + '</div>') + body + footHtml() + '</main>' + nav;
   }
