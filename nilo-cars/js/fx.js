@@ -18,7 +18,7 @@
   }
 
   function isAr() { return (document.documentElement.lang || 'ar').indexOf('ar') === 0; }
-  function fmtN(n) { n = Math.round(n); return isAr() ? n.toLocaleString('ar-EG') : String(n); }
+  function fmtN(n) { return String(Math.round(n)); }
 
   /* ---------- gauge geometry: 240-degree tach arc ---------- */
   var CX = 100, CY = 104, R = 78, A0 = 150; // degrees, from lower-left, sweeping 240 to lower-right
