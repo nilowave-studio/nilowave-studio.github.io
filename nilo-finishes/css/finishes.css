@@ -248,3 +248,9 @@ html.fx-on .mcard:hover .mvis,html.fx-on .mcard:focus-visible .mvis{border-color
 @media (prefers-reduced-motion:reduce){
   html.fx-on .mcard:hover::after,html.fx-on .mcard:active::after,html.fx-on .mcard.fx-tap::after,html.fx-on .mcard:focus-visible::after{opacity:0;transform:none;transition:none}
 }
+
+/* ---------- how to: silent walkthrough video + steps ---------- */
+.nf-vid{position:relative;max-width:400px;margin:0 auto;border:1px solid rgba(201,162,75,.45);border-radius:16px;overflow:hidden;background:#0b1220;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.nf-vid video{display:block;width:100%;height:auto;aspect-ratio:540/1168;object-fit:contain;background:#0b1220}
+.nf-steps{margin:0;padding-inline-start:22px;display:grid;gap:10px;line-height:1.7}
+.nf-steps li::marker{color:#c9a24b;font-weight:700}

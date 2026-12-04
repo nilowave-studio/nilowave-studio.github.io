@@ -3,10 +3,12 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.25.6';
+  var VERSION = '1.25.7';
 
   /* What's new: per-version Arabic changelog shown in the Updates card. */
   var UPDATES_LOG = [
+    { v: '1.25.7', d: '2026-12-04', items: ['دليل الاستخدام داخل التطبيق: فيديو قصير بلا صوت مع أربع خطوات مكتوبة، من المكتبة إلى التكلفة الفعلية'] },
+
     { v: '1.25.6', d: '2026-12-04', items: ['لمعة ذهبية خفيفة تنساب على بطاقات المكتبة عند المرور عليها أو لمسها، مثل انعكاس الضوء على خامة مدهونة'] },
     { v: '1.25.5', d: '2026-12-04', items: ['تذييل جديد في نهاية الصفحات: موجة النيل والشمس بهوية نيلو للتشطيبات'] },
     { v: '1.25.3', d: '2026-12-03', items: ['إصلاح اختفاء الشعارات: إزالة حركات الشفافية والضبابية'] },
@@ -160,6 +162,8 @@
 
   function showInstallBanner() {
     if (isInstalled() || isDismissed()) return false;
+    /* keep the how-to page clear: the banner would sit over the video controls */
+    if (location.hash.replace(/^#\/?/, '').indexOf('howto') === 0) return false;
     if (document.getElementById('install-banner')) return true;
     var b = document.createElement('div');
     b.id = 'install-banner'; b.className = 'install-banner'; b.setAttribute('role', 'dialog');

@@ -515,6 +515,7 @@ function route() {
   else if (h === 'projects') app.innerHTML = viewProjects();
   else if (h === 'compare') app.innerHTML = viewCompare();
   else if (h === 'about') app.innerHTML = viewAbout();
+  else if (h === 'howto') app.innerHTML = viewHowto();
   else if (typeof route2 === 'function' && route2(h)) {} // handled in app2.js
   else app.innerHTML = viewLibrary();
   closeDrawer();
