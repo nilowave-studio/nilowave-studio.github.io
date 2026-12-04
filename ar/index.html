@@ -700,9 +700,13 @@ header.nv .nv-burger:hover i:nth-child(2),header.nv .nv-burger:focus-visible i:n
 #updates .up em{font-style:normal;font-family:'Inter',sans-serif;font-size:.68rem;color:var(--gold);letter-spacing:.06em;border:1px solid rgba(201,162,75,.35);border-radius:999px;padding:.1rem .45rem;margin-inline-start:.45rem;vertical-align:.12rem;white-space:nowrap}
 #updates .up p{margin:0;color:var(--mist);font-size:.92rem;line-height:1.65}
 @media(max-width:640px){#updates .up{grid-template-columns:1fr;gap:.35rem}#updates .up-date{padding-top:0}}
+<style id="liquid-css">
+#nilo-liquid{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
+@media (prefers-reduced-motion: reduce){#nilo-liquid{display:none}}
 </style>
 </head>
 <body>
+<canvas id="nilo-liquid" aria-hidden="true"></canvas>
 <div id="nilo-boot" aria-hidden="true"><div class="ns-in">
 <svg class="ns-mark" viewBox="0 0 140 112" role="presentation"><circle class="ns-sun" cx="70" cy="52" r="21" fill="#C9A24B"/><path class="ns-wave ns-wave1" d="M8 84c12-14 22-14 34 0s22 14 34 0 22-14 34 0 22 14 22 0" fill="none" stroke="#3F7D8C" stroke-width="3" stroke-linecap="round"/><path class="ns-wave ns-wave2" d="M8 98c12-14 22-14 34 0s22 14 34 0 22-14 34 0 22 14 22 0" fill="none" stroke="#C9A24B" stroke-width="3" stroke-linecap="round" opacity=".65"/></svg>
 <div class="ns-word">Nilowave</div>
@@ -1045,5 +1049,6 @@ more.addEventListener("click",function(){open=!open;render()});render()})();
 <script src="/assets/pwa/install.js" defer></script>
 <button id="toTop" type="button" aria-label="العودة إلى أعلى الصفحة" title="العودة إلى أعلى الصفحة"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19.5V5.5M5.8 11.7 12 5.5l6.2 6.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script>(function(){var b=document.getElementById('toTop');if(!b)return;function upd(){if(window.scrollY>420)b.classList.add('on');else b.classList.remove('on')}window.addEventListener('scroll',upd,{passive:true});upd();b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'})})})();</script>
+<script src="/assets/liquid-cursor.js?v=1" defer></script>
 </body>
 </html>
