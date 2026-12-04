@@ -625,8 +625,29 @@ html[lang="ar"] .tool strong{font-family:inherit;font-size:1.05rem;font-weight:7
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Nilowave">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
+<style id="nilo-boot-css">
+#nilo-boot{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#0B1220;transition:opacity .32s ease}
+#nilo-boot.is-gone{opacity:0;pointer-events:none}
+.ns-in{display:flex;flex-direction:column;align-items:center;gap:12px}
+.ns-mark{width:132px;height:106px;display:block;overflow:visible}
+.ns-sun{opacity:0;transform:translateY(26px);transform-origin:70px 52px;animation:nsRise 1.05s cubic-bezier(.3,0,.2,1) forwards}
+.ns-wave{stroke-dasharray:220;stroke-dashoffset:220;animation:nsDraw 1.1s cubic-bezier(.4,0,.2,1) forwards}
+.ns-wave2{animation-delay:.22s}
+.ns-word{font-family:"Cormorant Garamond",Georgia,serif;color:#F3E6C8;font-size:26px;letter-spacing:.06em;opacity:0;animation:nsFade .5s .28s ease forwards;font-variant-numeric:lining-nums}
+.ns-tag{font-family:Inter,system-ui,sans-serif;color:#C9A24B;font-size:11px;letter-spacing:.09em;opacity:0;animation:nsFade .5s .72s ease forwards}
+@keyframes nsRise{to{opacity:1;transform:translateY(0)}}
+@keyframes nsDraw{to{stroke-dashoffset:0}}
+@keyframes nsFade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ns-sun{animation:none;opacity:1;transform:none}.ns-wave{animation:none;stroke-dashoffset:0}.ns-word,.ns-tag{animation:none;opacity:1}#nilo-boot{transition:none}}
+</style>
 </head>
 <body>
+<div id="nilo-boot" aria-hidden="true"><div class="ns-in">
+<svg class="ns-mark" viewBox="0 0 140 112" role="presentation"><circle class="ns-sun" cx="70" cy="52" r="21" fill="#C9A24B"/><path class="ns-wave ns-wave1" d="M8 84c12-14 22-14 34 0s22 14 34 0 22-14 34 0 22 14 22 0" fill="none" stroke="#3F7D8C" stroke-width="3" stroke-linecap="round"/><path class="ns-wave ns-wave2" d="M8 98c12-14 22-14 34 0s22 14 34 0 22-14 34 0 22 14 22 0" fill="none" stroke="#C9A24B" stroke-width="3" stroke-linecap="round" opacity=".65"/></svg>
+<div class="ns-word">Nilowave</div>
+<div class="ns-tag">From the land of the Nile to the world</div>
+</div></div>
+<script>(function(){var b=document.getElementById('nilo-boot');window.__niloBootDone=function(){if(!b||b.classList.contains('is-gone'))return;b.classList.add('is-gone');setTimeout(function(){b.parentNode&&b.parentNode.removeChild(b)},420)};window.addEventListener('load',function(){setTimeout(window.__niloBootDone,900)});setTimeout(window.__niloBootDone,4200);})();</script>
 <canvas id="nilo-liquid" aria-hidden="true"></canvas>
 
 
