@@ -368,3 +368,10 @@ label.l{display:block;color:var(--mute);font-size:.88rem;margin-top:6px}
 .ht-steps{margin:0;padding-inline-start:22px;display:grid;gap:10px;line-height:1.65}
 .ht-steps li{padding-inline-start:2px}
 .ht-steps li::marker{color:var(--gold);font-weight:700}
+
+/* gold focus ring: keyboard users can see where they are */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible,[role="button"]:focus-visible,[data-act]:focus-visible{outline:2px solid #C9A24B;outline-offset:3px;border-radius:6px}
+/* legal row in the footer */
+.af-legal{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:.78rem;line-height:1.6}
+.af-legal a{color:#93a1b8;text-decoration:none;border-bottom:1px solid rgba(201,162,75,.35);padding-bottom:1px}
+.af-legal a:hover,.af-legal a:focus-visible{color:#C9A24B;border-color:#C9A24B}

@@ -6,6 +6,9 @@
 <title>الفريلانسر و Claude: كتاب العمل + Skill العروض — Nilowave</title>
 <meta name="description" content="كتاب العمل الكامل لدورة «الفريلانسر و Claude»، ومعاه ملف Skill جاهز تستورده في Claude في دقيقة.ده مش ملخص للدورة، ده اللي بتشتغل بيه فعلاً: مكتبة بروم">
 <link rel="canonical" href="https://nilowave.pages.dev/products/claude-workbook-ar/">
+<link rel="alternate" hreflang="en" href="https://nilowave.pages.dev/products/claude-workbook-ar/">
+<link rel="alternate" hreflang="ar" href="https://nilowave.pages.dev/ar/products/claude-workbook-ar/">
+<link rel="alternate" hreflang="x-default" href="https://nilowave.pages.dev/products/claude-workbook-ar/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nilowave">
 <meta property="og:title" content="الفريلانسر و Claude: كتاب العمل + Skill العروض — Nilowave">
@@ -275,6 +278,23 @@
     .pgrid{grid-template-columns:1fr;gap:1.8rem}
     .product-page{padding-top:7rem}
   }
+
+
+/* ---- Arabic (RTL) overrides ---- */
+[dir="rtl"] body{font-family:Inter,'Cairo',system-ui,sans-serif}
+[dir="rtl"] nav a{margin-left:0;margin-right:2rem}
+[dir="rtl"] nav a:not(.cta)::after{left:auto;right:0}
+[dir="rtl"] .back{display:inline-block}
+[dir="rtl"] .desc ul{padding-left:0;padding-right:1.2em}
+[dir="rtl"] .ptitle,[dir="rtl"] .pline,[dir="rtl"] .desc,[dir="rtl"] .kicker{text-align:right}
+[dir="rtl"] .desc h4{letter-spacing:0}
+[dir="rtl"] .f-copy,[dir="rtl"] .f-legal{text-align:center}
+@media(max-width:860px){[dir="rtl"] nav a{margin-left:0;margin-right:.9rem}}
+.f-legal{margin:.6rem 0 0;font-size:.78rem;color:var(--mist)}
+.f-legal a{color:var(--mist);text-decoration:none;border-bottom:1px solid rgba(201,147,75,.35);margin:0 .35rem}
+.f-legal a:hover{color:var(--gold);border-color:var(--gold)}
+/* ---- gold focus ring (site-wide) ---- */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #C9A24B;outline-offset:3px;border-radius:4px}
 
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
