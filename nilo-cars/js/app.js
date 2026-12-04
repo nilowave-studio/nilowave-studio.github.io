@@ -53,6 +53,7 @@ function niloMini(kind, size) {
     sz = sz || 22;
     var P = {
       home: '<path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5" opacity=".45"/><path d="M9 21v-6h6v6"/>',
+      glyph: '<circle cx="12" cy="9" r="3.6"/><path d="M12 2.2v2.4M12 13.4v2.4M5.2 9h2.4M16.4 9h2.4" opacity=".5"/><path d="M3 19c1.5-1.7 3-1.7 4.5 0s3 1.7 4.5 0 3-1.7 4.5 0 3 1.7 4.5 0"/>',
       wrench: '<path d="M14.7 6.3a4.5 4.5 0 015.6 5.6L12 20.2a2.1 2.1 0 01-3-3l8.3-8.3z" opacity=".45"/><path d="M14.7 6.3a4.5 4.5 0 00-5.9 5.9L3 18v3h3l5.8-5.8"/>',
       fuel: '<path d="M4 21V5a2 2 0 012-2h7a2 2 0 012 2v16" opacity=".45"/><path d="M3 21h13M7 8h5"/><path d="M15 9l3 2v6a1.5 1.5 0 003 0v-8l-3-3"/>',
       doc: '<path d="M7 2h7l5 5v13a2 2 0 01-2 2H7a2 2 0 01-2-2V4a2 2 0 012-2z" opacity=".45"/><path d="M14 2v5h5M9 13h6M9 17h4"/>',
@@ -312,7 +313,8 @@ function niloMini(kind, size) {
       '<path d="M96 54L196 51" stroke="#C9A24B" stroke-width="2" stroke-linecap="round" opacity=".5"/><path d="M100 66H156" stroke="#C9A24B" stroke-width="3" stroke-linecap="round" opacity=".5"/>' + wheel(66) + wheel(186) + '</g></svg></div>';
   }
   function lkRows(blank) {
-    return '<div class="lkl">' + LINKS.map(function (x) { return '<a class="lk" href="' + x[1] + '"' + (blank ? ' target="_blank" rel="noopener"' : '') + '><span class="tile-ic">' + ic(x[2], 20) + '</span><b>' + x[0] + '</b><span class="lk-go" aria-hidden="true">›</span></a>'; }).join('') + '</div>';
+    var tool = '<a class="lk" href="https://nilowave.pages.dev/tools/hieroglyph-name"' + (blank ? ' target="_blank" rel="noopener"' : '') + '><span class="tile-ic">' + ic('glyph', 20) + '</span><b>' + L('اكتب اسمك بالهيروغليفي', 'Write your name in hieroglyphs') + '</b><span class="lk-go" aria-hidden="true">›</span></a>';
+    return '<div class="lkl">' + tool + LINKS.map(function (x) { return '<a class="lk" href="' + x[1] + '"' + (blank ? ' target="_blank" rel="noopener"' : '') + '><span class="tile-ic">' + ic(x[2], 20) + '</span><b>' + x[0] + '</b><span class="lk-go" aria-hidden="true">›</span></a>'; }).join('') + '</div>';
   }
   function heroRoad() { return '<div class="nc-road" aria-hidden="true"><div class="nc-lane"></div></div>'; }
   function noCar() {

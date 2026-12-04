@@ -73,6 +73,7 @@ function niloEmblem(kind) {
     sz = sz || 22;
     var P = {
       home: '<path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5" opacity=".45"/><path d="M9 21v-6h6v6"/>',
+      glyph: '<circle cx="12" cy="9" r="3.6"/><path d="M12 2.2v2.4M12 13.4v2.4M5.2 9h2.4M16.4 9h2.4" opacity=".5"/><path d="M3 19c1.5-1.7 3-1.7 4.5 0s3 1.7 4.5 0 3-1.7 4.5 0 3 1.7 4.5 0"/>',
       book: '<path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" opacity=".45"/><path d="M9 7h7M9 11h5"/>',
       search: '<circle cx="11" cy="11" r="7"/><circle cx="11" cy="11" r="3" opacity=".45"/><path d="M21 21l-4.35-4.35"/>',
       chart: '<path d="M3 3v18h18" opacity=".45"/><path d="M7 15l4-5 3 3 5-7"/><circle cx="7" cy="15" r="1.4" fill="#C9A24B" stroke="none"/><circle cx="11" cy="10" r="1.4" fill="#C9A24B" stroke="none"/><circle cx="14" cy="13" r="1.4" fill="#C9A24B" stroke="none"/><circle cx="19" cy="6" r="1.4" fill="#C9A24B" stroke="none"/>',
@@ -284,7 +285,8 @@ function niloEmblem(kind) {
     return shell(h, 'progress');
   }
   function lkRows(blank) {
-    return '<div class="lkl">' + LINKS.map(function (x) { return '<a class="lk" href="' + x[1] + '"' + (blank ? ' target="_blank" rel="noopener"' : '') + '><span class="tile-ic">' + ic(x[2], 20) + '</span><b>' + x[0] + '</b><span class="lk-go" aria-hidden="true">›</span></a>'; }).join('') + '</div>';
+    var tool = '<a class="lk" href="https://nilowave.pages.dev/tools/hieroglyph-name"' + (blank ? ' target="_blank" rel="noopener"' : '') + '><span class="tile-ic">' + ic('glyph', 20) + '</span><b>' + (st.lang === 'ar' ? 'اكتب اسمك بالهيروغليفي' : 'Write your name in hieroglyphs') + '</b><span class="lk-go" aria-hidden="true">›</span></a>';
+    return '<div class="lkl">' + tool + LINKS.map(function (x) { return '<a class="lk" href="' + x[1] + '"' + (blank ? ' target="_blank" rel="noopener"' : '') + '><span class="tile-ic">' + ic(x[2], 20) + '</span><b>' + x[0] + '</b><span class="lk-go" aria-hidden="true">›</span></a>'; }).join('') + '</div>';
   }
   function aboutView() {
     var h = '<h1 class="pg">' + t('aboutApp') + '</h1>';
