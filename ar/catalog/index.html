@@ -920,13 +920,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <section class="fba-sec" id="fba" aria-labelledby="fba-h">
   <h2 class="fba-h" id="fba-h">من المدخلات إلى المشروع</h2>
   <p class="fba-sub">معالج الغرفة بغرفة في Nilo Finishes: نفس الغرف ونفس الخامات، قبل الضغط على «أنشئ المشروع» وبعده.</p>
+  <div class="fba-leg" aria-hidden="true"><span class="fba-tag b">قبل</span><span class="fba-tag a">بعد</span></div>
   <div class="fba" data-fba style="--p:50%">
     <div class="fba-layer"><img src="/assets/fin/wizard.png" width="1936" height="1402" alt="معالج الغرفة بغرفة بعد إدخال الغرف والخامات، قبل إنشاء المشروع" loading="lazy" decoding="async"></div>
     <div class="fba-layer top"><img src="/assets/fin/project.png" width="1936" height="1402" alt="صفحة المشروع بعد الإنشاء: البنود والكميات والإجماليات" loading="lazy" decoding="async"></div>
     <span class="bar" aria-hidden="true"></span>
     <span class="knob" aria-hidden="true"></span>
-    <span class="fba-tag b">قبل</span>
-    <span class="fba-tag a">بعد</span>
     <input type="range" min="0" max="100" value="50" step="1" aria-label="اسحب للمقارنة بين قبل وبعد">
   </div>
   <p class="fba-cap">نفس المدخلات، قبل الضغط وبعد</p>
@@ -942,12 +941,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .fba .bar{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;margin-left:-1px;background:#c9a24b;pointer-events:none}
 .fba .knob{position:absolute;top:50%;left:var(--p,50%);width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#c9a24b;border:2px solid #0b1220;pointer-events:none}
 .fba input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;direction:ltr}
-.fba-tag{position:absolute;bottom:10px;padding:3px 10px;border-radius:999px;background:rgba(11,18,32,.84);color:#f0d79b;font-size:12px;border:1px solid rgba(201,162,75,.4);pointer-events:none;transition:opacity .18s}
-.fba-tag.b{right:10px}
-.fba-tag.a{left:10px}
+.fba-leg{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px}
+.fba-tag{display:inline-block;padding:3px 10px;border-radius:999px;background:#0b1220;color:#f0d79b;font-size:12px;border:1px solid rgba(201,162,75,.4);line-height:1.5}
 .fba-cap{margin:10px 0 0;text-align:center;color:#b9c3d2;font-size:14px}
 body.nw-banner-on .fba{max-width:min(100%,calc((100vh - var(--nw-banner-h,0px) - 230px)*1.3809));margin-inline:auto}
-@media (max-width:520px){.fba-layer{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%)}.fba{--z:2;--ox:98%;--oy:62%}.fba-tag{font-size:11px;padding:4px 10px;background:#0b1220;box-shadow:0 2px 8px rgba(0,0,0,.55)}.fba-cap{font-size:13px}}
+@media (max-width:520px){.fba-tag{font-size:11px;padding:2px 9px}.fba-layer{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%)}.fba{--z:2;--ox:98%;--oy:62%}.fba-cap{font-size:13px}}
 </style>
 <script src="/js/fba.js" defer></script>
 
