@@ -176,4 +176,7 @@ const rows=[['Gumroad, direct',p*.10+.5+p*.029+.3],['Gumroad, Discover',p*.30],[
 r.innerHTML='<div class="lab">Best net payout</div><div class="big">'+m(rows[0][2])+'</div><div class="min">'+rows[0][0]+'</div><table class="tbl"><tr><th>Platform</th><th>Fees</th><th>You keep</th></tr>'+rows.map((x,i)=>'<tr'+(i==0?' class="best"':'')+'><td>'+x[0]+'</td><td>'+m(x[1])+'</td><td>'+m(x[2])+'</td></tr>').join('')+'</table>'}
 document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();</script><script src="/assets/nav/nav.js?v=2" defer></script>
 <script src="/assets/pwa/install.js" defer></script>
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5358fd3168ac44e5862691a6e0671831"}'></script>
+<!-- End Cloudflare Web Analytics -->
 </body></html>

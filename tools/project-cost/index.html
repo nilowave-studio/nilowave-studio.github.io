@@ -202,4 +202,7 @@ function calc(){const labour=n('h')*n('r'),buf=labour*n('b')/100,cost=labour+buf
 $('res').innerHTML='<div class="lab">Quote to the client</div><div class="big">'+m(tot)+'</div><div class="min">'+(n('t')>0?'incl. '+m(tax)+' tax':'before tax')+'</div><div class="meta"><div><span>Labour</span><span>'+m(labour)+'</span></div><div><span>Risk buffer</span><span>'+m(buf)+'</span></div><div><span>Direct costs</span><span>'+m(n('c'))+'</span></div><div><span>Profit ('+mg+'% of price)</span><span>'+m(price-cost)+'</span></div><div><span><b>Price before tax</b></span><span><b>'+m(price)+'</b></span></div></div>'}
 document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();</script><script src="/assets/nav/nav.js?v=2" defer></script>
 <script src="/assets/pwa/install.js" defer></script>
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5358fd3168ac44e5862691a6e0671831"}'></script>
+<!-- End Cloudflare Web Analytics -->
 </body></html>
