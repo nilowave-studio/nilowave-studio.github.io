@@ -897,7 +897,8 @@ html[data-theme=light] #map-feature .mf-shot{border-color:var(--line);background
 
 <style>
 footer .f-pylon{position:relative;height:280px;overflow:hidden;background:#0b1220;line-height:0}
-footer .f-pylon .f-py{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+footer .f-pylon .f-py,footer .f-pylon .f-py-l{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+footer .f-pylon .f-py-l{display:none}
 footer .f-sun{position:absolute;left:53.8%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
   background:radial-gradient(closest-side,rgba(226,158,66,.16) 0%,rgba(226,158,66,.07) 45%,rgba(226,158,66,0) 100%)}
 footer .f-clk{position:absolute;left:53.8%;top:7%;transform:translateX(-50%);width:80%;text-align:center;line-height:1;z-index:2}
@@ -916,7 +917,9 @@ html[lang="ar"] footer .f-dt,html[lang="ar"] footer .f-cop{font-family:'Noto San
   footer .f-dt,footer .f-cop{font-size:11px}
 }
 [data-theme="light"] footer .f-pylon{background:#f1ece0}
-[data-theme="light"] footer .f-pylon .f-py,[data-theme="light"] footer .f-sun{display:none}
+[data-theme="light"] footer .f-pylon .f-py{display:none}
+[data-theme="light"] footer .f-pylon .f-py-l{display:block}
+[data-theme="light"] footer .f-sun{background:radial-gradient(closest-side,rgba(107,83,32,.13) 0%,rgba(107,83,32,.055) 45%,rgba(107,83,32,0) 100%)}
 [data-theme="light"] footer .f-hm{color:#0b1220}
 [data-theme="light"] footer .f-mer,[data-theme="light"] footer .f-cop{color:#8a6a28}
 [data-theme="light"] footer .f-dt{color:#4a5568;text-shadow:none}
@@ -924,6 +927,7 @@ html[lang="ar"] footer .f-dt,html[lang="ar"] footer .f-cop{font-family:'Noto San
 <footer>
   <div class="f-pylon" role="group" aria-label="Cairo time and the Coptic date">
     <img class="f-py" src="/assets/footer/pylon-1280.webp" srcset="/assets/footer/pylon-390.webp 1170w, /assets/footer/pylon-1280.webp 2560w" sizes="100vw" alt="The pylon of Luxor, photographed frontally, in the colours of the footer" decoding="async">
+    <img class="f-py-l" src="/assets/footer/pylon-light-1280.webp" srcset="/assets/footer/pylon-light-390.webp 1170w, /assets/footer/pylon-light-1280.webp 2560w" sizes="100vw" alt="" aria-hidden="true" decoding="async">
     <div class="f-sun" aria-hidden="true"></div>
     <div class="f-clk"><span class="f-hm">--:--</span><span class="f-mer"></span><span class="f-dt"></span><span class="f-cop"></span></div>
   </div>
