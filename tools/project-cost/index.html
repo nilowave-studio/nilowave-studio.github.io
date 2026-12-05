@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <script>try{if(localStorage.getItem("nw-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<script src="/assets/js/events.js" defer></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Project Cost and Quote Calculator for Business Clients | Nilowave</title>
 <meta name="description" content="Work out a fixed project quote from hours, rate, costs, buffer, margin and tax. Runs in your browser.">
@@ -126,7 +127,7 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
 </header>
 <h1>Price a <em>project</em> for a business client</h1>
 <p class="sub">Add your hours, rate and costs, then see a fixed quote with buffer, profit margin and tax. Nothing is stored or sent anywhere.</p>
-<form onsubmit="return false" novalidate>
+<form data-nosubmit novalidate>
 <div class="row"><div class="f"><label for="h">Estimated hours</label><div class="in"><input id="h" type="number" inputmode="decimal" min="0" value="40"></div></div><div class="f"><label for="r">Hourly rate</label><div class="in"><i>$</i><input id="r" type="number" inputmode="decimal" min="0" value="30"></div></div></div>
 <div class="row"><div class="f"><label for="c">Direct costs (tools, assets, fees)</label><div class="in"><i>$</i><input id="c" type="number" inputmode="decimal" min="0" value="50"></div></div><div class="f"><label for="b">Risk buffer</label><div class="in"><input id="b" type="number" inputmode="decimal" min="0" max="100" value="15"><b>%</b></div></div></div>
 <div class="row"><div class="f"><label for="mg">Profit margin</label><div class="in"><input id="mg" type="number" inputmode="decimal" min="0" max="90" value="10"><b>%</b></div></div><div class="f"><label for="t">Tax / VAT on invoice</label><div class="in"><input id="t" type="number" inputmode="decimal" min="0" max="50" value="0"><b>%</b></div></div></div></form>
@@ -200,10 +201,7 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
     <p class="f-copy">© 2026 Nilowave · A digital products studio</p>
   </div>
 </footer>
-<script>const $=id=>document.getElementById(id),n=id=>parseFloat($(id).value)||0;const m=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-function calc(){const labour=n('h')*n('r'),buf=labour*n('b')/100,cost=labour+buf+n('c'),mg=Math.min(n('mg'),90),price=cost/(1-mg/100),tax=price*n('t')/100,tot=price+tax;
-$('res').innerHTML='<div class="lab">Quote to the client</div><div class="big">'+m(tot)+'</div><div class="min">'+(n('t')>0?'incl. '+m(tax)+' tax':'before tax')+'</div><div class="meta"><div><span>Labour</span><span>'+m(labour)+'</span></div><div><span>Risk buffer</span><span>'+m(buf)+'</span></div><div><span>Direct costs</span><span>'+m(n('c'))+'</span></div><div><span>Profit ('+mg+'% of price)</span><span>'+m(price-cost)+'</span></div><div><span><b>Price before tax</b></span><span><b>'+m(price)+'</b></span></div></div>'}
-document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();</script><script src="/assets/nav/nav.js?v=2" defer></script>
+<script src="/assets/js/pages/tools-project-cost.js"></script><script src="/assets/nav/nav.js?v=2" defer></script>
 <script src="/assets/pwa/install.js" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5358fd3168ac44e5862691a6e0671831"}'></script>

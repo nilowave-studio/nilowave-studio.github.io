@@ -1,0 +1,4 @@
+const $=id=>document.getElementById(id),n=id=>parseFloat($(id).value)||0;const m=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){const labour=n('h')*n('r'),buf=labour*n('b')/100,cost=labour+buf+n('c'),mg=Math.min(n('mg'),90),price=cost/(1-mg/100),tax=price*n('t')/100,tot=price+tax;
+$('res').innerHTML='<div class="lab">Quote to the client</div><div class="big">'+m(tot)+'</div><div class="min">'+(n('t')>0?'incl. '+m(tax)+' tax':'before tax')+'</div><div class="meta"><div><span>Labour</span><span>'+m(labour)+'</span></div><div><span>Risk buffer</span><span>'+m(buf)+'</span></div><div><span>Direct costs</span><span>'+m(n('c'))+'</span></div><div><span>Profit ('+mg+'% of price)</span><span>'+m(price-cost)+'</span></div><div><span><b>Price before tax</b></span><span><b>'+m(price)+'</b></span></div></div>'}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();

@@ -1,0 +1,3 @@
+(function(){var b=document.getElementById('nilo-boot'),t=document.getElementById('nc-tag');try{var r=localStorage.getItem('nilo-courses-v1')||localStorage.getItem('nilo-courses'),s=JSON.parse(r||'{}'),l=(s&&s.settings&&s.settings.lang)||(s&&s.lang)||'ar';if(l==='en'){t.textContent='From the land of the Nile to the world';t.dir='ltr'}}catch(e){}
+window.__niloBootDone=function(){if(!b||b.classList.contains('is-gone'))return;b.classList.add('is-gone');setTimeout(function(){b.parentNode&&b.parentNode.removeChild(b)},420)};
+window.addEventListener('load',function(){setTimeout(window.__niloBootDone,900)});setTimeout(window.__niloBootDone,4200);})();
