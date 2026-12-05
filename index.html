@@ -310,6 +310,26 @@
     z-index:60;pointer-events:none;
   }
   @media (prefers-reduced-motion: reduce){ #nilo-liquid{display:none} }
+.museum{padding:clamp(48px,8vw,96px) 0;background:linear-gradient(180deg,var(--ink-2),var(--ink));border-top:1px solid rgba(201,162,75,.25)}
+.mw-wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.mw-kicker{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0}
+.mw-title{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.8rem,4.4vw,2.8rem);color:var(--white);margin:.25em 0 .35em;font-weight:600}
+.mw-lede{color:var(--mist);max-width:58ch;margin:0 0 clamp(24px,4vw,40px);line-height:1.65}
+.mw-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:clamp(12px,2vw,20px)}
+.mw-plaque{display:flex;flex-direction:column;gap:6px;padding:18px 16px 15px;background:rgba(255,255,255,.03);border:1px solid rgba(201,162,75,.22);border-top:2px solid var(--gold);text-decoration:none;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.mw-plaque:hover,.mw-plaque:focus-visible{transform:translateY(-2px);border-color:rgba(201,162,75,.55);background:rgba(255,255,255,.055)}
+.mw-cat{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mist)}
+.mw-name{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.12rem;line-height:1.28;color:var(--white)}
+.mw-price{margin-top:auto;padding-top:12px;font-size:.86rem;letter-spacing:.04em;color:var(--gold)}
+.mw-plaque.is-free .mw-price{color:var(--nile)}
+[data-theme="light"] .museum{background:#f7f3e9;border-top-color:rgba(201,162,75,.45)}
+[data-theme="light"] .mw-plaque{background:#fffdf7;border-color:rgba(20,32,58,.13);border-top-color:var(--gold-soft)}
+[data-theme="light"] .mw-name{color:#14203a}
+[data-theme="light"] .mw-cat{color:#5b6a83}
+[data-theme="light"] .mw-lede{color:#3c4a63}
+[data-theme="light"] .mw-kicker{color:#8a6d2b}
+@media(prefers-reduced-motion:reduce){.mw-plaque{transition:none}}
+@media(max-width:430px){.mw-wall{grid-template-columns:1fr 1fr;gap:10px}.mw-name{font-size:1rem}.mw-plaque{padding:14px 12px 12px}}
 </style>
 <noscript><style>
 
@@ -860,6 +880,7 @@ html[data-theme=light] #map-feature .mf-shot{border-color:var(--line);background
 
 <style>.dev-note{display:flex;justify-content:center;padding:1.1rem 1rem;background:var(--kb-0b1220)}.dev-note span{display:inline-flex;align-items:center;gap:.55rem;color:var(--kt-c9a24b);border:1px solid rgba(var(--rgb-201-162-75),.35);border-radius:2rem;padding:.45rem 1.1rem;font-size:.82rem;text-align:center;line-height:1.5}.dev-note i{width:7px;height:7px;border-radius:50%;background:#c9a24b;flex:none;box-shadow:0 0 8px rgba(var(--rgb-201-162-75),.7)}</style>
 <div class="dev-note" role="note"><span><i></i>This website is under development. More is coming soon.</span></div>
+<section class="museum" id="museum"><div class="mw-wrap"><p class="mw-kicker">The collection</p><h2 class="mw-title">The museum wall</h2><p class="mw-lede">Every piece in the studio, with the price it actually sells for and a link straight to it. No cart, no countdown, no tricks.</p><div class="mw-wall"><a class="mw-plaque" href="/products/claude-skills-kit/"><span class="mw-cat">Skills</span><span class="mw-name">Freelancer Skills Kit for Claude</span><span class="mw-price">$19</span></a><a class="mw-plaque" href="/products/etsy-seller-profit-tracker/"><span class="mw-cat">Trackers</span><span class="mw-name">Etsy Seller Profit Tracker</span><span class="mw-price">$8</span></a><a class="mw-plaque" href="/products/youtube-creator-income-tracker/"><span class="mw-cat">Creators</span><span class="mw-name">YouTube Creator Income & Expense Tracker</span><span class="mw-price">$7</span></a><a class="mw-plaque" href="/products/rideshare-driver-tracker/"><span class="mw-cat">Trackers</span><span class="mw-name">Rideshare Driver Income & Expense Tracker</span><span class="mw-price">$6</span></a><a class="mw-plaque" href="/products/cv-cover-letter-pack/"><span class="mw-cat">Career</span><span class="mw-name">CV & Cover Letter Pack, Arabic + English</span><span class="mw-price">$5</span></a><a class="mw-plaque" href="/products/wedding-budget-planner/"><span class="mw-cat">Planning</span><span class="mw-name">Wedding Budget & Guest Planner</span><span class="mw-price">$9</span></a><a class="mw-plaque" href="/products/arabic-social-media-kit/"><span class="mw-cat">Social Media</span><span class="mw-name">Arabic Social Media Kit</span><span class="mw-price">$9</span></a><a class="mw-plaque is-free" href="/products/claude-workbook/"><span class="mw-cat">Workbook</span><span class="mw-name">The Claude-Powered Freelancer: Free Workbook</span><span class="mw-price">Free</span></a><a class="mw-plaque is-free" href="/products/claude-workbook-ar/"><span class="mw-cat">Workbook</span><span class="mw-name">الفريلانسر و Claude: كتاب العمل + Skill العروض</span><span class="mw-price">Free</span></a><a class="mw-plaque is-free" href="/tools/hieroglyph-name"><span class="mw-cat">Tool</span><span class="mw-name">Write your name in hieroglyphs</span><span class="mw-price">Free</span></a><a class="mw-plaque is-free" href="/course/"><span class="mw-cat">Map</span><span class="mw-name">Egypt Through the Ages</span><span class="mw-price">Free</span></a><a class="mw-plaque is-free" href="/nilo-cars/"><span class="mw-cat">App</span><span class="mw-name">Nilo Cars</span><span class="mw-price">Free</span></a><a class="mw-plaque is-free" href="/nilo-courses/"><span class="mw-cat">App</span><span class="mw-name">Nilo Courses</span><span class="mw-price">Free</span></a><a class="mw-plaque is-free" href="https://nilowave-studio.github.io/nilo-finishes/"><span class="mw-cat">App</span><span class="mw-name">Nilo Finishes</span><span class="mw-price">Free</span></a><a class="mw-plaque is-free" href="https://nilowave-studio.github.io/nilo-freelance/"><span class="mw-cat">App</span><span class="mw-name">Nilo Freelance</span><span class="mw-price">Free</span></a></div></div></section>
 <footer>
   <div class="f-art" aria-hidden="true">
     <svg viewBox="0 0 1440 200" preserveAspectRatio="xMidYMid slice">
