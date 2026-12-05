@@ -52,6 +52,14 @@ for (const file of files) {
   urls.add(url);
 }
 
+const APP_SHELLS = ['nilo-cars/index.html', 'nilo-courses/index.html'];
+for (const rel of APP_SHELLS) {
+  try {
+    const html = readFileSync(join(root, rel), 'utf8');
+    if (!/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(html)) urls.add(base + '/' + rel.replace(/index\.html$/, ''));
+  } catch {}
+}
+
 const list = Array.from(urls).sort((a, b) => a.length - b.length || a.localeCompare(b));
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   + list.map(u => '  <url><loc>' + u + '</loc></url>').join('\n')

@@ -101,3 +101,6 @@ section h2::after{
   .hero .waves{animation:nwWaveSlide 20s ease-in-out infinite alternate}
   @keyframes nwWaveSlide{from{transform:scale(1.9) translateX(-1.2%)}to{transform:scale(1.9) translateX(1.2%)}}
 }
+
+/* keyboard focus ring on navy */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid #C9A24B;outline-offset:3px}

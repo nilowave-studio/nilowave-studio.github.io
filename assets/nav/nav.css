@@ -29,3 +29,6 @@ body.nv-pad{padding-top:64px}
   header.nv .nv-links a.cta{justify-content:center;margin-top:.9rem;border-bottom:0;min-height:48px}
 }
 @media print{header.nv{display:none!important}body.nv-pad{padding-top:0!important}}
+
+/* keyboard focus ring on navy */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid #C9A24B;outline-offset:3px}
