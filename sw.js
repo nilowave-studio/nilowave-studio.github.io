@@ -1,5 +1,5 @@
 /* Nilowave site service worker: offline shell for home and tool pages. No user data is stored. */
-const CACHE = 'nilowave-site-v1.3.6';
+const CACHE = 'nilowave-site-v1.3.7';
 const SHELL = ['/', '/ar/', '/updates/', '/ar/updates/', '/catalog/', '/ar/catalog/', '/tools/', '/course/', '/offline.html', '/assets/nav/nav.css', '/assets/nav/nav.js', '/assets/css/vision.css', '/assets/pwa/install.js', '/assets/pwa/icon-192.png', '/manifest.webmanifest'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))));

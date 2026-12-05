@@ -1,0 +1,66 @@
+/* Footer clock: a carved cartouche under the Nile wave. */
+.nv-clock{
+  position:relative;
+  display:grid;
+  justify-items:center;
+  gap:2px;
+  margin:2.4rem auto .6rem;
+  max-width:260px;
+  padding:1.15rem 1.9rem 1.05rem;
+  border:1px solid rgba(201,162,75,.42);
+  border-radius:130px;
+  background:
+    linear-gradient(180deg,rgba(201,162,75,.10),rgba(201,162,75,.03));
+  box-shadow:inset 0 1px 0 rgba(255,248,226,.16),inset 0 -1px 0 rgba(0,0,0,.35);
+  text-align:center;
+}
+.nv-clock::before{
+  content:"";
+  position:absolute;
+  inset:6px;
+  border-radius:130px;
+  border:1px solid rgba(201,162,75,.20);
+  pointer-events:none;
+}
+.nv-clock::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:-9px;
+  width:72px;
+  height:1px;
+  margin-left:-36px;
+  background:linear-gradient(90deg,transparent,rgba(201,162,75,.5),transparent);
+}
+.nvc-frame{width:96px;height:60px;display:block;margin:0 0 .1rem}
+.nvc-arc{stroke:rgba(201,162,75,.45);stroke-width:1.2}
+.nvc-tick{stroke:rgba(201,162,75,.22);stroke-width:1}
+.nvc-sun{fill:#c9a24b;filter:drop-shadow(0 0 4px rgba(201,162,75,.55))}
+.nvc-time{
+  margin:0;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:1.55rem;
+  line-height:1.15;
+  color:var(--kt-f4efe2,#f4efe2);
+  letter-spacing:.01em;
+}
+.nvc-suffix{font-size:.72em;letter-spacing:.06em;color:#c9a24b}
+.nvc-date,.nvc-coptic{
+  margin:.15rem 0 0;
+  font-size:.78rem;
+  line-height:1.5;
+  color:var(--kt-93a1b8,#93a1b8);
+  letter-spacing:.02em;
+}
+.nvc-coptic{color:#c9a24b}
+[data-theme="light"] .nv-clock{
+  border-color:rgba(122,92,30,.4);
+  background:linear-gradient(180deg,rgba(201,162,75,.16),rgba(201,162,75,.06));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(122,92,30,.12);
+}
+[data-theme="light"] .nvc-time{color:#1b2a45}
+[data-theme="light"] .nvc-date{color:#4a5872}
+[data-theme="light"] .nvc-coptic{color:#7a5c1e}
+[data-theme="light"] .nvc-arc{stroke:rgba(122,92,30,.45)}
+[data-theme="light"] .nvc-tick{stroke:rgba(122,92,30,.25)}
+@media(prefers-reduced-motion:reduce){.nv-clock *{transition:none}}
