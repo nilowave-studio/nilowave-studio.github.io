@@ -1,5 +1,5 @@
 /* Nilo Cars reference data. General guidance only: always follow your car's owner manual. */
-window.NILO_VERSION = "0.9.14";
+window.NILO_VERSION = "0.9.15";
 window.NILO_UPDATES = [{ v: "0.9.7", date: "2026-12-04",
   ar: ["دليل الاستخدام داخل التطبيق: فيديو قصير بلا صوت بالعربية والإنجليزية مع أربع خطوات مكتوبة"],
   en: ["How-to section inside the app: a short silent walkthrough video in Arabic and English with four written steps"] },
@@ -271,3 +271,17 @@ window.NC_BUYGUIDE = [
     "Take a receipt for every amount you pay"
   ]]
 ];
+
+/* Version drift guard: the number the UI shows must match the build stamp in index.html.
+   Silent when they agree, never throws, never blocks. */
+(function () {
+  try {
+    var el = document.querySelector('script[src*="js/app.js"], script[src*="js/shell.js"], script[src*="js/main.js"]');
+    if (!el) return;
+    var m = /[?&]v=([0-9][0-9.]*)/.exec(el.getAttribute('src') || '');
+    var shown = window.NILO_VERSION || window.NF_VERSION || (window.NiloData && window.NiloData.VERSION) || '';
+    if (m && shown && m[1] !== String(shown)) {
+      console.warn('[Nilowave] version drift: build ' + m[1] + ' but app version ' + shown + ' - bump js/data.js with the cache-busters');
+    }
+  } catch (e) {}
+})();
