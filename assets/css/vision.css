@@ -4,10 +4,9 @@
 
 /* Hero: softer glowing sun, faint wave-line texture, gold gradient accents */
 .hero{
-  background:
-    radial-gradient(55% 38% at 50% 6%, rgba(201,162,75,.20), transparent 70%),
+  background:radial-gradient(55% 38% at 50% 6%, rgba(var(--rgb-201-162-75),.20), transparent 70%),
     radial-gradient(90% 55% at 50% 115%, rgba(63,125,140,.20), transparent 70%),
-    linear-gradient(180deg,#0b1220 0%,#0e1830 55%,#0b1220 100%);
+    linear-gradient(180deg,var(--kb-0b1220) 0%,var(--kb-0e1830) 55%,var(--kb-0b1220) 100%);
   position:relative;overflow:hidden;
 }
 .hero::after{
@@ -19,16 +18,16 @@
 @media (prefers-reduced-motion:reduce){.hero::after{animation:none}}
 .hero .sun{
   width:190px;height:190px;opacity:.55;
-  background:radial-gradient(circle at 50% 42%,#f2e3b6 0%,#c9a24b 42%,rgba(201,162,75,.25) 62%,transparent 72%);
-  filter:blur(1px);box-shadow:0 0 70px 18px rgba(201,162,75,.14);
+  background:radial-gradient(circle at 50% 42%,#f2e3b6 0%,#c9a24b 42%,rgba(var(--rgb-201-162-75),.25) 62%,transparent 72%);
+  filter:blur(1px);box-shadow:0 0 70px 18px rgba(var(--rgb-201-162-75),.14);
 }
 
 /* Sun rays: a separate low-contrast layer inside the disc; the disc itself never moves. */
 .hero .sun::after{
   content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;opacity:0.8;
-  background:conic-gradient(from 0deg at 50% 42%,rgba(255,247,224,0) 0deg,rgba(255,247,224,0) 10.4deg,rgba(255,247,224,.307) 11.7deg,rgba(255,247,224,0) 12.9deg,rgba(255,247,224,0) 12.9deg,rgba(255,247,224,0) 20deg,rgba(255,247,224,.265) 21.1deg,rgba(255,247,224,0) 22.3deg,rgba(255,247,224,0) 22.3deg,rgba(255,247,224,0) 35.4deg,rgba(255,247,224,.227) 36.9deg,rgba(255,247,224,0) 38.4deg,rgba(255,247,224,0) 38.4deg,rgba(255,247,224,0) 44deg,rgba(255,247,224,.171) 45.4deg,rgba(255,247,224,0) 46.8deg,rgba(255,247,224,0) 46.8deg,rgba(255,247,224,0) 58.6deg,rgba(255,247,224,.197) 59.7deg,rgba(255,247,224,0) 60.7deg,rgba(255,247,224,0) 60.7deg,rgba(255,247,224,0) 70.3deg,rgba(255,247,224,.237) 71.9deg,rgba(255,247,224,0) 73.4deg,rgba(255,247,224,0) 73.4deg,rgba(255,247,224,0) 78.9deg,rgba(255,247,224,.265) 80.2deg,rgba(255,247,224,0) 81.4deg,rgba(255,247,224,0) 81.4deg,rgba(255,247,224,0) 92.8deg,rgba(255,247,224,.214) 94.1deg,rgba(255,247,224,0) 95.5deg,rgba(255,247,224,0) 95.5deg,rgba(255,247,224,0) 100.6deg,rgba(255,247,224,.286) 102.2deg,rgba(255,247,224,0) 103.9deg,rgba(255,247,224,0) 103.9deg,rgba(255,247,224,0) 114deg,rgba(255,247,224,.263) 115.2deg,rgba(255,247,224,0) 116.4deg,rgba(255,247,224,0) 116.4deg,rgba(255,247,224,0) 122.3deg,rgba(255,247,224,.318) 123.7deg,rgba(255,247,224,0) 125.1deg,rgba(255,247,224,0) 125.1deg,rgba(255,247,224,0) 130.9deg,rgba(255,247,224,.212) 132.5deg,rgba(255,247,224,0) 134.1deg,rgba(255,247,224,0) 134.1deg,rgba(255,247,224,0) 143.6deg,rgba(255,247,224,.181) 145.4deg,rgba(255,247,224,0) 147.2deg,rgba(255,247,224,0) 147.2deg,rgba(255,247,224,0) 162deg,rgba(255,247,224,.296) 163.3deg,rgba(255,247,224,0) 164.6deg,rgba(255,247,224,0) 164.6deg,rgba(255,247,224,0) 171.3deg,rgba(255,247,224,.248) 172.5deg,rgba(255,247,224,0) 173.6deg,rgba(255,247,224,0) 173.6deg,rgba(255,247,224,0) 181.8deg,rgba(255,247,224,.280) 182.8deg,rgba(255,247,224,0) 183.9deg,rgba(255,247,224,0) 183.9deg,rgba(255,247,224,0) 196.7deg,rgba(255,247,224,.263) 198.3deg,rgba(255,247,224,0) 199.9deg,rgba(255,247,224,0) 199.9deg,rgba(255,247,224,0) 216deg,rgba(255,247,224,.216) 217.7deg,rgba(255,247,224,0) 219.4deg,rgba(255,247,224,0) 219.4deg,rgba(255,247,224,0) 231deg,rgba(255,247,224,.267) 232.5deg,rgba(255,247,224,0) 234.1deg,rgba(255,247,224,0) 234.1deg,rgba(255,247,224,0) 243.6deg,rgba(255,247,224,.242) 245.1deg,rgba(255,247,224,0) 246.5deg,rgba(255,247,224,0) 246.5deg,rgba(255,247,224,0) 263.2deg,rgba(255,247,224,.330) 264.9deg,rgba(255,247,224,0) 266.5deg,rgba(255,247,224,0) 266.5deg,rgba(255,247,224,0) 271.7deg,rgba(255,247,224,.280) 273deg,rgba(255,247,224,0) 274.4deg,rgba(255,247,224,0) 274.4deg,rgba(255,247,224,0) 290.3deg,rgba(255,247,224,.286) 291.4deg,rgba(255,247,224,0) 292.4deg,rgba(255,247,224,0) 292.4deg,rgba(255,247,224,0) 301.1deg,rgba(255,247,224,.339) 302.6deg,rgba(255,247,224,0) 304.1deg,rgba(255,247,224,0) 304.1deg,rgba(255,247,224,0) 310.3deg,rgba(255,247,224,.211) 312deg,rgba(255,247,224,0) 313.7deg,rgba(255,247,224,0) 313.7deg,rgba(255,247,224,0) 319.8deg,rgba(255,247,224,.280) 321.1deg,rgba(255,247,224,0) 322.4deg,rgba(255,247,224,0) 360deg);
-  -webkit-mask-image:radial-gradient(circle at 50% 42%,transparent 0 14%,#000 38%,transparent 56%);
-  mask-image:radial-gradient(circle at 50% 42%,transparent 0 14%,#000 38%,transparent 56%);
+  background:conic-gradient(from 0deg at 50% 42%,rgba(var(--rgb-255-247-224),0) 0deg,rgba(var(--rgb-255-247-224),0) 10.4deg,rgba(var(--rgb-255-247-224),.307) 11.7deg,rgba(var(--rgb-255-247-224),0) 12.9deg,rgba(var(--rgb-255-247-224),0) 12.9deg,rgba(var(--rgb-255-247-224),0) 20deg,rgba(var(--rgb-255-247-224),.265) 21.1deg,rgba(var(--rgb-255-247-224),0) 22.3deg,rgba(var(--rgb-255-247-224),0) 22.3deg,rgba(var(--rgb-255-247-224),0) 35.4deg,rgba(var(--rgb-255-247-224),.227) 36.9deg,rgba(var(--rgb-255-247-224),0) 38.4deg,rgba(var(--rgb-255-247-224),0) 38.4deg,rgba(var(--rgb-255-247-224),0) 44deg,rgba(var(--rgb-255-247-224),.171) 45.4deg,rgba(var(--rgb-255-247-224),0) 46.8deg,rgba(var(--rgb-255-247-224),0) 46.8deg,rgba(var(--rgb-255-247-224),0) 58.6deg,rgba(var(--rgb-255-247-224),.197) 59.7deg,rgba(var(--rgb-255-247-224),0) 60.7deg,rgba(var(--rgb-255-247-224),0) 60.7deg,rgba(var(--rgb-255-247-224),0) 70.3deg,rgba(var(--rgb-255-247-224),.237) 71.9deg,rgba(var(--rgb-255-247-224),0) 73.4deg,rgba(var(--rgb-255-247-224),0) 73.4deg,rgba(var(--rgb-255-247-224),0) 78.9deg,rgba(var(--rgb-255-247-224),.265) 80.2deg,rgba(var(--rgb-255-247-224),0) 81.4deg,rgba(var(--rgb-255-247-224),0) 81.4deg,rgba(var(--rgb-255-247-224),0) 92.8deg,rgba(var(--rgb-255-247-224),.214) 94.1deg,rgba(var(--rgb-255-247-224),0) 95.5deg,rgba(var(--rgb-255-247-224),0) 95.5deg,rgba(var(--rgb-255-247-224),0) 100.6deg,rgba(var(--rgb-255-247-224),.286) 102.2deg,rgba(var(--rgb-255-247-224),0) 103.9deg,rgba(var(--rgb-255-247-224),0) 103.9deg,rgba(var(--rgb-255-247-224),0) 114deg,rgba(var(--rgb-255-247-224),.263) 115.2deg,rgba(var(--rgb-255-247-224),0) 116.4deg,rgba(var(--rgb-255-247-224),0) 116.4deg,rgba(var(--rgb-255-247-224),0) 122.3deg,rgba(var(--rgb-255-247-224),.318) 123.7deg,rgba(var(--rgb-255-247-224),0) 125.1deg,rgba(var(--rgb-255-247-224),0) 125.1deg,rgba(var(--rgb-255-247-224),0) 130.9deg,rgba(var(--rgb-255-247-224),.212) 132.5deg,rgba(var(--rgb-255-247-224),0) 134.1deg,rgba(var(--rgb-255-247-224),0) 134.1deg,rgba(var(--rgb-255-247-224),0) 143.6deg,rgba(var(--rgb-255-247-224),.181) 145.4deg,rgba(var(--rgb-255-247-224),0) 147.2deg,rgba(var(--rgb-255-247-224),0) 147.2deg,rgba(var(--rgb-255-247-224),0) 162deg,rgba(var(--rgb-255-247-224),.296) 163.3deg,rgba(var(--rgb-255-247-224),0) 164.6deg,rgba(var(--rgb-255-247-224),0) 164.6deg,rgba(var(--rgb-255-247-224),0) 171.3deg,rgba(var(--rgb-255-247-224),.248) 172.5deg,rgba(var(--rgb-255-247-224),0) 173.6deg,rgba(var(--rgb-255-247-224),0) 173.6deg,rgba(var(--rgb-255-247-224),0) 181.8deg,rgba(var(--rgb-255-247-224),.280) 182.8deg,rgba(var(--rgb-255-247-224),0) 183.9deg,rgba(var(--rgb-255-247-224),0) 183.9deg,rgba(var(--rgb-255-247-224),0) 196.7deg,rgba(var(--rgb-255-247-224),.263) 198.3deg,rgba(var(--rgb-255-247-224),0) 199.9deg,rgba(var(--rgb-255-247-224),0) 199.9deg,rgba(var(--rgb-255-247-224),0) 216deg,rgba(var(--rgb-255-247-224),.216) 217.7deg,rgba(var(--rgb-255-247-224),0) 219.4deg,rgba(var(--rgb-255-247-224),0) 219.4deg,rgba(var(--rgb-255-247-224),0) 231deg,rgba(var(--rgb-255-247-224),.267) 232.5deg,rgba(var(--rgb-255-247-224),0) 234.1deg,rgba(var(--rgb-255-247-224),0) 234.1deg,rgba(var(--rgb-255-247-224),0) 243.6deg,rgba(var(--rgb-255-247-224),.242) 245.1deg,rgba(var(--rgb-255-247-224),0) 246.5deg,rgba(var(--rgb-255-247-224),0) 246.5deg,rgba(var(--rgb-255-247-224),0) 263.2deg,rgba(var(--rgb-255-247-224),.330) 264.9deg,rgba(var(--rgb-255-247-224),0) 266.5deg,rgba(var(--rgb-255-247-224),0) 266.5deg,rgba(var(--rgb-255-247-224),0) 271.7deg,rgba(var(--rgb-255-247-224),.280) 273deg,rgba(var(--rgb-255-247-224),0) 274.4deg,rgba(var(--rgb-255-247-224),0) 274.4deg,rgba(var(--rgb-255-247-224),0) 290.3deg,rgba(var(--rgb-255-247-224),.286) 291.4deg,rgba(var(--rgb-255-247-224),0) 292.4deg,rgba(var(--rgb-255-247-224),0) 292.4deg,rgba(var(--rgb-255-247-224),0) 301.1deg,rgba(var(--rgb-255-247-224),.339) 302.6deg,rgba(var(--rgb-255-247-224),0) 304.1deg,rgba(var(--rgb-255-247-224),0) 304.1deg,rgba(var(--rgb-255-247-224),0) 310.3deg,rgba(var(--rgb-255-247-224),.211) 312deg,rgba(var(--rgb-255-247-224),0) 313.7deg,rgba(var(--rgb-255-247-224),0) 313.7deg,rgba(var(--rgb-255-247-224),0) 319.8deg,rgba(var(--rgb-255-247-224),.280) 321.1deg,rgba(var(--rgb-255-247-224),0) 322.4deg,rgba(var(--rgb-255-247-224),0) 360deg);
+  -webkit-mask-image:radial-gradient(circle at 50% 42%,transparent 0 14%,var(--kb-000) 38%,transparent 56%);
+  mask-image:radial-gradient(circle at 50% 42%,transparent 0 14%,var(--kb-000) 38%,transparent 56%);
 }
 .hero h1 .w{
   background:linear-gradient(92deg,#e8d5a3 10%,#c9a24b 50%,#e8d5a3 90%);
@@ -40,11 +39,11 @@
 /* Buttons: gold gradient primary, gold-bordered ghost */
 .btn-gold{
   background:linear-gradient(135deg,#e8d5a3,#c9a24b);color:#0b1220;
-  box-shadow:0 8px 26px rgba(201,162,75,.35);
+  box-shadow:0 8px 26px rgba(var(--rgb-201-162-75),.35);
   transition:transform .25s,box-shadow .25s,background .25s;
 }
-.btn-gold:hover{background:linear-gradient(135deg,#f2e3b6,#d4ae56);transform:translateY(-2px);box-shadow:0 12px 30px rgba(201,162,75,.42)}
-.btn-ghost{border-color:rgba(201,162,75,.55)}
+.btn-gold:hover{background:linear-gradient(135deg,#f2e3b6,#d4ae56);transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--rgb-201-162-75),.42)}
+.btn-ghost{border-color:rgba(var(--rgb-201-162-75),.55)}
 
 /* Section titles: small gold wave underline */
 section h2{position:relative}
@@ -55,14 +54,14 @@ section h2::after{
 
 /* Product cards: rounded, gold hairline, lift on hover */
 #products .pcard{
-  border:1px solid rgba(201,162,75,.26);border-radius:18px;
-  background:linear-gradient(180deg,#111c33,#0d1626);
+  border:1px solid rgba(var(--rgb-201-162-75),.26);border-radius:18px;
+  background:linear-gradient(180deg,var(--kb-111c33),var(--kb-0d1626));
   box-shadow:0 10px 28px rgba(0,0,0,.38);
   transition:transform .3s,box-shadow .3s,border-color .3s;
 }
 #products .pcard:hover{
   transform:translateY(-7px);border-color:#c9a24b;
-  box-shadow:0 20px 44px rgba(201,162,75,.20);
+  box-shadow:0 20px 44px rgba(var(--rgb-201-162-75),.20);
 }
 #products .pcard .pimg img{transform:scale(1.02)}
 #products .pcard:hover .pimg img{transform:scale(1.07)}
@@ -70,11 +69,11 @@ section h2::after{
 /* Free tools: gold-tinted chips, soft teal wash behind the band */
 #tools{background:linear-gradient(180deg,transparent,rgba(63,125,140,.08),transparent)}
 #tools .chip,#tools a.chip{
-  border:1px solid rgba(201,162,75,.32);border-radius:14px;
-  background:rgba(201,162,75,.07);box-shadow:0 4px 14px rgba(0,0,0,.25);
+  border:1px solid rgba(var(--rgb-201-162-75),.32);border-radius:14px;
+  background:rgba(var(--rgb-201-162-75),.07);box-shadow:0 4px 14px rgba(0,0,0,.25);
   transition:border-color .25s,background .25s;
 }
-#tools .chip:hover,#tools a.chip:hover{border-color:#c9a24b;background:rgba(201,162,75,.13)}
+#tools .chip:hover,#tools a.chip:hover{border-color:#c9a24b;background:rgba(var(--rgb-201-162-75),.13)}
 
 /* Hero kicker: small gold-accent headline above the H1 */
 .hero .kicker{
@@ -89,8 +88,8 @@ section h2::after{
   .hero .sun::after{animation:nwSunRays 60s linear infinite;will-change:transform}
   @keyframes nwSunRays{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
   @keyframes nwSunBreath{
-    0%,100%{opacity:.55;box-shadow:0 0 70px 18px rgba(201,162,75,.14)}
-    50%{opacity:.78;box-shadow:0 0 110px 34px rgba(201,162,75,.30)}
+    0%,100%{opacity:.55;box-shadow:0 0 70px 18px rgba(var(--rgb-201-162-75),.14)}
+    50%{opacity:.78;box-shadow:0 0 110px 34px rgba(var(--rgb-201-162-75),.30)}
   }
   .hero h1 .w{
     background:linear-gradient(100deg,#c9a24b 30%,#e8d5a3 46%,#fff7e0 50%,#e8d5a3 54%,#c9a24b 70%);

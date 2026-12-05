@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
+<script>try{if(localStorage.getItem("nw-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free Tools for Freelancers and Creators | Nilowave</title>
 <meta name="description" content="Free tools by Nilowave: hourly rate calculator, platform fee calculator, UTM link builder and a bilingual invoice generator. No signup, no cost.">
@@ -11,56 +12,57 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='22' r='10' fill='%23C9A24B'/><path d='M6 40c6-6 12-6 18 0s12 6 18 0 12-6 16 0' fill='none' stroke='%23C9A24B' stroke-width='4' stroke-linecap='round'/></svg>">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
-:root{--ink:#0B1220;--panel:#111A2E;--line:#243049;--gold:#C9A24B;--text:#EAE6DA;--mute:#9AA3B5}
+:root{--ink:var(--kb-0b1220);--panel:var(--kb-111a2e);--line:var(--kb-243049);--gold:#C9A24B;--text:#EAE6DA;--mute:#9AA3B5}
 *{box-sizing:border-box}
 body{margin:0;background:var(--ink);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
 a{text-decoration:none;color:inherit}
 .wrap{max-width:720px;margin:0 auto;padding:20px 20px 56px}
 .brand{display:flex;align-items:center;gap:10px;margin-bottom:34px}
 .brand span{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:24px;letter-spacing:.02em}
-.brand .back{margin-left:auto;font-size:13px;color:var(--mute);border-bottom:1px solid rgba(201,162,75,.35);padding-bottom:1px}
+.brand .back{margin-left:auto;font-size:13px;color:var(--mute);border-bottom:1px solid rgba(var(--rgb-201-162-75),.35);padding-bottom:1px}
 .brand .back:hover{color:var(--gold)}
 .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
-h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:44px;line-height:1.08;margin:0 0 12px;color:#fff}
+h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:44px;line-height:1.08;margin:0 0 12px;color:var(--kt-fff)}
 .sub{color:var(--mute);margin:0 0 30px;max-width:52ch}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;display:block;transition:transform .25s,border-color .25s}
 .card:hover{transform:translateY(-3px);border-color:var(--gold)}
-.card .ic{width:42px;height:42px;border-radius:12px;background:rgba(201,162,75,.12);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
-.card h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:24px;margin:0 0 6px;color:#fff;line-height:1.15}
+.card .ic{width:42px;height:42px;border-radius:12px;background:rgba(var(--rgb-201-162-75),.12);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.card h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:24px;margin:0 0 6px;color:var(--kt-fff);line-height:1.15}
 .card p{margin:0;font-size:13.5px;color:var(--mute)}
 .card .go{margin-top:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.signup{margin-top:34px;border:1px solid var(--gold);border-radius:18px;padding:28px;background:linear-gradient(180deg,#141d33,var(--panel))}
-.signup h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:30px;margin:0 0 8px;color:#fff}
+.signup{margin-top:34px;border:1px solid var(--gold);border-radius:18px;padding:28px;background:linear-gradient(180deg,var(--kb-141d33),var(--panel))}
+.signup h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:30px;margin:0 0 8px;color:var(--kt-fff)}
 .signup p{margin:0 0 18px;font-size:14px;color:var(--mute)}
 .frm{display:flex;gap:10px;flex-wrap:wrap}
 .frm input{flex:1;min-width:220px;background:var(--ink);border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit;font-size:16px;padding:13px 14px;outline:none}
 .frm input:focus{border-color:var(--gold)}
 .frm button{background:var(--gold);border:0;border-radius:10px;color:var(--ink);font:inherit;font-weight:600;font-size:15px;padding:13px 22px;cursor:pointer}
 .frm button:hover{filter:brightness(1.08)}
-.note{font-size:12px;color:#6c768a;margin-top:10px}
-footer{margin-top:38px;text-align:center;font-size:12px;color:#6c768a}
+.note{font-size:12px;color:var(--kt-6c768a);margin-top:10px}
+footer{margin-top:38px;text-align:center;font-size:12px;color:var(--kt-6c768a)}
 @media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:34px}}
 .signup-note{margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--mute)}.signup-note a{color:var(--gold);text-decoration:underline}
 </style><style>
 .tf-chips{display:flex;gap:.4rem;overflow-x:auto;padding:.2rem 0 .9rem;margin:0 0 .4rem;scrollbar-width:none;max-width:100%}
 .tf-chips::-webkit-scrollbar{display:none}
-.tf-chip{flex:none;font:inherit;font-size:.8rem;color:#c9a24b;background:transparent;border:1px solid rgba(201,162,75,.35);border-radius:2rem;padding:.42rem .8rem;cursor:pointer;white-space:nowrap}
+.tf-chip{flex:none;font:inherit;font-size:.8rem;color:var(--kt-c9a24b);background:transparent;border:1px solid rgba(var(--rgb-201-162-75),.35);border-radius:2rem;padding:.42rem .8rem;cursor:pointer;white-space:nowrap}
 .tf-chip[aria-pressed="true"]{background:#c9a24b;color:#0b1220;border-color:#c9a24b;font-weight:600}
-.tf-more{display:block;margin:1.2rem auto 0;font:inherit;font-size:.86rem;color:#c9a24b;background:transparent;border:1px solid rgba(201,162,75,.35);border-radius:2rem;padding:.55rem 1.4rem;cursor:pointer}
+.tf-more{display:block;margin:1.2rem auto 0;font:inherit;font-size:.86rem;color:var(--kt-c9a24b);background:transparent;border:1px solid rgba(var(--rgb-201-162-75),.35);border-radius:2rem;padding:.55rem 1.4rem;cursor:pointer}
 .tf-more:hover,.tf-chip:hover{border-color:#c9a24b}
 .tf-hide{display:none!important}
 </style>
 <link rel="stylesheet" href="/assets/nav/nav.css?v=3">
   <link rel="stylesheet" href="/assets/css/vision.css?v=2">
+<link rel="stylesheet" href="/assets/theme/theme.css?v=1">
 <style id="tool-polish">.grid{gap:16px}
-.card{position:relative;overflow:hidden;border-radius:18px;padding:24px;border:1px solid rgba(201,162,75,.22);background:linear-gradient(160deg,#17223d,#0f1830 70%);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 12px 30px -18px rgba(0,0,0,.8);transition:transform .25s,border-color .25s,box-shadow .25s}
+.card{position:relative;overflow:hidden;border-radius:18px;padding:24px;border:1px solid rgba(var(--rgb-201-162-75),.22);background:linear-gradient(160deg,var(--kb-17223d),var(--kb-0f1830) 70%);box-shadow:0 1px 0 rgba(var(--rgb-255-255-255),.04) inset,0 12px 30px -18px rgba(0,0,0,.8);transition:transform .25s,border-color .25s,box-shadow .25s}
 .card::before{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#c9a24b 40%,#e6c87a 60%,transparent);opacity:.55}
-.card:hover{border-color:rgba(201,162,75,.7);box-shadow:0 16px 36px -16px rgba(201,162,75,.3),0 1px 0 rgba(255,255,255,.05) inset}
-.card .ic{width:52px;height:52px;border-radius:15px;border:1px solid rgba(201,162,75,.45);background:radial-gradient(circle at 30% 25%,rgba(230,200,122,.28),rgba(201,162,75,.08) 70%);box-shadow:0 0 0 4px rgba(201,162,75,.06),0 6px 16px -8px rgba(201,162,75,.45);margin-bottom:16px;transition:transform .25s}
+.card:hover{border-color:rgba(var(--rgb-201-162-75),.7);box-shadow:0 16px 36px -16px rgba(var(--rgb-201-162-75),.3),0 1px 0 rgba(var(--rgb-255-255-255),.05) inset}
+.card .ic{width:52px;height:52px;border-radius:15px;border:1px solid rgba(var(--rgb-201-162-75),.45);background:radial-gradient(circle at 30% 25%,rgba(var(--rgb-230-200-122),.28),rgba(var(--rgb-201-162-75),.08) 70%);box-shadow:0 0 0 4px rgba(var(--rgb-201-162-75),.06),0 6px 16px -8px rgba(var(--rgb-201-162-75),.45);margin-bottom:16px;transition:transform .25s}
 .card:hover .ic{transform:scale(1.06) rotate(-3deg)}
 .card h2{font-size:27px;letter-spacing:.005em}
-.card p{font-size:14px;line-height:1.55;color:#a9b5c9}
+.card p{font-size:14px;line-height:1.55;color:var(--kt-a9b5c9)}
 .card .go{margin-top:14px;font-weight:600;letter-spacing:.16em}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
@@ -72,7 +74,7 @@ footer{margin-top:38px;text-align:center;font-size:12px;color:#6c768a}
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 
 <style id="nw-foot-css">
-  footer{--gold:#c9a24b;--papyrus:#e8d5a3;--mist:#93a1b8;--ink:#0b1220;padding:0;text-align:center;color:var(--mist);font-size:.85rem;background:#0b1220;position:relative}
+  footer{--gold:#c9a24b;--papyrus:#e8d5a3;--mist:#93a1b8;--ink:var(--kb-0b1220);padding:0;text-align:center;color:var(--mist);font-size:.85rem;background:var(--kb-0b1220);position:relative}
   footer .f-art{line-height:0}
   footer .f-art svg{display:block;width:100%;height:120px}
   footer .f-body{padding:1.4rem 6vw 2.8rem}
@@ -80,11 +82,11 @@ footer{margin-top:38px;text-align:center;font-size:12px;color:#6c768a}
   footer a:hover{color:var(--papyrus)}
   footer .f-brand{display:inline-flex;align-items:center;gap:.7rem;margin:0 0 .5rem}
   footer .f-brand svg{height:44px;width:auto}
-  footer .f-brand span{font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:600;letter-spacing:.05em;color:#f5f7fb}
+  footer .f-brand span{font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:600;letter-spacing:.05em;color:var(--kt-f5f7fb)}
   footer .f-tag{margin:0 0 1.7rem;color:var(--gold);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase}
   footer .social-icons{display:flex;justify-content:center;gap:.9rem;margin-bottom:1.5rem}
   footer .social-icons a{
-    width:2.6rem;height:2.6rem;margin:0;border:1px solid rgba(147,161,184,.25);border-radius:50%;
+    width:2.6rem;height:2.6rem;margin:0;border:1px solid rgba(var(--rgb-147-161-184),.25);border-radius:50%;
     display:inline-flex;align-items:center;justify-content:center;color:var(--mist);
     transition:color .25s,border-color .25s,transform .25s;
   }
@@ -93,13 +95,13 @@ footer{margin-top:38px;text-align:center;font-size:12px;color:#6c768a}
   footer .store-links{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-bottom:0}
   footer .store-links a{
     display:inline-flex;align-items:center;gap:.55rem;margin:0;
-    padding:.55rem 1.2rem;border:1px solid rgba(201,162,75,.35);border-radius:2rem;
+    padding:.55rem 1.2rem;border:1px solid rgba(var(--rgb-201-162-75),.35);border-radius:2rem;
     color:var(--papyrus);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
     transition:color .25s,border-color .25s,transform .25s,background .25s;
   }
   footer .store-links a:hover{color:var(--ink);background:var(--gold);border-color:var(--gold);transform:translateY(-2px)}
   footer .store-links svg{width:.95rem;height:.95rem;fill:currentColor}
-  footer .f-copy{margin:1.8rem 0 0;padding-top:1.3rem;border-top:1px solid rgba(201,162,75,.16);font-size:.8rem;color:var(--mist)}
+  footer .f-copy{margin:1.8rem 0 0;padding-top:1.3rem;border-top:1px solid rgba(var(--rgb-201-162-75),.16);font-size:.8rem;color:var(--mist)}
   @media(max-width:600px){footer .f-art svg{height:86px}footer .f-brand span{font-size:1.7rem}footer .f-tag{letter-spacing:.18em}}
 </style>
 </head><body class="nv-pad"><div class="wrap">
@@ -119,7 +121,7 @@ footer{margin-top:38px;text-align:center;font-size:12px;color:#6c768a}
 <p class="eyebrow">Free tools</p>
 <h1>Small tools, real time saved.</h1>
 <p class="sub">Free, no signup, nothing to install. Built for freelancers and creators who would rather do the work than the math.</p>
-<p style="margin:0 0 14px;font-size:.9rem"><a href="/tools/start/" style="color:#C9A24B">New here? Start here</a> &middot; <a href="/tools/faq/" style="color:#C9A24B">FAQ</a></p>
+<p style="margin:0 0 14px;font-size:.9rem"><a href="/tools/start/" style="color:var(--kt-c9a24b)">New here? Start here</a> &middot; <a href="/tools/faq/" style="color:var(--kt-c9a24b)">FAQ</a></p>
 <div class="tf-chips" role="group"><button type="button" class="tf-chip" data-f="all" aria-pressed="true">All</button><button type="button" class="tf-chip" data-f="f" aria-pressed="false">Freelancers</button><button type="button" class="tf-chip" data-f="a" aria-pressed="false">Architecture</button></div>
 <div class="grid" data-tf>
 <a class="card" data-cat="f" href="/tools/rate-calculator/">
@@ -249,7 +251,7 @@ footer{margin-top:38px;text-align:center;font-size:12px;color:#6c768a}
   </div>
 </footer><script>
 (function(){var box=document.querySelector("[data-tf]");if(!box)return;
-var items=[].slice.call(box.querySelectorAll("[data-cat]")),chips=[].slice.call(document.querySelectorAll(".tf-chip")),more=document.querySelector(".tf-more"),cat="all",open=false,LIM=3;
+var items=[].slice.call(box.querySelectorAll("[data-cat]")),chips=[].slice.call(document.querySelectorAll(".tf-chip")),more=document.querySelector(".tf-more"),cat="all",open=false,LIM=4;
 function render(){var vis=items.filter(function(i){return cat==="all"||i.getAttribute("data-cat")===cat});
 items.forEach(function(i){i.classList.add("tf-hide")});
 vis.forEach(function(i,n){if(open||n<LIM)i.classList.remove("tf-hide")});
@@ -263,4 +265,5 @@ more.addEventListener("click",function(){open=!open;render()});render()})();
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5358fd3168ac44e5862691a6e0671831"}'></script>
 <!-- End Cloudflare Web Analytics -->
+<script src="/assets/theme/theme.js?v=1" defer></script>
 </body></html>

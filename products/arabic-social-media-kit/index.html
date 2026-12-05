@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>try{if(localStorage.getItem("nw-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Arabic Social Media Kit — Nilowave</title>
 <meta name="description" content="20 ready-to-post Arabic designs for Instagram, Facebook and LinkedIn, in one clean system. ٢٠ تصميم عربي جاهز للنشر، مع محرر تكتب فيه نصك وتغيّر الألو">
@@ -22,7 +23,7 @@
 <style>
 
   :root{
-    --ink:#0b1220;
+    --ink:var(--kb-0b1220);
     --ink-2:#101a30;
     --papyrus:#e8d5a3;
     --gold:#c9a24b;
@@ -56,9 +57,9 @@
     position:fixed;top:0;left:0;right:0;z-index:50;
     display:flex;justify-content:space-between;align-items:center;
     padding:1.1rem 5vw;
-    background:rgba(11,18,32,.96);
+    background:rgba(var(--rgb-11-18-32),.96);
     backdrop-filter:blur(10px);
-    border-bottom:1px solid rgba(201,162,75,.18);
+    border-bottom:1px solid rgba(var(--rgb-201-162-75),.18);
   }
   .brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--white)}
   .brand svg{height:34px;width:auto}
@@ -89,15 +90,14 @@
   }
   .hero::before{
     content:"";position:absolute;inset:0;
-    background:
-      radial-gradient(60% 50% at 50% 0%, rgba(201,162,75,.14), transparent 70%),
+    background:radial-gradient(60% 50% at 50% 0%, rgba(var(--rgb-201-162-75),.14), transparent 70%),
       radial-gradient(50% 40% at 80% 90%, rgba(63,125,140,.12), transparent 70%);
     pointer-events:none;
   }
   .sun{
     width:110px;height:110px;border-radius:50%;
     background:radial-gradient(circle at 35% 35%, var(--papyrus), var(--gold) 65%, var(--gold-soft));
-    box-shadow:0 0 90px rgba(201,162,75,.45);
+    box-shadow:0 0 90px rgba(var(--rgb-201-162-75),.45);
     margin-bottom:2.2rem;position:relative;
   }
   .hero h1{
@@ -116,7 +116,7 @@
   }
   .btn-gold{background:var(--gold);color:var(--ink)}
   .btn-gold:hover{background:var(--papyrus);transform:translateY(-2px)}
-  .btn-ghost{border:1px solid rgba(147,161,184,.4);color:var(--white)}
+  .btn-ghost{border:1px solid rgba(var(--rgb-147-161-184),.4);color:var(--white)}
   .btn-ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
   .hero-stores{
     margin-top:2.2rem;display:flex;align-items:center;gap:1.1rem;
@@ -124,7 +124,7 @@
   }
   .hero-stores .hs-links{display:flex;gap:.55rem}
   .hero-stores a{
-    width:2.2rem;height:2.2rem;border:1px solid rgba(147,161,184,.22);border-radius:50%;
+    width:2.2rem;height:2.2rem;border:1px solid rgba(var(--rgb-147-161-184),.22);border-radius:50%;
     display:inline-flex;align-items:center;justify-content:center;color:var(--mist);
     transition:color .25s,border-color .25s,transform .25s;
   }
@@ -147,12 +147,12 @@
   /* products */
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.4rem}
   .card{
-    background:var(--ink-2);border:1px solid rgba(201,162,75,.14);border-radius:1.1rem;
+    background:var(--ink-2);border:1px solid rgba(var(--rgb-201-162-75),.14);border-radius:1.1rem;
     padding:1.8rem 1.6rem;display:flex;flex-direction:column;gap:.7rem;
     transition:transform .3s,border-color .3s,box-shadow .3s;
     text-decoration:none;color:inherit;
   }
-  .card:hover{transform:translateY(-6px);border-color:rgba(201,162,75,.5);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .card:hover{transform:translateY(-6px);border-color:rgba(var(--rgb-201-162-75),.5);box-shadow:0 18px 40px rgba(0,0,0,.35)}
   .card .cat{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--nile)}
   .card h3{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:600;line-height:1.25}
   .card p{color:var(--mist);font-size:.92rem;flex:1}
@@ -164,8 +164,8 @@
 
   /* about strip */
   .about{
-    border-top:1px solid rgba(201,162,75,.14);border-bottom:1px solid rgba(201,162,75,.14);
-    background:linear-gradient(180deg,rgba(16,26,48,.6),rgba(11,18,32,0));
+    border-top:1px solid rgba(var(--rgb-201-162-75),.14);border-bottom:1px solid rgba(var(--rgb-201-162-75),.14);
+    background:linear-gradient(180deg,rgba(var(--rgb-16-26-48),.6),rgba(var(--rgb-11-18-32),0));
   }
   .about-inner{max-width:760px;margin:0 auto;text-align:center}
   .about p{color:var(--mist);font-size:1.05rem}
@@ -178,14 +178,14 @@
   .stores{display:flex;gap:1rem;flex-wrap:wrap}
   .store{
     flex:1 1 200px;text-align:center;text-decoration:none;color:var(--white);
-    border:1px solid rgba(147,161,184,.25);border-radius:1rem;padding:2rem 1rem 1.7rem;
+    border:1px solid rgba(var(--rgb-147-161-184),.25);border-radius:1rem;padding:2rem 1rem 1.7rem;
     transition:border-color .25s,background .25s,transform .25s;
     display:flex;flex-direction:column;align-items:center;
   }
-  .store:hover{border-color:var(--gold);background:rgba(201,162,75,.06);transform:translateY(-4px)}
+  .store:hover{border-color:var(--gold);background:rgba(var(--rgb-201-162-75),.06);transform:translateY(-4px)}
   .store .sicon{
     width:3.1rem;height:3.1rem;border-radius:50%;
-    border:1px solid rgba(201,162,75,.4);background:rgba(201,162,75,.07);
+    border:1px solid rgba(var(--rgb-201-162-75),.4);background:rgba(var(--rgb-201-162-75),.07);
     display:flex;align-items:center;justify-content:center;color:var(--gold);
     margin-bottom:1rem;transition:background .25s,color .25s,border-color .25s;
   }
@@ -198,7 +198,7 @@
   .tools-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem}
   .tool{
     display:flex;align-items:center;gap:1rem;text-decoration:none;color:var(--white);
-    border:1px solid rgba(147,161,184,.22);border-radius:.9rem;padding:1.1rem 1.2rem;
+    border:1px solid rgba(var(--rgb-147-161-184),.22);border-radius:.9rem;padding:1.1rem 1.2rem;
     transition:border-color .25s,background .25s,transform .25s;
   }
   .tool:hover{border-color:var(--nile);background:rgba(63,125,140,.08);transform:translateY(-3px)}
@@ -213,11 +213,11 @@
 
   footer{
     padding:3rem 6vw;text-align:center;color:var(--mist);font-size:.85rem;
-    border-top:1px solid rgba(201,162,75,.14);
+    border-top:1px solid rgba(var(--rgb-201-162-75),.14);
   }
   footer .social-icons{display:flex;justify-content:center;gap:.9rem;margin-bottom:1.6rem}
   footer .social-icons a{
-    width:2.6rem;height:2.6rem;margin:0;border:1px solid rgba(147,161,184,.25);border-radius:50%;
+    width:2.6rem;height:2.6rem;margin:0;border:1px solid rgba(var(--rgb-147-161-184),.25);border-radius:50%;
     display:inline-flex;align-items:center;justify-content:center;color:var(--mist);
     transition:color .25s,border-color .25s,transform .25s;
   }
@@ -226,7 +226,7 @@
   footer .store-links{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-bottom:1.6rem}
   footer .store-links a{
     display:inline-flex;align-items:center;gap:.55rem;margin:0;
-    padding:.55rem 1.2rem;border:1px solid rgba(201,162,75,.35);border-radius:2rem;
+    padding:.55rem 1.2rem;border:1px solid rgba(var(--rgb-201-162-75),.35);border-radius:2rem;
     color:var(--papyrus);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
     transition:color .25s,border-color .25s,transform .25s,background .25s;
   }
@@ -261,7 +261,7 @@
   .back{color:var(--mist);text-decoration:none;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
   .back:hover{color:var(--gold)}
   .pgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3rem;margin-top:2.2rem;align-items:start}
-  .pmedia img{width:100%;border-radius:1.1rem;border:1px solid rgba(201,162,75,.18);display:block}
+  .pmedia img{width:100%;border-radius:1.1rem;border:1px solid rgba(var(--rgb-201-162-75),.18);display:block}
   .pmedia .pimg2{margin-top:1rem}
   .ptitle{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.15;margin-bottom:.6rem}
   .pline{color:var(--mist);font-size:1.02rem;margin-bottom:1.1rem}
@@ -283,6 +283,7 @@
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <link rel="stylesheet" href="/assets/nav/nav.css?v=3">
   <link rel="stylesheet" href="/assets/css/vision.css?v=2">
+<link rel="stylesheet" href="/assets/theme/theme.css?v=1">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0B1220">
 <link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
@@ -292,7 +293,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 
 <style id="nw-foot-css">
-  footer{--gold:#c9a24b;--papyrus:#e8d5a3;--mist:#93a1b8;--ink:#0b1220;padding:0;text-align:center;color:var(--mist);font-size:.85rem;background:#0b1220;position:relative}
+  footer{--gold:#c9a24b;--papyrus:#e8d5a3;--mist:#93a1b8;--ink:var(--kb-0b1220);padding:0;text-align:center;color:var(--mist);font-size:.85rem;background:var(--kb-0b1220);position:relative}
   footer .f-art{line-height:0}
   footer .f-art svg{display:block;width:100%;height:120px}
   footer .f-body{padding:1.4rem 6vw 2.8rem}
@@ -300,11 +301,11 @@
   footer a:hover{color:var(--papyrus)}
   footer .f-brand{display:inline-flex;align-items:center;gap:.7rem;margin:0 0 .5rem}
   footer .f-brand svg{height:44px;width:auto}
-  footer .f-brand span{font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:600;letter-spacing:.05em;color:#f5f7fb}
+  footer .f-brand span{font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:600;letter-spacing:.05em;color:var(--kt-f5f7fb)}
   footer .f-tag{margin:0 0 1.7rem;color:var(--gold);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase}
   footer .social-icons{display:flex;justify-content:center;gap:.9rem;margin-bottom:1.5rem}
   footer .social-icons a{
-    width:2.6rem;height:2.6rem;margin:0;border:1px solid rgba(147,161,184,.25);border-radius:50%;
+    width:2.6rem;height:2.6rem;margin:0;border:1px solid rgba(var(--rgb-147-161-184),.25);border-radius:50%;
     display:inline-flex;align-items:center;justify-content:center;color:var(--mist);
     transition:color .25s,border-color .25s,transform .25s;
   }
@@ -313,13 +314,13 @@
   footer .store-links{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-bottom:0}
   footer .store-links a{
     display:inline-flex;align-items:center;gap:.55rem;margin:0;
-    padding:.55rem 1.2rem;border:1px solid rgba(201,162,75,.35);border-radius:2rem;
+    padding:.55rem 1.2rem;border:1px solid rgba(var(--rgb-201-162-75),.35);border-radius:2rem;
     color:var(--papyrus);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
     transition:color .25s,border-color .25s,transform .25s,background .25s;
   }
   footer .store-links a:hover{color:var(--ink);background:var(--gold);border-color:var(--gold);transform:translateY(-2px)}
   footer .store-links svg{width:.95rem;height:.95rem;fill:currentColor}
-  footer .f-copy{margin:1.8rem 0 0;padding-top:1.3rem;border-top:1px solid rgba(201,162,75,.16);font-size:.8rem;color:var(--mist)}
+  footer .f-copy{margin:1.8rem 0 0;padding-top:1.3rem;border-top:1px solid rgba(var(--rgb-201-162-75),.16);font-size:.8rem;color:var(--mist)}
   @media(max-width:600px){footer .f-art svg{height:86px}footer .f-brand span{font-size:1.7rem}footer .f-tag{letter-spacing:.18em}}
 </style>
 
@@ -423,5 +424,6 @@
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5358fd3168ac44e5862691a6e0671831"}'></script>
 <!-- End Cloudflare Web Analytics -->
+<script src="/assets/theme/theme.js?v=1" defer></script>
 </body>
 </html>

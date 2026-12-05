@@ -2,6 +2,7 @@
 <html lang="ar">
 <head>
 <meta charset="UTF-8">
+<script>try{if(localStorage.getItem("nw-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nilo Freelance: شرح التطبيق بالفيديو — نايلو ويف</title>
 <meta name="description" content="شرح كامل لتطبيق Nilo Freelance بالفيديو: العملاء والفواتير والوقت والمال في تطبيق واحد يعمل دون إنترنت. الفيديوهات بالعربية والإنجليزية.">
@@ -19,7 +20,7 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
   :root{
-    --ink:#0b1220;
+    --ink:var(--kb-0b1220);
     --ink-2:#101a30;
     --papyrus:#e8d5a3;
     --gold:#c9a24b;
@@ -59,7 +60,7 @@
     display:inline-block;font-size:15px;font-weight:600;color:#0b1220;text-decoration:none;
     background:linear-gradient(120deg,var(--papyrus),var(--gold));border-radius:999px;padding:11px 26px;
   }
-  .nf-hero .open-btn.alt{color:var(--papyrus);background:rgba(201,162,75,.08);border:1px solid rgba(201,162,75,.4)}
+  .nf-hero .open-btn.alt{color:var(--papyrus);background:rgba(var(--rgb-201-162-75),.08);border:1px solid rgba(var(--rgb-201-162-75),.4)}
   .nf-hero .free-note{display:block;margin-top:12px;font-size:12.5px;color:var(--mist)}
   .nf-section{
     max-width:900px;margin:0 auto;padding:64px 24px 20px;text-align:center;
@@ -80,7 +81,7 @@
   .vid{flex:0 1 320px;max-width:320px;width:100%}
   .vid video{
     width:100%;display:block;aspect-ratio:9/19.5;background:var(--ink-2);
-    border-radius:20px;border:1px solid rgba(201,162,75,.28);
+    border-radius:20px;border:1px solid rgba(var(--rgb-201-162-75),.28);
     box-shadow:0 18px 50px rgba(0,0,0,.45);
   }
   .vid figcaption{
@@ -90,11 +91,11 @@
 
   footer{
     padding:3rem 6vw;text-align:center;color:var(--mist);font-size:.85rem;
-    border-top:1px solid rgba(201,162,75,.14);
+    border-top:1px solid rgba(var(--rgb-201-162-75),.14);
   }
   footer .social-icons{display:flex;justify-content:center;gap:.9rem;margin-bottom:1.6rem}
   footer .social-icons a{
-    width:2.6rem;height:2.6rem;margin:0;border:1px solid rgba(147,161,184,.25);border-radius:50%;
+    width:2.6rem;height:2.6rem;margin:0;border:1px solid rgba(var(--rgb-147-161-184),.25);border-radius:50%;
     display:inline-flex;align-items:center;justify-content:center;color:var(--mist);
     transition:color .25s,border-color .25s,transform .25s;
   }
@@ -103,7 +104,7 @@
   footer .store-links{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-bottom:1.6rem}
   footer .store-links a{
     display:inline-flex;align-items:center;gap:.55rem;margin:0;
-    padding:.55rem 1.2rem;border:1px solid rgba(201,162,75,.35);border-radius:2rem;
+    padding:.55rem 1.2rem;border:1px solid rgba(var(--rgb-201-162-75),.35);border-radius:2rem;
     color:var(--papyrus);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
     transition:color .25s,border-color .25s,transform .25s,background .25s;
   }
@@ -119,6 +120,7 @@
 </style>
 <link rel="stylesheet" href="/assets/nav/nav.css?v=3">
 <link rel="stylesheet" href="/assets/css/vision.css?v=2">
+<link rel="stylesheet" href="/assets/theme/theme.css?v=1">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0B1220">
 <link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
@@ -128,7 +130,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 
 <style id="nw-foot-css">
-  footer{--gold:#c9a24b;--papyrus:#e8d5a3;--mist:#93a1b8;--ink:#0b1220;padding:0;text-align:center;color:var(--mist);font-size:.85rem;background:#0b1220;position:relative}
+  footer{--gold:#c9a24b;--papyrus:#e8d5a3;--mist:#93a1b8;--ink:var(--kb-0b1220);padding:0;text-align:center;color:var(--mist);font-size:.85rem;background:var(--kb-0b1220);position:relative}
   footer .f-art{line-height:0}
   footer .f-art svg{display:block;width:100%;height:120px}
   footer .f-body{padding:1.4rem 6vw 2.8rem}
@@ -136,11 +138,11 @@
   footer a:hover{color:var(--papyrus)}
   footer .f-brand{display:inline-flex;align-items:center;gap:.7rem;margin:0 0 .5rem}
   footer .f-brand svg{height:44px;width:auto}
-  footer .f-brand span{font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:600;letter-spacing:.05em;color:#f5f7fb}
+  footer .f-brand span{font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:600;letter-spacing:.05em;color:var(--kt-f5f7fb)}
   footer .f-tag{margin:0 0 1.7rem;color:var(--gold);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase}
   footer .social-icons{display:flex;justify-content:center;gap:.9rem;margin-bottom:1.5rem}
   footer .social-icons a{
-    width:2.6rem;height:2.6rem;margin:0;border:1px solid rgba(147,161,184,.25);border-radius:50%;
+    width:2.6rem;height:2.6rem;margin:0;border:1px solid rgba(var(--rgb-147-161-184),.25);border-radius:50%;
     display:inline-flex;align-items:center;justify-content:center;color:var(--mist);
     transition:color .25s,border-color .25s,transform .25s;
   }
@@ -149,13 +151,13 @@
   footer .store-links{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-bottom:0}
   footer .store-links a{
     display:inline-flex;align-items:center;gap:.55rem;margin:0;
-    padding:.55rem 1.2rem;border:1px solid rgba(201,162,75,.35);border-radius:2rem;
+    padding:.55rem 1.2rem;border:1px solid rgba(var(--rgb-201-162-75),.35);border-radius:2rem;
     color:var(--papyrus);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
     transition:color .25s,border-color .25s,transform .25s,background .25s;
   }
   footer .store-links a:hover{color:var(--ink);background:var(--gold);border-color:var(--gold);transform:translateY(-2px)}
   footer .store-links svg{width:.95rem;height:.95rem;fill:currentColor}
-  footer .f-copy{margin:1.8rem 0 0;padding-top:1.3rem;border-top:1px solid rgba(201,162,75,.16);font-size:.8rem;color:var(--mist)}
+  footer .f-copy{margin:1.8rem 0 0;padding-top:1.3rem;border-top:1px solid rgba(var(--rgb-201-162-75),.16);font-size:.8rem;color:var(--mist)}
   @media(max-width:600px){footer .f-art svg{height:86px}footer .f-brand span{font-size:1.7rem}footer .f-tag{letter-spacing:.18em}}
 </style>
 </head>
@@ -280,5 +282,6 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5358fd3168ac44e5862691a6e0671831"}'></script>
 <!-- End Cloudflare Web Analytics -->
+<script src="/assets/theme/theme.js?v=1" defer></script>
 </body>
 </html>

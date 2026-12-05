@@ -1,20 +1,21 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
+<script>try{if(localStorage.getItem("nw-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free Quote Generator, English and Arabic | Nilowave</title>
 <meta name="description" content="Free quote and estimate generator in English and Arabic (RTL). Fill it in, preview live, save as PDF. No sign-up, nothing leaves your browser.">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
-:root{--ink:#0B1220;--panel:#111A2E;--line:#243049;--gold:#C9A24B;--cream:#F4EDE0;--text:#EAE6DA;--mute:#9AA3B5}
+:root{--ink:var(--kb-0b1220);--panel:var(--kb-111a2e);--line:var(--kb-243049);--gold:#C9A24B;--cream:#F4EDE0;--text:#EAE6DA;--mute:#9AA3B5}
 *{box-sizing:border-box}
 body{margin:0;background:var(--ink);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
 .brand{display:flex;align-items:center;gap:10px}
 .brand span{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:24px;letter-spacing:.02em}
-h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:600;margin:0;color:#fff}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:600;margin:0;color:var(--kt-fff)}
 label{display:block;font-size:12.5px;font-weight:500;color:var(--mute);margin:0 0 5px}
 input,select,textarea{width:100%;background:var(--ink);border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit;font-size:16px;padding:11px 12px;outline:none;min-width:0}
 input:focus,select:focus,textarea:focus{border-color:var(--gold)}
-select option{background:#0B1220}
+select option{background:var(--kb-0b1220)}
 textarea{resize:vertical;min-height:64px}
 button{font:inherit;cursor:pointer}
 .btn{background:var(--gold);color:var(--ink);border:0;border-radius:10px;padding:12px 18px;font-weight:600;font-size:15px}
@@ -23,8 +24,8 @@ button{font:inherit;cursor:pointer}
 .f{margin-bottom:14px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .cta{text-align:center;font-size:13px;color:var(--mute)}
-.cta a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,162,75,.4)}
-footer{text-align:center;font-size:12px;color:#6c768a;margin-top:30px}
+.cta a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(var(--rgb-201-162-75),.4)}
+footer{text-align:center;font-size:12px;color:var(--kt-6c768a);margin-top:30px}
 
 html[dir=rtl] body{font-family:Cairo,Inter,system-ui,sans-serif}
 html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3,html[dir=rtl] .brand span{font-family:Cairo,"Cormorant Garamond",serif;font-weight:700}
@@ -58,27 +59,27 @@ html[dir=rtl] .card h3{font-size:19px}
 .paper .hd{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:2px solid #C9A24B;padding-bottom:14px}
 .paper h2{font-family:"Cormorant Garamond",serif;font-size:36px;letter-spacing:.04em;color:#0B1220;line-height:1}
 html[dir=rtl] .paper h2{font-family:Cairo,serif;font-size:30px;letter-spacing:0}
-.paper .meta{font-size:12.5px;text-align:end;color:#3a4458;line-height:1.7}
+.paper .meta{font-size:12.5px;text-align:end;color:var(--kt-3a4458);line-height:1.7}
 .paper .meta b{color:#0B1220}
 .paper .logo{max-height:52px;max-width:140px;object-fit:contain;display:block;margin-bottom:6px}
 .paper .parties{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0}
-.paper .pl{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#9a7b2e;font-weight:600;margin-bottom:4px}
+.paper .pl{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--kt-9a7b2e);font-weight:600;margin-bottom:4px}
 html[dir=rtl] .paper .pl{letter-spacing:0;font-size:12px}
 .paper .pn{font-weight:600;font-size:15px}
-.paper .pa{white-space:pre-line;color:#3a4458;font-size:12.5px}
+.paper .pa{white-space:pre-line;color:var(--kt-3a4458);font-size:12.5px}
 .paper table{width:100%;border-collapse:collapse;margin-top:6px}
-.paper th{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#0B1220;padding:8px;text-align:start;font-weight:600}
+.paper th{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--kt-fff);background:var(--kb-0b1220);padding:8px;text-align:start;font-weight:600}
 html[dir=rtl] .paper th{letter-spacing:0;font-size:12px}
 .paper th.n,.paper td.n{text-align:end}
 .paper td{padding:9px 8px;border-bottom:1px solid #e3d9c4;vertical-align:top}
 .paper .tot{margin-top:14px;margin-inline-start:auto;width:min(260px,100%)}
-.paper .tot div{display:flex;justify-content:space-between;padding:4px 0;color:#3a4458}
+.paper .tot div{display:flex;justify-content:space-between;padding:4px 0;color:var(--kt-3a4458)}
 .paper .tot .g{border-top:2px solid #C9A24B;margin-top:6px;padding-top:9px;font-size:17px;font-weight:700;color:#0B1220}
-.paper .nt{margin-top:18px;padding-top:12px;border-top:1px solid #e3d9c4;white-space:pre-line;color:#3a4458;font-size:12.5px}
-.paper .nt b{display:block;color:#9a7b2e;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}
+.paper .nt{margin-top:18px;padding-top:12px;border-top:1px solid #e3d9c4;white-space:pre-line;color:var(--kt-3a4458);font-size:12.5px}
+.paper .nt b{display:block;color:var(--kt-9a7b2e);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}
 html[dir=rtl] .paper .nt b{letter-spacing:0;font-size:12px}
-.paper .ft{margin-top:18px;text-align:center;font-size:10.5px;color:#8a8fa0}
-.muted{color:#9aa0ad}
+.paper .ft{margin-top:18px;text-align:center;font-size:10.5px;color:var(--kt-8a8fa0)}
+.muted{color:var(--kt-9aa0ad)}
 .fmt{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:12px}
 .fmt button{background:none;border:0;color:var(--mute);padding:7px 14px;font-size:13.5px}
 .fmt button.on{background:var(--gold);color:var(--ink);font-weight:600}
@@ -87,20 +88,21 @@ html[dir=rtl] .paper.rc{font-family:Cairo,Inter,sans-serif;font-size:11.5px}
 .paper.rc .rc-c{text-align:center}
 .paper.rc .rc-logo{max-height:44px;max-width:120px;margin:0 auto 4px}
 .paper.rc .rc-name{font-weight:700;font-size:13px}
-.paper.rc .rc-sub{color:#3a4458;font-size:10px;white-space:pre-line}
+.paper.rc .rc-sub{color:var(--kt-3a4458);font-size:10px;white-space:pre-line}
 .paper.rc .rc-line{border-top:1px dashed #9aa0ad;margin:7px 0}
 .paper.rc .rc-row{display:flex;justify-content:space-between;gap:8px}
 .paper.rc .rc-row .a{text-align:end;white-space:nowrap}
 .paper.rc .rc-it{margin:3px 0}
-.paper.rc .rc-q{color:#3a4458;font-size:10px}
+.paper.rc .rc-q{color:var(--kt-3a4458);font-size:10px}
 .paper.rc .rc-total{font-weight:700;font-size:14px;border-top:1px dashed #9aa0ad;padding-top:6px;margin-top:4px}
-.paper.rc .rc-th{text-align:center;margin-top:8px;color:#3a4458}
+.paper.rc .rc-th{text-align:center;margin-top:8px;color:var(--kt-3a4458)}
 .paper.a5{padding:22px 20px;font-size:12px}
 .paper.a5 h2{font-size:28px}
 @media(max-width:520px){.paper{padding:20px 14px;font-size:12.5px}.paper .parties{grid-template-columns:1fr}.paper h2{font-size:30px}h1{font-size:32px}.row{grid-template-columns:1fr}.item .r3{grid-template-columns:1fr 1fr}.item .amt{grid-column:1/-1;padding:0}}
 @media print{body{background:#fff}.wrap>*:not(.grid),.grid>.fm,.pv .noprint{display:none!important}.wrap{padding:0;max-width:none}.grid{display:block}.pv{position:static}.paper{box-shadow:none;border-radius:0;padding:0;background:#fff;font-size:12.5px}.paper.rc{padding:0;font-size:10px}.paper.rc .rc-sub,.paper.rc .rc-q{font-size:9px}.paper.a5{font-size:11px}}
 </style><style id="pg">@page{size:A4;margin:12mm}</style><link rel="stylesheet" href="/assets/nav/nav.css?v=3">
   <link rel="stylesheet" href="/assets/css/vision.css?v=2">
+<link rel="stylesheet" href="/assets/theme/theme.css?v=1">
 <link rel="canonical" href="https://nilowave.pages.dev/quote/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Nilowave">
 <meta property="og:title" content="Free Quote Generator, English and Arabic | Nilowave">
@@ -228,4 +230,5 @@ setLang(L);setFmt(F);
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5358fd3168ac44e5862691a6e0671831"}'></script>
 <!-- End Cloudflare Web Analytics -->
+<script src="/assets/theme/theme.js?v=1" defer></script>
 </body></html>

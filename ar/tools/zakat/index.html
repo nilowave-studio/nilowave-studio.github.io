@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>try{if(localStorage.getItem("nw-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حاسبات الزكاة الشاملة: المال، الذهب، التجارة، الأسهم، الأنعام، الزروع، الفطر | Nilowave</title>
 <meta name="description" content="حاسبات زكاة مجانية موثقة بفتاوى دار الإفتاء المصرية: زكاة المال والنقود، الذهب والفضة، عروض التجارة، الأسهم والاستثمار، الأنعام، الزروع، زكاة الفطر، الديون، وحساب الحول.">
@@ -9,11 +10,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230b1220'/%3E%3Ccircle cx='24' cy='18' r='8' fill='%23c9a24b'/%3E%3Cpath d='M6 32c5-6 9-6 14 0s9 6 14 0 9-6 12 0' stroke='%233f7d8c' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M6 39c5-6 9-6 14 0s9 6 14 0 9-6 12 0' stroke='%23c9a24b' stroke-width='3' fill='none' stroke-linecap='round' opacity='.65'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
-:root{--ink:#0b1220;--ink-2:#101a30;--gold:#c9a24b;--gold-soft:#a8863c;--nile:#3f7d8c;--white:#f4f1e8;--mist:#93a1b8}
+:root{--ink:var(--kb-0b1220);--ink-2:#101a30;--gold:#c9a24b;--gold-soft:#a8863c;--nile:#3f7d8c;--white:#f4f1e8;--mist:#93a1b8}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--ink);color:var(--white);font-family:'Noto Sans Arabic',system-ui,sans-serif;line-height:1.7;font-weight:400}
 .wrap{max-width:900px;margin:0 auto;padding:0 20px}
-header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1rem 5vw;background:rgba(11,18,32,.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,162,75,.18)}
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1rem 5vw;background:rgba(var(--rgb-11-18-32),.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(var(--rgb-201-162-75),.18)}
 .brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--white)}
 .brand svg{height:34px;width:auto}
 .brand span{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;letter-spacing:.04em;color:var(--white)}
@@ -34,14 +35,14 @@ h1 span{color:var(--gold)}
 .nisab-card input{max-width:220px;display:inline-block}
 .nisab-card .val{color:var(--gold);font-weight:700}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.tab{background:var(--ink-2);border:1px solid rgba(147,161,184,.25);color:var(--white);padding:9px 15px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:.9rem}
+.tab{background:var(--ink-2);border:1px solid rgba(var(--rgb-147-161-184),.25);color:var(--white);padding:9px 15px;border-radius:10px;cursor:pointer;font-family:inherit;font-size:.9rem}
 .tab.active{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:700}
-.panel{display:none;background:var(--ink-2);border:1px solid rgba(147,161,184,.2);border-radius:16px;padding:26px}
+.panel{display:none;background:var(--ink-2);border:1px solid rgba(var(--rgb-147-161-184),.2);border-radius:16px;padding:26px}
 .panel.active{display:block}
 .panel h2{font-size:1.25rem;margin-bottom:10px}
 .panel .rule{font-size:.9rem;color:var(--mist);background:var(--ink);border-radius:10px;padding:12px 16px;margin-bottom:8px}
 label{display:block;font-size:.9rem;color:var(--mist);margin:14px 0 6px}
-input,select{width:100%;background:var(--ink);border:1px solid rgba(147,161,184,.35);color:var(--white);border-radius:10px;padding:11px 14px;font-family:inherit;font-size:1rem}
+input,select{width:100%;background:var(--ink);border:1px solid rgba(var(--rgb-147-161-184),.35);color:var(--white);border-radius:10px;padding:11px 14px;font-family:inherit;font-size:1rem}
 input:focus,select:focus{outline:none;border-color:var(--gold)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:600px){.row{grid-template-columns:1fr}}
@@ -52,24 +53,24 @@ input:focus,select:focus{outline:none;border-color:var(--gold)}
 .result .big{font-size:1.5rem;font-weight:700;color:var(--gold)}
 .note{font-size:.85rem;color:var(--mist);margin-top:16px}
 .note a{color:var(--nile)}
-.warn{color:#e0b45a}
-.src{background:var(--ink-2);border:1px solid rgba(147,161,184,.2);border-radius:16px;padding:22px;margin-top:32px}
+.warn{color:var(--kt-e0b45a)}
+.src{background:var(--ink-2);border:1px solid rgba(var(--rgb-147-161-184),.2);border-radius:16px;padding:22px;margin-top:32px}
 .src h2{font-size:1.1rem;margin-bottom:10px}
 .src li{margin-bottom:6px;font-size:.88rem;color:var(--mist)}
 .src a{color:var(--nile)}
-footer{border-top:1px solid rgba(201,162,75,.25);margin-top:48px;padding:24px 0;color:var(--mist);font-size:.85rem}
+footer{border-top:1px solid rgba(var(--rgb-201-162-75),.25);margin-top:48px;padding:24px 0;color:var(--mist);font-size:.85rem}
 footer a{color:var(--nile);text-decoration:none}
 .num{direction:ltr;unicode-bidi:embed}
 
   .has-sub{position:relative;display:flex;align-items:center;gap:.05rem}
-  .sub-toggle{background:none;border:1px solid transparent;color:var(--mist,#93a1b8);cursor:pointer;font-size:.75rem;padding:.35rem .4rem;min-width:36px;min-height:36px;border-radius:8px;font-family:inherit}
-  .sub-toggle:hover{color:var(--gold,#c9a24b)}
-  .has-sub .sub{display:none;position:absolute;top:calc(100% + 6px);right:0;background:#101a30;border:1px solid rgba(147,161,184,.3);border-radius:12px;padding:.45rem;min-width:215px;z-index:70;flex-direction:column;box-shadow:0 12px 32px rgba(0,0,0,.45)}
-  .has-sub .sub a{display:block;margin:0;padding:.62rem .9rem;font-size:.88rem;letter-spacing:.02em;text-transform:none;white-space:nowrap;border-radius:8px;margin:0;color:#93a1b8}
-  .has-sub .sub a:hover{background:rgba(201,162,75,.14);color:#c9a24b}
+  .sub-toggle{background:none;border:1px solid transparent;color:var(--mist,var(--kt-93a1b8));cursor:pointer;font-size:.75rem;padding:.35rem .4rem;min-width:36px;min-height:36px;border-radius:8px;font-family:inherit}
+  .sub-toggle:hover{color:var(--gold,var(--kt-c9a24b))}
+  .has-sub .sub{display:none;position:absolute;top:calc(100% + 6px);right:0;background:var(--kb-101a30);border:1px solid rgba(var(--rgb-147-161-184),.3);border-radius:12px;padding:.45rem;min-width:215px;z-index:70;flex-direction:column;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+  .has-sub .sub a{display:block;margin:0;padding:.62rem .9rem;font-size:.88rem;letter-spacing:.02em;text-transform:none;white-space:nowrap;border-radius:8px;margin:0;color:var(--kt-93a1b8)}
+  .has-sub .sub a:hover{background:rgba(var(--rgb-201-162-75),.14);color:var(--kt-c9a24b)}
   .has-sub .sub a::after{display:none!important}
   .has-sub:hover .sub,.has-sub:focus-within .sub,.has-sub.open .sub{display:flex}
-  .has-sub .sub .sub-head{font-weight:700;color:#c9a24b;border-bottom:1px solid rgba(147,161,184,.2);border-radius:8px 8px 0 0;margin-bottom:.2rem}
+  .has-sub .sub .sub-head{font-weight:700;color:var(--kt-c9a24b);border-bottom:1px solid rgba(var(--rgb-147-161-184),.2);border-radius:8px 8px 0 0;margin-bottom:.2rem}
   .has-sub .sub .sub-group{display:flex;flex-direction:column;padding-inline-start:.7rem}
   .has-sub .sub .sub-group a{font-size:.84rem}
 
@@ -79,6 +80,7 @@ footer a{color:var(--nile);text-decoration:none}
 </style>
 <link rel="stylesheet" href="/assets/nav/nav.css?v=3">
   <link rel="stylesheet" href="/assets/css/vision.css?v=2">
+<link rel="stylesheet" href="/assets/theme/theme.css?v=1">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0B1220">
 <link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
@@ -658,5 +660,6 @@ function calcHawl(){
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5358fd3168ac44e5862691a6e0671831"}'></script>
 <!-- End Cloudflare Web Analytics -->
+<script src="/assets/theme/theme.js?v=1" defer></script>
 </body>
 </html>
