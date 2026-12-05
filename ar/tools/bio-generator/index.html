@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <script>try{if(localStorage.getItem("nw-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
-<script src="/assets/js/events.js" defer></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مولّد نبذة تعريفية للفريلانسر | Nilowave</title>
 <meta name="description" content="حوّل بضع معلومات إلى نبذة مهنية قصيرة للينكدإن أو Upwork أو موقعك. يعتمد على قالب ويعمل في متصفحك.">
@@ -97,7 +96,7 @@ select{direction:rtl}
 </header>
 <h1><em>نبذة</em> قصيرة من بضع معلومات</h1>
 <p class="sub">اكتب ما هو صحيح عنك لتحصل على ثلاث نسخ جاهزة بأطوال مختلفة لتعدلها. هذا قالب، فراجع الصياغة لتشبهك.</p>
-<form data-nosubmit novalidate>
+<form onsubmit="return false" novalidate>
 <div class="f"><label for="nm">الاسم</label><div class="in"><input id="nm" placeholder="اسمك"></div></div>
 <div class="f"><label for="job">ماذا تعمل</label><div class="in"><input id="job" placeholder="مصمم هويات بصرية"></div></div>
 <div class="f"><label for="who">من تساعد</label><div class="in"><input id="who" placeholder="الشركات الصغيرة"></div></div>
@@ -111,7 +110,16 @@ select{direction:rtl}
 <p class="cta">المزيد من الأدوات المجانية: <a href="/ar/#tools">كل أدوات Nilowave</a></p>
 <footer>&copy; Nilowave. القالب للاستئناس، راجع الصياغة قبل النشر.</footer>
 </div>
-<script src="/assets/js/pages/ar-tools-bio-generator.js"></script><script src="/assets/nav/nav.js?v=2" defer></script>
+<script>const $=id=>document.getElementById(id);
+function up(){const n=$('nm').value.trim(),job=$('job').value.trim(),who=$('who').value.trim(),res=$('res').value.trim(),loc=$('loc').value.trim();
+const nm=$('nm').value.trim();
+if(!job){$('out').innerHTML='<div class="box">أضف ما تعمله لتظهر النبذة.</div>';return}
+const s=(nm?nm+'، ':'')+'أنا '+job+(loc?' في '+loc:'')+(who?' وأساعد '+who:'')+'.';
+const m=s+(res?' '+res+'.':'');
+const l=m+' تواصل معي لنناقش مشروعك.';
+const c=t=>'<div class="box">'+t.replace(/</g,'&lt;')+'</div><button class="btn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent)">نسخ</button>';
+$('out').innerHTML='<p class="lab" style="margin-top:20px">جملة واحدة</p>'+c(s)+'<p class="lab" style="margin-top:20px">نسخة قصيرة</p>'+c(m)+'<p class="lab" style="margin-top:20px">مع دعوة للتواصل</p>'+c(l)}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',up));up();</script><script src="/assets/nav/nav.js?v=2" defer></script>
 <script src="/assets/pwa/install.js" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5358fd3168ac44e5862691a6e0671831"}'></script>

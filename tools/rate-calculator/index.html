@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <script>try{if(localStorage.getItem("nw-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
-<script src="/assets/js/events.js" defer></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Freelancer Hourly Rate Calculator | Nilowave</title>
 <meta name="description" content="Free freelancer hourly rate calculator. Enter your income goal, expenses, hours, time off and tax rate to get your minimum and suggested hourly rate.">
@@ -119,7 +118,7 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:var(--kt-6c768a)}
 </header>
 <h1>What should you <em>charge per hour?</em></h1>
 <p class="sub">Free freelancer rate calculator. Enter your numbers and get a rate that covers your income goal, costs, time off and tax. Nothing is stored or sent anywhere.</p>
-<form id="f" data-nosubmit novalidate>
+<form id="f" onsubmit="return false" novalidate>
 <div class="f"><label for="inc">Target monthly income (take-home)</label><div class="in"><i>$</i><input id="inc" type="number" inputmode="decimal" min="0" value="4000"><b>/ month</b></div></div>
 <div class="f"><label for="exp">Monthly business expenses</label><div class="in"><i>$</i><input id="exp" type="number" inputmode="decimal" min="0" value="400"><b>/ month</b></div></div>
 <div class="row">
@@ -201,7 +200,23 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:var(--kt-6c768a)}
     <p class="f-copy">© 2026 Nilowave · A digital products studio</p>
   </div>
 </footer>
-<script src="/assets/js/pages/tools-rate-calculator.js"></script><script src="/assets/nav/nav.js?v=2" defer></script>
+<script>
+const $=id=>document.getElementById(id),n=id=>parseFloat($(id).value)||0;
+const m=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){
+ const inc=n('inc'),exp=n('exp'),hrs=n('hrs'),off=n('off'),tax=Math.min(n('tax'),90),buf=n('buf');
+ const weeks=52-off,hours=hrs*weeks,r=$('res');
+ if(hours<=0||weeks<=0){r.innerHTML='<div class="err">Enter billable hours and fewer than 52 weeks off to see your rate.</div>';return}
+ const gross=(inc*12)/(1-tax/100)+exp*12;
+ const min=gross/hours,sug=min*(1+buf/100);
+ r.innerHTML='<div class="lab">Suggested hourly rate</div><div class="big">'+m(sug)+'</div>'+
+ '<div class="lab">Minimum hourly rate</div><div class="min">'+m(min)+'</div>'+
+ '<div class="meta"><div><span>Revenue needed per year</span><span>'+m(gross)+'</span></div>'+
+ '<div><span>Billable hours per year</span><span>'+Math.round(hours).toLocaleString('en-US')+'</span></div>'+
+ '<div><span>Working weeks</span><span>'+weeks+'</span></div></div>';
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();
+</script><script src="/assets/nav/nav.js?v=2" defer></script>
 <script src="/assets/pwa/install.js" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5358fd3168ac44e5862691a6e0671831"}'></script>

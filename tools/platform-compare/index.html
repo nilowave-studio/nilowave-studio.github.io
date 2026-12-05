@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <script>try{if(localStorage.getItem("nw-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
-<script src="/assets/js/events.js" defer></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Platform Fee Comparison for Digital Sellers | Nilowave</title>
 <meta name="description" content="Compare what you keep from the same sale on Gumroad, Payhip, Ko-fi and PayPal side by side.">
@@ -121,7 +120,7 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
 </header>
 <h1>Which platform lets you <em>keep more</em>?</h1>
 <p class="sub">Enter a price and see the net payout on every platform side by side. Nothing is stored or sent anywhere.</p>
-<form data-nosubmit novalidate><div class="f"><label for="price">Sale price (USD)</label><div class="in"><i>$</i><input id="price" type="number" inputmode="decimal" min="0" value="20"></div></div>
+<form onsubmit="return false" novalidate><div class="f"><label for="price">Sale price (USD)</label><div class="in"><i>$</i><input id="price" type="number" inputmode="decimal" min="0" value="20"></div></div>
 <label class="chk"><input id="intl" type="checkbox"> Buyer is in another country (PayPal adds 1.50%)</label></form>
 <div class="res" id="res" aria-live="polite"></div>
 <p class="note">Rates as used in the <a href="/tools/fee-calculator/" style="color:var(--kt-c9a24b)">Platform Fee Calculator</a> (Gumroad 10% + $0.50 plus card 2.9% + $0.30, Discover 30%, Payhip free plan 5% + PayPal, Ko-fi shop 5% + PayPal, PayPal 3.49% + $0.49). Platforms change their fees; check each pricing page before you decide.</p>
@@ -173,7 +172,12 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
     <p class="f-copy">© 2026 Nilowave · A digital products studio</p>
   </div>
 </footer>
-<script src="/assets/js/pages/tools-platform-compare.js"></script><script src="/assets/nav/nav.js?v=2" defer></script>
+<script>const $=id=>document.getElementById(id),n=id=>parseFloat($(id).value)||0;const m=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){const p=n('price'),intl=$('intl').checked,r=$('res');if(p<=0){r.innerHTML='Enter a sale price.';return}
+const pay=p*(0.0349+(intl?0.015:0))+0.49;
+const rows=[['Gumroad, direct',p*.10+.5+p*.029+.3],['Gumroad, Discover',p*.30],['Payhip Free',p*.05+pay],['Ko-fi shop',p*.05+pay],['PayPal only',pay]].map(x=>{const f=Math.min(x[1],p);return [x[0],f,p-f]}).sort((a,b)=>b[2]-a[2]);
+r.innerHTML='<div class="lab">Best net payout</div><div class="big">'+m(rows[0][2])+'</div><div class="min">'+rows[0][0]+'</div><table class="tbl"><tr><th>Platform</th><th>Fees</th><th>You keep</th></tr>'+rows.map((x,i)=>'<tr'+(i==0?' class="best"':'')+'><td>'+x[0]+'</td><td>'+m(x[1])+'</td><td>'+m(x[2])+'</td></tr>').join('')+'</table>'}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();</script><script src="/assets/nav/nav.js?v=2" defer></script>
 <script src="/assets/pwa/install.js" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5358fd3168ac44e5862691a6e0671831"}'></script>

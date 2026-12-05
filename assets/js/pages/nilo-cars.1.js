@@ -1,1 +1,0 @@
-(function(){try{if(/[?&]fx=force/.test(location.search)){document.documentElement.classList.add('fx-ok');return}var hc=navigator.hardwareConcurrency||4,dm=navigator.deviceMemory||4;if(hc>2&&dm>2)document.documentElement.classList.add('fx-ok')}catch(e){}})();
