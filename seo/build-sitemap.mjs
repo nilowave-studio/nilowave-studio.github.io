@@ -47,7 +47,7 @@ for (const file of files) {
     const dir = rel.slice(0, -'index.html'.length);
     url = base + '/' + dir;
   } else {
-    url = base + '/' + rel;
+    url = base + '/' + rel.replace(/\.html$/, '');
   }
   urls.add(url);
 }
