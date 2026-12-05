@@ -148,7 +148,7 @@ function niloMini(kind, size) {
     document.documentElement.lang = st.lang; document.documentElement.dir = st.lang === 'ar' ? 'rtl' : 'ltr';
     var tabs = [['', 'home', L('الرئيسية', 'Home')], ['log', 'wrench', L('السجل', 'Log')], ['docs', 'doc', L('المستندات', 'Documents')], ['tools', 'calc', L('أدوات', 'Tools')], ['more', 'more', L('المزيد', 'More')]];
     var nav = '<nav class="bnav" aria-label="Main">' + tabs.map(function (x) { return '<a href="#/' + x[0] + '" class="' + (active === x[0] ? 'on' : '') + '">' + ic(x[1], 21) + '<span>' + x[2] + '</span></a>'; }).join('') + '</nav>';
-    return '<header class="top"><a class="brand" href="#/">' + NILO_MARK(30) + 'Nilo Cars</a><span class="devb">' + L('قيد التطوير', 'IN DEVELOPMENT') + '</span><span class="sp"></span>' +
+    return '<header class="top"><a class="brand" href="#/">' + NILO_MARK(30) + 'Nilo Cars</a><span class="sp"></span>' +
       (standalone() ? '' : '<button class="btn sm" id="ib" type="button">' + L('تثبيت', 'Install') + '</button>') + '<button class="langseg" id="lp" type="button" aria-label="Language" dir="ltr"><span class="' + (st.lang === 'ar' ? 'on' : '') + '">ع</span><span class="' + (st.lang === 'en' ? 'on' : '') + '">EN</span></button></header>' +
       '<main class="wrap">' + (navigator.onLine ? '' : '<div class="offline noprint">' + L('أنت غير متصل. التطبيق يعمل بالكامل دون إنترنت.', 'You are offline. The app works fully without internet.') + '</div>') + body + footHtml() + '</main>' + nav;
   }

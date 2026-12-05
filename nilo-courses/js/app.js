@@ -125,7 +125,7 @@ function niloEmblem(kind) {
     var nav = '<nav class="bnav" aria-label="Main">' + tabs.map(function (x) {
       return '<a href="#/' + x[0] + '" class="' + (active === x[0] ? 'on' : '') + '">' + ic(x[1], 21) + '<span>' + x[2] + '</span></a>';
     }).join('') + '</nav>';
-    return '<header class="top"><a class="brand" href="#/">' + NILO_MARK(30) + '' + t('brand') + '</a><span class="devb">' + t('devBadge') + '</span><span class="sp"></span>' +
+    return '<header class="top"><a class="brand" href="#/">' + NILO_MARK(30) + '' + t('brand') + '</a><span class="sp"></span>' +
       (standalone() ? '' : '<button class="btn sm" id="ib" type="button">' + t('install') + '</button>') + '<button class="langseg" id="lp" type="button" aria-label="Language" dir="ltr"><span class="' + (l === 'ar' ? 'on' : '') + '">ع</span><span class="' + (l === 'en' ? 'on' : '') + '">EN</span></button></header>' +
       '<main class="wrap">' + (navigator.onLine ? '' : '<div class="offline noprint">' + t('offline') + '</div>') + body + footHtml() + '</main>' + nav;
   }
