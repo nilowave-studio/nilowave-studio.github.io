@@ -43,28 +43,20 @@ html[lang=ar] .eyebrow{letter-spacing:0;text-transform:none;font-size:16px}
 h1{margin:2px 0 8px;font:600 clamp(36px,6vw,64px)/1.15 var(--head);background:linear-gradient(180deg,#f6dd9c,#c99b43);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
 .lead{color:var(--mute);margin:0 0 22px;font-size:1.04em;max-width:62ch}
 
-.intro,.cols{margin-inline:auto}
-.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:22px 40px;max-width:940px}
-main:has(.atlas[open]) .intro{max-width:none;margin-inline:0}
-@media(min-width:1000px){.cols:has(.atlas[open]){max-width:none;margin-inline:0;grid-template-columns:minmax(0,640px) minmax(0,1fr);align-items:start}.cols:has(.atlas[open]) .atlas{position:sticky;top:14px}}
+.intro,.cols{margin-inline:0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:22px 40px}
 
-/* the foldable atlas */
+@media(min-width:1000px){.cols{max-width:none;margin-inline:0;grid-template-columns:minmax(0,640px) minmax(0,1fr);align-items:start}.cols .atlas{position:sticky;top:14px}}
+
+/* atlas */
 .atlas{border:1px solid var(--line);border-radius:8px;background:linear-gradient(180deg,rgba(18,32,64,.7),rgba(9,18,40,.85));overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.28)}
-.atlas>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px;min-height:64px;position:relative}
-.atlas>summary::-webkit-details-marker{display:none}
-.atlas>summary:before{content:"";position:absolute;inset-inline:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.ab-l{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.atlas-bar{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line2);position:relative}
+.atlas-bar:before{content:"";position:absolute;inset-inline:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .ab-k{font:600 21px/1.3 var(--head);color:var(--gold2)}
 .ab-era{font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .atlas-toggle{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:9px 18px;font:600 15px var(--body);flex:none;white-space:nowrap;min-height:44px;background:rgba(217,178,95,.06)}
 html[lang=ar] .atlas-toggle{font-size:16.5px}
-.atlas>summary:hover .atlas-toggle{background:rgba(217,178,95,.16)}
 .atlas-toggle svg{transition:transform .25s}
-.atlas[open] .atlas-toggle svg{transform:rotate(180deg)}
-.atlas .t-close{display:none}
-.atlas[open] .t-close{display:inline}
-.atlas[open] .t-open{display:none}
-.atlas[open]>summary{border-bottom:1px solid var(--line2)}
 .frame{padding:6px 10px 12px}
 svg.map{display:block;width:100%;height:auto;max-height:78vh;margin:0 auto}
 .geo{fill:#7f93b7;font-family:var(--ar);letter-spacing:0}
@@ -104,8 +96,8 @@ html[lang=ar] .era-tab .t{font-size:17px}
 .era-tab[aria-current=true] .t{color:var(--gold2)}
 @media(max-width:999px){.eras ol{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:620px){.eras ol{grid-template-columns:repeat(2,1fr)}.era-tab{padding:9px 11px}}
-.cols:has(.atlas[open]) .eras ol{grid-template-columns:repeat(3,1fr)}
-@media(max-width:620px){.cols:has(.atlas[open]) .eras ol{grid-template-columns:repeat(2,1fr)}}
+.cols .eras ol{grid-template-columns:repeat(3,1fr)}
+@media(max-width:620px){.cols .eras ol{grid-template-columns:repeat(2,1fr)}}
 .js .era{display:none}
 .js .era.on{display:block}
 .era{position:relative;background:linear-gradient(180deg,rgba(18,32,64,.85),rgba(11,22,48,.9));border:1px solid var(--line2);border-radius:8px;padding:28px 28px 22px;box-shadow:0 18px 44px rgba(0,0,0,.3);margin-bottom:22px}
@@ -136,8 +128,8 @@ figcaption{font-size:13px;line-height:1.6;color:var(--mute);margin-top:5px;max-w
 .srcline a{margin-inline-end:4px}
 .srcline .sep{margin-inline-end:8px;color:var(--line)}
 .tomap{display:none;font-size:14px;margin-top:6px}
-.js .atlas[open]~* .tomap,.js .cols:has(.atlas[open]) .tomap{display:inline-block}
-@media(min-width:1000px){.cols:has(.atlas[open]) .tomap{display:none}}
+.js .tomap{display:inline-block}
+@media(min-width:1000px){.tomap{display:none!important}}
 
 /* sources */
 .sources{margin-top:46px;padding-top:26px;border-top:1px solid var(--line)}
@@ -162,6 +154,19 @@ footer p{margin:4px 0}
 .lead{margin-bottom:16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+details.srcd{margin-top:10px}
+details.srcd>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--gold);padding:8px 0;min-height:40px}
+details.srcd>summary::-webkit-details-marker{display:none}
+details.srcd>summary:before{content:"+";display:inline-flex;width:18px;height:18px;align-items:center;justify-content:center;border:1px solid var(--gold);border-radius:50%;font-size:14px;line-height:1}
+details.srcd[open]>summary:before{content:"\2212"}
+details.srcd .srcline{margin:0 0 6px}
+details.sources{margin-top:46px;padding-top:18px;border-top:1px solid var(--line)}
+details.sources>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:6px 0 10px}
+details.sources>summary::-webkit-details-marker{display:none}
+details.sources>summary h2{margin:0}
+details.sources .t-close{display:none}details.sources[open] .t-close{display:inline}details.sources[open] .t-open{display:none}
+details.sources[open] .atlas-toggle svg{transform:rotate(180deg)}
 </style>
 </head>
 <body>
@@ -178,11 +183,8 @@ footer p{margin:4px 0}
 <p class="lead">Five thousand years on one map. Pick an era, then pick a site to read its story and where it comes from.</p>
 </div>
 <div class="cols">
-<details class="atlas" id="atlas">
-  <summary aria-label="Atlas of Egypt: Unfold the map">
-    <span class="ab-l"><span class="ab-k">Atlas of Egypt</span><span class="ab-era" id="abEra">New Kingdom</span></span>
-    <span class="atlas-toggle"><span class="t-open">Unfold the map</span><span class="t-close">Fold the map</span><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5L6 6.5L11 1.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
-  </summary>
+<section class="atlas" id="atlas" aria-label="Atlas of Egypt">
+  <div class="atlas-bar"><span class="ab-k">Atlas of Egypt</span><span class="ab-era" id="abEra">New Kingdom</span></div>
   <div class="frame"><svg class="map" style="direction:ltr" viewBox="0 0 723 756" role="img" aria-labelledby="mapTitle mapDesc">
 <title id="mapTitle">Map of Egypt with archaeological sites by era</title>
 <desc id="mapDesc">A map of Egypt from the Mediterranean to the Sudan border, showing the Nile, its delta and twenty-seven archaeological sites.</desc>
@@ -277,7 +279,7 @@ footer p{margin:4px 0}
 </g>
 </svg></div>
   <p class="hint">Tap any point on the map to read its story and source.</p>
-</details>
+</section>
 <div class="panel">
   <nav class="eras" id="eras" aria-label="Eras"><ol><li><a class="era-tab" href="#era-1" data-era="1"><span class="n">01</span><span class="t">Early Egypt</span><span class="d">c. 3100–2686 BC</span></a></li>
 <li><a class="era-tab" href="#era-2" data-era="2"><span class="n">02</span><span class="t">Old Kingdom</span><span class="d">2686–2181 BC</span></a></li>
@@ -290,23 +292,23 @@ footer p{margin:4px 0}
   <h2>Early Egypt</h2>
   <div class="dates">c. 3100–2686 BC</div>
   <p>The Valley and the Delta came together under one crown. Hieroglyphic writing appeared, and the first royal tombs were cut at Abydos.</p>
-  <p class="esrc">Sources for this era: <span>Shaw</span><span class="sep">,</span> <a href="https://www.metmuseum.org/toah/ht/02/afe.html" target="_blank" rel="noopener">The Met</a></p>
+  <details class="srcd esrc"><summary>Sources for this era</summary><p class="srcline"><span>Shaw</span><span class="sep">,</span> <a href="https://www.metmuseum.org/toah/ht/02/afe.html" target="_blank" rel="noopener">The Met</a></p></details>
   <div class="sites-h">Sites in this era · 4</div>
   <ul class="sl"><li><details class="site" id="s-abydos"><summary><span class="dia"></span><span class="nm">Abydos</span><span class="chev"></span></summary>
 <div class="sbody"><figure class="ph"><img src="img/abydos.jpg" width="460" height="305" alt="Abydos" loading="lazy" decoding="async"><figcaption>Photo: Roland Unger · <a href="https://commons.wikimedia.org/wiki/File:AbydosFacade.jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a></figcaption></figure><p>Cult centre of Osiris and burial ground of the earliest kings at Umm el-Qaab. Seti I's temple here holds the Abydos King List.</p>
-<p class="srcline">Sources: <a href="https://www.metmuseum.org/toah/ht/02/afe.html" target="_blank" rel="noopener">The Met</a><span class="sep">,</span> <span>Bard</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Abydos,_Egypt" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><a href="https://www.metmuseum.org/toah/ht/02/afe.html" target="_blank" rel="noopener">The Met</a><span class="sep">,</span> <span>Bard</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Abydos,_Egypt" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li>
 <li><details class="site" id="s-hierakonpolis"><summary><span class="dia"></span><span class="nm">Hierakonpolis</span><span class="chev"></span></summary>
 <div class="sbody"><figure class="ph"><img src="img/hierakonpolis.jpg" width="460" height="345" alt="Hierakonpolis" loading="lazy" decoding="async"><figcaption>Photo: Udimu · <a href="https://commons.wikimedia.org/wiki/File:Kingscorpion.jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a></figcaption></figure><p>Nekhen, an early capital of the south. The Narmer Palette and the Scorpion macehead were found here; they are now in the Egyptian Museum in Cairo and the Ashmolean in Oxford.</p>
-<p class="srcline">Sources: <span>Bard</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Hierakonpolis" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><span>Bard</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Hierakonpolis" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li>
 <li><details class="site" id="s-memphis"><summary><span class="dia"></span><span class="nm">Memphis</span><span class="chev"></span></summary>
 <div class="sbody"><figure class="ph"><img src="img/memphis.jpg" width="460" height="345" alt="Memphis" loading="lazy" decoding="async"><figcaption>Photo: Neithsabes (author assumed on Commons) · <a href="https://commons.wikimedia.org/wiki/File:Memphis200401.JPG" target="_blank" rel="noopener">Public domain</a></figcaption></figure><p>Capital at the head of the Delta, traditionally believed to have been founded around 3000 BC, and a major city for about three thousand years.</p>
-<p class="srcline">Sources: <a href="https://whc.unesco.org/en/list/86/" target="_blank" rel="noopener">UNESCO 86</a> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Memphis,_Egypt" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><a href="https://whc.unesco.org/en/list/86/" target="_blank" rel="noopener">UNESCO 86</a> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Memphis,_Egypt" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li>
 <li><details class="site" id="s-naqada"><summary><span class="dia"></span><span class="nm">Naqada</span><span class="chev"></span></summary>
 <div class="sbody"><p>Type site of the Naqada culture, the late Predynastic culture that leads into the unification of Egypt.</p>
-<p class="srcline">Sources: <a href="https://www.metmuseum.org/toah/ht/02/afe.html" target="_blank" rel="noopener">The Met</a><span class="sep">,</span> <span>Bard</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Naqada" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><a href="https://www.metmuseum.org/toah/ht/02/afe.html" target="_blank" rel="noopener">The Met</a><span class="sep">,</span> <span>Bard</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Naqada" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li></ul>
 </section>
 <section class="era" id="era-2" data-era="2">
@@ -314,23 +316,23 @@ footer p{margin:4px 0}
   <h2>Old Kingdom</h2>
   <div class="dates">2686–2181 BC</div>
   <p>The age of the pyramid builders, from Djoser's Step Pyramid at Saqqara to Khufu's Great Pyramid at Giza.</p>
-  <p class="esrc">Sources for this era: <span>Shaw</span><span class="sep">,</span> <a href="https://whc.unesco.org/en/list/86/" target="_blank" rel="noopener">UNESCO 86</a><span class="sep">,</span> <a href="https://www.metmuseum.org/essays/egypt-in-the-old-kingdom-ca-2649-2150-b-c" target="_blank" rel="noopener">The Met</a></p>
+  <details class="srcd esrc"><summary>Sources for this era</summary><p class="srcline"><span>Shaw</span><span class="sep">,</span> <a href="https://whc.unesco.org/en/list/86/" target="_blank" rel="noopener">UNESCO 86</a><span class="sep">,</span> <a href="https://www.metmuseum.org/essays/egypt-in-the-old-kingdom-ca-2649-2150-b-c" target="_blank" rel="noopener">The Met</a></p></details>
   <div class="sites-h">Sites in this era · 4</div>
   <ul class="sl"><li><details class="site" id="s-giza"><summary><span class="dia"></span><span class="nm">Giza</span><span class="chev"></span></summary>
 <div class="sbody"><figure class="ph"><img src="img/giza.jpg" width="460" height="192" alt="Giza" loading="lazy" decoding="async"><figcaption>Photo: KennyOMG · <a href="https://commons.wikimedia.org/wiki/File:Pyramids_of_the_Giza_Necropolis.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure><p>The pyramids of Khufu, Khafre and Menkaure, from the 4th dynasty. Khufu's Great Pyramid went up around 2560 BC.</p>
-<p class="srcline">Sources: <a href="https://whc.unesco.org/en/list/86/" target="_blank" rel="noopener">UNESCO 86</a><span class="sep">,</span> <a href="https://www.metmuseum.org/essays/egypt-in-the-old-kingdom-ca-2649-2150-b-c" target="_blank" rel="noopener">The Met</a><span class="sep">,</span> <span>Lehner</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Giza_pyramid_complex" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><a href="https://whc.unesco.org/en/list/86/" target="_blank" rel="noopener">UNESCO 86</a><span class="sep">,</span> <a href="https://www.metmuseum.org/essays/egypt-in-the-old-kingdom-ca-2649-2150-b-c" target="_blank" rel="noopener">The Met</a><span class="sep">,</span> <span>Lehner</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Giza_pyramid_complex" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li>
 <li><details class="site" id="s-saqqara"><summary><span class="dia"></span><span class="nm">Saqqara</span><span class="chev"></span></summary>
 <div class="sbody"><figure class="ph"><img src="img/saqqara.jpg" width="460" height="307" alt="Saqqara" loading="lazy" decoding="async"><figcaption>Photo: Charles J. Sharp · <a href="https://commons.wikimedia.org/wiki/File:Saqqara_pyramid_ver_2.jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a></figcaption></figure><p>Djoser's Step Pyramid, designed by Imhotep around 2670 BC: the first monumental building in stone and the first pyramid.</p>
-<p class="srcline">Sources: <a href="https://whc.unesco.org/en/list/86/" target="_blank" rel="noopener">UNESCO 86</a> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Saqqara" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><a href="https://whc.unesco.org/en/list/86/" target="_blank" rel="noopener">UNESCO 86</a> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Saqqara" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li>
 <li><details class="site" id="s-dahshur"><summary><span class="dia"></span><span class="nm">Dahshur</span><span class="chev"></span></summary>
 <div class="sbody"><figure class="ph"><img src="img/dahshur.jpg" width="460" height="345" alt="Dahshur" loading="lazy" decoding="async"><figcaption>Photo: Daniel Mayer · <a href="https://commons.wikimedia.org/wiki/File:Dahshur_-_Red_Pyramid_-_Tourist_policemen_on_camel.JPG" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure><p>Sneferu's Bent and Red Pyramids. The Red Pyramid is the first successful true pyramid.</p>
-<p class="srcline">Sources: <a href="https://www.metmuseum.org/essays/egypt-in-the-old-kingdom-ca-2649-2150-b-c" target="_blank" rel="noopener">The Met</a><span class="sep">,</span> <span>Lehner</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Dahshur" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><a href="https://www.metmuseum.org/essays/egypt-in-the-old-kingdom-ca-2649-2150-b-c" target="_blank" rel="noopener">The Met</a><span class="sep">,</span> <span>Lehner</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Dahshur" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li>
 <li><details class="site" id="s-meidum"><summary><span class="dia"></span><span class="nm">Meidum</span><span class="chev"></span></summary>
 <div class="sbody"><figure class="ph"><img src="img/meidum.jpg" width="460" height="345" alt="Meidum" loading="lazy" decoding="async"><figcaption>Photo: Kurohito · <a href="https://commons.wikimedia.org/wiki/File:Meidoum03.jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a></figcaption></figure><p>A pyramid built in the reign of Snefru; older accounts give it to Huni. Its outer layers collapsed in antiquity and left a tower shape.</p>
-<p class="srcline">Sources: <a href="https://www.metmuseum.org/essays/egypt-in-the-old-kingdom-ca-2649-2150-b-c" target="_blank" rel="noopener">The Met</a><span class="sep">,</span> <span>Lehner</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Meidum" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><a href="https://www.metmuseum.org/essays/egypt-in-the-old-kingdom-ca-2649-2150-b-c" target="_blank" rel="noopener">The Met</a><span class="sep">,</span> <span>Lehner</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Meidum" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li></ul>
 </section>
 <section class="era" id="era-3" data-era="3">
@@ -338,19 +340,19 @@ footer p{margin:4px 0}
   <h2>Middle Kingdom and the Second Intermediate Period</h2>
   <div class="dates">c. 2055–1550 BC</div>
   <p>Mentuhotep II reunited the country, and Amenemhat I moved the capital to Itjtawy, near Lisht, around 1980 BC. Then the Hyksos ruled the north from Avaris until Ahmose drove them out.</p>
-  <p class="esrc">Sources for this era: <span>Shaw</span><span class="sep">,</span> <a href="https://www.metmuseum.org/essays/egypt-in-the-middle-kingdom-2030-1640-b-c" target="_blank" rel="noopener">The Met</a></p>
+  <details class="srcd esrc"><summary>Sources for this era</summary><p class="srcline"><span>Shaw</span><span class="sep">,</span> <a href="https://www.metmuseum.org/essays/egypt-in-the-middle-kingdom-2030-1640-b-c" target="_blank" rel="noopener">The Met</a></p></details>
   <div class="sites-h">Sites in this era · 3</div>
   <ul class="sl"><li><details class="site" id="s-benihasan"><summary><span class="dia"></span><span class="nm">Beni Hasan</span><span class="chev"></span></summary>
 <div class="sbody"><figure class="ph"><img src="img/benihasan.jpg" width="460" height="308" alt="Beni Hasan" loading="lazy" decoding="async"><figcaption>Photo: Markh · <a href="https://commons.wikimedia.org/wiki/File:Exterior_view_of_tombs_of_Khety_and_Barquet_III.JPG" target="_blank" rel="noopener">Public domain</a></figcaption></figure><p>Rock-cut tombs of Middle Kingdom provincial governors. The walls show daily life and wrestling.</p>
-<p class="srcline">Sources: <span>Bard</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Beni_Hasan" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><span>Bard</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Beni_Hasan" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li>
 <li><details class="site" id="s-lisht"><summary><span class="dia"></span><span class="nm">Lisht</span><span class="chev"></span></summary>
 <div class="sbody"><figure class="ph"><img src="img/lisht.jpg" width="460" height="309" alt="Historic excavation photograph of Lisht" loading="lazy" decoding="async"><figcaption>Excavation photograph of Lisht, around 1910, from the Metropolitan Museum of Art Bulletin. Photo: Arthur C. Mace (1874-1928) · <a href="https://commons.wikimedia.org/wiki/File:Mace_Lisht_BMMA_9-10_1.jpg" target="_blank" rel="noopener">Public domain</a></figcaption></figure><p>Amenemhat I moved the capital to Itjtawy near Lisht around 1980 BC and built his pyramid here. Senusret I built his next to it.</p>
-<p class="srcline">Sources: <a href="https://www.metmuseum.org/essays/egypt-in-the-middle-kingdom-2030-1640-b-c" target="_blank" rel="noopener">The Met</a><span class="sep">,</span> <span>Shaw</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Lisht" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><a href="https://www.metmuseum.org/essays/egypt-in-the-middle-kingdom-2030-1640-b-c" target="_blank" rel="noopener">The Met</a><span class="sep">,</span> <span>Shaw</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Lisht" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li>
 <li><details class="site" id="s-avaris"><summary><span class="dia"></span><span class="nm">Avaris</span><span class="chev"></span></summary>
 <div class="sbody"><figure class="ph"><img src="img/avaris.jpg" width="460" height="272" alt="Reconstruction drawing of Palace G at Avaris" loading="lazy" decoding="async"><figcaption>A proposed reconstruction of Palace G at Avaris, a drawing rather than a photograph. Photo: Franck devedjian · <a href="https://commons.wikimedia.org/wiki/File:Avaris_Palais_G_sch%C3%A9ma.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure><p>Capital of the Hyksos kings in the eastern Delta, c. 1650–1550 BC, until Ahmose expelled them.</p>
-<p class="srcline">Sources: <span>Shaw</span><span class="sep">,</span> <span>Bard</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Avaris" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><span>Shaw</span><span class="sep">,</span> <span>Bard</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Avaris" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li></ul>
 </section>
 <section class="era" id="era-4" data-era="4">
@@ -358,35 +360,35 @@ footer p{margin:4px 0}
   <h2>New Kingdom</h2>
   <div class="dates">1550–1069 BC</div>
   <p>Most of the kings of the 18th to 20th dynasties were buried in the Valley of the Kings. Akhenaten built a new capital at Amarna around 1348 BC.</p>
-  <p class="esrc">Sources for this era: <span>Shaw</span><span class="sep">,</span> <a href="https://whc.unesco.org/en/list/87/" target="_blank" rel="noopener">UNESCO 87</a><span class="sep">,</span> <a href="https://www.metmuseum.org/essays/egypt-in-the-new-kingdom-ca-1550-1070-b-c" target="_blank" rel="noopener">The Met</a></p>
+  <details class="srcd esrc"><summary>Sources for this era</summary><p class="srcline"><span>Shaw</span><span class="sep">,</span> <a href="https://whc.unesco.org/en/list/87/" target="_blank" rel="noopener">UNESCO 87</a><span class="sep">,</span> <a href="https://www.metmuseum.org/essays/egypt-in-the-new-kingdom-ca-1550-1070-b-c" target="_blank" rel="noopener">The Met</a></p></details>
   <div class="sites-h">Sites in this era · 7</div>
   <ul class="sl"><li><details class="site" id="s-vok"><summary><span class="dia"></span><span class="nm">Valley of the Kings</span><span class="chev"></span></summary>
 <div class="sbody"><figure class="ph"><img src="img/vok.jpg" width="460" height="324" alt="Valley of the Kings" loading="lazy" decoding="async"><figcaption>Photo: Peter J. Bubenik · <a href="https://commons.wikimedia.org/wiki/File:Luxor,_Tal_der_K%C3%B6nige_(1995,_860x605).jpg" target="_blank" rel="noopener">CC BY-SA 2.0</a></figcaption></figure><p>Rock-cut tombs of kings of the 18th to 20th dynasties. Tutankhamun's tomb was found here in 1922.</p>
-<p class="srcline">Sources: <a href="https://whc.unesco.org/en/list/87/" target="_blank" rel="noopener">UNESCO 87</a> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Valley_of_the_Kings" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><a href="https://whc.unesco.org/en/list/87/" target="_blank" rel="noopener">UNESCO 87</a> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Valley_of_the_Kings" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li>
 <li><details class="site" id="s-bahari"><summary><span class="dia"></span><span class="nm">Deir el-Bahari</span><span class="chev"></span></summary>
 <div class="sbody"><figure class="ph"><img src="img/bahari.jpg" width="460" height="337" alt="Deir el-Bahari" loading="lazy" decoding="async"><figcaption>Photo: Nowic · <a href="https://commons.wikimedia.org/wiki/File:Tempel_der_Hatschepsut_(Deir_el-Bahari).jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a></figcaption></figure><p>Hatshepsut's terraced mortuary temple, built in the 15th century BC under the cliffs. Later rulers tried to erase her name from its walls.</p>
-<p class="srcline">Sources: <a href="https://whc.unesco.org/en/list/87/" target="_blank" rel="noopener">UNESCO 87</a> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Deir_el-Bahari" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><a href="https://whc.unesco.org/en/list/87/" target="_blank" rel="noopener">UNESCO 87</a> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Deir_el-Bahari" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li>
 <li><details class="site" id="s-karnak"><summary><span class="dia"></span><span class="nm">Karnak</span><span class="chev"></span></summary>
 <div class="sbody"><figure class="ph"><img src="img/karnak.jpg" width="460" height="345" alt="Karnak" loading="lazy" decoding="async"><figcaption>Photo: René Hourdry · <a href="https://commons.wikimedia.org/wiki/File:Temple_de_Louxor_68.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure><p>The great temple of Amun-Ra, added to by kings for some two thousand years. Its Hypostyle Hall has 134 columns.</p>
-<p class="srcline">Sources: <a href="https://whc.unesco.org/en/list/87/" target="_blank" rel="noopener">UNESCO 87</a> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Karnak" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><a href="https://whc.unesco.org/en/list/87/" target="_blank" rel="noopener">UNESCO 87</a> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Karnak" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li>
 <li><details class="site" id="s-amarna"><summary><span class="dia"></span><span class="nm">Amarna</span><span class="chev"></span></summary>
 <div class="sbody"><figure class="ph"><img src="img/amarna.jpg" width="460" height="302" alt="Amarna" loading="lazy" decoding="async"><figcaption>Photo: Markh · <a href="https://commons.wikimedia.org/wiki/File:Small_aten_temple.jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a></figcaption></figure><p>Akhetaten, Akhenaten's capital from around 1348 BC. The court left it soon after his reign, under Tutankhamun.</p>
-<p class="srcline">Sources: <a href="https://www.metmuseum.org/essays/art-architecture-and-the-city-in-the-reign-of-amenhotep-iv-akhenaten-ca-13531336-b-c" target="_blank" rel="noopener">The Met</a><span class="sep">,</span> <a href="https://www.amarnaproject.com/pages/amarna_the_place/index.shtml" target="_blank" rel="noopener">Amarna Project</a> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Amarna" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><a href="https://www.metmuseum.org/essays/art-architecture-and-the-city-in-the-reign-of-amenhotep-iv-akhenaten-ca-13531336-b-c" target="_blank" rel="noopener">The Met</a><span class="sep">,</span> <a href="https://www.amarnaproject.com/pages/amarna_the_place/index.shtml" target="_blank" rel="noopener">Amarna Project</a> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Amarna" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li>
 <li><details class="site" id="s-abusimbel"><summary><span class="dia"></span><span class="nm">Abu Simbel</span><span class="chev"></span></summary>
 <div class="sbody"><figure class="ph"><img src="img/abusimbel.jpg" width="460" height="345" alt="Abu Simbel" loading="lazy" decoding="async"><figcaption>Photo: youssef_alam · <a href="https://commons.wikimedia.org/wiki/File:Ramsis,_Aswan_Governorate,_Egypt_-_panoramio.jpg" target="_blank" rel="noopener">CC BY 3.0</a></figcaption></figure><p>Two rock-cut temples built by Ramesses II around 1264 BC. They were moved in the 1960s to save them from Lake Nasser.</p>
-<p class="srcline">Sources: <a href="https://whc.unesco.org/en/list/88/" target="_blank" rel="noopener">UNESCO 88</a><span class="sep">,</span> <a href="https://whc.unesco.org/en/activities/172" target="_blank" rel="noopener">UNESCO Nubia campaign</a> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Abu_Simbel" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><a href="https://whc.unesco.org/en/list/88/" target="_blank" rel="noopener">UNESCO 88</a><span class="sep">,</span> <a href="https://whc.unesco.org/en/activities/172" target="_blank" rel="noopener">UNESCO Nubia campaign</a> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Abu_Simbel" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li>
 <li><details class="site" id="s-medina"><summary><span class="dia"></span><span class="nm">Deir el-Medina</span><span class="chev"></span></summary>
 <div class="sbody"><figure class="ph"><img src="img/medina.jpg" width="460" height="307" alt="Deir el-Medina" loading="lazy" decoding="async"><figcaption>Photo: Diego Delso · <a href="https://commons.wikimedia.org/wiki/File:Deir_el-Medina,_Luxor,_Egipto,_2022-04-03,_DD_18.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure><p>The village of the workmen who cut and decorated the royal tombs. They left texts about their daily lives and their strikes.</p>
-<p class="srcline">Sources: <span>Bard</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Deir_el-Medina" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><span>Bard</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Deir_el-Medina" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li>
 <li><details class="site" id="s-aswan"><summary><span class="dia"></span><span class="nm">Aswan</span><span class="chev"></span></summary>
 <div class="sbody"><p>The southern frontier of pharaonic Egypt. Its granite quarries supplied stone for monuments across the country, and the unfinished obelisk still lies in them.</p>
-<p class="srcline">Sources: <a href="https://www.britannica.com/place/Aswan-Egypt" target="_blank" rel="noopener">Britannica</a><span class="sep">,</span> <span>Bard</span> <span class="sep">·</span> <a href="undefined" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><a href="https://www.britannica.com/place/Aswan-Egypt" target="_blank" rel="noopener">Britannica</a><span class="sep">,</span> <span>Bard</span> <span class="sep">·</span> <a href="undefined" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li></ul>
 </section>
 <section class="era" id="era-5" data-era="5">
@@ -394,19 +396,19 @@ footer p{margin:4px 0}
   <h2>Third Intermediate Period and Late Period</h2>
   <div class="dates">1069–332 BC</div>
   <p>Power moved to Delta cities, first Tanis and then Sais. The Kushite 25th dynasty ruled from Memphis and Thebes in between, and Persian kings held the country before Alexander arrived.</p>
-  <p class="esrc">Sources for this era: <span>Shaw</span><span class="sep">,</span> <a href="https://www.metmuseum.org/essays/egypt-in-the-late-period-ca-712-332-b-c" target="_blank" rel="noopener">The Met</a><span class="sep">,</span> <a href="https://www.britannica.com/place/Tanis" target="_blank" rel="noopener">Britannica</a></p>
+  <details class="srcd esrc"><summary>Sources for this era</summary><p class="srcline"><span>Shaw</span><span class="sep">,</span> <a href="https://www.metmuseum.org/essays/egypt-in-the-late-period-ca-712-332-b-c" target="_blank" rel="noopener">The Met</a><span class="sep">,</span> <a href="https://www.britannica.com/place/Tanis" target="_blank" rel="noopener">Britannica</a></p></details>
   <div class="sites-h">Sites in this era · 3</div>
   <ul class="sl"><li><details class="site" id="s-sais"><summary><span class="dia"></span><span class="nm">Sais</span><span class="chev"></span></summary>
 <div class="sbody"><figure class="ph"><img src="img/sais.jpg" width="460" height="276" alt="Drawing of Sais in 1878" loading="lazy" decoding="async"><figcaption>Sais in 1878, drawn by Leopold Carl Müller. Photo: Leopold Carl Müller · <a href="https://commons.wikimedia.org/wiki/File:Ruins_of_Sais_(1878)_-_TIMEA.jpg" target="_blank" rel="noopener">CC BY-SA 2.5</a></figcaption></figure><p>Capital of the 26th dynasty (664–525 BC) in the western Delta.</p>
-<p class="srcline">Sources: <a href="https://www.metmuseum.org/essays/egypt-in-the-late-period-ca-712-332-b-c" target="_blank" rel="noopener">The Met</a><span class="sep">,</span> <span>Shaw</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Sais,_Egypt" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><a href="https://www.metmuseum.org/essays/egypt-in-the-late-period-ca-712-332-b-c" target="_blank" rel="noopener">The Met</a><span class="sep">,</span> <span>Shaw</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Sais,_Egypt" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li>
 <li><details class="site" id="s-tanis"><summary><span class="dia"></span><span class="nm">Tanis</span><span class="chev"></span></summary>
 <div class="sbody"><figure class="ph"><img src="img/tanis.jpg" width="460" height="345" alt="Tanis" loading="lazy" decoding="async"><figcaption>Photo: Markh · <a href="https://commons.wikimedia.org/wiki/File:Ruins_of_Tanis.jpg" target="_blank" rel="noopener">Public domain</a></figcaption></figure><p>Capital of the 21st and 22nd dynasties. Royal tombs were found here in 1939–40.</p>
-<p class="srcline">Sources: <a href="https://www.britannica.com/place/Tanis" target="_blank" rel="noopener">Britannica</a><span class="sep">,</span> <span>Shaw</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Tanis" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><a href="https://www.britannica.com/place/Tanis" target="_blank" rel="noopener">Britannica</a><span class="sep">,</span> <span>Shaw</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Tanis" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li>
 <li><details class="site" id="s-bubastis"><summary><span class="dia"></span><span class="nm">Bubastis</span><span class="chev"></span></summary>
 <div class="sbody"><p>City of Bastet, at its height when Sheshonk I, its own prince, became pharaoh and founded the 22nd dynasty (945–924 BC).</p>
-<p class="srcline">Sources: <a href="https://www.britannica.com/place/Bubastis" target="_blank" rel="noopener">Britannica</a> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Bubastis" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><a href="https://www.britannica.com/place/Bubastis" target="_blank" rel="noopener">Britannica</a> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Bubastis" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li></ul>
 </section>
 <section class="era" id="era-6" data-era="6">
@@ -414,37 +416,37 @@ footer p{margin:4px 0}
   <h2>Ptolemaic Period</h2>
   <div class="dates">332–30 BC</div>
   <p>Alexander founded Alexandria, and the Ptolemies ruled from it until Cleopatra, 332–30 BC. Great temples such as Edfu and Philae were built in the old Egyptian style.</p>
-  <p class="esrc">Sources for this era: <span>Shaw</span><span class="sep">,</span> <a href="https://www.metmuseum.org/essays/egypt-in-the-ptolemaic-period" target="_blank" rel="noopener">The Met</a><span class="sep">,</span> <a href="https://whc.unesco.org/en/list/88/" target="_blank" rel="noopener">UNESCO 88</a></p>
+  <details class="srcd esrc"><summary>Sources for this era</summary><p class="srcline"><span>Shaw</span><span class="sep">,</span> <a href="https://www.metmuseum.org/essays/egypt-in-the-ptolemaic-period" target="_blank" rel="noopener">The Met</a><span class="sep">,</span> <a href="https://whc.unesco.org/en/list/88/" target="_blank" rel="noopener">UNESCO 88</a></p></details>
   <div class="sites-h">Sites in this era · 6</div>
   <ul class="sl"><li><details class="site" id="s-alex"><summary><span class="dia"></span><span class="nm">Alexandria</span><span class="chev"></span></summary>
 <div class="sbody"><figure class="ph"><img src="img/alex.jpg" width="460" height="305" alt="Alexandria" loading="lazy" decoding="async"><figcaption>Photo: Hatem Moushir · <a href="https://commons.wikimedia.org/wiki/File:Pompey%27s_Pillar_(Archaeological_site_in_Alexandria_2017)_,_photo_by_Hatem_moushir_9.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure><p>Founded by Alexander the Great in 331 BC, it became the Ptolemaic capital, home to the famed Library and Lighthouse. The photo shows Pompey's Pillar, a Roman-era monument.</p>
-<p class="srcline">Sources: <a href="https://www.metmuseum.org/essays/egypt-in-the-ptolemaic-period" target="_blank" rel="noopener">The Met</a><span class="sep">,</span> <span>Bard</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Alexandria" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><a href="https://www.metmuseum.org/essays/egypt-in-the-ptolemaic-period" target="_blank" rel="noopener">The Met</a><span class="sep">,</span> <span>Bard</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Alexandria" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li>
 <li><details class="site" id="s-philae"><summary><span class="dia"></span><span class="nm">Philae</span><span class="chev"></span></summary>
 <div class="sbody"><figure class="ph"><img src="img/philae.jpg" width="460" height="210" alt="Philae" loading="lazy" decoding="async"><figcaption>Photo: Holger Uwe Schmitt · <a href="https://commons.wikimedia.org/wiki/File:1977_bis_1980_wurde_die_Tempel_auf_der_Insel_Philae_auf_die_h%C3%B6her_gelegene_Insel_Agilka_versetzt._01.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure><p>The temple of Isis, built under the Ptolemies and Romans. It was dismantled and rebuilt on Agilkia Island under UNESCO's International Campaign to Save the Monuments of Nubia, 1960–1980.</p>
-<p class="srcline">Sources: <a href="https://whc.unesco.org/en/list/88/" target="_blank" rel="noopener">UNESCO 88</a><span class="sep">,</span> <a href="https://whc.unesco.org/en/activities/172" target="_blank" rel="noopener">UNESCO Nubia campaign</a> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Philae_temple_complex" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><a href="https://whc.unesco.org/en/list/88/" target="_blank" rel="noopener">UNESCO 88</a><span class="sep">,</span> <a href="https://whc.unesco.org/en/activities/172" target="_blank" rel="noopener">UNESCO Nubia campaign</a> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Philae_temple_complex" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li>
 <li><details class="site" id="s-edfu"><summary><span class="dia"></span><span class="nm">Edfu</span><span class="chev"></span></summary>
 <div class="sbody"><figure class="ph"><img src="img/edfu.jpg" width="460" height="345" alt="Edfu" loading="lazy" decoding="async"><figcaption>Photo: Patrick.reb · <a href="https://commons.wikimedia.org/wiki/File:Temple_Edfou_Egypte.jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a></figcaption></figure><p>The temple of Horus, begun by Ptolemy III in 237 BC and completed in 57 BC; one of the best preserved in Egypt.</p>
-<p class="srcline">Sources: <a href="https://www.britannica.com/place/Idfu" target="_blank" rel="noopener">Britannica</a><span class="sep">,</span> <span>Bard</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Temple_of_Edfu" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><a href="https://www.britannica.com/place/Idfu" target="_blank" rel="noopener">Britannica</a><span class="sep">,</span> <span>Bard</span> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Temple_of_Edfu" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li>
 <li><details class="site" id="s-dendera"><summary><span class="dia"></span><span class="nm">Dendera</span><span class="chev"></span></summary>
 <div class="sbody"><p>The temple of Hathor, built in the Ptolemaic period (305–30 BC) and completed under Tiberius (14–37 AD), on foundations going back to the Old Kingdom.</p>
-<p class="srcline">Sources: <a href="https://www.britannica.com/place/Dandarah" target="_blank" rel="noopener">Britannica</a> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Dendera_temple_complex" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><a href="https://www.britannica.com/place/Dandarah" target="_blank" rel="noopener">Britannica</a> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Dendera_temple_complex" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li>
 <li><details class="site" id="s-komombo"><summary><span class="dia"></span><span class="nm">Kom Ombo</span><span class="chev"></span></summary>
 <div class="sbody"><p>Temple of two gods, the crocodile Sobek and Horus the Elder, each with its own sanctuary. Built in the Graeco-Roman period: the earliest royal name in it is Ptolemy VI Philometor's (180–145 BC), and most of the decoration was finished under Ptolemy XII (80–51 BC).</p>
-<p class="srcline">Sources: <a href="https://egymonuments.gov.eg/en/monuments/kom-ombo-temple/" target="_blank" rel="noopener">Ministry of Tourism and Antiquities</a><span class="sep">,</span> <a href="https://whc.unesco.org/en/tentativelists/1824/" target="_blank" rel="noopener">UNESCO tentative list</a> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Kom_Ombo" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><a href="https://egymonuments.gov.eg/en/monuments/kom-ombo-temple/" target="_blank" rel="noopener">Ministry of Tourism and Antiquities</a><span class="sep">,</span> <a href="https://whc.unesco.org/en/tentativelists/1824/" target="_blank" rel="noopener">UNESCO tentative list</a> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Kom_Ombo" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li>
 <li><details class="site" id="s-siwa"><summary><span class="dia"></span><span class="nm">Siwa</span><span class="chev"></span></summary>
 <div class="sbody"><p>An oasis in the western desert with the oracle temple of Amun, consulted by Alexander the Great.</p>
-<p class="srcline">Sources: <a href="https://www.britannica.com/place/Siwa-Oasis" target="_blank" rel="noopener">Britannica</a> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Siwa_Oasis" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+<details class="srcd"><summary>Sources</summary><p class="srcline"><a href="https://www.britannica.com/place/Siwa-Oasis" target="_blank" rel="noopener">Britannica</a> <span class="sep">·</span> <a href="https://en.wikipedia.org/wiki/Siwa_Oasis" target="_blank" rel="noopener">Read more on Wikipedia</a></p></details>
 <a class="tomap" href="#atlas">Back to the map</a></div></details></li></ul>
 </section></div>
 </div>
 </div>
-<section class="sources" id="sources">
-<h2>Sources</h2>
+<details class="sources" id="sources">
+<summary><h2>Sources</h2><span class="atlas-toggle"><span class="t-open">Show sources</span><span class="t-close">Hide sources</span><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5L6 6.5L11 1.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></summary>
 <p class="lead">The dates on this map follow one chronology so the eras line up. Where other chronologies differ, an entry gives a range rather than a single year.</p>
 <div class="srcgrid">
 <div><h3>Chronology</h3><ul class="srclist"><li>Ian Shaw (ed.), The Oxford History of Ancient Egypt, Oxford University Press, 2000. The era dates on this page follow it.</li></ul>
@@ -473,7 +475,7 @@ footer p{margin:4px 0}
 <li>Edfu: Patrick.reb. <a href="https://commons.wikimedia.org/wiki/File:Temple_Edfou_Egypte.jpg" target="_blank" rel="noopener">Temple Edfou Egypte.jpg</a>. CC BY-SA 3.0.</li></ul></div>
 </div>
 <p class="checked">Sources last checked December 2026</p>
-</section>
+</details>
 </main>
 <footer><p>Map and borders drawn from Natural Earth data. Type: Noto Naskh Arabic, SIL OFL 1.1.</p><p class="tag">From the land of the Nile to the world · Nilowave Studio</p></footer>
 </div>
@@ -509,7 +511,7 @@ var h=location.hash;
 if(/^#s-/.test(h))showSite(h.slice(3),false);
 else if(/^#era-\d$/.test(h))setEra(+h.slice(5));
 else if(/[?&]era=[1-6]/.test(sp))setEra(+sp.match(/[?&]era=(\d)/)[1]);else setEra(4);
-if(/[?&]open=1/.test(sp))atlas.open=true;
+var srcs=d.getElementById('sources');if(/^#sources/.test(location.hash)||/[?&]src=1/.test(sp)){srcs.open=true;if(/src=1/.test(sp))q('details.srcd').forEach(function(x){x.open=true})}q('a[href="#sources"]').forEach(function(a){a.addEventListener('click',function(){srcs.open=true})});
 })();
 </script>
 <!-- Cloudflare Web Analytics -->
