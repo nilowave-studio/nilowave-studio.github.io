@@ -34,6 +34,17 @@ input{flex:1;width:0;min-width:0;background:none;border:0;color:var(--text);font
 .cta a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,162,75,.4)}
 footer{margin-top:34px;text-align:center;font-size:12px;color:#6c768a}
 @media(max-width:380px){.row{grid-template-columns:1fr}h1{font-size:32px}}
+.sec{margin-top:34px;font-family:'Noto Sans Arabic',Inter,system-ui,sans-serif}
+.sec h2{font-family:'Cormorant Garamond','Noto Sans Arabic',serif;font-weight:600;font-size:26px;color:#fff;margin:0 0 12px;line-height:1.3}
+.sec p{color:#c9d0dd;font-size:15px;line-height:1.85;margin:0 0 12px}
+.faq h3{font-size:15px;font-weight:600;color:#EAE6DA;margin:18px 0 6px}
+.faq p{font-size:14px;color:#9AA3B5;line-height:1.8;margin:0 0 6px}
+.rel{margin-top:32px;border-top:1px solid var(--line);padding-top:20px}
+.rel h2{font-size:21px}
+.rel ul{list-style:none;padding:0;margin:0}
+.rel li{margin:0 0 12px}
+.rel a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,162,75,.4);font-size:15px}
+.rel small{display:block;color:var(--mute);font-size:12.5px;margin-top:3px;line-height:1.6}
 </style><link rel="stylesheet" href="/assets/nav/nav.css?v=3">
   <link rel="stylesheet" href="/assets/css/vision.css?v=2">
 <link rel="canonical" href="https://nilowave.pages.dev/ar/tools/rate-calculator/">
@@ -63,6 +74,7 @@ input[type=number]{direction:ltr;text-align:right}input[type=email],input[type=u
 select{direction:rtl}
 .big,.min,td:nth-child(n+2){unicode-bidi:plaintext}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ar", "mainEntity": [{"@type": "Question", "name": "كيف أحسب سعر ساعتي كفريلانسر؟", "acceptedAnswer": {"@type": "Answer", "text": "اجمع دخلك الشهري المستهدف مع مصروفات العمل الشهرية، وحوّل المجموع إلى إيراد سنوي قبل الضريبة، ثم اقسمه على ساعات العمل المدفوعة في السنة، وأضف هامش أمان."}}, {"@type": "Question", "name": "كم ساعة مدفوعة أحسب في الأسبوع؟", "acceptedAnswer": {"@type": "Answer", "text": "احسب الساعات التي تحاسب عليها فعلًا، لا الساعات التي تجلس فيها إلى المكتب. وقت البريد والعروض والإدارة لا يدخل في الساعات المدفوعة."}}, {"@type": "Question", "name": "هل أضيف الضريبة إلى سعر الساعة؟", "acceptedAnswer": {"@type": "Answer", "text": "نسبة الضريبة في الحاسبة تُستخدم لمعرفة الإيراد المطلوب قبل الضريبة، حتى يصل إلى يدك المبلغ الصافي. الضريبة على الفاتورة تُحسب بعد ذلك وتظهر للعميل كسطر منفصل."}}, {"@type": "Question", "name": "ما الفرق بين سعر الساعة وسعر المشروع؟", "acceptedAnswer": {"@type": "Answer", "text": "سعر الساعة أساس، وسعر المشروع يُبنى منه بإضافة الساعات المتوقعة والتكاليف المباشرة وهامش للمخاطر."}}]}</script>
 </head><body class="nv-pad"><div class="wrap">
 <header class="nv">
   <a class="brand" href="/ar/"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="10" fill="#C9A24B"/><path d="M6 40c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round"/><path d="M6 50c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round" opacity=".55"/></svg><span>Nilowave</span></a>
@@ -92,7 +104,32 @@ select{direction:rtl}
 </div>
 </form>
 <div class="res" id="res" aria-live="polite"></div>
-<p class="cta">تريد تسعير مشروع كامل أيضًا؟ جرّب <a href="https://nilowave.gumroad.com/" target="_blank" rel="noopener">Rate &amp; Quote Calculator</a> من Nilowave.</p>
+<section class="sec">
+<h2>كيف تُحسب سعر الساعة؟</h2>
+<p>الحاسبة لا تخمّن رقمًا. تبدأ من دخلك: المبلغ الصافي الذي تريد أن يصل إلى يدك كل شهر بعد الضريبة. يُضاف إليه المصروفات الشهرية للعمل، مثل الاشتراكات والأدوات والإنترنت والأجهزة، ثم يُقسم الناتج على الساعات التي تحاسب عليها فعليًا في السنة.</p>
+<p>الساعات التي تحاسب عليها ليست كل ساعات يومك. الحاسبة تأخذ ساعات الأسبوع المدفوعة وتضربها في أسابيع العمل بعد خصم الإجازة، لأن أسابيع الإجازة تمر دون إيراد.</p>
+<p>بعد ذلك يأتي هامش الأمان فوق الحد الأدنى. وظيفته تغطية ما لا يظهر في أي جدول: وقت الإدارة والتواصل، ومراجعات العميل، والأسابيع التي لا يوجد فيها عمل. لذلك تعرض الحاسبة رقمين: الحد الأدنى الذي لا يصح النزول تحته، والسعر المقترح الذي يحفظ لك مساحة.</p>
+</section>
+<section class="sec faq">
+<h2>أسئلة شائعة</h2>
+<h3>كيف أحسب سعر ساعتي كفريلانسر؟</h3>
+<p>اجمع دخلك الشهري المستهدف مع مصروفات العمل الشهرية، وحوّل المجموع إلى إيراد سنوي قبل الضريبة، ثم اقسمه على ساعات العمل المدفوعة في السنة. بعد ذلك أضف هامش أمان، والحاسبة تفعل الخطوات كلها في مرة واحدة.</p>
+<h3>كم ساعة مدفوعة أحسب في الأسبوع؟</h3>
+<p>احسب الساعات التي تحاسب عليها فعلًا، لا الساعات التي تجلس فيها إلى المكتب. من يبيع عشرين ساعة في الأسبوع ويقضي عشر ساعات في البريد والعروض لا يحاسب إلا على العشرين.</p>
+<h3>هل أضيف الضريبة إلى سعر الساعة؟</h3>
+<p>نسبة الضريبة في الحاسبة تُستخدم لمعرفة الإيراد المطلوب قبل الضريبة، حتى يصل إلى يدك المبلغ الصافي الذي كتبته. الضريبة على الفاتورة تُحسب بعد ذلك وتظهر للعميل كسطر منفصل.</p>
+<h3>ما الفرق بين سعر الساعة وسعر المشروع؟</h3>
+<p>سعر الساعة أساس. سعر المشروع يُبنى منه: الساعات المتوقعة مضروبة في سعر الساعة، ثم التكاليف المباشرة، ثم هامش للمخاطر. <a href="/ar/tools/project-cost/">حاسبة تكلفة المشروع</a> على Nilowave تفعل هذه الخطوة.</p>
+</section>
+<section class="sec rel">
+<h2>أدوات ومنتجات ذات صلة</h2>
+<ul>
+<li><a href="/ar/tools/project-cost/">حاسبة تكلفة المشروع وعرض السعر</a><small>حوّل سعر الساعة إلى عرض سعر ثابت لعميل من الشركات.</small></li>
+<li><a href="/ar/products/claude-skills-kit/">حزمة مهارات Claude</a><small>مهارات جاهزة تختصر وقت العمل الذي لا تحاسب عليه.</small></li>
+<li><a href="/ar/products/cv-cover-letter-pack/">حزمة السيرة الذاتية وخطاب التقديم</a><small>لتقديم نفسك للعملاء والوظائف بسعرك الجديد.</small></li>
+</ul>
+</section>
+<p class="cta">تريد تسعير مشروع كامل أيضًا؟ جرّب <a href="/ar/tools/project-cost/">حاسبة تكلفة المشروع</a> من Nilowave.</p>
 <footer>&copy; Nilowave. تقدير فقط وليس نصيحة مالية أو ضريبية.</footer>
 </div>
 <script>

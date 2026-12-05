@@ -40,6 +40,17 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
 .btn{display:inline-block;margin-top:12px;background:var(--gold);color:#0B1220;border:0;border-radius:999px;padding:11px 22px;font:inherit;font-weight:600;cursor:pointer}
 .box{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;white-space:pre-wrap;word-break:break-word}
 .note{margin-top:16px;font-size:12px;color:#6c768a}
+.sec{margin-top:34px;font-family:'Noto Sans Arabic',Inter,system-ui,sans-serif}
+.sec h2{font-family:'Cormorant Garamond','Noto Sans Arabic',serif;font-weight:600;font-size:26px;color:#fff;margin:0 0 12px;line-height:1.3}
+.sec p{color:#c9d0dd;font-size:15px;line-height:1.85;margin:0 0 12px}
+.faq h3{font-size:15px;font-weight:600;color:#EAE6DA;margin:18px 0 6px}
+.faq p{font-size:14px;color:#9AA3B5;line-height:1.8;margin:0 0 6px}
+.rel{margin-top:32px;border-top:1px solid var(--line);padding-top:20px}
+.rel h2{font-size:21px}
+.rel ul{list-style:none;padding:0;margin:0}
+.rel li{margin:0 0 12px}
+.rel a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,162,75,.4);font-size:15px}
+.rel small{display:block;color:var(--mute);font-size:12.5px;margin-top:3px;line-height:1.6}
 </style><link rel="stylesheet" href="/assets/nav/nav.css?v=3">
   <link rel="stylesheet" href="/assets/css/vision.css?v=2">
 <link rel="canonical" href="https://nilowave.pages.dev/ar/tools/project-cost/">
@@ -69,6 +80,7 @@ input[type=number]{direction:ltr;text-align:right}input[type=email],input[type=u
 select{direction:rtl}
 .big,.min,td:nth-child(n+2){unicode-bidi:plaintext}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ar", "mainEntity": [{"@type": "Question", "name": "كيف أسعّر مشروعًا لعميل من الشركات؟", "acceptedAnswer": {"@type": "Answer", "text": "ابدأ بالساعات المتوقعة لكل مرحلة، واضربها في سعر ساعتك، ثم أضف التكاليف المباشرة، ثم هامش مخاطر يتناسب مع وضوح النطاق، وأخيرًا هامش ربح."}}, {"@type": "Question", "name": "كم هامش المخاطر المناسب؟", "acceptedAnswer": {"@type": "Answer", "text": "من عشرة إلى خمسة عشر بالمئة لمشروع واضح النطاق، ومن عشرين إلى ثلاثين بالمئة لمشروع مفتوح أو محتواه من جهة العميل. الهامش يغطي الزيادة ولا يُوزّع كربح."}}, {"@type": "Question", "name": "هل يشمل السعر الضريبة؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. السعر الثابت قبل الضريبة، والضريبة تُضاف على الفاتورة وتظهر للعميل كسطر منفصل."}}, {"@type": "Question", "name": "ماذا أفعل إذا طلب العميل خصمًا؟", "acceptedAnswer": {"@type": "Answer", "text": "خصم من هامش الربح فقط، ولا تخصم من هامش المخاطر ولا من التكاليف المباشرة."}}]}</script>
 </head>
 
 <body class="nv-pad"><div class="wrap">
@@ -92,6 +104,31 @@ select{direction:rtl}
 <div class="row"><div class="f"><label for="c">التكاليف المباشرة (أدوات، مواد، رسوم)</label><div class="in"><i>$</i><input id="c" type="number" inputmode="decimal" min="0" value="50"></div></div><div class="f"><label for="b">هامش المخاطر</label><div class="in"><input id="b" type="number" inputmode="decimal" min="0" max="100" value="15"><b>%</b></div></div></div>
 <div class="row"><div class="f"><label for="mg">هامش الربح</label><div class="in"><input id="mg" type="number" inputmode="decimal" min="0" max="90" value="10"><b>%</b></div></div><div class="f"><label for="t">الضريبة / القيمة المضافة على الفاتورة</label><div class="in"><input id="t" type="number" inputmode="decimal" min="0" max="50" value="0"><b>%</b></div></div></div></form>
 <div class="res" id="res" aria-live="polite"></div>
+<section class="sec">
+<h2>كيف تُبنى تسعيرة مشروع ثابتة؟</h2>
+<p>العميل من الشركات يريد رقمًا واحدًا، لا سعر ساعة. الحاسبة تحوّل تقديرك إلى سعر ثابت: الساعات المتوقعة مضروبة في سعر ساعتك، ثم تُضاف التكاليف المباشرة مثل الأدوات والمواد والرسوم.</p>
+<p>هامش المخاطر ليس ربحًا. هو ما يغطي ما قد يزيد بعد الاتفاق: جولات مراجعة إضافية، أو تأخير في المحتوى من جهة العميل، أو توسع في النطاق. كلما كان النطاق أقل وضوحًا، اتسع الهامش.</p>
+<p>هامش الربح هو ما يبقى لك فعلًا بعد التكاليف. الضريبة تُحسب على الفاتورة بعد السعر وتظهر للعميل كسطر منفصل، ولا تدخل في رقمك الصافي.</p>
+</section>
+<section class="sec faq">
+<h2>أسئلة شائعة</h2>
+<h3>كيف أسعّر مشروعًا لعميل من الشركات؟</h3>
+<p>ابدأ بالساعات المتوقعة لكل مرحلة، واضربها في سعر ساعتك، ثم أضف التكاليف المباشرة، ثم هامش مخاطر يتناسب مع وضوح النطاق، وأخيرًا هامش ربح. الرقم الذي يظهر هو السعر الثابت الذي تلتزم به.</p>
+<h3>كم هامش المخاطر المناسب؟</h3>
+<p>لمشروع واضح النطاق ومراجعات محددة، من عشرة إلى خمسة عشر بالمئة. ولمشروع مفتوح أو محتواه يأتي من جهة العميل، من عشرين إلى ثلاثين بالمئة. هذا الهامش لا يُوزّع كربح، بل يغطي الزيادة إن حدثت.</p>
+<h3>هل يشمل السعر الضريبة؟</h3>
+<p>لا. السعر الثابت هو ما تتفق عليه قبل الضريبة، والضريبة تُضاف على الفاتورة وتظهر للعميل كسطر منفصل حسب النسبة في بلدك.</p>
+<h3>ماذا أفعل إذا طلب العميل خصمًا؟</h3>
+<p>خصم من هامش الربح، ولا تخصم من هامش المخاطر ولا من التكاليف المباشرة. إن لم يبقَ ربح بعد الخصم، فالخصم أكبر من قدر المشروع.</p>
+</section>
+<section class="sec rel">
+<h2>أدوات ومنتجات ذات صلة</h2>
+<ul>
+<li><a href="/ar/tools/rate-calculator/">حاسبة سعر الساعة للفريلانسر</a><small>اعرف سعر ساعتك أولًا، ثم استخدمه في هذه الحاسبة.</small></li>
+<li><a href="/ar/tools/fee-calculator/">حاسبة رسوم المنصات</a><small>اعرف ما تأخذه المنصة قبل أن تثبّت السعر النهائي.</small></li>
+<li><a href="/ar/products/claude-skills-kit/">حزمة مهارات Claude</a><small>مهارات جاهزة تختصر ساعات التنفيذ التي تسعّرها هنا.</small></li>
+</ul>
+</section>
 <p class="cta">المزيد من الأدوات المجانية: <a href="/ar/#tools">كل أدوات Nilowave</a></p>
 <footer>&copy; Nilowave. تقديرات فقط وليست نصيحة مالية أو قانونية أو ضريبية.</footer>
 </div>
