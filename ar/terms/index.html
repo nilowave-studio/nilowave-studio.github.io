@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <script>try{if(localStorage.getItem("nw-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
-<script>document.documentElement.className+=" js";</script>
+<script src="/assets/js/pages/ar-terms.1.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>الشروط — نايلو ويف</title>
 <meta name="description" content="الاتفاق بينك وبين نايلو ويف عند استخدام هذا الموقع أو شراء منتج.">
@@ -737,7 +737,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="ns-word">Nilowave</div>
 <div class="ns-tag">من أرض النيل إلى العالم</div>
 </div></div>
-<script>(function(){var b=document.getElementById('nilo-boot');window.__niloBootDone=function(){if(!b||b.classList.contains('is-gone'))return;b.classList.add('is-gone');setTimeout(function(){b.parentNode&&b.parentNode.removeChild(b)},420)};window.addEventListener('load',function(){setTimeout(window.__niloBootDone,900)});setTimeout(window.__niloBootDone,4200);})();</script>
+<script src="/assets/js/pages/ar-terms.2.js"></script>
 
 <header class="nv">
   <a class="brand" href="/ar/">
@@ -832,50 +832,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <nav class="f-policy" aria-label="قانوني"><a href="/ar/privacy/">الخصوصية</a><a href="/ar/terms/">الشروط</a><a href="/ar/refunds/">الاسترداد</a><a href="/ar/cookies/">ملفات تعريف الارتباط</a></nav>
 </footer>
 
-<script>
-
-document.querySelectorAll('.sub-toggle').forEach(function(b){
-  b.addEventListener('click', function(e){
-    e.preventDefault(); e.stopPropagation();
-    var p = b.parentElement;
-    var open = p.classList.toggle('open');
-    b.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-});
-document.addEventListener('click', function(e){
-  document.querySelectorAll('.has-sub.open').forEach(function(p){
-    if (!p.contains(e.target)){ p.classList.remove('open'); var b=p.querySelector('.sub-toggle'); if(b) b.setAttribute('aria-expanded','false'); }
-  });
-});
-
-(function(){
-  var els=document.querySelectorAll('.reveal');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}
-    });
-  },{threshold:.12});
-  els.forEach(function(e){io.observe(e)});
-  setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},2600);
-})();
-</script>
-
-<script>
-(function(){var box=document.querySelector("[data-tf]");if(!box)return;
-var items=[].slice.call(box.querySelectorAll("[data-cat]")),chips=[].slice.call(document.querySelectorAll(".tf-chip")),more=document.querySelector(".tf-more"),cat="all",open=false,LIM=3;
-function render(){var vis=items.filter(function(i){return cat==="all"||i.getAttribute("data-cat")===cat});
-items.forEach(function(i){i.classList.add("tf-hide")});
-vis.forEach(function(i,n){if(open||n<LIM)i.classList.remove("tf-hide")});
-var rest=vis.length-LIM;if(rest>0){more.style.display="";more.textContent=open?more.getAttribute("data-less"):more.getAttribute("data-more")+" ("+rest+")"}else more.style.display="none";
-chips.forEach(function(c){c.setAttribute("aria-pressed",c.getAttribute("data-f")===cat?"true":"false")})}
-chips.forEach(function(c){c.addEventListener("click",function(){cat=c.getAttribute("data-f");open=false;render()})});
-more.addEventListener("click",function(){open=!open;render()});render()})();
-</script>
+<script src="/assets/js/pages/ar-terms.3.js"></script>
 <script src="/assets/nav/nav.js?v=2" defer></script>
 <script src="/assets/pwa/install.js" defer></script>
 <button id="toTop" type="button" aria-label="العودة إلى أعلى الصفحة" title="العودة إلى أعلى الصفحة"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19.5V5.5M5.8 11.7 12 5.5l6.2 6.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<script>(function(){var b=document.getElementById('toTop');if(!b)return;function upd(){if(window.scrollY>420)b.classList.add('on');else b.classList.remove('on')}window.addEventListener('scroll',upd,{passive:true});upd();b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'})})})();</script>
+<script src="/assets/js/pages/ar-terms.4.js"></script>
 <script src="/assets/liquid-cursor.js?v=1" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5358fd3168ac44e5862691a6e0671831"}'></script>

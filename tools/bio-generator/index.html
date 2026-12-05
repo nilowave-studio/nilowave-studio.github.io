@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <script>try{if(localStorage.getItem("nw-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<script src="/assets/js/events.js" defer></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Freelancer Bio Generator | Nilowave</title>
 <meta name="description" content="Turn a few facts into a short professional bio for LinkedIn, Upwork or your site. Template based, runs in your browser.">
@@ -120,7 +121,7 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
 </header>
 <h1>A short <em>bio</em> from a few facts</h1>
 <p class="sub">Fill in what is true about you and get three ready bio lengths to edit. It is a template, so check the wording sounds like you.</p>
-<form onsubmit="return false" novalidate>
+<form data-nosubmit novalidate>
 <div class="f"><label for="nm">Name</label><div class="in"><input id="nm" placeholder="Your name"></div></div>
 <div class="f"><label for="job">What you do</label><div class="in"><input id="job" placeholder="brand designer"></div></div>
 <div class="f"><label for="who">Who you help</label><div class="in"><input id="who" placeholder="small businesses"></div></div>
@@ -175,16 +176,7 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
     <p class="f-copy">© 2026 Nilowave · A digital products studio</p>
   </div>
 </footer>
-<script>const $=id=>document.getElementById(id);
-function up(){const n=$('nm').value.trim()||'I',job=$('job').value.trim(),who=$('who').value.trim(),res=$('res').value.trim(),loc=$('loc').value.trim();
-const nm=$('nm').value.trim();const first=nm?nm+' is':'I am';const me=nm?nm:'I';
-if(!job){$('out').innerHTML='<div class="box">Add what you do to see your bio.</div>';return}
-const s=(nm?nm+' is a ':'I am a ')+job+(loc?' based in '+loc:'')+(who?' who helps '+who:'')+'.';
-const m=s+(res?' '+(nm?nm+' has ':'I have ')+res+'.':'');
-const l=m+' '+(nm?'Get in touch to talk about your project.':'Get in touch to talk about your project.');
-const c=t=>'<div class="box">'+t.replace(/</g,'&lt;')+'</div><button class="btn" onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent)">Copy</button>';
-$('out').innerHTML='<p class="lab" style="margin-top:20px">One line</p>'+c(s)+'<p class="lab" style="margin-top:20px">Short</p>'+c(m)+'<p class="lab" style="margin-top:20px">With a call to action</p>'+c(l)}
-document.querySelectorAll('input').forEach(i=>i.addEventListener('input',up));up();</script><script src="/assets/nav/nav.js?v=2" defer></script>
+<script src="/assets/js/pages/tools-bio-generator.js"></script><script src="/assets/nav/nav.js?v=2" defer></script>
 <script src="/assets/pwa/install.js" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5358fd3168ac44e5862691a6e0671831"}'></script>

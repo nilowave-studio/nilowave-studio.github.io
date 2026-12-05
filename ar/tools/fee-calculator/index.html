@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <script>try{if(localStorage.getItem("nw-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<script src="/assets/js/events.js" defer></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حاسبة رسوم المنصات وصافي ما تستلمه | Nilowave</title>
 <meta name="description" content="حاسبة مجانية: اعرف الرسوم وصافي ما تستلمه من مبيعاتك على Gumroad وPayhip وKo-fi وPayPal.">
@@ -90,7 +91,7 @@ select{direction:rtl}
 </header>
 <h1>كم <em>تحتفظ به فعلًا</em> من كل عملية بيع؟</h1>
 <p class="sub">اختر المنصة وأدخل السعر لترى الرسوم وصافي ما تستلمه. لا يُحفظ شيء ولا يُرسل إلى أي مكان.</p>
-<form onsubmit="return false" novalidate>
+<form data-nosubmit novalidate>
 <div class="f"><label for="price">سعر البيع (دولار أمريكي)</label><div class="in"><i>$</i><input id="price" type="number" inputmode="decimal" min="0" value="20"></div></div>
 <div class="f"><label for="plat">المنصة</label><div class="in"><select id="plat">
 <option value="gr">Gumroad، رابط مباشر أو صفحتك</option>
@@ -113,31 +114,7 @@ select{direction:rtl}
 <p class="cta">تسعّر منتجاتك؟ استخدم <a href="/ar/tools/project-cost/">حاسبة تكلفة المشروع وعرض السعر</a> من Nilowave.</p>
 <footer>&copy; Nilowave. ليست نصيحة مالية أو ضريبية.</footer>
 </div>
-<script>
-const $=id=>document.getElementById(id),n=id=>parseFloat($(id).value)||0;
-const m=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-function calc(){
- const p=n('price'),k=$('plat').value,intl=$('intl').checked;
- $('intlw').style.display=(k==='ph'||k==='kf'||k==='pp')?'flex':'none';
- const r=$('res');
- if(p<=0){r.innerHTML='<div class="err">أدخل سعر البيع لتظهر الرسوم.</div>';return}
- const pay=(p*(0.0349+(intl?0.015:0))+0.49);
- let rows=[],fee=0;
- if(k==='gr'){const a=p*.10+.5,b=p*.029+.3;rows=[['رسوم Gumroad (10% + 0.50$)',a],['معالجة البطاقة (2.9% + 0.30$)',b]];fee=a+b}
- else if(k==='gd'){fee=p*.30;rows=[['رسوم Discover (30% شاملة)',fee]]}
- else if(k==='ph'){const a=p*.05;rows=[['رسوم Payhip (5%)',a],['رسوم PayPal ('+(intl?'5.00':'3.49')+'% + 0.49$)',pay]];fee=a+pay}
- else if(k==='kf'){const a=p*.05;rows=[['رسوم Ko-fi (5%)',a],['رسوم PayPal ('+(intl?'5.00':'3.49')+'% + 0.49$)',pay]];fee=a+pay}
- else{rows=[['رسوم PayPal ('+(intl?'5.00':'3.49')+'% + 0.49$)',pay]];fee=pay}
- fee=Math.min(fee,p);const net=p-fee,pct=net/p*100;
- let h='<div class="lab">صافي ما تستلمه</div><div class="big">'+m(net)+'</div><div class="min">'+pct.toFixed(1)+'% من السعر</div>'+
- '<div class="meta"><div><span><b>إجمالي الرسوم</b></span><span><b>'+m(fee)+'</b></span></div>'+rows.map(x=>'<div><span>'+x[0]+'</span><span>'+m(x[1])+'</span></div>').join('');
- const rt=n('rate');
- if(rt>0){const sp=Math.min(n('spr'),20),loc=net*rt*(1-sp/100),c=($('cur').value||'').toUpperCase().trim()||'محلي';
-  h+='<div style="display:block;margin-top:8px;padding-top:8px;border-top:1px solid var(--kb-243049)"><span>بعد التحويل بسعر '+rt+' '+c+' لكل 1$ وهامش '+sp+'%</span><div style="color:var(--kt-c9a24b);font-family:\'Cormorant Garamond\',serif;font-size:26px;font-weight:700">'+loc.toLocaleString('en-US',{maximumFractionDigits:2})+' '+c+'</div></div>'}
- r.innerHTML=h+'</div>';
-}
-document.querySelectorAll('input,select').forEach(i=>i.addEventListener('input',calc));calc();
-</script><script src="/assets/nav/nav.js?v=2" defer></script>
+<script src="/assets/js/pages/ar-tools-fee-calculator.js"></script><script src="/assets/nav/nav.js?v=2" defer></script>
 <script src="/assets/pwa/install.js" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5358fd3168ac44e5862691a6e0671831"}'></script>

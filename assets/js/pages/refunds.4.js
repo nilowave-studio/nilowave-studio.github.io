@@ -1,0 +1,1 @@
+(function(){var b=document.getElementById('toTop');if(!b)return;function upd(){if(window.scrollY>420)b.classList.add('on');else b.classList.remove('on')}window.addEventListener('scroll',upd,{passive:true});upd();b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'})})})();
