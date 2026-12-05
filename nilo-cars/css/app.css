@@ -62,7 +62,7 @@ input.txt{width:100%;max-width:340px;background:var(--navy3);border:1px solid va
 .brand{white-space:nowrap}.top .btn.sm{white-space:nowrap;padding:5px 10px}
 @media(max-width:420px){.brand{font-size:1.05rem}.brand img{width:26px;height:26px}.top{gap:6px;padding:10px}}
 /* v1.2.0 app-shell: bottom nav, home, search, covers */
-.wrap{padding-bottom:120px}
+.wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 .bnav{position:fixed;bottom:0;left:0;right:0;z-index:35;display:flex;background:rgba(11,18,32,.97);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--mute);font-size:.68rem;padding:5px 2px;border-radius:10px}
 .bnav a.on{color:var(--gold);background:rgba(201,162,75,.08)}
