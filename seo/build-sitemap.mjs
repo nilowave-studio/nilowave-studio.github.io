@@ -1,0 +1,64 @@
+// Regenerate sitemap.xml and robots.txt from the pages that actually exist.
+// Skips noindex pages, the 404/offline shells, redirect stubs and the app shells,
+// all listed in seo/site.config.json.
+import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+
+const root = new URL('..', import.meta.url).pathname;
+const cfg = JSON.parse(readFileSync(join(root, 'seo/site.config.json'), 'utf8'));
+const base = cfg.baseUrl.replace(/\/+$/, '');
+const excluded = new Set(cfg.excludeFromSitemap || []);
+const skipDirs = new Set(['.git', 'node_modules', 'seo', 'nilo-cars', 'nilo-courses', 'assets', 'ar']);
+
+function walk(dir, out = []) {
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    const st = statSync(p);
+    if (st.isDirectory()) {
+      if (!skipDirs.has(name)) walk(p, out);
+    } else if (name.endsWith('.html')) {
+      out.push(p);
+    }
+  }
+  return out;
+}
+
+const files = [];
+// English/root tree
+for (const name of readdirSync(root)) {
+  const p = join(root, name);
+  if (!statSync(p).isDirectory() || name === 'ar') continue;
+  if (name === 'assets' || name.startsWith('.')) continue;
+  if (statSync(p).isDirectory()) walk(p, files);
+}
+files.push(join(root, 'index.html'));
+// Arabic tree
+walk(join(root, 'ar'), files);
+
+const urls = new Set();
+for (const file of files) {
+  const rel = relative(root, file).split('\\').join('/');
+  if (excluded.has(rel)) continue;
+  if (rel.startsWith('nilo-')) continue;
+  const html = readFileSync(file, 'utf8');
+  if (/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(html)) continue;
+  let url;
+  if (rel.endsWith('index.html')) {
+    const dir = rel.slice(0, -'index.html'.length);
+    url = base + '/' + dir;
+  } else {
+    url = base + '/' + rel;
+  }
+  urls.add(url);
+}
+
+const list = Array.from(urls).sort((a, b) => a.length - b.length || a.localeCompare(b));
+const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+  + list.map(u => '  <url><loc>' + u + '</loc></url>').join('\n')
+  + '\n</urlset>\n';
+writeFileSync(join(root, 'sitemap.xml'), xml);
+
+writeFileSync(join(root, 'robots.txt'),
+  'User-agent: *\nAllow: /\nDisallow: /404.html\nDisallow: /offline.html\n\nSitemap: ' + base + '/sitemap.xml\n');
+
+console.log(JSON.stringify({ urls: list.length, sample: list.slice(0, 3), last: list.slice(-3) }));

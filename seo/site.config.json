@@ -1,0 +1,12 @@
+{
+  "baseUrl": "https://nilowave.pages.dev",
+  "legacyHosts": ["https://nilowave.pages.dev"],
+  "excludeFromSitemap": [
+    "404.html",
+    "offline.html",
+    "nilo-cars/",
+    "nilo-courses/",
+    "ar/products/index.html",
+    "products/index.html"
+  ]
+}
