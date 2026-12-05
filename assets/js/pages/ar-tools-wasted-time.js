@@ -2,7 +2,7 @@
 (function () {
   function money(n, lang) {
     var v = Math.round(n);
-    return lang === 'ar' ? v.toLocaleString('en-US') + ' ج.م' : '$' + v.toLocaleString('en-US');
+    return lang === 'ar' ? v.toLocaleString('en-US') : '$' + v.toLocaleString('en-US');
   }
   function num(id) { var e = document.getElementById(id); var v = e ? parseFloat(e.value) : NaN; return isFinite(v) && v >= 0 ? v : 0; }
   window.wtCalc = function () {
@@ -11,7 +11,7 @@
     var perYear = h * w, moneyYear = perYear * r, perMonth = moneyYear / 12;
     var out = document.getElementById('wt-out');
     if (!out) return;
-    out.innerHTML = '<p class="wt-big">' + perYear.toLocaleString('en-US') + (ar ? ' ساعة في السنة' : ' hours a year') + '</p>' +
-      '<p class="wt-sub">' + (ar ? 'أي ما يعادل ' : 'which is ') + money(moneyYear, ar ? 'ar' : 'en') + (ar ? ' في السنة، و' : ' a year, and ') + money(perMonth, ar ? 'ar' : 'en') + (ar ? ' في الشهر.' : ' a month.') + '</p>';
+    out.innerHTML = '<p class="wt-big">' + perYear.toLocaleString('en-US') + ' ساعة في السنة</p>' +
+      '<p class="wt-sub">يعني <span class="wt-num">' + money(moneyYear, 'ar') + ' جنيه</span> في السنة، و<span class="wt-num">' + money(perMonth, 'ar') + ' جنيه</span> في الشهر.</p>';
   };
 })();
