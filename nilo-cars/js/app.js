@@ -334,7 +334,8 @@ function niloMini(kind, size) {
   }
   function lkRows(blank) {
     var tool = '<a class="lk" href="https://nilowave.pages.dev/tools/hieroglyph-name"' + (blank ? ' target="_blank" rel="noopener"' : '') + '><span class="tile-ic">' + ic('glyph', 20) + '</span><b>' + L('اكتب اسمك بالهيروغليفي', 'Write your name in hieroglyphs') + '</b><span class="lk-go" aria-hidden="true">›</span></a>';
-    return '<div class="lkl">' + tool + LINKS.map(function (x) { return '<a class="lk" href="' + x[1] + '"' + (blank ? ' target="_blank" rel="noopener"' : '') + '><span class="tile-ic">' + ic(x[2], 20) + '</span><b>' + x[0] + '</b><span class="lk-go" aria-hidden="true">›</span></a>'; }).join('') + '</div>';
+    var map = '<a class="lk" href="https://nilowave.pages.dev/tools/egypt-map/?lang=' + (st.lang === 'ar' ? 'ar' : 'en') + '"' + (blank ? ' target="_blank" rel="noopener"' : '') + '><span class="tile-ic">' + ic('globe', 20) + '</span><b>' + L('مصر عبر العصور', 'Egypt Through the Ages') + '</b><span class="lk-go" aria-hidden="true">›</span></a>';
+    return '<div class="lkl">' + tool + map + LINKS.map(function (x) { return '<a class="lk" href="' + x[1] + '"' + (blank ? ' target="_blank" rel="noopener"' : '') + '><span class="tile-ic">' + ic(x[2], 20) + '</span><b>' + x[0] + '</b><span class="lk-go" aria-hidden="true">›</span></a>'; }).join('') + '</div>';
   }
   function heroRoad() { return '<div class="nc-road" aria-hidden="true"><div class="nc-lane"></div></div>'; }
   function noCar() {
