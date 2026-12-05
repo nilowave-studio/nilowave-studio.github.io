@@ -36,6 +36,10 @@
       '<g transform="translate(0,26)" fill="currentColor">' + parts.join('') + '</g></svg>';
   }
 
+  function toAr(n) {
+    return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); });
+  }
+
   var idx = dayOfYear(cairoDate()) % P.length;
   var row = P[idx];
   box.textContent = row[0];
@@ -45,6 +49,6 @@
   var cart = document.getElementById('pv-cart');
   if (cart) cart.innerHTML = cartouche(row[1]);
   var num = document.getElementById('pv-num');
-  if (num) num.textContent = (lang === 'ar' ? 'مثل رقم ' + (idx + 1) + ' من ٦٠' : 'Proverb ' + (idx + 1) + ' of 60');
+  if (num) num.textContent = (lang === 'ar' ? 'مثل رقم ' + toAr(idx + 1) + ' من ' + toAr(60) : 'Proverb ' + (idx + 1) + ' of 60');
   box.setAttribute('data-keyword', row[1]);
 })();
