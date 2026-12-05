@@ -49,7 +49,7 @@
     var H = art.clientHeight || (mobile ? 280 : 360);
     var cx = W / 2;
     var R = mobile ? Math.min(58, W * 0.15) : Math.min(112, W * 0.088);
-    var yc = mobile ? H * 0.375 : H * 0.415;
+    var yc = H * 0.46;
     var margin = mobile ? 4 : 14;
     var wingLen = cx - R - margin;
     var P = function (x, y) { return x.toFixed(2) + ' ' + y.toFixed(2); };
