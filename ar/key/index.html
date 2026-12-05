@@ -779,22 +779,41 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </article></div>
 
 <footer>
-  <div class="f-art" aria-hidden="true">
-    <svg viewBox="0 0 1440 200" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <radialGradient id="f-glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0" stop-color="#e8c876" stop-opacity=".85"/>
-          <stop offset=".45" stop-color="#c9a24b" stop-opacity=".32"/>
-          <stop offset="1" stop-color="#c9a24b" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <circle cx="720" cy="112" r="86" fill="url(#f-glow)"/>
-      <circle cx="720" cy="112" r="30" fill="#c9a24b"/>
-      <path d="M0 120C180 92 300 148 480 124S780 96 960 122S1260 150 1440 118V200H0Z" fill="#3f7d8c" opacity=".26"/>
-      <path d="M0 142C160 118 320 162 500 142S820 116 1000 140S1300 164 1440 138V200H0Z" fill="#3f7d8c" opacity=".45"/>
-      <path d="M0 160C200 138 360 178 560 160S900 136 1100 158S1340 178 1440 156V200H0Z" fill="#c9a24b" opacity=".32"/>
-      <path d="M0 176C220 158 420 192 640 178S1000 156 1200 176S1380 190 1440 174V200H0Z" fill="#0b1220"/>
-    </svg>
+  <style>
+
+footer .f-pylon{position:relative;height:280px;overflow:hidden;background:#0b1220;line-height:0}
+footer .f-pylon .f-py,footer .f-pylon .f-py-l{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+footer .f-pylon .f-py-l{display:none}
+footer .f-sun{position:absolute;left:53.8%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(226,158,66,.16) 0%,rgba(226,158,66,.07) 45%,rgba(226,158,66,0) 100%)}
+footer .f-clk{position:absolute;left:53.8%;top:7%;transform:translateX(-50%);width:80%;text-align:center;line-height:1;z-index:2}
+footer .f-hm{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;color:#f7f1e4;letter-spacing:.02em}
+footer .f-mer{font-family:'Cormorant Garamond',Georgia,serif;font-size:15px;color:#c9a961;margin-inline-start:.22em}
+footer .f-dt{display:block;margin-top:.5rem;font-size:9px;letter-spacing:.14em;color:#d9c08d;text-shadow:0 1px 3px rgba(11,18,32,.85)}
+footer .f-cop{display:block;margin-top:.25rem;font-size:9px;letter-spacing:.14em;color:#c9a961;text-shadow:0 1px 3px rgba(11,18,32,.85)}
+html[lang="ar"] footer .f-hm{font-family:'Noto Sans Arabic',sans-serif;font-weight:300;font-size:27px}
+html[lang="ar"] footer .f-mer{font-family:'Noto Sans Arabic',sans-serif;font-size:13px}
+html[lang="ar"] footer .f-dt,html[lang="ar"] footer .f-cop{font-family:'Noto Sans Arabic',sans-serif;letter-spacing:.02em;font-size:10px}
+@media(min-width:601px){
+  footer .f-pylon{height:384px}
+  footer .f-clk{top:9%}
+  footer .f-hm{font-size:44px}
+  footer .f-mer{font-size:20px}
+  footer .f-dt,footer .f-cop{font-size:11px}
+}
+[data-theme="light"] footer .f-pylon{background:#f1ece0}
+[data-theme="light"] footer .f-pylon .f-py{display:none}
+[data-theme="light"] footer .f-pylon .f-py-l{display:block}
+[data-theme="light"] footer .f-sun{background:radial-gradient(closest-side,rgba(107,83,32,.13) 0%,rgba(107,83,32,.055) 45%,rgba(107,83,32,0) 100%)}
+[data-theme="light"] footer .f-hm{color:#0b1220}
+[data-theme="light"] footer .f-mer,[data-theme="light"] footer .f-cop{color:#8a6a28;text-shadow:none}
+[data-theme="light"] footer .f-dt{color:#4a5568;text-shadow:none}
+</style>
+<div class="f-pylon" role="group" aria-label="Cairo time and the Coptic date">
+    <img class="f-py" src="/assets/footer/pylon-1280.webp?v=5" srcset="/assets/footer/pylon-390.webp?v=5 1170w, /assets/footer/pylon-1280.webp?v=5 2560w" sizes="100vw" alt="The pylon of Luxor, photographed frontally, in the colours of the footer" decoding="async">
+    <img class="f-py-l" src="/assets/footer/pylon-light-1280.webp?v=5" srcset="/assets/footer/pylon-light-390.webp?v=5 1170w, /assets/footer/pylon-light-1280.webp?v=5 2560w" sizes="100vw" alt="" aria-hidden="true" decoding="async">
+    <div class="f-sun" aria-hidden="true"></div>
+    <div class="f-clk"><span class="f-hm">--:--</span><span class="f-mer"></span><span class="f-dt"></span><span class="f-cop"></span></div>
   </div>
   <div class="f-body">
     <a class="f-brand" href="/ar/">
@@ -833,6 +852,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5358fd3168ac44e5862691a6e0671831"}'></script>
 <!-- End Cloudflare Web Analytics -->
 <script src="/assets/theme/theme.js?v=1" defer></script>
-<script src="/assets/js/footer-clock.js" defer></script>
+<script src="/assets/js/footer-pylon.js" defer></script>
 </body>
 </html>
