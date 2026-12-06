@@ -16,11 +16,10 @@
   ids.forEach(function(id){
     var s=document.getElementById(id); if(!s||!s.parentNode) return;
     var d=document.createElement('div'); d.className='sr-div'; d.setAttribute('aria-hidden','true');
-    d.innerHTML='<svg viewBox="0 0 560 84" preserveAspectRatio="xMidYMax meet"><defs><radialGradient id="srg'+id+'"><stop offset="0" stop-color="#f6e2a8"/><stop offset=".6" stop-color="#c9a24b"/><stop offset="1" stop-color="#a8863c"/></radialGradient><radialGradient id="srh'+id+'"><stop offset="0" stop-color="#c9a24b" stop-opacity=".45"/><stop offset="1" stop-color="#c9a24b" stop-opacity="0"/></radialGradient></defs>'+
-    '<circle class="sr-glow" cx="280" cy="66" r="52" fill="url(#srh'+id+')"/>'+
-    '<g class="sr-sun"><circle cx="280" cy="52" r="20" fill="url(#srg'+id+')"/></g>'+
-    '<rect x="0" y="66" width="560" height="18" fill="var(--kb-0b1220,#0b1220)"/>'+
-    '<path class="sr-line" d="M0 66H245M315 66H560"/>'+
+    d.innerHTML='<svg viewBox="0 0 560 84" preserveAspectRatio="xMidYMax meet"><defs><clipPath id="src'+id+'"><rect width="560" height="66"/></clipPath><radialGradient id="srg'+id+'"><stop offset="0" stop-color="#f6e2a8"/><stop offset=".6" stop-color="#c9a24b"/><stop offset="1" stop-color="#a8863c"/></radialGradient><radialGradient id="srh'+id+'"><stop offset="0" stop-color="#c9a24b" stop-opacity=".45"/><stop offset="1" stop-color="#c9a24b" stop-opacity="0"/></radialGradient></defs>'+
+    '<circle class="sr-glow" cx="280" cy="66" r="52" fill="url(#srh'+id+')" clip-path="url(#src'+id+')"/>'+
+    '<g clip-path="url(#src'+id+')"><g class="sr-sun"><circle cx="280" cy="52" r="20" fill="url(#srg'+id+')"/></g></g>'+
+        '<path class="sr-line" d="M0 66H245M315 66H560"/>'+
     '<path class="sr-wave" d="M250 69c8-4 14-4 20 0s14 4 20 0 14-4 20 0"/></svg>';
     s.parentNode.insertBefore(d,s); items.push(d);
   });
