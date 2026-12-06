@@ -48,9 +48,9 @@ var GLYPHS=[{"d":"M82 0V45L166 60L180 69Q179 73 179 80Q179 121 246 151L192 347Q1
     var o='';
     [1,-1].forEach(function(s){
       for(var k=0;k<3;k++){
-        var y0=cy-8+k*6.6, th=5.6;
-        o+='<path d="M'+(cx+s*12)+' '+n(y0)+'C'+(cx+s*half*.4)+' '+n(y0-7)+' '+(cx+s*half*.72)+' '+n(y0-6)+' '+(cx+s*half)+' '+n(y0-12)+
-           'L'+(cx+s*half)+' '+n(y0-12+th)+'C'+(cx+s*half*.7)+' '+n(y0-5+th+1)+' '+(cx+s*half*.38)+' '+n(y0-6+th)+' '+(cx+s*12)+' '+n(y0+th)+'Z" fill="url(#gold)" stroke="#6b5015" stroke-width=".5"/>';
+        var y0=cy-7+k*6.2, t0=5.4-k*.5, tt=3.2-k*.35;
+        o+='<path d="M'+(cx+s*12)+' '+n(y0)+'C'+(cx+s*half*.42)+' '+n(y0-6)+' '+(cx+s*half*.76)+' '+n(y0-9)+' '+(cx+s*half)+' '+n(y0-21)+
+           'L'+(cx+s*half)+' '+n(y0-21+tt)+'C'+(cx+s*half*.74)+' '+n(y0-8+tt)+' '+(cx+s*half*.4)+' '+n(y0-6+t0)+' '+(cx+s*12)+' '+n(y0+t0)+'Z" fill="url(#gold)" stroke="#6b5015" stroke-width=".5"/>';
       }
       o+='<path d="M'+(cx+s*14)+' '+n(cy+1.4)+'C'+(cx+s*half*.45)+' '+n(cy-3)+' '+(cx+s*half*.75)+' '+n(cy-3)+' '+(cx+s*half)+' '+n(cy-6)+'" fill="none" stroke="#fff3c8" stroke-width=".7" opacity=".45"/>';
     });
@@ -97,10 +97,10 @@ var GLYPHS=[{"d":"M82 0V45L166 60L180 69Q179 73 179 80Q179 121 246 151L192 347Q1
     return '<path d="'+g.d+'" transform="translate('+n(tx)+' '+n(ty)+') scale('+s.toFixed(4)+' '+(-s).toFixed(4)+')" fill="#f2dca4" fill-opacity=".92"/>';
   }
   function glyphs(sgn){
-    var ibt=195+sgn*43, o='', rows=9, size=11, step=13.4, top=88;
-    var xs=[0,1,2].map(function(i){return ibt+sgn*(13+i*16.5);});
-    o+='<path d="M'+(ibt+sgn*4)+' '+(top-8)+'V212M'+(ibt+sgn*4)+' '+(top-8)+'H'+(ibt+sgn*47)+'" stroke="'+GOLD+'" stroke-width=".7" opacity=".35" fill="none"/>';
-    o+='<path d="M'+(ibt+sgn*21)+' '+(top-8)+'V212M'+(ibt+sgn*37.5)+' '+(top-8)+'V212" stroke="'+GOLD+'" stroke-width=".5" opacity=".26"/>';
+    var ibt=195+sgn*43, o='', rows=9, size=10.5, step=13.6, top=88;
+    var xs=[0,1,2].map(function(i){return ibt+sgn*(19+i*15.5);});
+    o+='<path d="M'+(ibt+sgn*11)+' '+(top-9)+'V212M'+(ibt+sgn*11)+' '+(top-9)+'H'+(ibt+sgn*51)+'" stroke="'+GOLD+'" stroke-width=".8" opacity=".4" fill="none"/>';
+    o+='<path d="M'+(ibt+sgn*26.5)+' '+(top-9)+'V212M'+(ibt+sgn*42)+' '+(top-9)+'V212" stroke="'+GOLD+'" stroke-width=".6" opacity=".3"/>';
     xs.forEach(function(x,ci){
       for(var r=0;r<rows;r++){ o+=glyphAt(ci*rows+r,x,top+r*step,size); }
     });
