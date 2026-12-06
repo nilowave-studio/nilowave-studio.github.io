@@ -18,6 +18,8 @@
   '#nile-river .nr-sail{fill:#f6e2a8;fill-opacity:.88;stroke:#e3c068;stroke-width:.9}'+
   '@media(max-width:640px){#nile-river{width:30px}body{padding-left:30px}}'+
   '@media(prefers-reduced-motion:reduce){#nile-river .nr-glint{animation:none}}'+
+  '@media(prefers-reduced-motion:no-preference){#nile-river .nr-bob{animation:nrs 5.98s linear infinite}}'+
+  '@keyframes nrs{0%{transform:translateX(0) rotate(3deg)}25%{transform:translateX(1.6px) rotate(0)}50%{transform:translateX(0) rotate(-3deg)}75%{transform:translateX(-1.6px) rotate(0)}100%{transform:translateX(0) rotate(3deg)}}'+
   '';
   document.head.appendChild(css);
   var svg=document.createElementNS(NS,'svg'); bar.appendChild(svg); document.body.appendChild(bar);
@@ -53,9 +55,8 @@
     var pt=flow.getPointAtLength(len*cur);
     var by=Math.max(pt.y,12+(W<34?9:14)); /* keep the sail clear of the header at the very top */
     boat.setAttribute('transform','translate('+(pt.x+off).toFixed(1)+' '+(by-1).toFixed(1)+')');
-    var ph=(now-t0)/1000*1.05, dx=rm?0:Math.sin(ph)*1.6, rt=rm?0:Math.cos(ph)*3; /* sway +-1.6px, heading +-3deg */
-    bob.setAttribute('transform','translate('+dx.toFixed(2)+' 0) rotate('+rt.toFixed(2)+')');
-    loop=requestAnimationFrame(tick);
+    /* the boat's sway is a CSS animation on .nr-bob, so it costs nothing here */
+    if(cur!==tgt) loop=requestAnimationFrame(tick); else loop=0;
   }
   var t=false; addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(function(){t=false;try{update()}catch(e){}});}},{passive:true});
   addEventListener('resize',function(){try{build()}catch(e){}});
