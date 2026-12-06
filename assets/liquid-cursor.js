@@ -4,14 +4,77 @@
    reduced-motion and weak-device guards. */
 (function () {
 'use strict';
+var force = /[?&]liquid=force/.test(location.search);
+var use2d = false;
 try {
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var force = /[?&]liquid=force/.test(location.search);
   var hc = navigator.hardwareConcurrency || 4, dm = navigator.deviceMemory || 4;
-  if (!force && (hc <= 2 || dm <= 2)) return;
+  if (!force && (hc <= 2 || dm <= 2)) use2d = true;
   var testC = document.createElement('canvas');
-  if (!(testC.getContext('webgl2') || testC.getContext('webgl'))) return;
-} catch (e) { return; }
+  if (!(testC.getContext('webgl2') || testC.getContext('webgl'))) use2d = true;
+} catch (e) { use2d = true; }
+
+/* Fallback: the same idea on a plain 2D canvas, for phones where WebGL is off or the device is weak.
+   A soft glowing ribbon follows the finger, warm gold by day and lunar silver at night. */
+function start2d () {
+  var cv = document.createElement('canvas');
+  cv.id = 'nilo-trail'; cv.setAttribute('aria-hidden', 'true');
+  var cs = cv.style;
+  cs.position = 'fixed'; cs.left = '0'; cs.top = '0'; cs.width = '100%'; cs.height = '100%';
+  cs.pointerEvents = 'none'; cs.zIndex = '60';
+  document.body.appendChild(cv);
+  var ctx = cv.getContext('2d');
+  if (!ctx) { cv.remove(); return; }
+  var dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, running = false, idle = 0, lastX = -1, lastY = -1;
+  function size () {
+    W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  size();
+  addEventListener('resize', size, { passive: true });
+  function night () { try { return document.documentElement.getAttribute('data-night') === '1' ? 1 : 0; } catch (e) { return 0; } }
+  function paint (x, y) {
+    if (lastX >= 0) {
+      var d = Math.hypot(x - lastX, y - lastY);
+      if (d < 3) return;
+      var steps = Math.min(8, Math.max(1, Math.round(d / 5))), k = night();
+      var cr = Math.round(201 + 6 * k), cg = Math.round(162 + 62 * k), cb = Math.round(75 + 170 * k);
+      var a = 0.46 * (1 - 0.35 * k);
+      ctx.globalCompositeOperation = 'lighter';
+      for (var i = 1; i <= steps; i++) {
+        var px = lastX + (x - lastX) * i / steps, py = lastY + (y - lastY) * i / steps;
+        var g = ctx.createRadialGradient(px, py, 0, px, py, 19);
+        g.addColorStop(0, 'rgba(' + cr + ',' + cg + ',' + cb + ',' + a.toFixed(3) + ')');
+        g.addColorStop(0.5, 'rgba(' + cr + ',' + cg + ',' + cb + ',' + (a * 0.38).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(' + cr + ',' + cg + ',' + cb + ',0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(px, py, 19, 0, 6.2832); ctx.fill();
+      }
+    }
+    lastX = x; lastY = y; idle = 0;
+    if (!running) { running = true; requestAnimationFrame(frame); }
+  }
+  function frame () {
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = 'rgba(0,0,0,0.075)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'source-over';
+    if (++idle > 140) { ctx.clearRect(0, 0, W, H); running = false; lastX = -1; lastY = -1; return; }
+    requestAnimationFrame(frame);
+  }
+  addEventListener('mousemove', function (e) { paint(e.clientX, e.clientY); }, { passive: true });
+  addEventListener('mousedown', function (e) { lastX = -1; paint(e.clientX, e.clientY); }, { passive: true });
+  addEventListener('touchstart', function (e) {
+    var t = e.changedTouches || [];
+    for (var i = 0; i < t.length; i++) { lastX = -1; paint(t[i].clientX, t[i].clientY); }
+  }, { passive: true });
+  addEventListener('touchmove', function (e) {
+    var t = e.changedTouches || [];
+    for (var i = 0; i < t.length; i++) paint(t[i].clientX, t[i].clientY);
+  }, { passive: true });
+}
+if (use2d) { try { start2d(); } catch (e) {} return; }
 /*
 MIT License
 
@@ -1100,7 +1163,7 @@ function update () {
         let fps = fpsFrames / (el / 1000);
         fpsFrames = 0; fpsStart = Date.now();
         if (!force && fps < 25 && degraded === 0) { degraded = 1; config.DYE_RESOLUTION = 256; config.SIM_RESOLUTION = 32; initFramebuffers(); }
-        else if (!force && fps < 20 && degraded === 1) { degraded = 2; liquidDead = true; canvas.remove(); return; }
+        else if (!force && fps < 20 && degraded === 1) { degraded = 2; config.DYE_RESOLUTION = 128; config.SIM_RESOLUTION = 16; initFramebuffers(); }
     }
     requestAnimationFrame(update);
 }
