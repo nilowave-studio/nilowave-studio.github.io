@@ -30,12 +30,12 @@
      '<path d="M-10 88C40 82 70 92 110 88S190 80 230 86s80 8 170 2" fill="none" stroke="#c9a24b" stroke-width=".8" opacity=".22"/>'+
      '<path d="M-10 98C50 94 90 100 130 97s90-6 130 0 80 6 150 1" fill="none" stroke="#c9a24b" stroke-width=".8" opacity=".3"/>'+
      '<path d="M-10 108C60 105 100 110 150 108s90-4 130 1 70 3 130 1" fill="none" stroke="#c9a24b" stroke-width=".9" opacity=".4"/>'+
-     '<g class="fv-boat" transform="translate(195 90) scale(1.15)">'+
+     '<g transform="translate(195 92)"><g class="fv-boat" transform="scale(1.15)">'+
        '<path d="M-26 -5C-22 2 -12 4 0 4C14 4 24 -2 30 -13C24 -8 12 -5 0 -5C-10 -5 -20 -4 -26 -5Z" fill="#e3c068"/>'+
        '<path d="M4 -38L12 -5H-20Z" fill="url(#fvSail)" stroke="#e3c068" stroke-width=".9" stroke-linejoin="round"/>'+
        '<path d="M4 -38L12 -5" fill="none" stroke="#c9a24b" stroke-width="1.2"/>'+
        '<path d="M2.2 -40.5L15 1" fill="none" stroke="#f0d489" stroke-width="1.4" stroke-linecap="round"/>'+
-     '</g>'+
+     '</g></g>'+
      '<path d="M169 94C173 99 183 101 195 101C209 101 219 96 225 86C219 91 207 94 195 94C185 94 175 93 169 94Z" fill="#e3c068" opacity=".12"/>'+
    '</svg>';
 
