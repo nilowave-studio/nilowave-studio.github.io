@@ -6,7 +6,9 @@
 'use strict';
 try {
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var force = /[?&]liquid=force/.test(location.search);
+  var force = /[?&]liquid=force/.test(location.search)
+
+  if (!force && window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
   var hc = navigator.hardwareConcurrency || 4, dm = navigator.deviceMemory || 4;
   if (!force && (hc <= 2 || dm <= 2)) return;
   var testC = document.createElement('canvas');
