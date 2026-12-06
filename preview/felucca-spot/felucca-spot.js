@@ -8,6 +8,8 @@
    '#nile-river{width:3px!important;background:linear-gradient(180deg,rgba(201,162,75,.10),rgba(201,162,75,.45))!important;border-right:0!important}'+
    '#nile-river .nr-boat,#nile-river .nr-bed,#nile-river .nr-glint{display:none!important}'+
    'body{padding-left:0!important}'+
+   '@media(max-width:640px){.hero{margin-left:0!important;padding-left:2vw!important;padding-right:2vw!important}}'+
+   '#nile-river .nr-flow{stroke:#c9a24b!important;stroke-width:3!important;filter:none!important;opacity:.85}'+
    '.fv-band{position:relative;margin:0;padding:0;background:transparent;overflow:hidden;line-height:0}'+
    '.fv-band svg{display:block;width:100%;height:auto}'+
    '.fv-band .fv-boat{transform-box:fill-box;transform-origin:50% 100%;animation:fvBob 5.2s ease-in-out infinite alternate}'+
