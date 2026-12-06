@@ -133,3 +133,7 @@ footer nav.f-policy a{display:inline-block;padding:.35rem .1rem;min-height:24px}
 /* one treatment for both footer source lines: light gold */
 .nv-nilo .nvn-more,.nv-nilo .nvn-more a{color:#D9B978!important;text-decoration-color:rgba(217,185,120,.7)}
 [data-theme="light"] .nv-nilo .nvn-more,[data-theme="light"] .nv-nilo .nvn-more a{color:#6B5320!important}
+
+/* service link line in the about section (added with /services/boq/) */
+.svc-link a{color:#C9A24B;text-decoration:none;border-bottom:1px solid rgba(201,162,75,.45)}
+.svc-link a:hover,.svc-link a:focus-visible{color:#F0DCA8;border-bottom-color:#F0DCA8}
