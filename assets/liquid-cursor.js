@@ -12,6 +12,58 @@ try {
   var testC = document.createElement('canvas');
   if (!(testC.getContext('webgl2') || testC.getContext('webgl'))) return;
 } catch (e) { return; }
+
+/* A single tap gets its own small pulse: a ring that opens and fades in about half a second.
+   It rides on its own 2D layer so the fluid sim never pays for it. */
+(function tapPulse () {
+    var cv = document.createElement('canvas');
+    cv.id = 'nilo-tap';
+    cv.setAttribute('aria-hidden', 'true');
+    var cs = cv.style;
+    cs.position = 'fixed'; cs.left = '0'; cs.top = '0'; cs.width = '100%'; cs.height = '100%';
+    cs.pointerEvents = 'none'; cs.zIndex = '61';
+    document.body.appendChild(cv);
+    var ctx = cv.getContext('2d');
+    if (!ctx) { cv.remove(); return; }
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), pulses = [], running = false, LIFE = 520;
+    function size () {
+        cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    size();
+    window.addEventListener('resize', size, { passive: true });
+    function mood () {
+        try { if (typeof nightMix === 'number') return nightMix; } catch (e) {}
+        try { return document.documentElement.getAttribute('data-night') === '1' ? 1 : 0; } catch (e) { return 0; }
+    }
+    function add (x, y) {
+        pulses.push({ x: x, y: y, t: performance.now() });
+        if (!running) { running = true; requestAnimationFrame(frame); }
+    }
+    function frame (now) {
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        var k = mood();
+        var cr = Math.round(201 + 6 * k), cg = Math.round(162 + 62 * k), cb = Math.round(75 + 170 * k);
+        pulses = pulses.filter(function (p) { return now - p.t < LIFE; });
+        for (var i = 0; i < pulses.length; i++) {
+            var p = pulses[i], t = (now - p.t) / LIFE, e = 1 - Math.pow(1 - t, 2);
+            var a = 0.34 * (1 - t) * (1 - 0.34 * k);
+            ctx.beginPath(); ctx.arc(p.x, p.y, 5 + 21 * e, 0, 6.2832);
+            ctx.strokeStyle = 'rgba(' + cr + ',' + cg + ',' + cb + ',' + a.toFixed(3) + ')';
+            ctx.lineWidth = 1.6; ctx.stroke();
+            ctx.beginPath(); ctx.arc(p.x, p.y, 2.4 * (1 - t), 0, 6.2832);
+            ctx.fillStyle = 'rgba(' + cr + ',' + cg + ',' + cb + ',' + Math.min(1, a * 1.5).toFixed(3) + ')';
+            ctx.fill();
+        }
+        if (pulses.length) requestAnimationFrame(frame);
+        else { running = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+    }
+    window.addEventListener('mousedown', function (e) { add(e.clientX, e.clientY); }, { passive: true });
+    window.addEventListener('touchstart', function (e) {
+        var t = e.changedTouches || [];
+        for (var i = 0; i < t.length; i++) add(t[i].clientX, t[i].clientY);
+    }, { passive: true });
+})();
 /*
 MIT License
 
