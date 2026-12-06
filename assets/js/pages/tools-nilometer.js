@@ -10,9 +10,10 @@
   var DATA_URL = '/assets/data/nile-minima.json';
 
   function arNum(s) { return String(s).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); }); }
-  function dec(n, d) { var s = n.toFixed(d); return AR ? arNum(s).replace('.', '٫') : s; }
-  function int(n) { var s = String(Math.round(n)); return AR ? arNum(s) : s; }
-  function pct(n) { return AR ? arNum(String(n)) + '٪' : n + '%'; }
+  /* results stay in Latin digits on both languages; labels alone are Arabic */
+  function dec(n, d) { return n.toFixed(d); }
+  function int(n) { return String(Math.round(n)); }
+  function pct(n) { return String(n) + (AR ? '٪' : '%'); }
 
   var D = null, keys = [], key = 'minima', S = null, Y0 = 0, Y1 = 0, TOTAL = 0;
   var els = {};

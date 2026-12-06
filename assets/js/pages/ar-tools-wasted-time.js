@@ -3,8 +3,8 @@
   /* Arabic-Indic digits everywhere on the Arabic page: ٠١٢٣٤٥٦٧٨٩ */
   function arNum(s) { return String(s).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); }); }
   function fmt(n) {
-    var v = Math.round(n).toLocaleString('en-US').replace(/,/g, '٬');
-    return arNum(v);
+    /* results stay in Latin digits; only labels and counts use Arabic-Indic */
+    return Math.round(n).toLocaleString('en-US').replace(/,/g, '٬');
   }
   function num(id) { var e = document.getElementById(id); var v = e ? parseFloat(e.value) : NaN; return isFinite(v) && v >= 0 ? v : 0; }
   window.wtCalc = function () {
