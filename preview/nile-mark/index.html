@@ -8,285 +8,244 @@
 <meta name="description" content="معاينة داخلية: رحلة العلامة على صفحة واحدة، مبنية على سكرول الزائر.">
 <meta name="theme-color" content="#0B1220">
 <style>
-:root{
-  --navy:#0B1220; --navy2:#111a2e; --gold:#C9A24B; --gold-soft:#e8d5a3; --teal:#3F7D8C;
-  --ink:#e9e4d6; --mute:#9aa7bd; --line:#22304a;
-  --serif:'Cormorant Garamond',Georgia,serif; --sans:Inter,system-ui,'Noto Sans Arabic',sans-serif;
-}
+/* one accent, two type sizes, one moving element per scene */
+:root{--navy:#0B1220;--gold:#c9a24b;--ink:#e9e4d6;--mute:#8794ab;--line:#1d2a41}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--navy);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
-h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0 0 .5rem;line-height:1.15}
-html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3{font-family:var(--sans);font-weight:700}
-p{margin:0 0 .8rem;color:var(--mute);font-size:1rem}
+body{background:var(--navy);color:var(--ink);font-family:Inter,system-ui,'Noto Sans Arabic',sans-serif;line-height:1.6;overflow-x:hidden}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0;line-height:1.1;letter-spacing:.01em}
+html[dir="rtl"] h1,html[dir="rtl"] h2{font-family:inherit;font-weight:700;letter-spacing:0}
 .skip{position:absolute;inset-inline-start:-999px}
 .skip:focus{inset-inline-start:1rem;top:1rem;background:var(--gold);color:var(--navy);padding:.5rem 1rem;z-index:99}
-.wrap{max-width:1100px;margin:0 auto;padding:0 1.2rem}
 
-/* the toggle lives in the corner, out of the way of the story */
-.lang{position:fixed;top:.7rem;inset-inline-end:.8rem;z-index:40;background:rgba(17,26,46,.85);border:1px solid var(--line);border-radius:2rem;padding:.35rem .8rem;font:inherit;font-size:.8rem;color:var(--gold);cursor:pointer;backdrop-filter:blur(6px)}
+/* the only two sizes on the page */
+.line{font-size:clamp(1.55rem,5.2vw,2.9rem);max-width:16ch;margin:0 auto}
+.kick{font-size:.7rem;letter-spacing:.18em;color:var(--gold);margin:0}
+html[dir="rtl"] .kick{letter-spacing:.06em}
 
-/* ---------- scenes ---------- */
-.scene{position:relative;min-height:120vh;display:grid;place-items:center;padding:10vh 1rem}
-.scene .inner{position:sticky;top:18vh;width:100%;max-width:900px}
-.cap{max-width:34rem;margin:0 auto;text-align:center}
-.cap .kicker{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem}
-html[dir="rtl"] .cap .kicker{letter-spacing:.12em}
+/* quiet corner controls */
+.lang{position:fixed;top:.55rem;inset-inline-end:.7rem;z-index:40;background:none;border:0;padding:.3rem .4rem;font:inherit;font-size:.7rem;letter-spacing:.14em;color:var(--ink);opacity:.6;cursor:pointer}
+.lang:hover,.lang:focus-visible{opacity:1}
+.progress{position:fixed;bottom:1.4rem;right:1.1rem;left:auto;z-index:40;width:1px;height:64px;background:rgba(201,162,75,.16)}
+.progress i{display:block;width:1px;height:100%;background:var(--gold);transform:scaleY(0);transform-origin:top}
 
-/* the mark: one wave, drawn by scroll */
-.mark{display:block;width:min(320px,70vw);height:auto;margin:0 auto;overflow:visible}
-.mark path{fill:none;stroke:var(--gold);stroke-width:3.4;stroke-linecap:round;stroke-dasharray:var(--len,300);stroke-dashoffset:var(--len,300)}
+/* scenes: lots of air, one stage */
+.scene{min-height:130vh;display:grid;place-items:center;padding:14vh 1.2rem}
+.stage{width:100%;max-width:min(600px,88vw);display:grid;justify-items:center;gap:clamp(2rem,6vh,4rem);text-align:center}
+.visual{width:100%;display:grid;justify-items:center}
 
-/* scene 2: three marks stacked into a band, sun rising */
-.band{display:grid;gap:.9rem;justify-items:center;margin-bottom:2rem}
-.band svg{width:min(300px,66vw);height:auto;overflow:visible}
-.band svg path{fill:none;stroke:var(--gold);stroke-width:3.2;stroke-linecap:round;opacity:.9}
-.band svg:nth-child(2){opacity:.72}
-.band svg:nth-child(3){opacity:.46}
-.horizon{position:relative;height:150px;margin-bottom:4.6rem;display:grid;place-items:end center}
-.disc{width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 50% 45%,var(--gold-soft),var(--gold) 60%,#8a6c2c);box-shadow:0 0 28px 8px rgba(201,162,75,.22);transform:translateY(28%)}
+/* 1. one mark, drawn by the scroll */
+.mark{width:min(300px,66vw);height:auto;overflow:visible}
+.mark path{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-dasharray:var(--len,340);stroke-dashoffset:var(--len,340)}
 
-/* scene 3: five channels with travelling dots */
-.channels{display:grid;gap:1.4rem;margin:1.2rem 0 1.8rem}
-.ch{position:relative;height:26px}
-.ch svg{width:100%;height:26px;overflow:visible}
-.ch svg path{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round}
-.ch .dot{position:absolute;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px 3px rgba(201,162,75,.5);inset-inline-start:0}
+/* 2. the band is still, the sun rises */
+.band{display:grid;gap:.85rem;justify-items:center}
+.band svg{width:min(280px,62vw);height:auto;overflow:visible}
+.band svg path{fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;opacity:.85}
+.band svg:nth-child(2){opacity:.55}
+.band svg:nth-child(3){opacity:.3}
+.sun{width:52px;height:52px;border-radius:50%;background:var(--gold);margin-top:1.6rem}
 
-/* scene 4: small marks settle into a 4x3 grid */
-.tokens{display:flex;gap:1.1rem;justify-content:center;flex-wrap:wrap;margin:1rem 0 2rem}
-.tokens svg{width:34px;height:34px;stroke:var(--gold);fill:none;stroke-width:2;opacity:.85}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;max-width:520px;margin:0 auto}
-.cell{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.02)}
+/* 3. five channels still, one point travelling */
+.channels{display:grid;gap:1.5rem;width:100%}
+.ch{position:relative;height:18px}
+.ch svg{width:100%;height:18px;overflow:visible}
+.ch svg path{fill:none;stroke:var(--line);stroke-width:1.5;stroke-linecap:round}
+.ch .dot{position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--gold);inset-inline-start:0}
 
-/* scene 5: the cells become tools */
-.tools4{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;max-width:420px;margin:0 auto}
-.tool-card{margin:0;aspect-ratio:1;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.02)}
-.tool-card svg{width:62%;height:62%;fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.tool{display:grid;gap:.4rem;width:100%;padding:.5rem}
-.tool i{display:block;height:6px;border-radius:3px;background:var(--teal);opacity:.75}
-.tool.counter i{height:14px;background:var(--gold);width:60%;margin:0 auto}
-.tool.play{place-items:center}
-.tool.play svg{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:2}
-.tool.cal{grid-template-columns:repeat(3,1fr);gap:3px}
-.tool.cal i{height:8px;opacity:.6}
+/* 4. small marks, then a quiet grid */
+.tokens{display:flex;gap:1.6rem;justify-content:center}
+.tokens svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.6;opacity:.9}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;width:100%;max-width:360px;margin-top:2rem}
+.grid4 i{aspect-ratio:1;border:1px solid var(--line);border-radius:8px}
 
-/* scene 6: the grid tilts into a horizontal stream */
-.stream{display:flex;gap:1rem;overflow:hidden;margin-top:1.4rem}
-.card{flex:0 0 190px;border:1px solid var(--line);border-radius:14px;padding:.9rem;background:linear-gradient(160deg,rgba(201,162,75,.10),rgba(255,255,255,.02))}
-.card b{display:block;color:var(--gold-soft);font-size:.9rem;margin-bottom:.3rem}
-.card span{font-size:.78rem;color:var(--mute)}
+/* 5. four tools, one line weight */
+.tools4{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;width:100%;max-width:340px}
+.tools4 svg{width:100%;height:auto;fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
-/* scene 7: back to the mark, the letter appears */
-.final-mark{position:relative;display:grid;place-items:center;gap:.2rem;margin:1rem auto 1.6rem;width:min(260px,66vw)}
-.final-mark svg{width:100%;height:auto;overflow:visible}
-.final-mark .n{position:static;font-family:var(--sans);font-size:clamp(3.4rem,14vw,4.8rem);color:var(--gold);font-weight:700;line-height:1;opacity:0;transform:translateY(8px)}
-.glyph-line{margin:.35rem 0 0;font-size:.72rem;letter-spacing:.16em;color:var(--mute)}
-.name{display:block;text-align:center;font-family:var(--sans);font-weight:700;font-size:clamp(1.5rem,6.4vw,2.2rem);color:var(--gold-soft);letter-spacing:.02em}
-html[dir="ltr"] .name{font-family:var(--serif);font-weight:600}
-.name b{opacity:0;transform:translateY(10px);display:inline-block;font-weight:inherit}
+/* 6. cards passing */
+.stream{display:flex;gap:1.1rem;justify-content:center;width:100%;overflow:hidden}
+.card{flex:0 0 45%;border:1px solid var(--line);border-radius:12px;padding:1rem;text-align:start}
+.card b{display:block;color:var(--gold);font-size:.82rem;font-weight:600;margin-bottom:.25rem}
+.card span{font-size:.68rem;color:var(--mute)}
 
-/* scene 8: the lockup and one button */
-.lock{display:grid;place-items:center;gap:1rem;text-align:center}
-.lock .logo{display:flex;align-items:center;gap:.7rem;justify-content:center}
-.lock .logo svg{width:54px;height:54px}
-.lock .logo b{font-family:var(--serif);font-size:1.5rem;color:var(--gold-soft);letter-spacing:.04em}
-.cta{display:inline-block;background:var(--gold);color:var(--navy);text-decoration:none;font-weight:700;padding:.85rem 1.8rem;border-radius:2rem;margin-top:.6rem}
-.cta:focus-visible{outline:3px solid var(--gold-soft);outline-offset:3px}
+/* 7. the ripple and the letter */
+.ripple{width:min(260px,64vw);height:auto;overflow:visible}
+.ripple path{fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round}
+.letter{font-size:clamp(2.6rem,11vw,3.6rem);color:var(--gold);font-weight:700;line-height:1;margin-top:1.4rem}
+.badge{margin:1rem 0 0}
 
-/* ---------- motion, only when the browser can drive it from scroll ---------- */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
+/* 8. the lockup */
+.lock{display:grid;justify-items:center;gap:1.6rem}
+.lock svg{width:46px;height:46px}
+.cta{display:inline-block;background:var(--gold);color:var(--navy);text-decoration:none;font-weight:700;font-size:.85rem;padding:.75rem 1.7rem;border-radius:2rem}
+.cta:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
-    .mark path{animation:draw linear both;animation-timeline:view();animation-range:entry 20% cover 60%}
-    @keyframes draw{from{stroke-dashoffset:var(--len,300)}to{stroke-dashoffset:0}}
-
-    .band svg{animation:slide linear both;animation-timeline:view();animation-range:entry 0% cover 80%}
-    .band svg:nth-child(1){--d:0%} .band svg:nth-child(2){--d:8%} .band svg:nth-child(3){--d:16%}
-    @keyframes slide{from{transform:translateY(24px);opacity:.2}to{transform:none;opacity:1}}
-
-    .disc{animation:rise linear both;animation-timeline:view();animation-range:entry 30% cover 70%}
-    @keyframes rise{from{transform:translateY(95%)}to{transform:translateY(28%)}}
-
-    .ch .dot{animation:travel linear both;animation-timeline:view();animation-range:entry 10% cover 90%}
-    @keyframes travel{from{inset-inline-start:0}to{inset-inline-start:calc(100% - 9px)}}
-
-    .tokens svg{animation:pop linear both;animation-timeline:view();animation-range:entry 10% cover 50%}
-    @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.8)}to{opacity:.85;transform:none}}
-
-    .cell{animation:settle linear both;animation-timeline:view();animation-range:entry 20% cover 60%}
-    @keyframes settle{from{transform:translateY(18px) rotate(-3deg);opacity:.3}to{transform:none;opacity:1}}
-
-    .tool{animation:morph linear both;animation-timeline:view();animation-range:entry 10% cover 55%}
-    @keyframes morph{from{opacity:0;filter:blur(2px)}to{opacity:1;filter:none}}
-
-    .grid4{animation:tilt linear both;animation-timeline:view();animation-range:entry 10% cover 90%}
-    @keyframes tilt{from{transform:none}to{transform:perspective(900px) rotateX(16deg) rotateZ(-4deg) scale(.96)}}
-
-    .stream .card{animation:through linear both;animation-timeline:view();animation-range:entry 0% cover 100%}
-    .stream .card:nth-child(1){--x:120%} .stream .card:nth-child(2){--x:80%} .stream .card:nth-child(3){--x:40%}
-    @keyframes through{from{transform:translateX(var(--x,60%));opacity:0}to{transform:translateX(calc(-1 * var(--x,60%) - 40%));opacity:1}}
-
-    .final-mark .n{animation:nIn linear both;animation-timeline:view();animation-range:entry 30% cover 55%}
-    @keyframes nIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-
-    .name b{animation:letter linear both;animation-timeline:view();animation-range:entry 35% cover 65%}
-    @keyframes letter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-
-    .lock .logo{animation:lockIn linear both;animation-timeline:view();animation-range:entry 20% cover 60%}
-    @keyframes lockIn{from{opacity:.35;transform:scale(.92)}to{opacity:1;transform:none}}
-  }
-}
-
-/* static fallback: every scene readable, every state final */
-@supports not (animation-timeline: view()) {
-  .scene{min-height:auto;padding:12vh 1rem}
-  .mark path{stroke-dashoffset:0}
-  .name b,.final-mark .n{opacity:1;transform:none}
-  .tokens svg{opacity:.85}
-  .stream{flex-wrap:wrap}
-}
-@media (prefers-reduced-motion: reduce) {
-  .scene{min-height:auto;padding:10vh 1rem}
-  .mark path{stroke-dashoffset:0}
-  .name b,.final-mark .n{opacity:1;transform:none}
-  .stream{flex-wrap:wrap}
-  *{animation:none!important;transition:none!important}
-}
-html[dir="ltr"] .cap,html[dir="ltr"] .lock{text-align:center}
 .en{display:none}
 html[dir="ltr"] .ar{display:none}
 html[dir="ltr"] .en{display:inline}
+
+/* ---------- one mover per scene, driven by the visitor's scroll ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .progress i{animation:grow linear both;animation-timeline:scroll(root)}
+    @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+    .mark path{animation:draw linear both;animation-timeline:view();animation-range:entry 25% cover 65%}
+    @keyframes draw{from{stroke-dashoffset:var(--len,340)}to{stroke-dashoffset:0}}
+
+    .sun{animation:rise linear both;animation-timeline:view();animation-range:entry 35% cover 75%}
+    @keyframes rise{from{transform:translateY(34px);opacity:.15}to{transform:none;opacity:1}}
+
+    .ch .dot{animation:travel linear both;animation-timeline:view();animation-range:entry 20% cover 90%}
+    @keyframes travel{from{inset-inline-start:0}to{inset-inline-start:calc(100% - 7px)}}
+
+    .grid4{animation:settle linear both;animation-timeline:view();animation-range:entry 25% cover 65%}
+    @keyframes settle{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+    .tools4{animation:tools linear both;animation-timeline:view();animation-range:entry 20% cover 60%}
+    @keyframes tools{from{opacity:0}to{opacity:1}}
+
+    .stream{animation:pass linear both;animation-timeline:view();animation-range:entry 0% cover 100%}
+    @keyframes pass{from{transform:translateX(22%)}to{transform:translateX(-22%)}}
+
+    .letter{animation:letter linear both;animation-timeline:view();animation-range:entry 30% cover 60%}
+    @keyframes letter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+    .lock{animation:lock linear both;animation-timeline:view();animation-range:entry 25% cover 65%}
+    @keyframes lock{from{opacity:.4}to{opacity:1}}
+  }
+}
+
+/* static fallback: everything readable, every state final, no movement */
+@supports not (animation-timeline: view()) {
+  .scene{min-height:auto;padding:12vh 1.2rem}
+  .mark path{stroke-dashoffset:0}
+  .progress i{transform:scaleY(1)}
+  .grid4,.tools4,.letter,.lock{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene{min-height:auto;padding:12vh 1.2rem}
+  .mark path{stroke-dashoffset:0}
+  .progress i{transform:scaleY(1)}
+  *{animation:none!important;transition:none!important}
+  .grid4,.tools4,.letter,.lock{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#story">تخطى إلى القصة</a>
 <button class="lang" type="button" aria-label="English">EN</button>
+<div class="progress" aria-hidden="true"><i></i></div>
 
 <main id="story">
 
   <section class="scene" id="s1">
-    <div class="inner">
-      <svg class="mark" viewBox="0 0 320 60" aria-hidden="true" style="--len:330">
-        <path d="M8 38c26-26 46-26 72 0s46 26 72 0 46-26 72 0 46 26 72 0" />
-      </svg>
-      <div class="cap" style="margin-top:2.4rem">
-        <h1><span class="ar">قبل الحروف، كانت علامة واحدة.</span><span class="en">Before letters, there was one mark.</span></h1>
+    <div class="stage">
+      <div class="visual">
+        <svg class="mark" viewBox="0 0 320 60" aria-hidden="true" style="--len:340">
+          <path d="M8 38c26-26 46-26 72 0s46 26 72 0 46-26 72 0 46 26 72 0"/>
+        </svg>
       </div>
+      <h1 class="line"><span class="ar">قبل الحروف، كانت علامة واحدة.</span><span class="en">Before letters, there was one mark.</span></h1>
     </div>
   </section>
 
   <section class="scene" id="s2">
-    <div class="inner">
-      <div class="band" aria-hidden="true">
-        <svg viewBox="0 0 300 40"><path d="M4 24c24-22 44-22 68 0s44 22 68 0 44-22 68 0 44 22 68 0"/></svg>
-        <svg viewBox="0 0 300 40"><path d="M4 24c24-22 44-22 68 0s44 22 68 0 44-22 68 0 44 22 68 0"/></svg>
-        <svg viewBox="0 0 300 40"><path d="M4 24c24-22 44-22 68 0s44 22 68 0 44-22 68 0 44 22 68 0"/></svg>
+    <div class="stage">
+      <div class="visual">
+        <div class="band" aria-hidden="true">
+          <svg viewBox="0 0 300 40"><path d="M4 24c24-22 44-22 68 0s44 22 68 0 44-22 68 0 44 22 68 0"/></svg>
+          <svg viewBox="0 0 300 40"><path d="M4 24c24-22 44-22 68 0s44 22 68 0 44-22 68 0 44 22 68 0"/></svg>
+          <svg viewBox="0 0 300 40"><path d="M4 24c24-22 44-22 68 0s44 22 68 0 44-22 68 0 44 22 68 0"/></svg>
+        </div>
+        <div class="sun" aria-hidden="true"></div>
       </div>
-      <div class="horizon"><div class="disc" aria-hidden="true"></div></div>
-      <div class="cap">
-        <h2><span class="ar">تلات تعرّجات. معناها: مية.</span><span class="en">Three zigzags. It means water.</span></h2>
-      </div>
+      <h2 class="line"><span class="ar">تلات تعرّجات. معناها: مية.</span><span class="en">Three zigzags. It means water.</span></h2>
     </div>
   </section>
 
   <section class="scene" id="s3">
-    <div class="inner">
-      <div class="channels" aria-hidden="true">
-        <div class="ch"><svg viewBox="0 0 600 26" preserveAspectRatio="none"><path d="M0 18c60-14 120-14 180 0s120 14 180 0 120-14 240 0"/></svg><span class="dot"></span></div>
-        <div class="ch"><svg viewBox="0 0 600 26" preserveAspectRatio="none"><path d="M0 12c60 14 120 14 180 0s120-14 180 0 120 14 240 0"/></svg><span class="dot"></span></div>
-        <div class="ch"><svg viewBox="0 0 600 26" preserveAspectRatio="none"><path d="M0 18c60-14 120-14 180 0s120 14 180 0 120-14 240 0"/></svg><span class="dot"></span></div>
-        <div class="ch"><svg viewBox="0 0 600 26" preserveAspectRatio="none"><path d="M0 12c60 14 120 14 180 0s120-14 180 0 120 14 240 0"/></svg><span class="dot"></span></div>
-        <div class="ch"><svg viewBox="0 0 600 26" preserveAspectRatio="none"><path d="M0 18c60-14 120-14 180 0s120 14 180 0 120-14 240 0"/></svg><span class="dot"></span></div>
+    <div class="stage">
+      <div class="visual">
+        <div class="channels" aria-hidden="true">
+          <div class="ch"><svg viewBox="0 0 600 18" preserveAspectRatio="none"><path d="M0 12c60-10 120-10 180 0s120 10 180 0 120-10 240 0"/></svg><span class="dot"></span></div>
+          <div class="ch"><svg viewBox="0 0 600 18" preserveAspectRatio="none"><path d="M0 8c60 10 120 10 180 0s120-10 180 0 120 10 240 0"/></svg></div>
+          <div class="ch"><svg viewBox="0 0 600 18" preserveAspectRatio="none"><path d="M0 12c60-10 120-10 180 0s120 10 180 0 120-10 240 0"/></svg></div>
+          <div class="ch"><svg viewBox="0 0 600 18" preserveAspectRatio="none"><path d="M0 8c60 10 120 10 180 0s120-10 180 0 120 10 240 0"/></svg></div>
+          <div class="ch"><svg viewBox="0 0 600 18" preserveAspectRatio="none"><path d="M0 12c60-10 120-10 180 0s120 10 180 0 120-10 240 0"/></svg></div>
+        </div>
       </div>
-      <div class="cap">
-        <h2><span class="ar">النهر كان بيعمل حاجة واحدة: بيوصّل.</span><span class="en">The river did one thing: it carried.</span></h2>
-      </div>
+      <h2 class="line"><span class="ar">النهر كان بيعمل حاجة واحدة: بيوصّل.</span><span class="en">The river did one thing: it carried.</span></h2>
     </div>
   </section>
 
   <section class="scene" id="s4">
-    <div class="inner">
-      <div class="tokens" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M8 6h8l-1 12H9L8 6zM7 6h10"/></svg>
-        <svg viewBox="0 0 24 24"><path d="M4 15h16l-2 4H6l-2-4zM12 4v11M12 4l6 8"/></svg>
-        <svg viewBox="0 0 24 24"><path d="M9 20V9m0 0c0-2 1.5-4 4-4s4 2 4 4v6M9 9c-1.6 0-3 1.3-3 3s1.4 3 3 3"/></svg>
-        <svg viewBox="0 0 24 24"><path d="M4 14c4-6 8-6 12 0M14 8l4 2-2 4"/></svg>
+    <div class="stage">
+      <div class="visual">
+        <div class="tokens" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8 6h8l-1 12H9L8 6zM7 6h10"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M4 15h16l-2 4H6l-2-4zM12 4v11M12 4l6 8"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M9 20V9m0 0c0-2 1.5-4 4-4s4 2 4 4v6M9 9c-1.6 0-3 1.3-3 3s1.4 3 3 3"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M4 14c4-6 8-6 12 0M14 8l4 2-2 4"/></svg>
+        </div>
+        <div class="grid4" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
-      <div class="grid4" aria-hidden="true">
-        <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
-        <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
-        <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
-      </div>
-      <div class="cap" style="margin-top:1.6rem">
-        <h2><span class="ar">كل حاجة عدّت عليه، سابت علامة.</span><span class="en">Everything that passed left a sign.</span></h2>
-      </div>
+      <h2 class="line"><span class="ar">كل حاجة عدّت عليه، سابت علامة.</span><span class="en">Everything that passed left a sign.</span></h2>
     </div>
   </section>
 
   <section class="scene" id="s5">
-    <div class="inner">
-      <div class="tools4">
-        <figure class="tool-card">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="12" width="44" height="40" rx="4"/><path d="M10 24h44M24 24v28M40 24v28M10 38h44"/></svg>
-        </figure>
-        <figure class="tool-card">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="16" width="36" height="32" rx="6"/><path d="M16 38V26M24 38V26M32 38V26"/><path d="M52 24l3.5 3.5L59 24M52 40l3.5-3.5L59 40"/></svg>
-        </figure>
-        <figure class="tool-card">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="21"/><path d="M27 23l16 9-16 9z"/></svg>
-        </figure>
-        <figure class="tool-card">
-          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="14" width="44" height="38" rx="5"/><path d="M10 26h44M22 14v12M42 14v12"/><rect x="30" y="34" width="9" height="9" rx="1.5" stroke-width="3"/></svg>
-        </figure>
+    <div class="stage">
+      <div class="visual">
+        <div class="tools4" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><rect x="8" y="16" width="36" height="32" rx="6"/><path d="M16 38V26M24 38V26M32 38V26"/><path d="M52 24l3.5 3.5L59 24M52 40l3.5-3.5L59 40"/></svg>
+          <svg viewBox="0 0 64 64"><rect x="10" y="12" width="44" height="40" rx="4"/><path d="M10 24h44M24 24v28M40 24v28M10 38h44"/></svg>
+          <svg viewBox="0 0 64 64"><rect x="10" y="14" width="44" height="38" rx="5"/><path d="M10 26h44M22 14v12M42 14v12"/><rect x="30" y="34" width="9" height="9" rx="1.5" stroke-width="3"/></svg>
+          <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="21"/><path d="M27 23l16 9-16 9z"/></svg>
+        </div>
       </div>
-      <div class="cap" style="margin-top:1.6rem">
-        <h2><span class="ar">اتغيّر الإزميل، مش الفكرة.</span><span class="en">The chisel changed. The idea did not.</span></h2>
-      </div>
+      <h2 class="line"><span class="ar">اتغيّر الإزميل، مش الفكرة.</span><span class="en">The chisel changed. The idea did not.</span></h2>
     </div>
   </section>
 
   <section class="scene" id="s6">
-    <div class="inner">
-      <div class="stream">
-        <div class="card"><b><span class="ar">حاسبة التشطيبات</span><span class="en">Finishing calculator</span></b><span><span class="ar">بنود وأسعار محدّثة</span><span class="en">Items and live prices</span></span></div>
-        <div class="card"><b><span class="ar">خريطة مصر</span><span class="en">Egypt map</span></b><span><span class="ar">خمسة آلاف سنة على خريطة</span><span class="en">Five thousand years, one map</span></span></div>
-        <div class="card"><b><span class="ar">كتاب العمل</span><span class="en">Workbook</span></b><span><span class="ar">دورة الفريلانسر كاملة</span><span class="en">The full freelancer course</span></span></div>
-        <div class="card"><b><span class="ar">حزمة المونتاج</span><span class="en">Editing pack</span></b><span><span class="ar">LUTs ومؤثرات وانتقالات</span><span class="en">LUTs, SFX and transitions</span></span></div>
+    <div class="stage">
+      <div class="visual">
+        <div class="stream">
+          <div class="card"><b><span class="ar">حاسبة التشطيبات</span><span class="en">Finishing calculator</span></b><span><span class="ar">بنود وأسعار محدّثة</span><span class="en">Items and live prices</span></span></div>
+          <div class="card"><b><span class="ar">خريطة مصر</span><span class="en">Egypt map</span></b><span><span class="ar">خمسة آلاف سنة</span><span class="en">Five thousand years</span></span></div>
+          <div class="card"><b><span class="ar">كتاب العمل</span><span class="en">Workbook</span></b><span><span class="ar">دورة الفريلانسر</span><span class="en">The freelancer course</span></span></div>
+        </div>
       </div>
-      <div class="cap" style="margin-top:1.4rem">
-        <h2><span class="ar">أدوات تنساب كما ينساب النيل.</span><span class="en">Tools that flow like the Nile.</span></h2>
-      </div>
+      <h2 class="line"><span class="ar">أدوات تنساب كما ينساب النيل.</span><span class="en">Tools that flow like the Nile.</span></h2>
     </div>
   </section>
 
   <section class="scene" id="s7">
-    <div class="inner">
-      <div class="final-mark">
-        <svg viewBox="0 0 200 120" aria-hidden="true">
-          <path d="M14 96c26-30 50-30 76 0s50 30 76 0" fill="none" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"/>
+    <div class="stage">
+      <div class="visual">
+        <svg class="ripple" viewBox="0 0 200 90" aria-hidden="true">
+          <path d="M14 66c26-30 50-30 76 0s50 30 76 0"/>
         </svg>
-        <span class="n" aria-hidden="true">ن</span>
-        <p class="glyph-line">N35 · n · Nilowave</p>
+        <div class="letter" aria-hidden="true">ن</div>
+        <p class="kick badge">N35 · n · Nilowave</p>
       </div>
-      <div class="cap" style="margin-top:1rem">
-        <h2><span class="ar">تعرّج واحد. الحرف اللي اسمنا بيبدأ بيه.</span><span class="en">One ripple. The letter our name starts with.</span></h2>
-      </div>
+      <h2 class="line"><span class="ar">تعرّج واحد. الحرف اللي اسمنا بيبدأ بيه.</span><span class="en">One ripple. The letter our name starts with.</span></h2>
     </div>
   </section>
 
   <section class="scene" id="s8">
-    <div class="inner lock">
-      <div class="logo">
+    <div class="stage">
+      <div class="lock">
         <svg viewBox="0 0 64 64" aria-hidden="true">
-          <circle cx="32" cy="22" r="11" fill="var(--gold)"/>
-          <path d="M6 40c7-7 13-7 20 0s13 7 20 0 10-6 12-4" fill="none" stroke="var(--teal)" stroke-width="4" stroke-linecap="round"/>
-          <path d="M6 51c7-7 13-7 20 0s13 7 20 0 10-6 12-4" fill="none" stroke="var(--gold)" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+          <circle cx="32" cy="22" r="10" fill="var(--gold)"/>
+          <path d="M6 40c7-7 13-7 20 0s13 7 20 0 10-6 12-4" fill="none" stroke="var(--gold)" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M6 51c7-7 13-7 20 0s13 7 20 0 10-6 12-4" fill="none" stroke="var(--gold)" stroke-width="3.4" stroke-linecap="round" opacity=".5"/>
         </svg>
-        <b>Nilowave</b>
+        <h2 class="line"><span class="ar">من أرض النيل إلى العالم.</span><span class="en">From the land of the Nile to the world.</span></h2>
+        <a class="cta" href="/catalog/"><span class="ar">شوف الأدوات</span><span class="en">See the tools</span></a>
       </div>
-      <p><span class="ar">من أرض النيل إلى العالم.</span><span class="en">From the land of the Nile to the world.</span></p>
-      <a class="cta" href="/catalog/"><span class="ar">شوف الأدوات</span><span class="en">See the tools</span></a>
     </div>
   </section>
 
