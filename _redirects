@@ -4,3 +4,5 @@
 /ar/products/index.html /ar/catalog/ 301
 /invoice/ar.html /ar/invoice/ 301
 /invoice/ar /ar/invoice/ 301
+/articles// /articles/ 301
+/ar/articles// /ar/articles/ 301

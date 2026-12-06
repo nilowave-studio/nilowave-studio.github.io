@@ -128,7 +128,7 @@ var T={
 ar:{h1:'اكتب اسمك بالهيروغليفي',sub:'اكتب اسمك بالعربية أو الإنجليزية ليُوضع داخل خرطوش ملكي، ثم نزّله مجانًا.',ph:'اكتب اسمك هنا',style:['خطوط','مصمت'],ori:['أفقي','رأسي'],col:['ذهبي','كريمي','على الذهب'],full:'كتابة جميع الحروف المتحركة',svg:'تنزيل',png:'تنزيل',rand:'اسم عشوائي',note:'ملاحظة: لم يكتب المصريون القدماء بأبجدية كأبجديتنا. اعتمدت كتابتهم على علامات للأصوات وأخرى للمعاني، وكانت الحركات القصيرة تُهمل في الغالب. ما يظهر هنا تقريب حديث يربط كل صوت في اسمك بأقرب علامة صوتية، وليس هو نطق الاسم في زمن الفراعنة.',cta:'هل تريد ملفات القص لماكينات Cricut والليزر مع بطاقات الحروف؟',foot:'نايلو ويف، من أرض النيل إلى العالم',empty:'اكتب حرفًا واحدًا على الأقل',none:'لا توجد علامات مطابقة لهذه الحروف'},
 en:{h1:'Your name in hieroglyphs',sub:'Type your name in Arabic or English and it is set inside a royal cartouche. Download it free as SVG or PNG.',ph:'Type your name here',style:['Line art','Solid'],ori:['Horizontal','Vertical'],col:['Gold','Cream','On gold'],full:'Write every vowel',svg:'Download',png:'Download',rand:'Random name',note:'An honest note: ancient Egyptians did not spell with an alphabet like ours. Their writing used signs for sounds and signs for ideas, and it left out short vowels. What you see here is a modern approximation that matches each sound in your name to the closest sound sign. It is not how your name would have been pronounced in the time of the pharaohs.',cta:'Want cut files for Cricut and laser, plus letter cards?',foot:'Nilowave - from the land of the Nile to the world',empty:'Type at least one letter',none:'No matching signs for these letters'}
 };
-var st={lang:'ar',style:'line',ori:'h',col:'gold',full:false};
+var st={lang:(document.documentElement.lang==='en'?'en':'ar'),style:'line',ori:'h',col:'gold',full:false};
 var $=function(i){return document.getElementById(i)};
 var names=['Mohamed','محمد','Sara','نور','Layla','Omar','مريم','Youssef','Hana','Khaled','Nefertari','Ahmed','Salma'];
 function colors(){return st.col==='white'?{fill:'#F4F1E8',bg:null}:st.col==='onGold'?{fill:'#0B1220',bg:'#C9A24B'}:{fill:'#C9A24B',bg:null}}
@@ -158,7 +158,7 @@ function pngOut(){
 function applyLang(){
   var t=T[st.lang];document.documentElement.lang=st.lang;document.documentElement.dir=st.lang==='ar'?'rtl':'ltr';
   $('h1').textContent=t.h1;$('sub').textContent=t.sub;$('name').placeholder=t.ph;$('fullL').textContent=t.full;
-  $('dlSvgL').textContent=t.svg;$('dlPngL').textContent=t.png;$('rand').textContent=t.rand;$('note').textContent=t.note;$('foot').textContent=t.foot;$('xla').textContent=st.lang==='ar'?'استكشف خريطة مصر عبر العصور ›':'Explore the map: Egypt Through the Ages ›';$('xla').href='/tools/egypt-map/?lang='+st.lang;
+  $('dlSvgL').textContent=t.svg;$('dlPngL').textContent=t.png;$('rand').textContent=t.rand;$('note').textContent=t.note;$('foot').textContent=t.foot;$('xla').textContent=st.lang==='ar'?'استكشف خريطة مصر عبر العصور ›':'Explore the map: Egypt Through the Ages ›';$('xla').href=st.lang==='ar'?'/tools/egypt-map/':'/tools/egypt-map/en/';
   [].forEach.call($('langSeg').children,function(b){b.classList.toggle('on',b.dataset.l===st.lang)});
   [['segStyle','style'],['segOri','ori'],['segCol','col']].forEach(function(p){[].forEach.call($(p[0]).children,function(b,i){b.textContent=t[p[1]][i]})});
   if(PACK_URL){$('cta').style.display='block';$('ctaA').href=PACK_URL;$('ctaA').textContent=t.cta}
@@ -172,4 +172,4 @@ $('langSeg').addEventListener('click',function(e){var b=e.target.closest('button
 $('dlSvg').addEventListener('click',function(){if(last)download('cartouche-'+slug()+'.svg',new Blob([last],{type:'image/svg+xml'}))});
 $('dlPng').addEventListener('click',pngOut);
 $('rand').addEventListener('click',function(){$('name').value=names[Math.floor(Math.random()*names.length)];render()});
-$('name').value='محمد';mark();applyLang();
+$('name').value=st.lang==='ar'?'محمد':'Mohamed';mark();applyLang();
