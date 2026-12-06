@@ -37,9 +37,9 @@
       '<path class="nr-hull" d="M-26 -5C-22 2 -12 4 0 4C14 4 24 -2 30 -13C24 -8 12 -5 0 -5C-10 -5 -20 -4 -26 -5Z"/>'+
       '<path class="nr-mast" d="M4 -38L12 -5"/>'+
       '<path class="nr-yard" d="M2.2 -40.5L15 1"/>';
-    var sc=W<34?.34:.78; off=0;
-    var rf=W<34?'':'<ellipse cx="2" cy="9" rx="25" ry="2.4" fill="url(#nrsm)"/>';
-    boat.innerHTML='<g class="nr-bob"><g transform="scale('+sc+')">'+rf+art+'</g></g>';
+    var sc=W<34?.3:.48; off=0;
+    /* bow points down the river; sail sits on the left, inside the bar */
+    boat.innerHTML='<g class="nr-bob"><g transform="rotate(90) scale('+sc+' '+(-sc)+')">'+art+'</g></g>';
     bob=boat.querySelector('.nr-bob');
     len=flow.getTotalLength(); flow.style.strokeDasharray=len; update();
   }
@@ -51,10 +51,10 @@
     cur+=(tgt-cur)*.1; if(Math.abs(tgt-cur)<.0004) cur=tgt;
     flow.style.strokeDashoffset=len*(1-cur);
     var pt=flow.getPointAtLength(len*cur);
-    var by=Math.max(pt.y,30); /* keep the sail clear of the header at the very top */
+    var by=Math.max(pt.y,12+(W<34?9:14)); /* keep the sail clear of the header at the very top */
     boat.setAttribute('transform','translate('+(pt.x+off).toFixed(1)+' '+(by-1).toFixed(1)+')');
-    var dx=rm?0:Math.sin((now-t0)/1000*1.05)*1.1; /* slow, even sway: +-1.1px */
-    bob.setAttribute('transform','translate('+dx.toFixed(2)+' 0)');
+    var ph=(now-t0)/1000*1.05, dx=rm?0:Math.sin(ph)*1.6, rt=rm?0:Math.cos(ph)*3; /* sway +-1.6px, heading +-3deg */
+    bob.setAttribute('transform','translate('+dx.toFixed(2)+' 0) rotate('+rt.toFixed(2)+')');
     loop=requestAnimationFrame(tick);
   }
   var t=false; addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(function(){t=false;try{update()}catch(e){}});}},{passive:true});
