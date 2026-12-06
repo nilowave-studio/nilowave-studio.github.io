@@ -16,7 +16,7 @@
   '#nile-river .nr-mast{stroke-width:1.5;stroke:#f0d489;fill:none;stroke-linecap:round}'+
   '#nile-river .nr-hull{fill:#e3c068;stroke:none}'+
   '#nile-river .nr-sail{fill:#f6e2a8;fill-opacity:.88;stroke:#e3c068;stroke-width:.9}'+
-  '@media(max-width:640px){#nile-river{width:22px}}'+
+  '@media(max-width:640px){#nile-river{width:30px}body{padding-left:30px}}'+
   '@media(prefers-reduced-motion:reduce){#nile-river .nr-glint{animation:none}}'+
   '';
   document.head.appendChild(css);
@@ -28,7 +28,7 @@
     if(top>0) bar.style.top=top+'px';
     W=bar.clientWidth||40; H=bar.clientHeight||innerHeight-64;
     svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.innerHTML='';
-    var cx=W/2, n=Math.max(6,Math.round(H/90)), seg=H/n, d='M'+cx+' 0';
+    var cx=W<34?W*0.66:W/2, n=Math.max(6,Math.round(H/90)), seg=H/n, d='M'+cx+' 0';
     for(var i=0;i<n;i++){var s=i%2?-1:1; d+=' Q'+(cx+s*5)+' '+(i*seg+seg/2)+' '+cx+' '+((i+1)*seg);}
     el('path','nr-bed',{d:d}); flow=el('path','nr-flow',{d:d}); el('path','nr-glint',{d:d});
     boat=el('g','nr-boat',{});
@@ -37,8 +37,8 @@
       '<path class="nr-hull" d="M-26 -5C-22 2 -12 4 0 4C14 4 24 -2 30 -13C24 -8 12 -5 0 -5C-10 -5 -20 -4 -26 -5Z"/>'+
       '<path class="nr-mast" d="M4 -38L12 -5"/>'+
       '<path class="nr-yard" d="M2.2 -40.5L15 1"/>';
-    var sc=W<30?.5:.78; off=0;
-    var rf=W<30?'':'<ellipse cx="2" cy="9" rx="25" ry="2.4" fill="url(#nrsm)"/>';
+    var sc=W<34?.34:.78; off=0;
+    var rf=W<34?'':'<ellipse cx="2" cy="9" rx="25" ry="2.4" fill="url(#nrsm)"/>';
     boat.innerHTML='<g class="nr-bob"><g transform="scale('+sc+')">'+rf+art+'</g></g>';
     bob=boat.querySelector('.nr-bob');
     len=flow.getTotalLength(); flow.style.strokeDasharray=len; update();
