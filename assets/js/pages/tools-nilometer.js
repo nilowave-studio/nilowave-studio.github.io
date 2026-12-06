@@ -1,6 +1,7 @@
-/* Reading the Nile through time: the yearly lowest level of the Nile, 622-1284.
-   One small JSON file, no chart library. Built to take more than one series
-   (the flood peak will be added next to the lowest level) without a rebuild. */
+/* Reading the Nile through time: two series from Toussoun's 1925 tables, the
+   yearly lowest level (663 years, no gaps) and the flood peak (337 verified
+   years out of 659). One small JSON file, no chart library. Years without a
+   verified peak are named as such instead of being drawn as a value. */
 (function () {
   'use strict';
   var root = document.getElementById('nt-root');
@@ -13,7 +14,7 @@
   function int(n) { var s = String(Math.round(n)); return AR ? arNum(s) : s; }
   function pct(n) { return AR ? arNum(String(n)) + '٪' : n + '%'; }
 
-  var D = null, keys = [], key = 'minima', S = null;
+  var D = null, keys = [], key = 'minima', S = null, Y0 = 0, Y1 = 0, TOTAL = 0;
   var els = {};
 
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
@@ -52,6 +53,8 @@
 
   function buildSwitch() {
     var box = el('div', 'nt-switch');
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', AR ? 'اختيار السلسلة' : 'Choose the series');
     keys.forEach(function (k) {
       var b = el('button', 'nt-sw', AR ? (D.series[k].label_ar || k) : (D.series[k].label_en || k));
       b.type = 'button';
@@ -68,16 +71,23 @@
 
   function setSeries(k) {
     key = k;
-    S = D.series[k].points;
-    var n = S.length, min = Infinity, max = -Infinity, sum = 0;
-    for (var i = 0; i < n; i++) { var v = S[i][1]; if (v < min) min = v; if (v > max) max = v; sum += v; }
-    S.min = min; S.max = max; S.mean = sum / n;
+    var def = D.series[k];
+    S = def.points;
+    var byYear = {}, n = S.length, min = Infinity, max = -Infinity, sum = 0;
+    for (var i = 0; i < n; i++) { var v = S[i][1]; byYear[S[i][0]] = v; if (v < min) min = v; if (v > max) max = v; sum += v; }
+    S.byYear = byYear; S.min = min; S.max = max; S.mean = sum / n;
     S.sorted = S.map(function (p) { return p[1]; }).sort(function (a, b) { return a - b; });
-    els.range.min = S[0][0];
-    els.range.max = S[n - 1][0];
+    Y0 = S[0][0]; Y1 = S[n - 1][0]; TOTAL = Y1 - Y0 + 1;
+
+    var keep = +els.range.value;
+    els.range.min = Y0;
+    els.range.max = Y1;
     els.range.step = 1;
-    els.range.value = S[n - 1][0];
+    els.range.value = (keep >= Y0 && keep <= Y1) ? keep : Y1;
+    els.range.setAttribute('aria-label', (AR ? 'السنة، من ' : 'Year, ') + int(Y0) + (AR ? ' إلى ' : ' to ') + int(Y1));
+
     drawSpark();
+    drawLegend(def);
     update(+els.range.value);
     if (!els.range.dataset.wired) {
       els.range.dataset.wired = '1';
@@ -86,27 +96,49 @@
     }
   }
 
-  function xOf(i) { var t = i / (S.length - 1); return AR ? (1 - t) : t; }
+  function drawLegend(def) {
+    if (!els.legend) return;
+    var mean = def.avg_en, meanAr = def.avg_ar;
+    var dot = S.length < TOTAL ? ' lg-dot' : '';
+    els.legend.innerHTML =
+      '<span class="lg"><i class="' + dot + '"></i>' + (AR ? (def.label_ar || key) : (def.label_en || key)) + '</span>' +
+      '<span class="lg"><i class="lg-mean"></i>' + (AR ? (meanAr || '') : (mean || '')) + '</span>';
+  }
+
+  function xOfYear(y) { var t = (y - Y0) / (Y1 - Y0 || 1); return AR ? (1 - t) : t; }
   function yOf(v) { return 1 - (v - S.min) / (S.max - S.min || 1); }
 
   function drawSpark() {
     var W = 1000, H = 150, pad = 8;
-    var pts = S.map(function (p, i) {
-      return (xOf(i) * W).toFixed(1) + ' ' + (pad + yOf(p[1]) * (H - 2 * pad)).toFixed(1);
-    });
-    var line = 'M' + pts.join('L');
-    var area = line + 'L' + (AR ? 0 : W) + ' ' + H + 'L' + (AR ? W : 0) + ' ' + H + 'Z';
-    var my = (pad + yOf(S.mean) * (H - 2 * pad)).toFixed(1);
+    function px(y) { return (xOfYear(y) * W).toFixed(1); }
+    function py(v) { return (pad + yOf(v) * (H - 2 * pad)).toFixed(1); }
+
+    /* contiguous runs, so a series with missing years is never joined across a gap */
+    var runs = [], cur = [S[0]];
+    for (var i = 1; i < S.length; i++) {
+      if (S[i][0] - S[i - 1][0] > 1) { runs.push(cur); cur = [S[i]]; } else cur.push(S[i]);
+    }
+    runs.push(cur);
+
+    var out = '', gappy = S.length < TOTAL;
+    if (!gappy) {
+      var line = 'M' + S.map(function (p) { return px(p[0]) + ' ' + py(p[1]); }).join('L');
+      out += '<path class="nt-area" d="' + line + 'L' + px(Y1) + ' ' + H + 'L' + px(Y0) + ' ' + H + 'Z"/>';
+      out += '<path class="nt-line" d="' + line + '"/>';
+    } else {
+      /* a series with missing years is never joined across a gap: one stroke per
+         run of consecutive years, and a dot for every measured year */
+      S.forEach(function (p) { out += '<circle class="nt-dot" cx="' + px(p[0]) + '" cy="' + py(p[1]) + '" r="1.7"/>'; });
+    }
+    var my = py(S.mean);
+    out += '<path class="nt-mean" d="M0 ' + my + 'H' + W + '"/>';
+
     var ticks = [0, 0.25, 0.5, 0.75, 1].map(function (t) {
-      var yr = Math.round(S[0][0] + t * (S[S.length - 1][0] - S[0][0]));
-      return '<span>' + int(yr) + '</span>';
+      return '<span>' + int(Math.round(Y0 + t * (Y1 - Y0))) + '</span>';
     }).join('');
+
     els.plot.innerHTML =
-      '<svg class="nt-spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
-        '<path class="nt-area" d="' + area + '"/>' +
-        '<path class="nt-line" d="' + line + '"/>' +
-        '<path class="nt-mean" d="M0 ' + my + 'H' + W + '"/>' +
-      '</svg>' +
+      '<svg class="nt-spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true" focusable="false">' + out + '</svg>' +
       '<div class="nt-ticks">' + ticks + '</div>';
   }
 
@@ -128,13 +160,20 @@
 
   function paintGauge(v) {
     var top = els.gauge._top, bot = els.gauge._bot;
+    var water = els.gauge.querySelector('.ntg-water');
+    var mark = els.gauge.querySelector('.ntg-mark');
+    var mean = els.gauge.querySelector('.ntg-mean');
+    mean.setAttribute('d', 'M12 ' + (bot - (bot - top) * yOf(S.mean)).toFixed(1) + 'h30');
+    if (v == null) { /* no verified value: nothing to draw on the gauge */
+      water.setAttribute('height', '0');
+      mark.setAttribute('d', 'M0 0');
+      return;
+    }
     var t = (v - S.min) / (S.max - S.min || 1);
     var h = (bot - top) * t, y = bot - h;
-    var water = els.gauge.querySelector('.ntg-water');
     water.setAttribute('y', y.toFixed(1));
     water.setAttribute('height', h.toFixed(1));
-    els.gauge.querySelector('.ntg-mark').setAttribute('d', 'M12 ' + y.toFixed(1) + 'h30');
-    els.gauge.querySelector('.ntg-mean').setAttribute('d', 'M12 ' + (bot - (bot - top) * yOf(S.mean)).toFixed(1) + 'h30');
+    mark.setAttribute('d', 'M12 ' + y.toFixed(1) + 'h30');
   }
 
   function rank(v) {
@@ -144,24 +183,40 @@
   }
 
   function update(year) {
-    var i = Math.max(0, Math.min(S.length - 1, year - S[0][0]));
-    var v = S[i][1], m = v / 100;
-    var diff = v - S.mean;
-    els.year.textContent = int(S[i][0]);
-    els.meters.innerHTML = (AR ? 'أدنى منسوب: ' : 'Lowest level: ') + '<b>' + dec(m, 2) + (AR ? ' م' : ' m') + '</b>';
+    var def = D.series[key];
+    var v = S.byYear[year];
+    els.year.textContent = int(year);
+    if (els.handle) els.handle.style.left = (2 + xOfYear(year) * 96).toFixed(3) + '%';
+
+    if (v == null) {
+      els.meters.textContent = AR ? (def.note_ar || 'القيمة مش متحققة في السنة دي') : (def.note_en || 'Not verified for this year');
+      els.vs.textContent = '';
+      els.rank.textContent = '';
+      if (els.range) els.range.setAttribute('aria-valuetext', int(year) + ' · ' + els.meters.textContent);
+      paintGauge(null);
+      return;
+    }
+
+    var m = v / 100, diff = v - S.mean;
+    var valueLabel = AR ? (def.value_ar || '') : (def.value_en || '');
+    els.meters.innerHTML = valueLabel + (valueLabel ? (AR ? ': ' : ': ') : '') + '<b>' + dec(m, 2) + (AR ? ' م' : ' m') + '</b>';
+
+    var avg = AR ? (def.avg_ar || '') : (def.avg_en || '');
     var same = Math.abs(diff) < 0.5;
     els.vs.textContent = same
-      ? (AR ? 'على متوسط ٦٦٣ سنة' : 'At the 663-year average')
+      ? (AR ? 'على ' + avg : 'At the ' + avg)
       : (diff > 0
-        ? (AR ? 'فوق متوسط ٦٦٣ سنة بـ' : 'Above the 663-year average by ') + dec(Math.abs(diff) / 100, 2) + (AR ? ' م' : ' m')
-        : (AR ? 'تحت متوسط ٦٦٣ سنة بـ' : 'Below the 663-year average by ') + dec(Math.abs(diff) / 100, 2) + (AR ? ' م' : ' m'));
-    if (els.range) els.range.setAttribute('aria-valuetext', int(S[i][0]) + ' · ' + dec(m, 2) + (AR ? ' م' : ' m'));
+        ? (AR ? 'فوق ' + avg + ' بـ ' : 'Above the ' + avg + ' by ') + dec(Math.abs(diff) / 100, 2) + (AR ? ' م' : ' m')
+        : (AR ? 'تحت ' + avg + ' بـ ' : 'Below the ' + avg + ' by ') + dec(Math.abs(diff) / 100, 2) + (AR ? ' م' : ' m'));
+
+    if (els.range) els.range.setAttribute('aria-valuetext', int(year) + ' · ' + dec(m, 2) + (AR ? ' م' : ' m'));
     var p = rank(v);
+    var partial = S.length < TOTAL;
     els.rank.textContent = AR
-      ? 'أعلى من ' + pct(p) + ' من السنين'
-      : 'Higher than ' + pct(p) + ' of the years';
+      ? 'أعلى من ' + pct(p) + (partial ? ' من السنين المتحققة' : ' من السنين')
+      : 'Higher than ' + pct(p) + (partial ? ' of the measured years' : ' of the years');
     paintGauge(v);
-    if (els.handle) els.handle.style.left = (2 + xOf(i) * 96).toFixed(3) + '%';
+
     if (!root.dataset.hinted) {
       root.dataset.hinted = '1';
       var small = window.matchMedia && window.matchMedia('(max-width: 520px)').matches;
