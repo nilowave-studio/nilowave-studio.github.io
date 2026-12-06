@@ -24,6 +24,9 @@ function niloMini(kind, size) {
   function blank() { return { lang: 'ar', cars: [], cur: '', svc: [], fuel: [], exp: [], docs: [], trips: [], chk: { buy: {}, sell: {} }, money: 'ج.م', notif: false, notified: {}, shops: [], photos: [], ec: {}, w: { res: {}, fin: { mode: 'annuity' }, trip: { round: '1', pax: 1 } }, budget: { total: '', fuel: '' } }; }
   function load() { try { var s = JSON.parse(localStorage.getItem(KEY)); if (s) { var b = blank(); for (var k in b) if (s[k] === undefined) s[k] = b[k]; return s; } } catch (e) {} return blank(); }
   var st = load();
+  function setTitle() { try { var m = document.querySelector('meta[name="title-' + st.lang + '"]'); if (m) document.title = m.getAttribute('content'); } catch (e) {} }
+  setTitle();
+  try { var qm = /[?&]lang=(ar|en)(?:&|$)/.exec(location.search); if (qm && st.lang !== qm[1]) { st.lang = qm[1]; localStorage.setItem(KEY, JSON.stringify(st)); setTitle(); } } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   function L(ar, en) { return st.lang === 'ar' ? ar : en; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -1132,7 +1135,6 @@ function niloMini(kind, size) {
     else if (v === 'lights') html = lightsView(); else if (v === 'problems') html = problemsView(); else if (v === 'report') html = reportView();
     else if (v === 'shops') html = shopsView(); else if (v === 'resale') html = resaleView(); else if (v === 'finance') html = financeView(); else if (v === 'tripplan') html = tripPlanView(); else if (v === 'emergency') html = emergencyView(); else if (v === 'cert') html = sheetView(); else if (v === 'album') html = albumView(r[1]); else if (v === 'fault') html = faultView(r[1]); else if (v === 'people') html = peopleView(); else if (v === 'fleet') html = fleetView(); else if (v === 'eco') html = ecoView(); else if (v === 'buyguide') html = buyGuideView(); else if (v === 'care') html = careView(); else if (v === 'trip') html = checkView('trip'); else if (v === 'library') html = libView(); else if (v === 'insights') html = insightsView(); else if (v === 'garage') html = garageView(); else if (v === 'more') html = moreView(); else if (v === 'about') html = aboutView(); else if (v === 'credits') html = creditsView(); else if (v === 'howto') html = howtoView(); else html = home();
     app.innerHTML = html; bind(); if (v === 'album') { albSize(); albPaint(); } window.scrollTo(0, 0);
-    if (document.title !== 'Nilo Cars') document.title = 'Nilo Cars';
   }
   function bind() {
     var g = function (id) { return document.getElementById(id); };
@@ -1143,7 +1145,7 @@ function niloMini(kind, size) {
     if (g('libq')) g('libq').oninput = function () { libQ = this.value; libShown = 24; var t = g('libl'); if (t) t.innerHTML = libList(); };
     if (g('libmk')) g('libmk').onchange = function () { libMake = this.value; libShown = 24; var t = g('libl'); if (t) t.innerHTML = libList(); };
     if (g('liber')) g('liber').onchange = function () { libEra = this.value; libShown = 24; var t = g('libl'); if (t) t.innerHTML = libList(); };
-    if (g('lp')) g('lp').onclick = function () { st.lang = st.lang === 'ar' ? 'en' : 'ar'; save(); render(); };
+    if (g('lp')) g('lp').onclick = function () { st.lang = st.lang === 'ar' ? 'en' : 'ar'; save(); setTitle(); render(); };
     if (g('ib')) g('ib').onclick = installNow;
     if (g('car-imp')) g('car-imp').onchange = function () { var f = this.files[0]; if (f) carImport(f); };
     if (g('alb-add')) g('alb-add').onchange = function () { var f = this.files[0]; if (f) albAdd(f); };

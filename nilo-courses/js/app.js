@@ -57,7 +57,10 @@ function niloEmblem(kind) {
     return '<div class="waves" aria-hidden="true"><svg class="wave-track" viewBox="0 0 1440 60" fill="none" preserveAspectRatio="none"><path d="' + w1 + '" stroke="#3f7d8c" stroke-width="2" opacity=".55"/><path d="' + w2 + '" stroke="#c9a24b" stroke-width="2" opacity=".35"/><path d="' + w3 + '" stroke="#e8d5a3" stroke-width="1.5" opacity=".25"/></svg></div>';
   }
   var st = load();
-  function load() { try { var s = JSON.parse(localStorage.getItem(KEY)); if (s) { if (!s.n) s.n = {}; return s; } } catch (e) {} return { lang: (navigator.language || '').indexOf('ar') === 0 ? 'ar' : 'en', p: {}, last: {}, name: '', n: {} }; }
+  function setTitle() { try { var m = document.querySelector('meta[name="title-' + st.lang + '"]'); if (m) document.title = m.getAttribute('content'); } catch (e) {} }
+  setTitle();
+  try { var qm = /[?&]lang=(ar|en)(?:&|$)/.exec(location.search); if (qm && st.lang !== qm[1]) { st.lang = qm[1]; localStorage.setItem(KEY, JSON.stringify(st)); setTitle(); } } catch (e) {}
+  function load() { try { var s = JSON.parse(localStorage.getItem(KEY)); if (s) { if (!s.n) s.n = {}; return s; } } catch (e) {} return { lang: 'ar', p: {}, last: {}, name: '', n: {} }; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   function t(k) { return STR[st.lang][k]; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -419,7 +422,7 @@ function niloEmblem(kind) {
     bind(c, r);
   }
   function bind(c, r) {
-    var lp = document.getElementById('lp'); if (lp) lp.onclick = function () { st.lang = st.lang === 'ar' ? 'en' : 'ar'; save(); render(); };
+    var lp = document.getElementById('lp'); if (lp) lp.onclick = function () { st.lang = st.lang === 'ar' ? 'en' : 'ar'; save(); setTitle(); render(); };
     var q = document.getElementById('q');
     if (q) { var tm; q.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(function () { location.hash = '#/search/' + encodeURIComponent(q.value); }, 250); }); if (route()[0] === 'search' && !q.value) q.focus(); }
     var dn = document.getElementById('dn');
