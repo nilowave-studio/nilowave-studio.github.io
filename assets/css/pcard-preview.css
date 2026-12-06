@@ -1,0 +1,50 @@
+/* Nilowave - catalog card previews (item 5). CSS + SVG only, no images, no video. */
+.pcard .pimg .pv{position:absolute;inset:14px;z-index:2;opacity:0;transition:opacity .4s ease;pointer-events:none;border-radius:12px;overflow:hidden;border:1px solid rgba(201,162,75,.42);background:radial-gradient(120% 100% at 50% 0%,#131f3a 0%,#0B1220 72%);box-shadow:0 14px 34px rgba(3,7,15,.55),inset 0 0 0 1px rgba(255,255,255,.02)}
+.pcard.pv-live .pimg .pv{opacity:1}
+.pv .pv-svg{position:absolute;inset:0;width:100%;height:100%;display:block;transform:scale(1.3);transform-origin:50% 46%}
+body.pv-replace .pcard .pimg img{transition:opacity .4s ease}
+body.pv-replace .pcard.pv-live .pimg img{opacity:0}
+body.pv-replace .pcard .pimg .pv{inset:0;border-radius:0;border:0;box-shadow:none}
+body.pv-replace .pv .pv-svg{transform:scale(1.16)}
+/* frame 0 = resting state; every animated element starts here */
+.pv .a-fade,.pv .a-pop,.pv .a-row,.pv .a-bar,.pv .a-chip,.pv .a-dot,.pv .a-txt{opacity:0}
+.pv .a-draw{stroke-dasharray:260;stroke-dashoffset:260}
+.pv .a-sweep,.pv .a-shift,.pv .a-hop,.pv .a-deck{transform-box:fill-box}
+.pv .a-pop{transform:scale(.86);transform-box:fill-box;transform-origin:center}
+.pv .a-bar{transform:scaleY(.15);transform-box:fill-box;transform-origin:center bottom}
+.pv .a-flip{transform-box:fill-box;transform-origin:right center}
+/* animations, only while the card is on screen */
+.pcard.pv-live .pv .a-fade{animation:pvFade 1.5s ease both 3}
+.pcard.pv-live .pv .a-pop{animation:pvPop 1.5s cubic-bezier(.22,1,.36,1) both 3}
+.pcard.pv-live .pv .a-row{animation:pvRow 1.5s ease both 3}
+.pcard.pv-live .pv .a-bar{animation:pvBar 1.5s ease both 3}
+.pcard.pv-live .pv .a-draw{animation:pvDraw 1.5s ease both 3}
+.pcard.pv-live .pv .a-chip{animation:pvFade 1.5s ease both 3}
+.pcard.pv-live .pv .a-dot{animation:pvDot 1.5s ease both 3}
+.pcard.pv-live .pv .a-txt{animation:pvFade 1.5s ease both 3}
+.pcard.pv-live .pv .a-sweep{animation:pvSweep 1.5s ease-in-out both 3}
+.pcard.pv-live .pv .a-flip{animation:pvFlip 1.5s ease both 3}
+.pcard.pv-live .pv .a-shift{animation:pvShift 1.5s ease both 3}
+.pcard.pv-live .pv .a-blink{animation:pvBlink 1.5s steps(1,end) both 3}
+@keyframes pvFade{0%{opacity:0}22%{opacity:1}100%{opacity:1}}
+@keyframes pvRow{0%{opacity:0;transform:translateX(-6px)}30%{opacity:1;transform:none}100%{opacity:1;transform:none}}
+@keyframes pvPop{0%{opacity:0;transform:scale(.86)}45%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1)}}
+@keyframes pvBar{0%{opacity:0;transform:scaleY(.15)}55%{opacity:1;transform:scaleY(1)}100%{opacity:1;transform:scaleY(1)}}
+@keyframes pvDraw{0%{stroke-dashoffset:260}70%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
+@keyframes pvDot{0%,60%{opacity:0}75%,100%{opacity:1}}
+@keyframes pvSweep{0%{transform:translateX(0)}60%{transform:translateX(96px)}100%{transform:translateX(96px)}}
+@keyframes pvFlip{0%{transform:scaleX(1)}55%{transform:scaleX(-1)}100%{transform:scaleX(-1)}}
+@keyframes pvShift{0%{transform:translateX(0)}55%{transform:translateX(18px)}100%{transform:translateX(18px)}}
+@keyframes pvBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .pcard .pimg .pv{transition:none}
+  .pcard.pv-live .pv *{animation:none!important}
+  .pcard.pv-live .pv .a-fade,.pcard.pv-live .pv .a-pop,.pcard.pv-live .pv .a-row,.pcard.pv-live .pv .a-bar,.pcard.pv-live .pv .a-chip,.pcard.pv-live .pv .a-dot,.pcard.pv-live .pv .a-txt{opacity:1}
+  .pcard.pv-live .pv .a-draw{stroke-dashoffset:0}
+  .pcard.pv-live .pv .a-pop,.pcard.pv-live .pv .a-bar{transform:none}
+}
+@media print{.pv{display:none!important}}
+@keyframes pvDeck{0%{transform:translateX(0)}45%{transform:translateX(-140px)}50%{transform:translateX(-140px)}100%{transform:translateX(-140px)}}
+.pcard.pv-live .pv .a-deck{animation:pvDeck 1.5s cubic-bezier(.5,0,.5,1) both 3}
+@keyframes pvHop{0%{transform:translate(0,0)}25%{transform:translate(58px,0)}50%{transform:translate(58px,58px)}75%{transform:translate(0,58px)}100%{transform:translate(0,0)}}
+.pcard.pv-live .pv .a-hop{animation:pvHop 1.5s ease-in-out both 3}
