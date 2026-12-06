@@ -120,6 +120,7 @@
     transition:transform 1.15s cubic-bezier(.4,0,.55,1),opacity 1.15s ease,box-shadow .5s}
   .sun-btn:hover .sun{box-shadow:0 0 120px rgba(var(--rgb-201-162-75),.6)}
   html[data-night="1"] .sun{animation:none;transform:translateY(124px) scale(.55);opacity:0}
+  html[data-night="1"] .sun-btn{pointer-events:none}
   html[data-night="1"] .hero .sun::after{opacity:0}
   .moon-btn{position:absolute;left:50%;bottom:59px;width:72px;height:72px;padding:0;border:0;background:none;cursor:pointer;line-height:0;border-radius:50%;z-index:2;
     opacity:0;pointer-events:none;transform:translate(-50%,24px);transition:opacity .7s ease .55s,transform .9s cubic-bezier(.3,0,.2,1) .45s}
@@ -473,6 +474,7 @@
     transition:transform 1.15s cubic-bezier(.4,0,.55,1),opacity 1.15s ease,box-shadow .5s}
   .sun-btn:hover .sun{box-shadow:0 0 120px rgba(var(--rgb-201-162-75),.6)}
   html[data-night="1"] .sun{animation:none;transform:translateY(124px) scale(.55);opacity:0}
+  html[data-night="1"] .sun-btn{pointer-events:none}
   html[data-night="1"] .hero .sun::after{opacity:0}
   .moon-btn{position:absolute;left:50%;bottom:59px;width:72px;height:72px;padding:0;border:0;background:none;cursor:pointer;line-height:0;border-radius:50%;z-index:2;
     opacity:0;pointer-events:none;transform:translate(-50%,24px);transition:opacity .7s ease .55s,transform .9s cubic-bezier(.3,0,.2,1) .45s}
