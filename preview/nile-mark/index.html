@@ -42,6 +42,8 @@ html[dir="rtl"] .kick{letter-spacing:.06em}
 .panel--land{max-width:min(560px,88vw)}
 .panel--port{max-width:min(420px,76vw)}
 .panel--square{max-width:min(460px,86vw)}
+/* the official mark is never redrawn by an image model: it stays our own SVG */
+.lock{width:46px;height:46px;margin-block-start:1.5rem}
 
 /* scene 7 keeps its one line of provenance under the drawing */
 .badge{margin:0}
@@ -214,6 +216,11 @@ html[dir="ltr"] .en{display:inline}
             <img src="/preview/nile-mark/panels/p8.png" width="480" height="240" alt="" loading="lazy" decoding="async">
           </picture>
         </figure>
+        <svg class="lock" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="22" r="10" fill="var(--gold)"/>
+          <path d="M6 40c7-7 13-7 20 0s13 7 20 0 10-6 12-4" fill="none" stroke="var(--gold)" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M6 51c7-7 13-7 20 0s13 7 20 0 10-6 12-4" fill="none" stroke="var(--gold)" stroke-width="3.4" stroke-linecap="round" opacity=".5"/>
+        </svg>
       </div>
       <h2 class="line"><span class="ar">من أرض النيل إلى العالم.</span><span class="en">From the land of the Nile to the world.</span></h2>
       <a class="cta" href="/catalog/"><span class="ar">شوف الأدوات</span><span class="en">See the tools</span></a>
