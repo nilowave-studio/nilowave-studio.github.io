@@ -93,14 +93,18 @@ html[dir="ltr"] .en{display:inline}
     #s3 .panel{animation:s3pan linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
     @keyframes s3pan{from{transform:translateX(4%)}to{transform:translateX(-4%)}}
 
-    /* 4 — the other way, and the five signs land one after another */
-    #s4 .panel{animation:s4open steps(5,end) both,s4drift linear both;animation-timeline:view(),view();animation-range:entry 10% cover 62%,entry 0% exit 100%}
-    @keyframes s4open{from{clip-path:inset(0 0 0 92%)}to{clip-path:inset(0 0 0 0)}}
-    @keyframes s4drift{from{translate:-3% 0}to{translate:3% 0}}
+    /* 4 — the frame stands still at full size; the five signs are laid in inside it,
+          one vertical slice at a time. nothing scales, nothing crops the drawing. */
+    #s4 .panel{background:#ece7dc;animation:s4box linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
+    @keyframes s4box{from{opacity:0}to{opacity:1}}
+    #s4 .panel img{animation:s4open steps(5,end) both;animation-timeline:view();animation-range:entry 5% cover 35%}
+    @keyframes s4open{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 
-    /* 5 — four frames arrive in four beats, the figure stays */
-    #s5 .panel{animation:s5open steps(4,end) both;animation-timeline:view();animation-range:entry 10% cover 58%}
-    @keyframes s5open{from{clip-path:inset(0 0 0 88%)}to{clip-path:inset(0 0 0 0)}}
+    /* 5 — same construction, four beats */
+    #s5 .panel{background:#ece7dc;animation:s5box linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
+    @keyframes s5box{from{opacity:0}to{opacity:1}}
+    #s5 .panel img{animation:s5open steps(4,end) both;animation-timeline:view();animation-range:entry 5% cover 35%}
+    @keyframes s5open{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 
     /* 6 — the drawing drifts up slower than the line under it */
     #s6 .panel{animation:s6par linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
