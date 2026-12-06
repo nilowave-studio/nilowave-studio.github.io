@@ -108,5 +108,8 @@
     document.addEventListener('visibilitychange', function () { if (!document.hidden) navigator.serviceWorker.getRegistration().then(function (r) { if (r) r.update().catch(function () {}); }).catch(function () {}); });
   }
   function init() { headerBtn(); footerRow(); }
+  /* the header button must be in the DOM before the first paint, otherwise the nav
+     and the hero below it shift when it is added (measured CLS 0.016 at 1440) */
+  if (document.querySelector('header.nv .nv-links')) { try { headerBtn(); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
