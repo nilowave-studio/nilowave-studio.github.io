@@ -201,6 +201,7 @@ function niloMini(kind, size) {
   function updBanner() {
     setUpd('available');
     if (document.getElementById('upd-banner')) return;
+    document.body.classList.add('has-upd-banner');
     var b = document.createElement('div'); b.id = 'upd-banner'; b.className = 'banner above-nav';
     b.innerHTML = '<span>' + L('يوجد إصدار جديد من التطبيق', 'A new version is available') + '</span><button class="btn sm" type="button">' + L('حدّث الآن', 'Update now') + '</button>';
     document.body.appendChild(b); b.querySelector('button').onclick = applyUpdate;

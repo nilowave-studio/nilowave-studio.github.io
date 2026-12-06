@@ -53,7 +53,7 @@ input.txt{width:100%;max-width:340px;background:var(--navy3);border:1px solid va
 .offline{background:#2a2112;border:1px solid var(--gold);padding:10px 14px;border-radius:10px;margin:12px 0;font-size:.92rem}
 .sw{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.sw button{background:none;border:0;color:var(--mute);padding:6px 12px;font:inherit;cursor:pointer}.sw button.on{background:var(--gold);color:var(--navy);font-weight:700}
 .banner{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:40;max-width:520px;margin:0 auto;background:var(--navy2);border:1px solid var(--gold);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-#upd-banner{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 0px);z-index:41}
+#upd-banner{bottom:calc(88px + env(safe-area-inset-bottom));z-index:41}
 .upd{margin:8px 0;padding:8px 12px;border-radius:10px;background:var(--navy3);font-size:.95rem}.upd.latest{color:var(--ok)}.upd.error{color:#e88}.upd span{font-weight:700}
 .upd-v{margin-top:8px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:60;display:flex;align-items:center;justify-content:center;padding:18px}.mbox{background:var(--navy2);border:1px solid var(--gold);border-radius:16px;padding:20px;max-width:420px}
@@ -402,3 +402,5 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .has-install-banner .top #ib{display:none!important}
 .has-install-banner .wrap{padding-bottom:calc(204px + env(safe-area-inset-bottom,0px))}
 .has-install-banner .afoot{padding-bottom:0}
+.has-upd-banner .top #ib{display:none!important}
+.has-upd-banner .wrap{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}

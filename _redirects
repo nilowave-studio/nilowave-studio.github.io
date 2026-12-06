@@ -6,5 +6,7 @@
 /invoice/ar /ar/invoice/ 301
 /articles// /articles/ 301
 /ar/articles// /ar/articles/ 301
-/products/claude-workbook-ar/ /ar/products/claude-workbook-ar/ 301
-/products/claude-workbook-ar/index.html /ar/products/claude-workbook-ar/ 301
+/products/claude-workbook-ar/ /ar/products/claude-workbook/ 301
+/products/claude-workbook-ar/index.html /ar/products/claude-workbook/ 301
+/ar/products/claude-workbook-ar/ /ar/products/claude-workbook/ 301
+/ar/products/claude-workbook-ar/index.html /ar/products/claude-workbook/ 301

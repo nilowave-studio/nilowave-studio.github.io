@@ -189,6 +189,7 @@ function niloEmblem(kind) {
     setUpd('available');
     closeBanner();
     if (document.getElementById('upd-banner')) return;
+    document.body.classList.add('has-upd-banner');
     var b = document.createElement('div'); b.id = 'upd-banner'; b.className = 'banner above-nav';
     b.innerHTML = '<span>' + t('avail') + '</span><button class="btn sm" type="button">' + t('updNow') + '</button>';
     document.body.appendChild(b); b.querySelector('button').onclick = applyUpdate;
