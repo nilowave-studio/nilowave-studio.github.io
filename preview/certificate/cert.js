@@ -14,8 +14,8 @@
 
   /* Same rule as the app: a reference code derived from course + name + date, so
      the same certificate always shows the same code and nothing is sent anywhere. */
-  function code(courseId, name, iso){
-    var s = courseId + '|' + name.trim().toLowerCase() + '|' + iso, h = 0x811c9dc5;
+  function code(courseId, name){
+    var s = courseId + '|' + name.trim().toLowerCase(), h = 0x811c9dc5;
     for (var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = (h * 0x01000193) >>> 0; }
     var a = (h >>> 16).toString(16).toUpperCase().padStart(4,'0');
     var b = ((h & 0xffff) ^ 0x5a5a).toString(16).toUpperCase().padStart(4,'0');
@@ -39,7 +39,7 @@
     var dateStr = state.date.toLocaleDateString(state.lang === 'ar' ? 'ar-EG' : 'en-GB', {year:'numeric', month:'long', day:'numeric'});
     var n = state.lang === 'ar' ? arNum(state.lessons) : String(state.lessons);
     document.getElementById('meta').textContent = n + ' ' + t.lessons + ' · ' + dateStr;
-    document.getElementById('codeVal').textContent = code(state.courseId, t.who, state.date.toISOString().slice(0,10));
+    document.getElementById('codeVal').textContent = code(state.courseId, t.who);
   }
 
   document.getElementById('b-ar').onclick = function(){ state.lang='ar'; setOn(this); render(); };

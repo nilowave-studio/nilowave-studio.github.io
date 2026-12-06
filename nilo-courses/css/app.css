@@ -45,11 +45,40 @@ h1,h2,h3{font-family:'Cormorant Garamond',Cairo,Georgia,serif;font-weight:600;ma
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--navy);padding:8px 18px;border-radius:20px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
 .toast.on{opacity:1}
 input.txt{width:100%;max-width:340px;background:var(--navy3);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit}
-.cert{background:#fffdf6;color:#1b2236;border:6px double #C9A24B;border-radius:6px;padding:34px 22px;text-align:center;margin:16px 0}
-.cert h1{font-size:2.2rem;color:#7a5a12;margin-bottom:.2em}
-.cert .who{font-size:1.9rem;font-weight:700;margin:.4em 0;border-bottom:1px solid #C9A24B;display:inline-block;padding:0 24px}
+/* Certificate: thin gold frame, wave mark, verification code.
+   Screen is a fluid card; print is A4 landscape laid out in millimetres so the
+   screen version and the printed file are the same document at paper size. */
+@font-face{font-family:'Noto Sans Arabic';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/notosansarabic-var-arabic.woff2) format('woff2');unicode-range:U+060C,U+061B,U+061F,U+0621-063A,U+0640-0655,U+0660-066D,U+0670-06D3,U+06D6-06ED,U+06F0-06F9,U+200C-200F}
+.cert{position:relative;width:100%;background:#F4EDE0;color:#1b2236;border-radius:12px;padding:26px 20px 22px;margin:16px 0;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.35);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cert::before{content:"";position:absolute;inset:9px;border:1px solid #C9A24B;border-radius:6px;pointer-events:none}
+.cert::after{content:"";position:absolute;inset:15px;border:1px solid rgba(201,162,75,.45);border-radius:3px;pointer-events:none}
+.cert>*{position:relative;z-index:1}
+.cert .mark{width:78px;height:44px;display:block;margin:2px auto 0}
+.cert .studio{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:.74rem;letter-spacing:.3em;color:#6d5219;text-transform:uppercase;margin:8px 0 0;text-indent:.3em}
+.cert .cbody{width:100%;display:flex;flex-direction:column;align-items:center;padding:14px 0 6px}
+.cert .kicker{font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:#5b6378;margin:6px 0 0;text-indent:.26em}
+.cert h1{font-size:clamp(1.5rem,6vw,2.2rem);line-height:1.15;margin:10px 0 0;color:#6d5219;font-weight:600}
+.cert[dir=rtl] h1{font-family:'Noto Sans Arabic',serif;line-height:1.4}
+.cert[dir=ltr] h1{font-family:'Cormorant Garamond',serif}
+.cert .lead{font-size:.92rem;color:#5b6378;margin:12px 0 0;line-height:1.6}
+.cert .who{font-size:clamp(1.3rem,6vw,1.95rem);font-weight:600;color:#0B1220;margin:8px 0 0;padding:0 12px 6px;border-bottom:1px solid #C9A24B;display:inline-block;min-width:58%;max-width:100%;line-height:1.3}
+.cert[dir=rtl] .who{font-family:'Noto Sans Arabic',sans-serif;line-height:1.5}
+.cert[dir=ltr] .who{font-family:'Cormorant Garamond',serif}
+.cert .mid{font-size:.92rem;color:#5b6378;margin:10px 0 0}
+.cert .course{font-size:clamp(1.02rem,4vw,1.35rem);font-weight:600;color:#0B1220;margin:6px 0 0;line-height:1.45;max-width:100%}
+.cert[dir=rtl] .course,.cert[dir=rtl] .lead,.cert[dir=rtl] .mid,.cert[dir=rtl] .cmeta,.cert[dir=rtl] .disclaim{font-family:'Noto Sans Arabic',sans-serif}
+.cert[dir=ltr] .course{font-family:'Cormorant Garamond',serif}
+.cert .cmeta{font-size:.8rem;color:#5b6378;margin:10px 0 0;letter-spacing:.01em}
+.cert .cfoot{width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:18px;padding:0 4px}
+.cert .ccode{text-align:start}
+.cert .ccode .lbl{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:#5b6378;display:block;text-indent:.2em}
+.cert .ccode .val{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85rem;letter-spacing:.05em;color:#6d5219;font-weight:600;direction:ltr;unicode-bidi:isolate}
+.cert .csig{text-align:end}
+.cert .csig .wave{width:74px;height:22px;display:block;margin-inline-start:auto}
+.cert .csig .url{font-size:.68rem;color:#5b6378;letter-spacing:.03em;direction:ltr;unicode-bidi:isolate;margin-top:4px;display:block}
+.cert .lead,.cert .mid,.cert .cmeta,.cert .disclaim{font-family:Inter,system-ui,sans-serif}
+.cert .disclaim{font-size:.72rem;color:#5b6378;margin:14px 0 0;line-height:1.6;max-width:46em}
 .cert .small{font-size:.8rem;color:#5b6378;margin-top:18px}
-.cert img{width:46px;height:46px;border-radius:9px}
 .offline{background:#2a2112;border:1px solid var(--gold);padding:10px 14px;border-radius:10px;margin:12px 0;font-size:.92rem}
 .sw{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.sw button{background:none;border:0;color:var(--mute);padding:6px 12px;font:inherit;cursor:pointer}.sw button.on{background:var(--gold);color:var(--navy);font-weight:700}
 .banner{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:40;max-width:520px;margin:0 auto;background:var(--navy2);border:1px solid var(--gold);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 10px 30px rgba(0,0,0,.45)}
@@ -57,7 +86,31 @@ input.txt{width:100%;max-width:340px;background:var(--navy3);border:1px solid va
 .upd{margin:8px 0;padding:8px 12px;border-radius:10px;background:var(--navy3);font-size:.95rem}.upd.latest{color:var(--ok)}.upd.error{color:#e88}.upd span{font-weight:700}
 .upd-v{margin-top:8px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:60;display:flex;align-items:center;justify-content:center;padding:18px}.mbox{background:var(--navy2);border:1px solid var(--gold);border-radius:16px;padding:20px;max-width:420px}
-@media print{.banner,.modal{display:none!important}body{background:#fff}.top,.foot,.noprint,.toast{display:none!important}.wrap{padding:0;max-width:none}.cert{margin:0;border-color:#C9A24B;page-break-inside:avoid;min-height:80vh;display:flex;flex-direction:column;justify-content:center}}
+@page{size:A4 landscape;margin:0}
+@media print{.banner,.modal,.bnav,.toast,#nilo-fx{display:none!important}body{background:#fff;min-height:0}.top,.foot,.noprint{display:none!important}.wrap{padding:0;max-width:none;margin:0}
+.cert{width:297mm;height:209.5mm;max-width:none;margin:0;padding:14mm 16mm;overflow:hidden;border-radius:0;box-shadow:none;page-break-inside:avoid;display:flex;flex-direction:column;align-items:center}
+.cert::before{inset:8mm;border:0.6pt solid #C9A24B;border-radius:1.5mm}
+.cert::after{inset:9.6mm;border:0.3pt solid rgba(201,162,75,.45);border-radius:1mm}
+.cert .mark{width:22mm;height:12mm;margin:1mm auto 0}
+.cert .studio{font-size:11pt;letter-spacing:.34em;margin:2mm 0 0;text-indent:.34em}
+.cert .cbody{flex:1 1 auto;justify-content:center;padding:4mm 0 2mm}
+.cert .kicker{font-size:7.4pt;letter-spacing:.28em;margin:3.4mm 0 0;text-indent:.28em}
+.cert h1{font-size:27pt;margin:3mm 0 0;line-height:1.1}
+.cert[dir=rtl] h1{font-size:24pt;line-height:1.35}
+.cert .lead{font-size:10.5pt;margin:4.5mm 0 0}
+.cert .who{font-size:23pt;margin:2.5mm 0 0;padding:0 8mm 2mm;min-width:70mm;max-width:200mm}
+.cert[dir=rtl] .who{font-size:21pt}
+.cert .mid{font-size:10.5pt;margin:3.2mm 0 0}
+.cert .course{font-size:15pt;margin:1.6mm 0 0;max-width:210mm}
+.cert[dir=rtl] .course{font-size:14pt}
+.cert[dir=ltr] .course{font-size:17pt}
+.cert .cmeta{font-size:9.4pt;margin:2.4mm 0 0}
+.cert .cfoot{margin-top:auto;gap:8mm;padding:0 2mm 1mm}
+.cert .ccode .lbl{font-size:6.6pt;letter-spacing:.22em;text-indent:.22em}
+.cert .ccode .val{font-size:10pt}
+.cert .csig .wave{width:30mm;height:9mm}
+.cert .csig .url{font-size:8.4pt;margin-top:1mm}
+.cert .disclaim{font-size:8.2pt;margin:3.5mm 0 0;max-width:225mm}}
 [hidden]{display:none!important}
 .brand{white-space:nowrap}.top .btn.sm{white-space:nowrap;padding:5px 10px}
 @media(max-width:420px){.brand{font-size:1.05rem}.brand img{width:26px;height:26px}.top{gap:6px;padding:10px}}
@@ -281,3 +334,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .has-install-banner .wrap{padding-bottom:calc(230px + env(safe-area-inset-bottom,0px))}
 .has-upd-banner .top #ib{display:none!important}
 .has-upd-banner .wrap{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
+
+/* Print: keep the certificate on exactly one A4 landscape page. These come last
+   because the app-shell rules above re-apply .wrap padding at equal specificity. */
+@media print{
+  html,body{height:auto!important;min-height:0!important;margin:0!important;padding:0!important;background:#fff}
+  .wrap{padding:0!important;margin:0!important;max-width:none!important}
+  .cert{margin:0!important;page-break-after:avoid}
+  .bnav,#nilo-fx,.afoot,.top,.noprint,.banner,.modal,.toast{display:none!important}
+}
