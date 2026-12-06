@@ -11,7 +11,7 @@
     st.textContent =
       '.hero>.sunset-sky{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;transition:opacity 1.2s ease;' +
       'background:radial-gradient(circle at var(--sx,50%) var(--sy,22%),rgba(var(--gc,240,170,70),var(--ga,0)) 0,rgba(var(--gc2,214,110,50),calc(var(--ga,0)*.5)) 30%,rgba(var(--gc2,214,110,50),0) 68%),' +
-      'linear-gradient(180deg,rgba(var(--tc,11,18,32),var(--ta,0)) 0,rgba(var(--hc,201,90,48),var(--ha,0)) 100%)}' +
+      'linear-gradient(180deg,rgba(var(--tc,11,18,32),0) 0,rgba(var(--tc,11,18,32),0) 42%,rgba(var(--hc,201,90,48),var(--ha,0)) 100%)}' +
       'html[data-night="1"] .hero>.sunset-sky{opacity:0}' +
       '.hero>.sunset-sky::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,18,32,0) 38%,rgba(11,18,32,var(--scrim,0)) 62%,rgba(11,18,32,var(--scrim,0)) 100%)}' +
       '.hero .sun{filter:hue-rotate(var(--sunhue,0deg)) saturate(var(--sunsat,1))}' +
@@ -22,9 +22,9 @@
        [p, glowAlpha, horizonAlpha, horizonRGB, glowRGB, glow2RGB, scrim, sunhue, sunsat] */
     var K = [
       [0.00, 0.10, 0.00, [201,118,59], [240,190,90], [201,140,60], 0.00,   0, 1.00],
-      [0.30, 0.36, 0.30, [214,110,48], [247,170,70], [220,110,50], 0.18, -6, 1.10],
-      [0.60, 0.46, 0.48, [168,52,40],  [236,120,56], [180,56,44],  0.34, -14, 1.20],
-      [0.85, 0.24, 0.32, [96,30,46],   [190,70,58],  [96,30,46],   0.30, -18, 1.10],
+      [0.30, 0.36, 0.22, [214,110,48], [247,170,70], [220,110,50], 0.18, -6, 1.10],
+      [0.60, 0.46, 0.34, [168,52,40],  [236,120,56], [180,56,44],  0.34, -14, 1.20],
+      [0.85, 0.24, 0.22, [96,30,46],   [190,70,58],  [96,30,46],   0.30, -18, 1.10],
       [1.00, 0.00, 0.00, [11,18,32],   [11,18,32],   [11,18,32],   0.00, -18, 1.00]
     ];
     function L(a, b, t) { return a + (b - a) * t; }
