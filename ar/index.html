@@ -813,8 +813,6 @@ header.nv .nv-burger:hover i:nth-child(2),header.nv .nv-burger:focus-visible i:n
 <style id="liquid-css">
 #nilo-liquid{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
 @media (prefers-reduced-motion: reduce){#nilo-liquid{display:none}}
-#nilo-sunset{position:fixed;inset:0;width:100vw;height:100vh;z-index:60;pointer-events:none}
-@media (prefers-reduced-motion: reduce){#nilo-sunset{display:none}}
 </style>
 <style id="legal-css">
 /* keyboard focus must be visible on navy */
@@ -839,11 +837,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .f-policy a:hover{color:var(--kt-e8c876)}
 </style>
 <link rel="stylesheet" href="/assets/clock/clock.css?v=1">
+<style>@media(max-width:640px){.hero{margin-left:-30px;padding-left:calc(2vw + 30px);padding-right:calc(2vw + 30px)}.hero .sky{width:100%;max-width:min(560px,88vw)}.hero .waves{width:100%;max-width:min(720px,90vw)}}</style>
 </head>
 <body>
 <a class="skip" href="#main">تجاوز إلى المحتوى</a>
 <canvas id="nilo-liquid" aria-hidden="true"></canvas>
-<canvas id="nilo-sunset" aria-hidden="true"></canvas>
 <div id="nilo-boot" aria-hidden="true"><div class="ns-in">
 <svg class="ns-mark" viewBox="0 0 140 112" role="presentation"><circle class="ns-sun" cx="70" cy="52" r="21" fill="#C9A24B"/><path class="ns-wave ns-wave1" d="M8 84c12-14 22-14 34 0s22 14 34 0 22-14 34 0 22 14 22 0" fill="none" stroke="#3F7D8C" stroke-width="3" stroke-linecap="round"/><path class="ns-wave ns-wave2" d="M8 98c12-14 22-14 34 0s22 14 34 0 22-14 34 0 22 14 22 0" fill="none" stroke="#C9A24B" stroke-width="3" stroke-linecap="round" opacity=".65"/></svg>
 <div class="ns-word">Nilowave</div>
@@ -1100,7 +1098,7 @@ html[lang="ar"] footer .f-dt,html[lang="ar"] footer .f-cop{font-family:'Noto San
 <script src="/assets/js/glyph-numbers.js?v=1" defer></script>
 <script src="/assets/js/sunrise-dividers.js?v=1" defer></script>
 <script src="/assets/js/nile-thread.js?v=10" defer></script>
-<script src="/assets/sunset-scroll.js?v=2" defer></script>
+<script src="/assets/js/sunset-sky.js?v=1" defer></script>
 <script src="/assets/js/night-constellations.js?v=2" defer></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5358fd3168ac44e5862691a6e0671831"}'></script>

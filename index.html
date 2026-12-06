@@ -377,11 +377,6 @@
 @media(prefers-reduced-motion:reduce){.mw-plaque{transition:none}}
 .f-policy .f-key{color:var(--gold)}
 .f-key{display:inline-flex;align-items:center;margin-inline-start:7px;color:var(--gold);opacity:.5;transition:opacity .2s ease}.f-key:hover,.f-key:focus-visible{opacity:1}
-  #nilo-sunset{
-    position:fixed;inset:0;width:100vw;height:100vh;
-    z-index:60;pointer-events:none;
-  }
-  @media (prefers-reduced-motion: reduce){ #nilo-sunset{display:none} }
 </style>
 <noscript><style>
 
@@ -823,6 +818,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <meta name="google-site-verification" content="00Xsfaxu96354jW211PtfYVO6AITb4vawM_rqX1tkv8" />
 <meta name="google-site-verification" content="A7saGtXF6EpvTMZgYaXTujzBqdCJ3CPubl3qx4_5-vY" />
 <link rel="stylesheet" href="/assets/clock/clock.css?v=1">
+<style>@media(max-width:640px){.hero{margin-left:-30px;padding-left:calc(2vw + 30px);padding-right:calc(2vw + 30px)}.hero .sky{width:100%;max-width:min(560px,88vw)}.hero .waves{width:100%;max-width:min(720px,90vw)}}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -833,7 +829,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </div></div>
 <script src="/assets/js/pages/home.2.js"></script>
 <canvas id="nilo-liquid" aria-hidden="true"></canvas>
-<canvas id="nilo-sunset" aria-hidden="true"></canvas>
 
 <header class="nv">
   <a class="brand" href="#top">
@@ -1117,6 +1112,6 @@ more.addEventListener("click",function(){open=!open;render()});render()})();
 </script>
 <script src="/assets/nav/nav.js?v=2" defer></script>
 <script src="/assets/pwa/install.js" defer></script>
-<script src="/assets/sunset-scroll.js?v=2" defer></script>
+<script src="/assets/js/sunset-sky.js?v=1" defer></script>
 </body>
 </html>
