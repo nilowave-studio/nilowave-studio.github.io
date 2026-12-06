@@ -19,15 +19,16 @@ html[dir="rtl"] h1,html[dir="rtl"] h2{font-family:inherit;font-weight:700;letter
 .skip:focus{inset-inline-start:1rem;top:1rem;background:var(--gold);color:var(--navy);padding:.5rem 1rem;z-index:99}
 
 /* the only two sizes on the page */
-.line{font-size:clamp(1.55rem,5.2vw,2.9rem);max-width:16ch;margin:0 auto}
+.line{font-size:clamp(1.55rem,5.2vw,2.9rem);max-width:16ch;margin:0 auto;text-wrap:balance}
 .kick{font-size:.7rem;letter-spacing:.18em;color:var(--gold);margin:0}
 html[dir="rtl"] .kick{letter-spacing:.06em}
 
 /* quiet corner controls */
-.lang{position:fixed;top:.55rem;inset-inline-end:.7rem;z-index:40;background:none;border:0;padding:.3rem .4rem;font:inherit;font-size:.7rem;letter-spacing:.14em;color:var(--ink);opacity:.6;cursor:pointer}
-.lang:hover,.lang:focus-visible{opacity:1}
-.progress{position:fixed;bottom:1.4rem;right:1.1rem;left:auto;z-index:40;width:1px;height:64px;background:rgba(201,162,75,.16)}
-.progress i{display:block;width:1px;height:100%;background:var(--gold);transform:scaleY(0);transform-origin:top}
+.lang{position:fixed;top:.9rem;inset-inline-end:1.1rem;z-index:40;background:none;border:1px solid rgba(233,228,214,.2);padding:.34rem .62rem;font:inherit;font-size:.66rem;letter-spacing:.16em;color:var(--ink);opacity:.72;cursor:pointer;border-radius:0}
+.lang:hover,.lang:focus-visible{opacity:1;border-color:var(--gold);color:var(--gold)}
+html[dir="rtl"] .lang{letter-spacing:.02em}
+.progress{position:fixed;bottom:1.6rem;right:1.4rem;left:auto;z-index:40;width:2px;height:88px;background:rgba(201,162,75,.26)}
+.progress i{display:block;width:2px;height:100%;background:var(--gold);transform:scaleY(0);transform-origin:top}
 
 /* scenes: lots of air, one stage */
 .scene{min-height:130vh;display:grid;place-items:center;padding:14vh 1.2rem}
@@ -48,7 +49,8 @@ html[dir="rtl"] .kick{letter-spacing:.06em}
 /* scene 7 keeps its one line of provenance under the drawing */
 .badge{margin:0}
 /* scene 8 closes on the word and one quiet door out */
-.cta{display:inline-block;background:var(--gold);color:var(--navy);text-decoration:none;font-weight:700;font-size:.85rem;padding:.75rem 1.7rem;border-radius:2rem}
+.cta{display:inline-block;background:transparent;color:var(--gold);border:1px solid var(--gold);text-decoration:none;font-weight:600;font-size:.85rem;letter-spacing:.03em;padding:.72rem 1.9rem;border-radius:0}
+.cta:hover,.cta:focus-visible{background:var(--gold);color:var(--navy)}
 .cta:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
 .en{display:none}
@@ -160,7 +162,7 @@ html[dir="ltr"] .en{display:inline}
           </picture>
         </figure>
       </div>
-      <h2 class="line"><span class="ar">كل حاجة عدّت عليه، سابت علامة.</span><span class="en">Everything that passed left a sign.</span></h2>
+      <h2 class="line"><span class="ar">قمح، حجر، دهب. كلهم عدّوا عليه، وسابوا علامة.</span><span class="en">Grain, stone, gold. All of them passed, and all left a mark.</span></h2>
     </div>
   </section>
 
@@ -222,7 +224,7 @@ html[dir="ltr"] .en{display:inline}
           <path d="M6 51c7-7 13-7 20 0s13 7 20 0 10-6 12-4" fill="none" stroke="var(--gold)" stroke-width="3.4" stroke-linecap="round" opacity=".5"/>
         </svg>
       </div>
-      <h2 class="line"><span class="ar">من أرض النيل إلى العالم.</span><span class="en">From the land of the Nile to the world.</span></h2>
+      <h2 class="line"><span class="ar">من علامة على حجر، لأدوات في إيدك.</span><span class="en">From a mark on stone, to tools in your hands.</span></h2>
       <a class="cta" href="/catalog/"><span class="ar">شوف الأدوات</span><span class="en">See the tools</span></a>
     </div>
   </section>
