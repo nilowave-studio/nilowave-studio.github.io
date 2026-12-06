@@ -16,7 +16,7 @@
   '#nile-river .nr-mast{stroke-width:1.5;stroke:#f0d489;fill:none;stroke-linecap:round}'+
   '#nile-river .nr-hull{fill:#e3c068;stroke:none}'+
   '#nile-river .nr-sail{fill:#f6e2a8;fill-opacity:.88;stroke:#e3c068;stroke-width:.9}'+
-  '@media(max-width:640px){#nile-river{width:18px}}'+
+  '@media(max-width:640px){#nile-river{width:22px}}'+
   '@media(prefers-reduced-motion:reduce){#nile-river .nr-glint{animation:none}}'+
   '';
   document.head.appendChild(css);
@@ -37,8 +37,9 @@
       '<path class="nr-hull" d="M-26 -5C-22 2 -12 4 0 4C14 4 24 -2 30 -13C24 -8 12 -5 0 -5C-10 -5 -20 -4 -26 -5Z"/>'+
       '<path class="nr-mast" d="M4 -38L12 -5"/>'+
       '<path class="nr-yard" d="M2.2 -40.5L15 1"/>';
-    var sc=W<30?.58:.78; off=W<30?3:0;
-    boat.innerHTML='<g class="nr-bob"><g transform="scale('+sc+')"><ellipse cx="2" cy="9" rx="25" ry="2.4" fill="url(#nrsm)"/>'+art+'</g></g>';
+    var sc=W<30?.5:.78; off=0;
+    var rf=W<30?'':'<ellipse cx="2" cy="9" rx="25" ry="2.4" fill="url(#nrsm)"/>';
+    boat.innerHTML='<g class="nr-bob"><g transform="scale('+sc+')">'+rf+art+'</g></g>';
     bob=boat.querySelector('.nr-bob');
     len=flow.getTotalLength(); flow.style.strokeDasharray=len; update();
   }
