@@ -39,6 +39,24 @@
   .credit a{color:#8f9ab0;text-decoration:none;border-bottom:1px solid rgba(143,154,176,.35)}
   .back{display:inline-block;margin:22px 20px 0;font-size:.72rem;letter-spacing:.14em;
         text-transform:uppercase;color:#C9A24B;text-decoration:none}
+  .shot{display:block;transform:scale(1.08);transition:transform 1.5s cubic-bezier(.2,.7,.2,1);will-change:transform}
+  .frame.in .shot{transform:scale(1.045)}
+  .shot img{display:block;width:100%;height:auto;transform:translate3d(0,var(--py,0px),0);will-change:transform}
+  .frame::after{content:"";position:absolute;inset:0;background:#070b12;opacity:1;
+                transition:opacity 1.3s ease .1s;z-index:4;pointer-events:none}
+  .frame.in::after{opacity:0}
+  .glow{transform:translate3d(0,var(--pg,0px),0);animation:breath 7s ease-in-out infinite}
+  @keyframes breath{
+    0%,100%{opacity:.48;filter:blur(6px) brightness(.92)}
+    50%{opacity:1;filter:blur(9px) brightness(1.28)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .shot{transform:none;transition:none}
+    .frame.in .shot{transform:none}
+    .shot img{transform:none}
+    .frame::after{opacity:0;transition:none}
+    .glow{animation:none;opacity:.72;transform:none}
+  }
 </style>
 </head>
 <body>
@@ -52,7 +70,7 @@
   <div class="gate">
     <div class="lbl">A <span>full gate</span></div>
     <div class="frame a">
-      <img src="stone-A.jpg" alt="First pylon of the Amun-Re temple at Karnak, sandstone towers and the central passage">
+      <div class="shot"><img src="stone-A.jpg" alt="First pylon of the Amun-Re temple at Karnak, sandstone towers and the central passage"></div>
       <div class="glow"></div>
       <div class="scrim"></div>
       <div class="copy">
@@ -66,7 +84,7 @@
   <div class="gate">
     <div class="lbl">B <span>relief detail</span></div>
     <div class="frame b">
-      <img src="stone-B.jpg" alt="Close view of the pylon, carved bands and the dark passage between the towers">
+      <div class="shot"><img src="stone-B.jpg" alt="Close view of the pylon, carved bands and the dark passage between the towers"></div>
       <div class="glow"></div>
       <div class="scrim"></div>
       <div class="copy">
@@ -80,5 +98,6 @@
   <p class="credit">Gate photograph: <a href="https://commons.wikimedia.org/wiki/File:First_pylon_of_the_Amun-Re_temple_entrance_-_Karnak_Temple_(14187552886).jpg" rel="noopener">Jorge Láscar, CC BY 2.0</a>. <!-- source: https://commons.wikimedia.org/wiki/File:First_pylon_of_the_Amun-Re_temple_entrance_-_Karnak_Temple_(14187552886).jpg licence: https://creativecommons.org/licenses/by/2.0/ --></p>
   <a class="back" href="/preview/temple-gate/variants/">All takes</a>
 </div>
+<script src="motion.js?v=1"></script>
 </body>
 </html>
