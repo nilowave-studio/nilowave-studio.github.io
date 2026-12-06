@@ -89,7 +89,12 @@ section h2::after{
 
 /* Motion layer: breathing sun, drifting waves, gold shimmer, staggered card reveal */
 @media (prefers-reduced-motion: no-preference){
-  .hero .sun{animation:nwSunBreath 7s ease-in-out infinite}
+  .hero .sun{position:relative;animation:nwSunBreath 7s ease-in-out infinite}
+  /* the breathing glow is a static layer whose opacity and scale move, so no box-shadow is recalculated per frame */
+  .hero .sun::before{content:'';position:absolute;inset:-34px;border-radius:50%;z-index:-1;pointer-events:none;
+    background:radial-gradient(circle,rgba(var(--rgb-201-162-75),.30),rgba(var(--rgb-201-162-75),.14) 45%,rgba(var(--rgb-201-162-75),0) 70%);
+    will-change:transform,opacity;animation:nwSunHalo 7s ease-in-out infinite}
+  @keyframes nwSunHalo{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.06)}}
   .hero .sun::after{animation:nwSunRays 60s linear infinite;will-change:transform}
   .hero .moon{animation:nwMoonBreath 7s ease-in-out infinite}
   .hero .moon::after{animation:nwSunRays 60s linear infinite;will-change:transform}
@@ -98,10 +103,7 @@ section h2::after{
     50%{opacity:.86;box-shadow:0 0 110px 34px rgba(207,224,245,.32)}
   }
   @keyframes nwSunRays{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-  @keyframes nwSunBreath{
-    0%,100%{opacity:.55;box-shadow:0 0 70px 18px rgba(var(--rgb-201-162-75),.14)}
-    50%{opacity:.78;box-shadow:0 0 110px 34px rgba(var(--rgb-201-162-75),.30)}
-  }
+  @keyframes nwSunBreath{0%,100%{opacity:.55}50%{opacity:.78}}
   .hero h1 .w{
     background:linear-gradient(100deg,#c9a24b 30%,#e8d5a3 46%,#fff7e0 50%,#e8d5a3 54%,#c9a24b 70%);
     background-size:280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
