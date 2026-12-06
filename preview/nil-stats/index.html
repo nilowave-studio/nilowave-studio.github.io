@@ -107,7 +107,7 @@
   /* twinkle layer: a second sky on top that breathes, so the flat field underneath never repaints */
   .hero .stars-tw{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.6s ease;mix-blend-mode:screen}
   html[data-night="1"] .stars-tw{opacity:1}
-  .hero .stars-tw i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fffdf6;box-shadow:0 0 7px 2px rgba(255,250,235,.45);opacity:.12;animation:tw var(--t,3.6s) ease-in-out infinite;animation-delay:var(--d,0s);will-change:opacity,transform}
+  .hero .stars-tw i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fffdf6;box-shadow:0 0 7px 2px rgba(255,250,235,.45);opacity:.12;animation:tw var(--t,3.6s) ease-in-out infinite;animation-delay:var(--d,0s)}
   .hero .stars-tw i.b{width:3px;height:3px;box-shadow:0 0 9px 3px rgba(255,250,235,.5)}
   @keyframes tw{0%,100%{opacity:.10;transform:scale(.55)}42%,58%{opacity:1;transform:scale(1.4)}}
   @media(prefers-reduced-motion:reduce){.hero .stars-tw i{animation:none;opacity:.45}}
@@ -465,7 +465,7 @@ footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
   /* twinkle layer: a second sky on top that breathes, so the flat field underneath never repaints */
   .hero .stars-tw{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.6s ease;mix-blend-mode:screen}
   html[data-night="1"] .stars-tw{opacity:1}
-  .hero .stars-tw i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fffdf6;box-shadow:0 0 7px 2px rgba(255,250,235,.45);opacity:.12;animation:tw var(--t,3.6s) ease-in-out infinite;animation-delay:var(--d,0s);will-change:opacity,transform}
+  .hero .stars-tw i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fffdf6;box-shadow:0 0 7px 2px rgba(255,250,235,.45);opacity:.12;animation:tw var(--t,3.6s) ease-in-out infinite;animation-delay:var(--d,0s)}
   .hero .stars-tw i.b{width:3px;height:3px;box-shadow:0 0 9px 3px rgba(255,250,235,.5)}
   @keyframes tw{0%,100%{opacity:.10;transform:scale(.55)}42%,58%{opacity:1;transform:scale(1.4)}}
   @media(prefers-reduced-motion:reduce){.hero .stars-tw i{animation:none;opacity:.45}}
