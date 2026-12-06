@@ -24,7 +24,7 @@
     var rm = el.remove.bind(el);
     el.remove = function () { document.documentElement.style.setProperty('--nw-banner-h', '0px'); document.body.classList.remove('nw-banner-on'); rm(); };
   }
-  function box(html) { var d = document.createElement('div'); d.className = 'nw-box'; d.setAttribute('role', 'dialog'); d.dir = ar ? 'rtl' : 'ltr'; d.innerHTML = html; document.body.appendChild(d); return d; }
+  function box(html) { var d = document.createElement('div'); d.className = 'nw-box'; d.setAttribute('role', 'dialog'); d.dir = ar ? 'rtl' : 'ltr'; d.innerHTML = html; var lb = d.querySelector('b'); if (lb && lb.textContent.trim()) { d.setAttribute('aria-label', lb.textContent.trim()); } else { d.setAttribute('aria-label', ar ? 'تنبيه' : 'Notice'); } document.body.appendChild(d); return d; }
 
   /* ---- install ---- */
   function arNum(s) { return String(s).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); }); }
