@@ -220,22 +220,34 @@ function niloMini(kind, size) {
     var m = document.createElement('div'); m.className = 'modal'; m.innerHTML = '<div class="mbox"><h3>' + L('طريقة التثبيت', 'How to install') + '</h3><ol class="steps">' + ks.map(function (k) { return '<li>' + k + '</li>'; }).join('') + '</ol><button class="btn" type="button">' + L('تم', 'Got it') + '</button></div>';
     document.body.appendChild(m); m.querySelector('button').onclick = function () { m.remove(); };
   }
+  function closeBanner() {
+    var b = document.getElementById('install-banner');
+    if (b) b.remove();
+    document.body.classList.remove('has-install-banner');
+  }
   function installNow() {
     var ib = document.getElementById('install-banner');
-    if (deferred) { var d = deferred; deferred = null; d.prompt(); if (d.userChoice) d.userChoice.then(function (r) { if (r && r.outcome === 'accepted' && ib) ib.remove(); }); return; }
-    if (ib) ib.remove(); showSteps();
+    if (deferred) { var d = deferred; deferred = null; d.prompt(); if (d.userChoice) d.userChoice.then(function (r) { if (r && r.outcome === 'accepted') closeBanner(); }); return; }
+    if (ib) closeBanner(); showSteps();
   }
   function installBanner() {
     if (standalone() || document.getElementById('install-banner')) return;
-    try { if (localStorage.getItem('nilo-cars-install-dismissed') === '1') return; } catch (e) {}
+    try {
+      if (localStorage.getItem('nilo-cars-install-dismissed') === '1') return;
+      /* show the banner once per device only: it is a one-time hint, not a permanent bar */
+      if (localStorage.getItem('nilo-cars-install-seen') === '1') return;
+      localStorage.setItem('nilo-cars-install-seen', '1');
+    } catch (e) {}
     var b = document.createElement('div'); b.id = 'install-banner'; b.className = 'banner above-nav';
     b.innerHTML = '<span>' + L('ثبّت Nilo Cars على جهازك ليعمل دون إنترنت', 'Install Nilo Cars on your device to use it offline') + '</span><span class="row" style="margin:0"><button class="btn sm" data-i type="button">' + L('تثبيت', 'Install') + '</button><button class="btn ghost sm" data-x type="button">' + L('لاحقًا', 'Later') + '</button></span>';
     document.body.appendChild(b);
+    /* one install button at a time: the header button steps aside while the banner is up */
+    document.body.classList.add('has-install-banner');
     b.querySelector('[data-i]').onclick = installNow;
-    b.querySelector('[data-x]').onclick = function () { try { localStorage.setItem('nilo-cars-install-dismissed', '1'); } catch (e) {} b.remove(); };
+    b.querySelector('[data-x]').onclick = function () { try { localStorage.setItem('nilo-cars-install-dismissed', '1'); } catch (e) {} closeBanner(); };
   }
   addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; installBanner(); });
-  addEventListener('appinstalled', function () { deferred = null; var b = document.getElementById('install-banner'); if (b) b.remove(); var i = document.getElementById('ib'); if (i) i.remove(); });
+  addEventListener('appinstalled', function () { deferred = null; closeBanner(); var i = document.getElementById('ib'); if (i) i.remove(); });
 
   /* ---------- generic form modal ---------- */
   function form(title, fields, vals, onSave, onChange) {

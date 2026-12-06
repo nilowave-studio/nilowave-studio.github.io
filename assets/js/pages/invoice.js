@@ -61,6 +61,6 @@ $('lg').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileRead
 $('pdf').onclick=()=>window.print();
 $('bEn').onclick=()=>setLang('en');$('bAr').onclick=()=>setLang('ar');
 const today=new Date(),iso=d=>d.toISOString().slice(0,10);$('d1').value=iso(today);const d2=new Date(today);d2.setDate(d2.getDate()+14);$('d2').value=iso(d2);
-if(location.hash==='#ar')L='ar';
+if(location.hash==='#ar'||/^\/ar\/invoice\/?$/.test(location.pathname))L='ar';
 if(location.hash.indexOf('receipt')>-1)F='rc';else if(location.hash.indexOf('a5')>-1)F='a5';
 setLang(L);setFmt(F);

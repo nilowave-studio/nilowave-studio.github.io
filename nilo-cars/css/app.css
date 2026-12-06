@@ -397,3 +397,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 /* keep the footer's last row clear of the fixed bottom nav and the install banner */
 .afoot{padding-bottom:calc(65px + env(safe-area-inset-bottom,0px) + 120px)}
+
+/* one install button at a time, and the banner never sits on top of page content */
+.has-install-banner .top #ib{display:none!important}
+.has-install-banner .wrap{padding-bottom:calc(196px + env(safe-area-inset-bottom,0px))}
+.has-install-banner .afoot{padding-bottom:calc(65px + env(safe-area-inset-bottom,0px) + 196px)}
