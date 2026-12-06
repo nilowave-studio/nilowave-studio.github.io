@@ -187,6 +187,7 @@ function niloEmblem(kind) {
   }
   function updBanner() {
     setUpd('available');
+    closeBanner();
     if (document.getElementById('upd-banner')) return;
     var b = document.createElement('div'); b.id = 'upd-banner'; b.className = 'banner above-nav';
     b.innerHTML = '<span>' + t('avail') + '</span><button class="btn sm" type="button">' + t('updNow') + '</button>';
@@ -213,20 +214,29 @@ function niloEmblem(kind) {
   }
   function installNow() {
     var ib = document.getElementById('install-banner');
-    if (deferred) { var d = deferred; deferred = null; d.prompt(); if (d.userChoice) d.userChoice.then(function (r) { if (r && r.outcome === 'accepted' && ib) ib.remove(); }); return; }
-    if (ib) ib.remove(); showSteps();
+    if (deferred) { var d = deferred; deferred = null; d.prompt(); if (d.userChoice) d.userChoice.then(function (r) { if (r && r.outcome === 'accepted') closeBanner(); }); return; }
+    if (ib) closeBanner(); showSteps();
+  }
+  function closeBanner() {
+    var b = document.getElementById('install-banner');
+    if (b) b.remove();
+    document.body.classList.remove('has-install-banner');
   }
   function installBanner() {
     if (standalone() || document.getElementById('install-banner')) return;
+    /* one bar at a time: an available update comes first, install after */
+    if (document.getElementById('upd-banner')) return;
     try { if (localStorage.getItem('nilo-courses-install-dismissed') === '1') return; } catch (e) {}
     var b = document.createElement('div'); b.id = 'install-banner'; b.className = 'banner above-nav';
     b.innerHTML = '<span>' + t('installBanner') + '</span><span class="row" style="margin:0"><button class="btn sm" data-i type="button">' + t('install') + '</button><button class="btn ghost sm" data-x type="button">' + t('later') + '</button></span>';
     document.body.appendChild(b);
+    /* one install button at a time: the header button steps aside while the banner is up */
+    document.body.classList.add('has-install-banner');
     b.querySelector('[data-i]').onclick = installNow;
-    b.querySelector('[data-x]').onclick = function () { try { localStorage.setItem('nilo-courses-install-dismissed', '1'); } catch (e) {} b.remove(); };
+    b.querySelector('[data-x]').onclick = function () { try { localStorage.setItem('nilo-courses-install-dismissed', '1'); } catch (e) {} closeBanner(); };
   }
   addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; installBanner(); });
-  addEventListener('appinstalled', function () { deferred = null; var b = document.getElementById('install-banner'); if (b) b.remove(); var i = document.getElementById('ib'); if (i) i.remove(); });
+  addEventListener('appinstalled', function () { deferred = null; closeBanner(); var i = document.getElementById('ib'); if (i) i.remove(); });
 
   function statCards() {
     var tot = 0, dn = 0;

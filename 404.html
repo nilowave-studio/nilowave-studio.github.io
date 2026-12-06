@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <script>try{if(localStorage.getItem("nw-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<script>(function(){try{var p=location.pathname||"/";var ar=p==="/ar"||p.indexOf("/ar/")===0;var d=document.documentElement;if(ar){d.lang="ar";d.dir="rtl";d.className="is-ar";document.title="الصفحة غير موجودة — Nilowave";}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Page not found — Nilowave</title>
 <meta name="robots" content="noindex,follow">
@@ -14,21 +15,24 @@
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(60% 45% at 50% 0%,rgba(var(--rgb-201-162-75),.16),transparent 70%),radial-gradient(80% 50% at 50% 110%,rgba(63,125,140,.18),transparent 70%),var(--ink);color:var(--text);font-family:Inter,system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px}
 .card{max-width:620px;width:100%;text-align:center}
+[data-lang="ar"]{display:none}
+.is-ar [data-lang="ar"]{display:block}
+.is-ar [data-lang="en"]{display:none}
+[lang="ar"] .card,[dir="rtl"] .card{font-family:"Noto Sans Arabic",Inter,system-ui,sans-serif}
 .mark{width:64px;height:64px;margin:0 auto 22px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#e8d5a3,#c9a24b 65%,#a8863c);box-shadow:0 0 60px rgba(var(--rgb-201-162-75),.35)}
 h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(2.2rem,7vw,3.4rem);margin:0 0 6px;line-height:1.05}
+[dir="rtl"] h1{font-family:"Noto Sans Arabic",Inter,sans-serif;font-size:clamp(1.6rem,5.4vw,2.4rem);line-height:1.3}
 .code{color:var(--gold);letter-spacing:.3em;font-size:.72rem;text-transform:uppercase;margin-bottom:18px}
 p{color:var(--mute);margin:0 0 10px;line-height:1.65}
 .links{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .links a{text-decoration:none;font-size:.86rem;padding:.7rem 1.2rem;border-radius:2rem;border:1px solid rgba(var(--rgb-201-162-75),.4);color:var(--text);transition:border-color .2s,color .2s}
 .links a:hover{border-color:var(--gold);color:var(--gold)}
 .links a.gold{background:linear-gradient(135deg,#e8d5a3,#c9a24b);color:#0b1220;border-color:transparent}
-hr{border:0;border-top:1px solid var(--line);margin:34px 0 26px}
-[dir="rtl"] h1,[dir="rtl"] p{text-align:center}
 a:focus-visible{outline:2px solid #C9A24B;outline-offset:3px}
 </style>
 </head>
 <body>
-<main class="card">
+<main class="card" data-lang="en" lang="en" dir="ltr">
 <div class="mark" aria-hidden="true"></div>
 <div class="code">404</div>
 <h1>This page took a different turn of the river.</h1>
@@ -39,18 +43,18 @@ a:focus-visible{outline:2px solid #C9A24B;outline-offset:3px}
 <a href="/tools/">Free tools</a>
 <a href="/course/">Courses</a>
 </nav>
-<hr>
-<div dir="rtl" lang="ar">
+</main>
+<main class="card" data-lang="ar" lang="ar" dir="rtl">
+<div class="mark" aria-hidden="true"></div>
+<div class="code">٤٠٤</div>
 <h1>هذه الصفحة أخذت منحنى آخر في النهر.</h1>
 <p>قد يكون الرابط قديمًا، أو في العنوان خطأ إملائي. وكل ما سواه في مكانه:</p>
-<nav class="links" aria-label="Site links">
+<nav class="links" aria-label="روابط الموقع">
 <a class="gold" href="/ar/">الرئيسية</a>
 <a href="/ar/catalog/">المنتجات</a>
 <a href="/ar/#tools">الأدوات المجانية</a>
-<a href="/ar/updates/">التحديثات</a>
+<a href="/ar/course/">الكورسات</a>
 </nav>
-</div>
-</div>
 </main>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5358fd3168ac44e5862691a6e0671831"}'></script>

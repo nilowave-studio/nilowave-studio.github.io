@@ -62,12 +62,12 @@ input.txt{width:100%;max-width:340px;background:var(--navy3);border:1px solid va
 .brand{white-space:nowrap}.top .btn.sm{white-space:nowrap;padding:5px 10px}
 @media(max-width:420px){.brand{font-size:1.05rem}.brand img{width:26px;height:26px}.top{gap:6px;padding:10px}}
 /* v1.2.0 app-shell: bottom nav, home, search, covers */
-.wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
-.bnav{position:fixed;bottom:0;left:0;right:0;z-index:35;display:flex;background:rgba(11,18,32,.97);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:35;display:flex;background:#0B1220;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:var(--mute);font-size:.68rem;padding:5px 2px;border-radius:10px}
 .bnav a.on{color:var(--gold);background:rgba(201,162,75,.08)}
 .bnav a.on svg{filter:drop-shadow(0 0 6px rgba(201,162,75,.35))}
-.banner.above-nav{bottom:calc(76px + env(safe-area-inset-bottom))}
+.banner.above-nav{bottom:calc(88px + env(safe-area-inset-bottom))}
 .hero{padding:14px 0 4px}
 svg.hero-g{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block}
 svg.cover{width:100%;height:auto;display:block;border-radius:14px 14px 0 0}
@@ -274,4 +274,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .af-social a:focus-visible,.af-stores a:focus-visible,.af-policy a:focus-visible{outline:2px solid #C9A24B;outline-offset:3px}
 
 /* keep the footer's last row clear of the fixed bottom nav and the install banner */
-.afoot{padding-bottom:calc(65px + env(safe-area-inset-bottom,0px) + 120px)}
+.afoot{padding-bottom:0}
+
+/* one install button at a time, and the banner never sits on top of page content */
+.has-install-banner .top #ib{display:none!important}
+.has-install-banner .wrap{padding-bottom:calc(230px + env(safe-area-inset-bottom,0px))}
