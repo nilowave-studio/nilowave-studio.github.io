@@ -16,3 +16,17 @@ map.forEach(function(m){var e=document.getElementById(m[0]);if(e)els.push([e,m[1
 function upd(){var y=innerHeight*0.35,cur=null;els.forEach(function(x){var r=x[0].getBoundingClientRect();if(r.top<=y&&r.bottom>y)cur=x[1]});act(cur)}
 addEventListener("scroll",upd,{passive:true});upd()}
 })();
+
+/* Night: the hero sun sets, and the site stays night for the session. */
+(function(){var r=document.documentElement;
+function saved(){try{return sessionStorage.getItem("nilo-night")==="1"}catch(e){return false}}
+function set(on){var s=document.querySelector(".sun-btn"),m=document.querySelector(".moon-btn");
+if(on){r.setAttribute("data-night","1");r.removeAttribute("data-theme")}
+else{r.removeAttribute("data-night");try{if(localStorage.getItem("nw-theme")==="light")r.setAttribute("data-theme","light")}catch(e){}}
+try{sessionStorage.setItem("nilo-night",on?"1":"0")}catch(e){}
+if(s)s.setAttribute("aria-pressed",on?"true":"false");
+if(m){m.hidden=!on;if(on)m.removeAttribute("tabindex");else m.setAttribute("tabindex","-1")}}
+if(saved())set(true);
+var s=document.querySelector(".sun-btn"),m=document.querySelector(".moon-btn");
+if(s)s.addEventListener("click",function(){set(true)});
+if(m)m.addEventListener("click",function(){set(false)});})();

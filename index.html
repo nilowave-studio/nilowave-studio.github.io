@@ -99,12 +99,41 @@
       radial-gradient(50% 40% at 80% 90%, rgba(63,125,140,.12), transparent 70%);
     pointer-events:none;
   }
-  .sun{
-    width:110px;height:110px;border-radius:50%;
+  /* hero sky: the sun sets, the moon brings the day back */
+  .hero>*{position:relative;z-index:1}
+  .hero .stars{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.6s ease;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='%23fff8e6'%3E%3Ccircle cx='18' cy='26' r='1.7' opacity='.95'/%3E%3Ccircle cx='74' cy='12' r='1.2' opacity='.7'/%3E%3Ccircle cx='132' cy='34' r='1.5' opacity='.85'/%3E%3Ccircle cx='196' cy='18' r='1.1' opacity='.65'/%3E%3Ccircle cx='44' cy='78' r='1.3' opacity='.75'/%3E%3Ccircle cx='108' cy='92' r='1.8' opacity='.9'/%3E%3Ccircle cx='170' cy='70' r='1.2' opacity='.7'/%3E%3Ccircle cx='26' cy='140' r='1.4' opacity='.8'/%3E%3Ccircle cx='86' cy='162' r='1.1' opacity='.6'/%3E%3Ccircle cx='148' cy='132' r='1.6' opacity='.85'/%3E%3Ccircle cx='204' cy='156' r='1.2' opacity='.7'/%3E%3Ccircle cx='58' cy='200' r='1.5' opacity='.8'/%3E%3Ccircle cx='124' cy='204' r='1.1' opacity='.6'/%3E%3Ccircle cx='182' cy='196' r='1.4' opacity='.75'/%3E%3C/g%3E%3Cg fill='%23f6e2a8'%3E%3Ccircle cx='56' cy='44' r='1.9' opacity='.9'/%3E%3Ccircle cx='160' cy='104' r='1.7' opacity='.8'/%3E%3Ccircle cx='98' cy='128' r='1.5' opacity='.7'/%3E%3Ccircle cx='16' cy='182' r='1.8' opacity='.75'/%3E%3C/g%3E%3C/svg%3E");background-repeat:repeat;background-size:220px 220px}
+  html[data-night="1"] .hero{z-index:61}
+  html[data-night="1"] .stars{opacity:1}
+  .sky{position:relative;width:min(560px,88vw);height:212px;margin:0 auto 2rem;display:flex;align-items:flex-end;justify-content:center}
+  .sun-btn{background:none;border:0;padding:0;cursor:pointer;line-height:0;border-radius:50%;position:relative;z-index:2}
+  .sun-btn:focus-visible{outline:2px solid var(--gold);outline-offset:10px}
+  .sun{width:110px;height:110px;border-radius:50%;display:block;
     background:radial-gradient(circle at 35% 35%, var(--papyrus), var(--gold) 65%, var(--gold-soft));
     box-shadow:0 0 90px rgba(var(--rgb-201-162-75),.45);
-    margin-bottom:2.2rem;position:relative;
-  }
+    transition:transform 1.15s cubic-bezier(.4,0,.55,1),opacity 1.15s ease,box-shadow .5s}
+  .sun-btn:hover .sun{box-shadow:0 0 120px rgba(var(--rgb-201-162-75),.6)}
+  html[data-night="1"] .sun{animation:none;transform:translateY(124px) scale(.55);opacity:0}
+  html[data-night="1"] .hero .sun::after{opacity:0}
+  .moon-btn{position:absolute;left:50%;bottom:96px;width:72px;height:72px;padding:0;border:0;background:none;cursor:pointer;line-height:0;border-radius:50%;z-index:2;
+    opacity:0;pointer-events:none;transform:translate(-50%,24px);transition:opacity .7s ease .55s,transform .9s cubic-bezier(.3,0,.2,1) .45s}
+  html[data-night="1"] .moon-btn{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+  .moon-btn:focus-visible{outline:2px solid var(--gold);outline-offset:10px}
+  .moon{display:block;width:72px;height:72px;border-radius:50%;
+    background:radial-gradient(circle at 38% 36%, #f8f2e2, #ddd6c4 58%, #b6b0a1);
+    box-shadow:0 0 46px rgba(244,241,232,.4)}
+  .ob{position:absolute;left:2%;bottom:0;width:40px;height:150px;z-index:1;opacity:0;transition:opacity 1s ease;overflow:visible}
+  html[dir="rtl"] .ob{left:auto;right:2%}
+  html[data-night="1"] .ob{opacity:1}
+  .ob path{fill:transparent;stroke:rgba(var(--rgb-201-162-75),.26);stroke-width:1.3;stroke-linejoin:round;transition:stroke .9s ease,fill .9s ease,filter .9s ease}
+  html[data-night="1"] .ob path{fill:url(#obg);stroke:#efd79c;filter:drop-shadow(0 0 9px rgba(239,215,156,.45))}
+  .horizon{position:absolute;left:-3%;right:-3%;bottom:-3px;height:18px;z-index:3;pointer-events:none;opacity:.5;transition:opacity .9s}
+  .horizon svg{display:block;width:100%;height:100%}
+  .horizon path{fill:none;stroke:var(--gold);stroke-width:1.3;stroke-linecap:round}
+  html[data-night="1"] .horizon{opacity:.26}
+  html[data-night="1"] .hero::before{background:radial-gradient(60% 50% at 50% 0%, rgba(var(--rgb-201-162-75),.07), transparent 70%),radial-gradient(50% 40% at 80% 90%, rgba(63,125,140,.08), transparent 70%)}
+  html[data-night="1"] .hero{background:radial-gradient(55% 38% at 50% 6%, rgba(var(--rgb-201-162-75),.10), transparent 70%),radial-gradient(90% 55% at 50% 115%, rgba(63,125,140,.13), transparent 70%),linear-gradient(180deg,#050b16 0%,#08111f 55%,#050b16 100%)}
+  @media(max-width:640px){.sky{height:172px;margin-bottom:1.4rem}.moon-btn{bottom:78px;width:60px;height:60px}.moon{width:60px;height:60px}.ob{width:30px;height:116px}}
+  @media(prefers-reduced-motion:reduce){.sun,.moon-btn,.horizon,.stars,.ob path{transition:none}}
   .hero h1{
     font-family:'Cormorant Garamond',serif;
     font-size:clamp(3rem,8vw,5.6rem);font-weight:600;letter-spacing:.02em;line-height:1.05;
@@ -418,12 +447,42 @@
       radial-gradient(50% 40% at 80% 90%, rgba(63,125,140,.12), transparent 70%);
     pointer-events:none;
   }
-  .sun{
-    width:110px;height:110px;border-radius:50%;
+  /* hero sky: the sun sets, the moon brings the day back */
+  .hero>*{position:relative;z-index:1}
+  .hero .stars{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.4s ease;background-repeat:no-repeat;
+    background-image:radial-gradient(2.2px 2.2px at 16% 20%,rgba(255,252,240,.95),transparent 60%),radial-gradient(1.8px 1.8px at 31% 11%,rgba(255,252,240,.8),transparent 60%),radial-gradient(2.4px 2.4px at 46% 24%,rgba(246,226,168,.95),transparent 60%),radial-gradient(1.7px 1.7px at 62% 15%,rgba(255,252,240,.75),transparent 60%),radial-gradient(2.3px 2.3px at 75% 27%,rgba(255,252,240,.9),transparent 60%),radial-gradient(1.9px 1.9px at 87% 12%,rgba(246,226,168,.8),transparent 60%),radial-gradient(2.1px 2.1px at 9% 7%,rgba(255,252,240,.8),transparent 60%),radial-gradient(1.8px 1.8px at 54% 5%,rgba(255,252,240,.7),transparent 60%),radial-gradient(2px 2px at 68% 8%,rgba(255,252,240,.75),transparent 60%),radial-gradient(1.9px 1.9px at 24% 30%,rgba(246,226,168,.7),transparent 60%),radial-gradient(2px 2px at 82% 33%,rgba(255,252,240,.7),transparent 60%),radial-gradient(2.6px 2.6px at 6% 26%,rgba(255,252,240,.85),transparent 60%),radial-gradient(2.4px 2.4px at 39% 8%,rgba(246,226,168,.8),transparent 60%),radial-gradient(2.2px 2.2px at 57% 30%,rgba(255,252,240,.75),transparent 60%),radial-gradient(2.8px 2.8px at 71% 6%,rgba(255,252,240,.85),transparent 60%),radial-gradient(2.2px 2.2px at 92% 24%,rgba(255,252,240,.7),transparent 60%),radial-gradient(2.4px 2.4px at 13% 36%,rgba(246,226,168,.6),transparent 60%),radial-gradient(2.2px 2.2px at 44% 36%,rgba(255,252,240,.6),transparent 60%),radial-gradient(2.6px 2.6px at 88% 38%,rgba(255,252,240,.65),transparent 60%)}
+  html[data-night="1"] .hero{z-index:61}
+  html[data-night="1"] .stars{opacity:1}
+  .sky{position:relative;width:min(560px,88vw);height:212px;margin:0 auto 2rem;display:flex;align-items:flex-end;justify-content:center}
+  .sun-btn{background:none;border:0;padding:0;cursor:pointer;line-height:0;border-radius:50%;position:relative;z-index:2}
+  .sun-btn:focus-visible{outline:2px solid var(--gold);outline-offset:10px}
+  .sun{width:110px;height:110px;border-radius:50%;display:block;
     background:radial-gradient(circle at 35% 35%, var(--papyrus), var(--gold) 65%, var(--gold-soft));
     box-shadow:0 0 90px rgba(var(--rgb-201-162-75),.45);
-    margin-bottom:2.2rem;position:relative;
-  }
+    transition:transform 1.15s cubic-bezier(.4,0,.55,1),opacity 1.15s ease,box-shadow .5s}
+  .sun-btn:hover .sun{box-shadow:0 0 120px rgba(var(--rgb-201-162-75),.6)}
+  html[data-night="1"] .sun{animation:none;transform:translateY(124px) scale(.55);opacity:0}
+  html[data-night="1"] .hero .sun::after{opacity:0}
+  .moon-btn{position:absolute;left:50%;bottom:96px;width:72px;height:72px;padding:0;border:0;background:none;cursor:pointer;line-height:0;border-radius:50%;z-index:2;
+    opacity:0;pointer-events:none;transform:translate(-50%,24px);transition:opacity .7s ease .55s,transform .9s cubic-bezier(.3,0,.2,1) .45s}
+  html[data-night="1"] .moon-btn{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+  .moon-btn:focus-visible{outline:2px solid var(--gold);outline-offset:10px}
+  .moon{display:block;width:72px;height:72px;border-radius:50%;
+    background:radial-gradient(circle at 38% 36%, #f8f2e2, #ddd6c4 58%, #b6b0a1);
+    box-shadow:0 0 46px rgba(244,241,232,.4)}
+  .ob{position:absolute;left:2%;bottom:0;width:40px;height:150px;z-index:1;opacity:0;transition:opacity 1s ease;overflow:visible}
+  html[dir="rtl"] .ob{left:auto;right:2%}
+  html[data-night="1"] .ob{opacity:1}
+  .ob path{fill:transparent;stroke:rgba(var(--rgb-201-162-75),.26);stroke-width:1.3;stroke-linejoin:round;transition:stroke .9s ease,fill .9s ease,filter .9s ease}
+  html[data-night="1"] .ob path{fill:url(#obg);stroke:#efd79c;filter:drop-shadow(0 0 9px rgba(239,215,156,.45))}
+  .horizon{position:absolute;left:-3%;right:-3%;bottom:-3px;height:18px;z-index:3;pointer-events:none;opacity:.5;transition:opacity .9s}
+  .horizon svg{display:block;width:100%;height:100%}
+  .horizon path{fill:none;stroke:var(--gold);stroke-width:1.3;stroke-linecap:round}
+  html[data-night="1"] .horizon{opacity:.26}
+  html[data-night="1"] .hero::before{background:radial-gradient(60% 50% at 50% 0%, rgba(var(--rgb-201-162-75),.07), transparent 70%),radial-gradient(50% 40% at 80% 90%, rgba(63,125,140,.08), transparent 70%)}
+  html[data-night="1"] .hero{background:radial-gradient(55% 38% at 50% 6%, rgba(var(--rgb-201-162-75),.10), transparent 70%),radial-gradient(90% 55% at 50% 115%, rgba(63,125,140,.13), transparent 70%),linear-gradient(180deg,#050b16 0%,#08111f 55%,#050b16 100%)}
+  @media(max-width:640px){.sky{height:172px;margin-bottom:1.4rem}.moon-btn{bottom:78px;width:60px;height:60px}.moon{width:60px;height:60px}.ob{width:30px;height:116px}}
+  @media(prefers-reduced-motion:reduce){.sun,.moon-btn,.horizon,.stars,.ob path{transition:none}}
   .hero h1{
     font-family:'Cormorant Garamond',serif;
     font-size:clamp(3rem,8vw,5.6rem);font-weight:600;letter-spacing:.02em;line-height:1.05;
@@ -634,7 +693,7 @@
 .tf-more:hover,.tf-chip:hover{border-color:#c9a24b}
 .tf-hide{display:none!important}
 </style>
-<link rel="stylesheet" href="/assets/nav/nav.css?v=6">
+<link rel="stylesheet" href="/assets/nav/nav.css?v=7">
   <link rel="stylesheet" href="/assets/css/vision.css?v=2">
 <link rel="stylesheet" href="/assets/theme/theme.css?v=1">
 <style id="tool-polish">.tools-row{gap:1.1rem}
@@ -783,7 +842,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </header>
 
 <section class="hero" id="top">
-  <div class="sun reveal"></div>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="sky">
+    <svg class="ob" viewBox="0 0 40 128" aria-hidden="true" focusable="false"><defs><linearGradient id="obg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e2a8"/><stop offset="1" stop-color="#a8863c"/></linearGradient></defs><path d="M20 2 32 15l-4 111H12L8 15Z"/></svg>
+    <button type="button" class="sun-btn" aria-pressed="false" aria-label="Let the sun set"><span class="sun"></span></button>
+    <button type="button" class="moon-btn" aria-label="Bring the day back" tabindex="-1" hidden><span class="moon"></span></button>
+    <div class="horizon" aria-hidden="true"><svg viewBox="0 0 560 18" preserveAspectRatio="none"><path d="M0 10c40-9 80-9 120 0s80 9 120 0 80-9 120 0 80 9 120 0 60-7 80-3"/></svg></div>
+  </div>
   <p class="kicker reveal">From the Land of the Nile to the World</p>
   <h1 class="reveal d1">Tools that flow<br>like the <span class="w">Nile</span>.</h1>
   <p class="tag reveal d2">Nilowave is a digital products studio. We build practical, beautifully crafted templates, trackers and courses for freelancers and creators — so the boring parts of your work take minutes, not days.</p>
@@ -995,7 +1060,7 @@ html[lang="ar"] footer .f-dt,html[lang="ar"] footer .f-cop{font-family:'Noto San
 
 <script src="/assets/js/pages/home.3.js"></script>
 <script src="/assets/liquid-cursor.js?v=1" defer></script>
-<script src="/assets/nav/nav.js?v=2" defer></script>
+<script src="/assets/nav/nav.js?v=3" defer></script>
 <script src="/assets/pwa/install.js?v=2" defer></script>
 <button id="toTop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19.5V5.5M5.8 11.7 12 5.5l6.2 6.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <script src="/assets/js/pages/home.4.js"></script>
