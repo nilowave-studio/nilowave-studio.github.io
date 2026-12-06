@@ -1,6 +1,8 @@
 /* Nilowave - catalog card previews (item 5). One shared file; every scene is SVG + CSS. */
 (function () {
   var G = '#C9A24B', N = '#3F7D8C', M = '#93A1B8', INK = '#0F1830';
+  function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function rng(seed) { return function () { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; }; }
   function frame(inner) {
     return '<rect x="26" y="38" width="148" height="124" rx="10" fill="#101a32"/>' +
       '<path d="M26 58h148" stroke="' + G + '" stroke-opacity=".22"/>' +
@@ -10,17 +12,22 @@
     return '<rect class="' + (cls || 'a-row') + '" x="' + x + '" y="' + y + '" width="' + w + '" height="6" rx="3" fill="' + M + '" fill-opacity=".5" style="animation-delay:' + d + 's"/>';
   }
   var SCENES = {
-    sheet: function () {
-      var rows = '', ys = [70, 82, 94, 106], ws = [96, 112, 84, 118];
-      for (var i = 0; i < 4; i++) rows += bar(38, ys[i], ws[i], 0.05 + i * 0.06);
+    sheet: function (r) {
+      var acc = r() < 0.5 ? G : N;
+      var n = 4 + (r() < 0.45 ? 1 : 0);
+      var rows = '', ys = [70, 82, 94, 106, 118], i;
+      for (i = 0; i < n; i++) rows += bar(38, ys[i], 66 + Math.floor(r() * 58), 0.05 + i * 0.06);
+      var pts = '', x = 40, y = 150, k;
+      for (k = 0; k < 5; k++) { x += 22; y -= Math.floor(r() * 16) - 6; if (y < 126) y = 126; if (y > 154) y = 154; pts += ' L' + x + ' ' + y; }
+      var last = pts.split(' L')[pts.split(' L').length - 1].split(' ');
       return frame(
-        '<rect x="38" y="62" width="124" height="5" rx="2.5" fill="' + G + '" fill-opacity=".55" class="a-fade" style="animation-delay:.02s"/>' + rows +
-        '<rect x="38" y="94" width="34" height="6" rx="3" fill="' + G + '" fill-opacity=".7" class="a-fade" style="animation-delay:.3s"/>' +
-        '<path class="a-draw" d="M40 152 L62 146 L84 149 L106 138 L128 141 L150 128" fill="none" stroke="' + G + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:.35s"/>' +
-        '<circle class="a-dot" cx="150" cy="128" r="3.4" fill="' + G + '" style="animation-delay:.5s"/>'
+        '<rect x="38" y="62" width="124" height="5" rx="2.5" fill="' + acc + '" fill-opacity=".55" class="a-fade" style="animation-delay:.02s"/>' + rows +
+        '<rect x="38" y="' + (70 + (r() < 0.5 ? 24 : 12)) + '" width="' + (22 + Math.floor(r() * 22)) + '" height="6" rx="3" fill="' + acc + '" fill-opacity=".7" class="a-fade" style="animation-delay:.3s"/>' +
+        '<path class="a-draw" d="M40 150' + pts + '" fill="none" stroke="' + acc + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:.35s"/>' +
+        '<circle class="a-dot" cx="' + last[0] + '" cy="' + last[1] + '" r="3.4" fill="' + acc + '" style="animation-delay:.5s"/>'
       );
     },
-    skills: function () {
+    skills: function (r) {
       var card = function (x, rot, d, extra) {
         return '<g transform="translate(' + x + ',50) rotate(' + rot + ' 36 44)"><g class="a-pop" style="animation-delay:' + d + 's">' +
           '<rect width="72" height="88" rx="9" fill="' + INK + '" stroke="' + G + '" stroke-opacity=".5"/>' + (extra || '') + '</g></g>';
@@ -31,7 +38,8 @@
         '<rect x="10" y="44" width="50" height="4" rx="2" fill="' + M + '" fill-opacity=".25"/>' +
         '<circle cx="56" cy="72" r="9" fill="' + G + '" fill-opacity=".16" stroke="' + G + '" stroke-opacity=".8"/>' +
         '<path d="M52 72l3 3 5-6" fill="none" stroke="' + G + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
-      return card(44, -11, 0.02) + card(64, 0, 0.1, lines) + card(84, 11, 0.18);
+      var a1 = -8 - Math.floor(r() * 7), a3 = 8 + Math.floor(r() * 7);
+      return card(44, a1, 0.02) + card(64, 0, 0.1, lines) + card(84, a3, 0.18);
     },
     slides: function () {
       var slide = function (x, t, d) {
@@ -52,11 +60,12 @@
         '<circle cx="38" cy="48" r="2.6" fill="' + G + '"/><circle cx="47" cy="48" r="2.6" fill="' + G + '" fill-opacity=".5"/><circle cx="56" cy="48" r="2.6" fill="' + G + '" fill-opacity=".28"/>' +
         '<g clip-path="url(#pvc1)">' + slide(30, 1, 0) + slide(170, 0, 0.03) + '</g>';
     },
-    code: function () {
-      var lines = [[40, 34, 0], [46, 52, 1], [46, 40, 2], [52, 60, 3], [52, 46, 4], [40, 30, 5]];
+    code: function (r) {
+      var acc = r() < 0.5 ? G : N;
+      var lines = [[40, 24 + Math.floor(r() * 22), 0], [46, 30 + Math.floor(r() * 34), 1], [46, 26 + Math.floor(r() * 24), 2], [52, 34 + Math.floor(r() * 34), 3], [52, 28 + Math.floor(r() * 26), 4], [40, 20 + Math.floor(r() * 24), 5]];
       var s = '';
       for (var i = 0; i < lines.length; i++) {
-        s += '<rect class="a-row" x="' + lines[i][0] + '" y="' + (72 + i * 11) + '" width="' + lines[i][1] + '" height="4" rx="2" fill="' + (i === 1 || i === 3 ? G : M) + '" fill-opacity="' + (i === 1 || i === 3 ? '.65' : '.4') + '" style="animation-delay:' + (0.04 * i) + 's"/>';
+        s += '<rect class="a-row" x="' + lines[i][0] + '" y="' + (72 + i * 11) + '" width="' + lines[i][1] + '" height="4" rx="2" fill="' + (i === 1 || i === 3 ? acc : M) + '" fill-opacity="' + (i === 1 || i === 3 ? '.65' : '.4') + '" style="animation-delay:' + (0.04 * i) + 's"/>';
       }
       return frame(s +
         '<rect class="a-fade" x="118" y="120" width="34" height="14" rx="7" fill="' + G + '" fill-opacity=".16" stroke="' + G + '" stroke-opacity=".6" style="animation-delay:.32s"/>' +
@@ -97,9 +106,9 @@
       };
       return frame(tile(40, 64, 0.02) + tile(102, 64, 0.12) + tile(40, 116, 0.22) + tile(102, 116, 0.32));
     },
-    pages: function () {
+    pages: function (r) {
       var lines = '', ys = [78, 88, 98, 108];
-      for (var i = 0; i < 4; i++) lines += '<rect class="a-row" x="42" y="' + ys[i] + '" width="' + (60 - i * 6) + '" height="4" rx="2" fill="' + M + '" fill-opacity=".45" style="animation-delay:' + (0.08 * i) + 's"/>';
+      for (var i = 0; i < 4; i++) lines += '<rect class="a-row" x="42" y="' + ys[i] + '" width="' + (44 + Math.floor(r() * 22) - i * 4) + '" height="4" rx="2" fill="' + M + '" fill-opacity=".45" style="animation-delay:' + (0.08 * i) + 's"/>';
       return frame(
         '<path d="M100 64v76" stroke="' + G + '" stroke-opacity=".45"/>' +
         '<rect class="a-fade" x="34" y="64" width="66" height="76" rx="4" fill="#111c34" stroke="' + G + '" stroke-opacity=".3" style="animation-delay:.02s"/>' +
@@ -159,7 +168,7 @@
     var span = document.createElement('span');
     span.className = 'pv';
     span.setAttribute('aria-hidden', 'true');
-    span.innerHTML = '<svg class="pv-svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" focusable="false">' + SCENES[kind]() + '</svg>';
+    span.innerHTML = '<svg class="pv-svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" focusable="false">' + SCENES[kind](rng(hash(slug(card.getAttribute('href'))))) + '</svg>';
     host.appendChild(span);
     card.setAttribute('data-pv-ready', kind);
   }
