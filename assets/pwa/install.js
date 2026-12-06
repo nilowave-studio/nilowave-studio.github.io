@@ -1,6 +1,6 @@
 /* Nilowave: service worker, install (header button, banner, iOS/other steps) and update flow. AR + EN. */
 (function () {
-  var VERSION = '1.1.1';
+  var VERSION = '1.1.2';
   var ar = (document.documentElement.lang || '').indexOf('ar') === 0;
   var T = ar ? { t: 'ثبّت تطبيق Nilowave', d: 'أدوات مجانية بنقرة واحدة من شاشتك الرئيسية، وتعمل دون اتصال.', i: 'تثبيت', x: 'لاحقًا', btn: 'تثبيت التطبيق', how: 'تثبيت Nilowave', got: 'فهمت',
       ios: ['في Safari: اضغط زر المشاركة (مربع بداخله سهم لأعلى).', 'مرّر لأسفل واختر «إضافة إلى الشاشة الرئيسية».', 'اضغط «إضافة» في الأعلى.'],
@@ -14,15 +14,16 @@
   var ua = navigator.userAgent, ios = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var deferred = null, bar = null, refreshing = false;
   var css = document.createElement('style');
-  css.textContent = '.nw-box{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9999;max-width:460px;margin:0 auto;background:#111a2e;color:#e9e4d6;border:1px solid #c9a24b;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.45);font:14px/1.5 system-ui,"Noto Sans Arabic",sans-serif}.nw-box b{color:#c9a24b}.nw-row{display:flex;gap:8px;margin-top:10px;justify-content:flex-end;align-items:center}.nw-b{background:#c9a24b;border:0;color:#0b1220;border-radius:8px;padding:7px 16px;font:inherit;font-weight:700;cursor:pointer}.nw-g{background:none;border:1px solid #3a4560;color:#e9e4d6;border-radius:8px;padding:7px 14px;cursor:pointer;font:inherit}.nw-ver{margin-top:10px;font-size:12px;color:#8693aa;text-align:center}.nw-ver button{background:none;border:0;color:#c9a24b;cursor:pointer;font:inherit;text-decoration:underline;padding:0 4px}header.nv .nv-links a.nw-inst{border:1px solid #c9a24b;border-radius:2rem;padding:.3rem .85rem;font-size:.85rem;color:#c9a24b}header.nv .nv-links a.nw-inst::after{display:none}';
+  css.textContent = '.nw-box{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9999;max-width:460px;margin:0 auto;background:#111a2e;color:#e9e4d6;border:1px solid #c9a24b;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.45);font:14px/1.5 system-ui,"Noto Sans Arabic",sans-serif}.nw-box b{color:#c9a24b}.nw-row{display:flex;gap:8px;margin-top:10px;justify-content:flex-end;align-items:center}.nw-b{background:#c9a24b;border:0;color:#0b1220;border-radius:8px;padding:7px 16px;font:inherit;font-weight:700;cursor:pointer}.nw-g{background:none;border:1px solid #3a4560;color:#e9e4d6;border-radius:8px;padding:7px 14px;cursor:pointer;font:inherit}.nw-ver{margin-top:10px;font-size:12px;color:#8693aa;text-align:center}.nw-ver button{background:none;border:0;color:#c9a24b;cursor:pointer;font:inherit;text-decoration:underline;padding:0 4px}header.nv .nv-links a.nw-inst{border:1px solid #c9a24b;border-radius:2rem;padding:.3rem .85rem;font-size:.85rem;color:#c9a24b}header.nv .nv-links a.nw-inst::after{display:none}.nw-box.nw-slim{left:0;right:0;bottom:0;max-width:none;margin:0;border-radius:0;border:0;border-top:1px solid #c9a24b;padding:8px 14px;padding-bottom:max(8px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.35}.nw-slim .nw-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nw-slim .nw-row{margin:0;flex:0 0 auto;gap:6px}.nw-slim .nw-b,.nw-slim .nw-g{padding:6px 12px;font-size:13px}';
   document.head.appendChild(css);
   /* reserve page space equal to the banner, so a fixed banner never sits on top of page content */
   function reserve(el) {
     if (!el) return;
-    var set = function () { var h = Math.ceil(el.getBoundingClientRect().height) + 24; document.documentElement.style.setProperty('--nw-banner-h', h + 'px'); document.body.classList.add('nw-banner-on'); };
+    var prev = document.body.style.paddingBottom;
+    var set = function () { var h = Math.ceil(el.getBoundingClientRect().height) + 12; document.documentElement.style.setProperty('--nw-banner-h', h + 'px'); document.body.classList.add('nw-banner-on'); document.body.style.paddingBottom = h + 'px'; };
     set(); setTimeout(set, 500);
     var rm = el.remove.bind(el);
-    el.remove = function () { document.documentElement.style.setProperty('--nw-banner-h', '0px'); document.body.classList.remove('nw-banner-on'); rm(); };
+    el.remove = function () { document.documentElement.style.setProperty('--nw-banner-h', '0px'); document.body.classList.remove('nw-banner-on'); document.body.style.paddingBottom = prev; rm(); };
   }
   function box(html) { var d = document.createElement('div'); d.className = 'nw-box'; d.setAttribute('role', 'dialog'); d.dir = ar ? 'rtl' : 'ltr'; d.innerHTML = html; var lb = d.querySelector('b'); if (lb && lb.textContent.trim()) { d.setAttribute('aria-label', lb.textContent.trim()); } else { d.setAttribute('aria-label', ar ? 'تنبيه' : 'Notice'); } document.body.appendChild(d); return d; }
 
@@ -45,14 +46,29 @@
     /* and the interactive tools: a fixed banner would sit over the thing you came to use */
     if (document.body && document.body.hasAttribute('data-no-install')) return;
     try { if (localStorage.getItem('nilowave-install-dismissed') === '1') return; } catch (e) {}
-    bar = box('<b>' + T.t + '</b><div style="opacity:.85">' + (hint ? T.ios[0] + ' ' + T.ios[1] : T.d) + '</div><div class="nw-row"><button class="nw-g" data-x type="button">' + T.x + '</button>' + (hint ? '' : '<button class="nw-b" data-i type="button">' + T.i + '</button>') + '</div>');
+    var slim = matchMedia('(max-width: 640px)').matches;
+    bar = box(slim
+      ? '<span class="nw-txt"><b>' + T.t + '</b></span><span class="nw-row"><button class="nw-g" data-x type="button" aria-label="' + T.x + '">×</button>' + (hint ? '' : '<button class="nw-b" data-i type="button">' + T.i + '</button>') + '</span>'
+      : '<b>' + T.t + '</b><div style="opacity:.85">' + (hint ? T.ios[0] + ' ' + T.ios[1] : T.d) + '</div><div class="nw-row"><button class="nw-g" data-x type="button">' + T.x + '</button>' + (hint ? '' : '<button class="nw-b" data-i type="button">' + T.i + '</button>') + '</div>');
+    if (slim) bar.classList.add('nw-slim');
     bar.querySelector('[data-x]').onclick = function () { try { localStorage.setItem('nilowave-install-dismissed', '1'); } catch (e) {} bar.remove(); };
     var b = bar.querySelector('[data-i]'); if (b) b.onclick = installNow;
     reserve(bar);
   }
-  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; setTimeout(function () { banner(false); }, 4000); });
+  /* the banner waits: 30 seconds, or a real scroll (300px), whichever comes first.
+     A first-time visitor must never meet a box on top of the content. */
+  var armed = false, fired = false;
+  function fire(hint) { if (fired) return; fired = true; banner(hint); }
+  function onScroll() { if ((window.scrollY || document.documentElement.scrollTop || 0) > 300) fire(armedHint); }
+  var armedHint = false;
+  function arm(hint) {
+    if (armed) return; armed = true; armedHint = !!hint;
+    setTimeout(function () { fire(armedHint); }, 30000);
+    addEventListener('scroll', onScroll, { passive: true });
+  }
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; arm(false); });
   addEventListener('appinstalled', function () { deferred = null; if (bar) bar.remove(); var h = document.querySelector('.nw-inst'); if (h) h.remove(); });
-  if (ios && !standalone) addEventListener('load', function () { setTimeout(function () { banner(true); }, 6000); });
+  if (ios && !standalone) addEventListener('load', function () { arm(true); });
 
   /* ---- permanent header button ---- */
   function headerBtn() {
