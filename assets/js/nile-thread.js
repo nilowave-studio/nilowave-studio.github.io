@@ -50,7 +50,8 @@
     cur+=(tgt-cur)*.1; if(Math.abs(tgt-cur)<.0004) cur=tgt;
     flow.style.strokeDashoffset=len*(1-cur);
     var pt=flow.getPointAtLength(len*cur);
-    boat.setAttribute('transform','translate('+(pt.x+off).toFixed(1)+' '+(pt.y-1).toFixed(1)+')');
+    var by=Math.max(pt.y,30); /* keep the sail clear of the header at the very top */
+    boat.setAttribute('transform','translate('+(pt.x+off).toFixed(1)+' '+(by-1).toFixed(1)+')');
     var dx=rm?0:Math.sin((now-t0)/1000*1.05)*1.1; /* slow, even sway: +-1.1px */
     bob.setAttribute('transform','translate('+dx.toFixed(2)+' 0)');
     loop=requestAnimationFrame(tick);
