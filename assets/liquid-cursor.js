@@ -57,7 +57,7 @@ function start2d () {
   }
   function frame () {
     ctx.globalCompositeOperation = 'destination-out';
-    ctx.fillStyle = 'rgba(0,0,0,0.075)';
+    ctx.fillStyle = 'rgba(0,0,0,0.022)';
     ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'source-over';
     if (++idle > 140) { ctx.clearRect(0, 0, W, H); running = false; lastX = -1; lastY = -1; return; }
