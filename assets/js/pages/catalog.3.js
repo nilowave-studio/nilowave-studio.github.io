@@ -6,9 +6,9 @@
     entries.forEach(function(en){
       if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}
     });
-  },{threshold:.12});
+  },{threshold:0,rootMargin:'0px 0px -30px 0px'});
   els.forEach(function(e){io.observe(e)});
-  setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},2600);
+  setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},900);
 })();
 
 
