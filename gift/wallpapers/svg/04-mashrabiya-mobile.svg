@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="2532" viewBox="0 0 1170 2532">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0B2033"/><stop offset="1" stop-color="#04101A"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#C9A24B" stop-opacity="0.22"/>
+    <stop offset="0.55" stop-color="#C9A24B" stop-opacity="0.07"/>
+    <stop offset="1" stop-color="#C9A24B" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="goldv" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E9CE8F"/><stop offset="0.5" stop-color="#C9A24B"/><stop offset="1" stop-color="#8E6C2A"/>
+  </linearGradient>
+  <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C9A24B" stop-opacity="0.55"/><stop offset="1" stop-color="#C9A24B" stop-opacity="0.18"/>
+  </linearGradient>
+  <radialGradient id="refl2" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#C9A24B" stop-opacity="0.30"/><stop offset="0.55" stop-color="#C9A24B" stop-opacity="0.10"/><stop offset="1" stop-color="#C9A24B" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="refl" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C9A24B" stop-opacity="0.35"/><stop offset="1" stop-color="#C9A24B" stop-opacity="0"/>
+  </linearGradient>
+  <mask id="fadeMask"><rect x="0" y="0" width="100%" height="100%" fill="url(#fade)"/></mask>
+  <pattern id="mash" width="351.0" height="351.0" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#C9A24B" stroke-opacity="0.20" stroke-width="3.51">
+        <rect x="0" y="0" width="351.0" height="351.0"/>
+        <rect x="175.5" y="0" width="351.0" height="351.0" transform="rotate(45 263.2 175.5)" opacity="0.9"/>
+        <path d="M175.5 0 L351.0 175.5 L175.5 351.0 L0 175.5 Z"/>
+        <circle cx="175.5" cy="175.5" r="45.6"/>
+      </g>
+    </pattern>
+</defs>
+<rect width="1170" height="2532" fill="url(#bg)"/>
+<rect width="1170" height="2532" fill="url(#mash)"/><circle cx="585.0" cy="1114.08" r="669" fill="url(#glow)"/><circle cx="585.0" cy="1114.08" r="322" fill="#04101A" stroke="#C9A24B" stroke-opacity="0.75" stroke-width="2.3"/><polygon points="864.9,1114.1 585.0,1393.9 305.1,1114.1 585.0,834.2" fill="none" stroke="#E9CE8F" stroke-opacity="0.75" stroke-width="2.1"/><polygon points="782.9,1312.0 387.1,1312.0 387.1,916.2 782.9,916.2" fill="none" stroke="#E9CE8F" stroke-opacity="0.75" stroke-width="2.1"/><circle cx="585.0" cy="1114.08" r="91" fill="#C9A24B" opacity="0.85"/><rect x="52.65" y="52.65" width="1064.7" height="2426.7" fill="none" stroke="#C9A24B" stroke-opacity="0.22" stroke-width="1.4"/><g opacity="0.92" text-anchor="middle"><text x="585.0" y="2316.7799999999997" font-family="DejaVu Sans" font-size="35.1" letter-spacing="14.7" fill="#C9A24B">NILOWAVE</text><text x="585.0" y="2369.4" font-family="Noto Kufi Arabic" font-size="30.2" fill="#F3E8CF" opacity="0.72">نايلو ويف</text></g></svg>

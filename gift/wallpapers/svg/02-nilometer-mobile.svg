@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="2532" viewBox="0 0 1170 2532">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0B2033"/><stop offset="1" stop-color="#04101A"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#C9A24B" stop-opacity="0.22"/>
+    <stop offset="0.55" stop-color="#C9A24B" stop-opacity="0.07"/>
+    <stop offset="1" stop-color="#C9A24B" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="goldv" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E9CE8F"/><stop offset="0.5" stop-color="#C9A24B"/><stop offset="1" stop-color="#8E6C2A"/>
+  </linearGradient>
+  <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C9A24B" stop-opacity="0.55"/><stop offset="1" stop-color="#C9A24B" stop-opacity="0.18"/>
+  </linearGradient>
+  <radialGradient id="refl2" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#C9A24B" stop-opacity="0.30"/><stop offset="0.55" stop-color="#C9A24B" stop-opacity="0.10"/><stop offset="1" stop-color="#C9A24B" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="refl" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C9A24B" stop-opacity="0.35"/><stop offset="1" stop-color="#C9A24B" stop-opacity="0"/>
+  </linearGradient>
+  <mask id="fadeMask"><rect x="0" y="0" width="100%" height="100%" fill="url(#fade)"/></mask>
+  
+</defs>
+<rect width="1170" height="2532" fill="url(#bg)"/>
+<rect x="506" y="354" width="158" height="1570" fill="#04101A" fill-opacity="0.55" stroke="#C9A24B" stroke-opacity="0.55" stroke-width="1.9"/><rect x="506" y="1171" width="158" height="754" fill="url(#water)"/><line x1="522" y1="354" x2="648" y2="354" stroke="#C9A24B" stroke-opacity="0.8" stroke-width="1.5"/><line x1="549" y1="453" x2="621" y2="453" stroke="#C9A24B" stroke-opacity="0.34" stroke-width="1.5"/><line x1="549" y1="551" x2="621" y2="551" stroke="#C9A24B" stroke-opacity="0.34" stroke-width="1.5"/><line x1="549" y1="649" x2="621" y2="649" stroke="#C9A24B" stroke-opacity="0.34" stroke-width="1.5"/><line x1="522" y1="747" x2="648" y2="747" stroke="#C9A24B" stroke-opacity="0.8" stroke-width="1.5"/><line x1="549" y1="845" x2="621" y2="845" stroke="#C9A24B" stroke-opacity="0.34" stroke-width="1.5"/><line x1="549" y1="943" x2="621" y2="943" stroke="#C9A24B" stroke-opacity="0.34" stroke-width="1.5"/><line x1="549" y1="1041" x2="621" y2="1041" stroke="#C9A24B" stroke-opacity="0.34" stroke-width="1.5"/><line x1="522" y1="1139" x2="648" y2="1139" stroke="#C9A24B" stroke-opacity="0.8" stroke-width="1.5"/><line x1="549" y1="1238" x2="621" y2="1238" stroke="#C9A24B" stroke-opacity="0.34" stroke-width="1.5"/><line x1="549" y1="1336" x2="621" y2="1336" stroke="#C9A24B" stroke-opacity="0.34" stroke-width="1.5"/><line x1="549" y1="1434" x2="621" y2="1434" stroke="#C9A24B" stroke-opacity="0.34" stroke-width="1.5"/><line x1="522" y1="1532" x2="648" y2="1532" stroke="#C9A24B" stroke-opacity="0.8" stroke-width="1.5"/><line x1="549" y1="1630" x2="621" y2="1630" stroke="#C9A24B" stroke-opacity="0.34" stroke-width="1.5"/><line x1="549" y1="1728" x2="621" y2="1728" stroke="#C9A24B" stroke-opacity="0.34" stroke-width="1.5"/><line x1="549" y1="1826" x2="621" y2="1826" stroke="#C9A24B" stroke-opacity="0.34" stroke-width="1.5"/><line x1="522" y1="1924" x2="648" y2="1924" stroke="#C9A24B" stroke-opacity="0.8" stroke-width="1.5"/><path d="M525 1337 q 30 -9 60 0 q 30 9 60 0" fill="none" stroke="#E9CE8F" stroke-opacity="0.45" stroke-width="1.6"/><path d="M525 1517 q 30 -9 60 0 q 30 9 60 0" fill="none" stroke="#E9CE8F" stroke-opacity="0.45" stroke-width="1.6"/><path d="M525 1698 q 30 -9 60 0 q 30 9 60 0" fill="none" stroke="#E9CE8F" stroke-opacity="0.45" stroke-width="1.6"/><path d="M435 1157 L487 1171 L435 1185 Z" fill="#E9CE8F" opacity="0.9"/><line x1="435" y1="1171" x2="735" y2="1171" stroke="#E9CE8F" stroke-opacity="0.9" stroke-width="2.3"/><rect x="455" y="329" width="259" height="25" fill="#C9A24B" opacity="0.75"/><rect x="435" y="1924" width="300" height="35" fill="#C9A24B" opacity="0.6"/><rect x="52.65" y="52.65" width="1064.7" height="2426.7" fill="none" stroke="#C9A24B" stroke-opacity="0.22" stroke-width="1.4"/><g opacity="0.92" text-anchor="middle"><text x="585.0" y="2316.7799999999997" font-family="DejaVu Sans" font-size="35.1" letter-spacing="14.7" fill="#C9A24B">NILOWAVE</text><text x="585.0" y="2369.4" font-family="Noto Kufi Arabic" font-size="30.2" fill="#F3E8CF" opacity="0.72">نايلو ويف</text></g></svg>
