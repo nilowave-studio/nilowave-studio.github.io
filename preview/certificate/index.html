@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معاينة شهادة Nilo Courses — Nilowave</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230b1220'/%3E%3Ccircle cx='24' cy='18' r='8' fill='%23c9a24b'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#0B1220; --gold:#C9A24B; --gold-ink:#6d5219; --cream:#F4EDE0;
+    --ink:#1b2236; --mute:#5b6378;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#0B1220;color:#EAE6DA;font-family:Inter,system-ui,sans-serif}
+  .bar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px 14px;position:sticky;top:0;background:#0B1220;border-bottom:1px solid #243049;z-index:5;flex-wrap:wrap}
+  .bar b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.15rem;letter-spacing:.03em}
+  .bar .grp{display:flex;gap:6px}
+  .bar button{font:inherit;font-size:.85rem;padding:7px 12px;border-radius:9px;border:1px solid #2c3a55;background:none;color:#c8d0e0;cursor:pointer}
+  .bar button.on{background:var(--gold);color:#0B1220;border-color:var(--gold);font-weight:600}
+  .note{max-width:900px;margin:14px auto 0;padding:0 14px;color:#93a1b8;font-size:.82rem;line-height:1.6}
+  #stage{margin:18px auto;width:100%;display:flex;justify-content:center;padding:0 12px 40px}
+
+  /* Screen: the same design, fluid, readable at 360px. */
+  .cert{
+    width:100%; max-width:880px;
+    background:var(--cream); color:var(--ink);
+    position:relative; padding:26px 20px 22px;
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+    border-radius:12px; box-shadow:0 18px 50px rgba(0,0,0,.45);
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  .cert::before{content:"";position:absolute;inset:9px;border:1px solid var(--gold);border-radius:6px;pointer-events:none}
+  .cert::after{content:"";position:absolute;inset:15px;border:1px solid rgba(201,162,75,.45);border-radius:3px;pointer-events:none}
+  .cert > *{position:relative;z-index:1}
+  .mark{width:78px;height:44px;display:block;margin:2px auto 0}
+  .studio{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:.74rem;letter-spacing:.3em;color:var(--gold-ink);text-transform:uppercase;margin:8px 0 0;text-indent:.3em}
+  .body{width:100%;display:flex;flex-direction:column;align-items:center;padding:14px 0 6px}
+  .kicker{font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--mute);margin:6px 0 0;text-indent:.26em}
+  .cert h1{font-size:clamp(1.5rem,6vw,2.2rem);line-height:1.15;margin:10px 0 0;color:var(--gold-ink);font-weight:600}
+  .cert[dir=rtl] h1{font-family:'Noto Sans Arabic',serif;line-height:1.4}
+  .cert[dir=ltr] h1{font-family:'Cormorant Garamond',serif}
+  .lead{font-size:.92rem;color:var(--mute);margin:12px 0 0;line-height:1.6}
+  .who{font-size:clamp(1.3rem,6vw,1.95rem);font-weight:600;color:var(--navy);margin:8px 0 0;padding:0 12px 6px;border-bottom:1px solid var(--gold);display:inline-block;min-width:58%;max-width:100%;line-height:1.3}
+  .cert[dir=rtl] .who{font-family:'Noto Sans Arabic',sans-serif;line-height:1.5}
+  .cert[dir=ltr] .who{font-family:'Cormorant Garamond',serif}
+  .mid{font-size:.92rem;color:var(--mute);margin:10px 0 0}
+  .course{font-size:clamp(1.02rem,4vw,1.35rem);font-weight:600;color:var(--navy);margin:6px 0 0;line-height:1.45;max-width:100%}
+  .cert[dir=rtl] .course{font-family:'Noto Sans Arabic',sans-serif}
+  .cert[dir=ltr] .course{font-family:'Cormorant Garamond',serif}
+  .meta{font-size:.8rem;color:var(--mute);margin:10px 0 0;letter-spacing:.01em}
+  .foot{width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:18px;padding:0 4px}
+  .code{text-align:start}
+  .code .lbl{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);display:block;text-indent:.2em}
+  .code .val{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85rem;letter-spacing:.05em;color:var(--gold-ink);font-weight:600;direction:ltr;unicode-bidi:isolate}
+  .sig{text-align:end}
+  .sig .wave{width:74px;height:22px;display:block;margin-inline-start:auto}
+  .sig .url{font-size:.68rem;color:var(--mute);letter-spacing:.03em;direction:ltr;unicode-bidi:isolate;margin-top:4px;display:block}
+  .disclaim{font-size:.68rem;color:var(--mute);margin:14px 0 0;line-height:1.6;max-width:46em}
+
+  /* Print: A4 landscape, laid out in millimetres so the file is the same design at paper size. */
+  @page{size:A4 landscape;margin:0}
+  @media print{
+    html,body{background:#fff;height:auto}
+    .bar,.note{display:none!important}
+    #stage{margin:0;padding:0;display:block;height:auto;overflow:visible}
+    .cert{
+      width:297mm; height:210mm; max-width:none;
+      padding:14mm 16mm; border-radius:0; box-shadow:none;
+      display:flex; flex-direction:column; align-items:center;
+    }
+    .cert::before{inset:8mm;border:0.6pt solid var(--gold);border-radius:1.5mm}
+    .cert::after{inset:9.6mm;border:0.3pt solid rgba(201,162,75,.45);border-radius:1mm}
+    .mark{width:22mm;height:12mm;margin:1mm auto 0}
+    .studio{font-size:11pt;letter-spacing:.34em;margin:2mm 0 0;text-indent:.34em}
+    .body{flex:1 1 auto;justify-content:center;padding:4mm 0 2mm}
+    .kicker{font-size:7.4pt;letter-spacing:.28em;margin:3.4mm 0 0;text-indent:.28em}
+    .cert h1{font-size:27pt;margin:3mm 0 0;line-height:1.1}
+    .cert[dir=rtl] h1{font-size:24pt;line-height:1.35}
+    .lead{font-size:10.5pt;margin:4.5mm 0 0}
+    .who{font-size:23pt;margin:2.5mm 0 0;padding:0 8mm 2mm;min-width:70mm;max-width:200mm;border-bottom-width:0.6pt}
+    .cert[dir=rtl] .who{font-size:21pt}
+    .mid{font-size:10.5pt;margin:3.2mm 0 0}
+    .course{font-size:15pt;margin:1.6mm 0 0;max-width:210mm}
+    .cert[dir=rtl] .course{font-size:14pt}
+    .cert[dir=ltr] .course{font-size:17pt}
+    .meta{font-size:9.4pt;margin:2.4mm 0 0}
+    .foot{margin-top:auto;gap:8mm;padding:0 2mm 1mm}
+    .code .lbl{font-size:6.6pt;letter-spacing:.22em;text-indent:.22em}
+    .code .val{font-size:10pt}
+    .sig .wave{width:30mm;height:9mm}
+    .sig .url{font-size:8.4pt;margin-top:1mm}
+    .disclaim{font-size:7.6pt;margin:3.5mm 0 0;max-width:225mm}
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>Nilo Courses — certificate preview</b>
+  <div class="grp">
+    <button id="b-ar" class="on" type="button">العربية</button>
+    <button id="b-en" type="button">English</button>
+    <button id="b-print" type="button">اطبع / احفظ PDF</button>
+  </div>
+</div>
+<p class="note">معاينة فقط (noindex). الشهادة مرسومة بالمليمتر على مقاس A4 أفقي للطباعة، وعلى الشاشة نفس التصميم بمقاس متجاوب. الأسماء والتواريخ هنا بيانات مثال.</p>
+
+<div id="stage">
+  <div class="cert" id="cert" dir="rtl" lang="ar">
+    <svg class="mark" viewBox="0 0 120 64" aria-hidden="true">
+      <circle cx="60" cy="18" r="11" fill="#C9A24B"/>
+      <path d="M8 40c9-11 15-11 24 0s15 11 24 0 15-11 24 0 15 11 24 0" fill="none" stroke="#3f7d8c" stroke-width="5" stroke-linecap="round"/>
+      <path d="M8 54c9-11 15-11 24 0s15 11 24 0 15-11 24 0 15 11 24 0" fill="none" stroke="#C9A24B" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+    </svg>
+    <p class="studio">Nilowave Studio</p>
+    <div class="body">
+      <p class="kicker" id="kicker">Nilo Courses</p>
+      <h1 id="title">شهادة إتمام</h1>
+      <p class="lead" id="lead">تشهد Nilowave Studio بأن</p>
+      <div class="who" id="who">سارة عبد الرحمن</div>
+      <p class="mid" id="mid">أتمّت دورة</p>
+      <p class="course" id="course">دورة الفريلانس</p>
+      <p class="meta" id="meta">٨ دروس · ٦ ديسمبر ٢٠٢٦</p>
+    </div>
+
+    <div class="foot">
+      <div class="code">
+        <span class="lbl" id="codeLbl">كود التحقق</span>
+        <span class="val" id="codeVal">NC-0000-0000</span>
+      </div>
+      <div class="sig">
+        <svg class="wave" viewBox="0 0 120 32" aria-hidden="true">
+          <path d="M2 10c10-9 16-9 26 0s16 9 26 0 16-9 26 0 16 9 26 0" fill="none" stroke="#C9A24B" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M2 24c10-9 16-9 26 0s16 9 26 0 16-9 26 0 16 9 26 0" fill="none" stroke="#C9A24B" stroke-width="3.2" stroke-linecap="round" opacity=".55"/>
+        </svg>
+        <span class="url">nilowave.pages.dev</span>
+      </div>
+    </div>
+    <p class="disclaim" id="disclaim">سجل شخصي لإتمام الدورة من Nilo Courses، وليس مؤهلًا معتمدًا.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var T = {
+    ar: {kicker:'Nilo Courses', title:'شهادة إتمام', lead:'تشهد Nilowave Studio بأن', who:'سارة عبد الرحمن',
+         mid:'أتمّت دورة', course:'دورة الفريلانس', lessons:'دروس',
+         codeLbl:'كود التحقق', disclaim:'سجل شخصي لإتمام الدورة من Nilo Courses، وليس مؤهلًا معتمدًا.'},
+    en: {kicker:'Nilo Courses', title:'Certificate of completion', lead:'Nilowave Studio certifies that', who:'Sara Abdelrahman',
+         mid:'has completed the course', course:'The Freelance Workbook', lessons:'lessons',
+         codeLbl:'Verification code', disclaim:'A personal record of course completion from Nilo Courses. It is not an accredited qualification.'}
+  };
+  var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+  function arNum(n){ return String(n).replace(/[0-9]/g, function(d){ return AR_DIGITS.charAt(+d); }); }
+
+  /* Same rule as the app: a reference code derived from course + name + date, so
+     the same certificate always shows the same code and nothing is sent anywhere. */
+  function code(courseId, name, iso){
+    var s = courseId + '|' + name.trim().toLowerCase() + '|' + iso, h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = (h * 0x01000193) >>> 0; }
+    var a = (h >>> 16).toString(16).toUpperCase().padStart(4,'0');
+    var b = ((h & 0xffff) ^ 0x5a5a).toString(16).toUpperCase().padStart(4,'0');
+    return 'NC-' + a + '-' + b;
+  }
+
+  var state = {lang:'ar', date:new Date('2026-12-06T12:00:00Z'), lessons:8, courseId:'claude-freelancer'};
+
+  function render(){
+    var t = T[state.lang], el = document.getElementById('cert');
+    el.setAttribute('dir', state.lang === 'ar' ? 'rtl' : 'ltr');
+    el.setAttribute('lang', state.lang);
+    document.getElementById('kicker').textContent = t.kicker;
+    document.getElementById('title').textContent = t.title;
+    document.getElementById('lead').textContent = t.lead;
+    document.getElementById('who').textContent = t.who;
+    document.getElementById('mid').textContent = t.mid;
+    document.getElementById('course').textContent = t.course;
+    document.getElementById('codeLbl').textContent = t.codeLbl;
+    document.getElementById('disclaim').textContent = t.disclaim;
+    var dateStr = state.date.toLocaleDateString(state.lang === 'ar' ? 'ar-EG' : 'en-GB', {year:'numeric', month:'long', day:'numeric'});
+    var n = state.lang === 'ar' ? arNum(state.lessons) : String(state.lessons);
+    document.getElementById('meta').textContent = n + ' ' + t.lessons + ' · ' + dateStr;
+    document.getElementById('codeVal').textContent = code(state.courseId, t.who, state.date.toISOString().slice(0,10));
+  }
+
+  document.getElementById('b-ar').onclick = function(){ state.lang='ar'; setOn(this); render(); };
+  document.getElementById('b-en').onclick = function(){ state.lang='en'; setOn(this); render(); };
+  document.getElementById('b-print').onclick = function(){ window.print(); };
+  function setOn(b){ ['b-ar','b-en'].forEach(function(id){ document.getElementById(id).classList.toggle('on', id === b.id); }); }
+
+  var q = new URLSearchParams(location.search);
+  if (q.get('lang') === 'en'){ state.lang = 'en'; setOn(document.getElementById('b-en')); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+  render();
+})();
+</script>
+</body>
+</html>
