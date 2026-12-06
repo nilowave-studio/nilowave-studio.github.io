@@ -47,11 +47,16 @@
     '.nv-nilo{display:block;margin:1.6rem auto .7rem;max-width:22rem;' +
     'color:#C9A24B;font-family:"Inter",system-ui,sans-serif;text-align:start}' +
     '.nvn-row{display:flex;align-items:center;gap:.9rem}' +
-    '.nv-nilo svg{display:block;width:46px;height:112px;flex:0 0 auto}' +
+    '.nv-nilo svg{display:block;width:52px;height:120px;flex:0 0 auto}' +
     '.nvn-shaft{fill:none;stroke:currentColor;stroke-width:1.4;opacity:.85}' +
     '.nvn-tick{stroke:currentColor;stroke-width:1;opacity:.45}' +
     '.nvn-band{fill:currentColor;opacity:.14}' +
+    '.nvn-tex{stroke:currentColor;stroke-width:.45;opacity:.12}' +
     '.nvn-water{fill:currentColor;opacity:.62}' +
+    '.nvn-refl{opacity:.9}' +
+    '.nvn-wave{fill:none;stroke:currentColor;stroke-width:1.2;opacity:.9;animation:nvnWave 8s linear infinite}' +
+    '@keyframes nvnWave{from{transform:translateX(0)}to{transform:translateX(16px)}}' +
+    '@media(prefers-reduced-motion:reduce){.nvn-wave{animation:none}}' +
     '.nvn-mark{stroke:currentColor;stroke-width:1.6;opacity:.9}' +
     '.nvn-k{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;opacity:.8;margin:0 0 .25rem}' +
     '.nvn-big{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.9rem;line-height:1;margin:0;color:#E8C876}' +
@@ -65,7 +70,7 @@
     '.nvn-more a:hover{border-bottom-color:currentColor}' +
     '[data-theme="light"] .nv-nilo{color:#8a6a28}' +
     '[data-theme="light"] .nvn-big{color:#6d5219}' +
-    '@media(max-width:420px){.nv-nilo{max-width:19rem;gap:.7rem}.nv-nilo svg{width:38px;height:96px}}';
+    '@media(max-width:420px){.nv-nilo{max-width:19rem;gap:.7rem}.nv-nilo svg{width:44px;height:102px}}';
 
   function style() {
     if (document.getElementById('nv-nilo-css')) return;
@@ -76,21 +81,37 @@
   }
 
   function gauge(level, bandTop, bandH) {
-    var H = 112, top = 8, bot = H - 8, w = 46;
-    var x0 = 15, x1 = 31;
+    var H = 120, top = 8, bot = H - 8, w = 52;
+    var x0 = 18, x1 = 36;
+    var wh = (bot - top) * level, wy = bot - wh;
     var out = '<svg viewBox="0 0 ' + w + ' ' + H + '" aria-hidden="true" focusable="false">';
+    out += '<defs><clipPath id="nvn-clip"><rect x="' + x0 + '" y="' + wy.toFixed(1) + '" width="' + (x1 - x0) + '" height="' + wh.toFixed(1) + '"/></clipPath>' +
+           '<linearGradient id="nvn-refl-g" x1="0" y1="0" x2="0" y2="1">' +
+           '<stop offset="0" stop-color="currentColor" stop-opacity=".5"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>';
     out += '<path class="nvn-shaft" d="M' + x0 + ' ' + top + 'h' + (x1 - x0) + 'v' + (bot - top) + 'h-' + (x1 - x0) + 'z"/>';
     var i;
+    /* the stone of the shaft: fine horizontal courses, just enough to read as cut masonry */
+    var course = 0;
+    for (i = 8; i < bot - top; i += 8) {
+      course++;
+      var jx = (course % 2) ? 2 : 0.8;
+      out += '<path class="nvn-tex" d="M' + (x0 + jx).toFixed(1) + ' ' + (top + i).toFixed(1) + 'H' + (x1 - (course % 2 ? 0.8 : 2)).toFixed(1) + '"/>';
+    }
     for (i = 1; i < 16; i++) {
       var y = top + (bot - top) * (i / 16);
       var wide = i % 4 === 0;
-      out += '<path class="nvn-tick" d="M' + (wide ? 10 : 12) + ' ' + y.toFixed(1) + 'H' + x1 + '"/>';
+      out += '<path class="nvn-tick" d="M' + (wide ? 9 : 11.5) + ' ' + y.toFixed(1) + 'H' + x0 + '"/>';
     }
     var bh = (bot - top) * bandH;
     out += '<rect class="nvn-band" x="' + x0 + '" y="' + (bot - (bot - top) * (bandTop + bandH)).toFixed(1) + '" width="' + (x1 - x0) + '" height="' + bh.toFixed(1) + '"/>';
-    var wh = (bot - top) * level;
-    out += '<rect class="nvn-water" x="' + x0 + '" y="' + (bot - wh).toFixed(1) + '" width="' + (x1 - x0) + '" height="' + wh.toFixed(1) + '"/>';
-    out += '<path class="nvn-mark" d="M' + (x0 - 4) + ' ' + (bot - wh).toFixed(1) + 'h' + (x1 - x0 + 8) + '"/>';
+    out += '<path class="nvn-mark" d="M' + (x0 - 4) + ' ' + wy.toFixed(1) + 'h' + (x1 - x0 + 8) + '"/>';
+    out += '<g clip-path="url(#nvn-clip)">';
+    out += '<rect class="nvn-water" x="' + x0 + '" y="' + wy.toFixed(1) + '" width="' + (x1 - x0) + '" height="' + wh.toFixed(1) + '"/>';
+    /* a slow ripple on the surface, and a gold sheen just under it */
+    out += '<path class="nvn-wave" d="M' + (x0 - 9) + ' ' + (wy + 0.6).toFixed(1) +
+           'q4.5 -1.8 9 0t9 0t9 0t9 0"/>';
+    out += '<rect class="nvn-refl" x="' + x0 + '" y="' + wy.toFixed(1) + '" width="' + (x1 - x0) + '" height="7" fill="url(#nvn-refl-g)"/>';
+    out += '</g>';
     out += '</svg>';
     return out;
   }

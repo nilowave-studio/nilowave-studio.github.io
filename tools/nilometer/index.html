@@ -842,9 +842,26 @@ html[lang="ar"] .nt-range{direction:rtl}
  .nt-meters{font-size:.94rem}
  .nt-vs,.nt-rank{font-size:.84rem}
 }
+
+.nt-plate{margin:1.2rem 0 1.6rem;border:1px solid rgba(201,162,75,.22);border-radius:14px;overflow:hidden;background:#0d1526}
+.nt-plate img{display:block;width:100%;height:auto}
+.nt-plate figcaption,.nt-photo figcaption{font-size:.72rem;line-height:1.55;color:#93a1b8;padding:.6rem .85rem;border-top:1px solid rgba(201,162,75,.16);margin:0}
+.nt-detail{float:inline-end;width:220px;margin:.2rem 0 1rem 1.2rem;border:1px solid rgba(201,162,75,.22);border-radius:10px;overflow:hidden;background:#0d1526}
+html[dir="rtl"] .nt-detail{margin:.2rem 1.2rem 1rem 0}
+.nt-detail img{display:block;width:100%;height:auto}
+.nt-detail figcaption{font-size:.66rem;line-height:1.45;color:#93a1b8;padding:.45rem .55rem;border-top:1px solid rgba(201,162,75,.14);margin:0}
+.nt-photo{clear:both;margin:1.6rem 0;border:1px solid rgba(201,162,75,.22);border-radius:14px;overflow:hidden;background:#0d1526}
+.nt-photo img{display:block;width:100%;height:auto;max-height:64vh;object-fit:cover;object-position:50% 50%}
+[data-theme="light"] .nt-plate,[data-theme="light"] .nt-detail,[data-theme="light"] .nt-photo{border-color:rgba(138,106,40,.28);background:#f3ede0}
+[data-theme="light"] .nt-plate figcaption,[data-theme="light"] .nt-detail figcaption,[data-theme="light"] .nt-photo figcaption{color:#5f5747;border-top-color:rgba(138,106,40,.2)}
+@media(max-width:640px){.nt-detail{float:none;width:100%;margin:1rem 0}.nt-photo img{max-height:none}}
 </style>
 <p class="kicker">Free tool</p>
 <h1>The Nile, read across time</h1>
+<figure class="nt-plate">
+<img src="/assets/img/nilometer/planche-section.webp" alt="Engraved section through the nilometer on Roda Island: the domed well, the stepped shaft and the graduated column, from the Description de l'Egypte, 1809." width="835" height="1100" loading="lazy" decoding="async">
+<figcaption>Section through the nilometer on Roda Island, with the measuring column standing in its shaft. <i>Description de l'&Eacute;gypte</i>, 1809. Public domain.</figcaption>
+</figure>
 <p class="nt-drag">Drag the line to see the level of any year, from 622 to 1284.</p>
 <p>For 663 years, the lowest level the Nile reached each year was written down and kept. Drag the line, or focus it and use the arrow keys, and see where one year sits against all the others.</p>
 <p class="nt-lead">These are the lowest annual levels, not the flood peaks.</p>
@@ -868,8 +885,16 @@ html[lang="ar"] .nt-range{direction:rtl}
   </div>
 </div>
 <h2>Where the numbers come from</h2>
+<figure class="nt-detail">
+<img src="/assets/img/nilometer/planche-table.webp" alt="The readings table from the same plate: years, months and water heights written beside the drawing of the column." width="559" height="1200" loading="lazy" decoding="async">
+<figcaption>The readings table and the column, same plate. <i>Description de l'&Eacute;gypte</i>, 1809.</figcaption>
+</figure>
 <p>Both series come from Toussoun's 1925 compilation of the Nile records. The lowest yearly level has one value for every year from 622 to 1284, 663 years with no gaps. The flood peak is verified for 337 of the 659 years between 626 and 1284: a year where the peak could not be verified says so instead of showing a number, and no year is filled in or guessed. Values are centimetres above the Mediterranean, and this page shows them in metres.</p>
 <p class="nt-src">Source: Toussoun, Omar (1925), <i>M&eacute;moire sur l'histoire du Nil</i>, M&eacute;moires de l'Institut d'&Eacute;gypte 18: pp. 366&ndash;404 for the lowest yearly levels, pp. 364&ndash;384 for the flood peaks. The lowest-level data file is <a href="https://mldata-static.ml.tu-berlin.de/repository/data/download/csv/nile-water-level/index.html" target="_blank" rel="noopener">mldata-static.ml.tu-berlin.de</a>, PDDL licence. The zero of the Rodah nilometer is 8.646 m above mean sea level (same work, p. 348). Years whose flood peak could not be verified are not shown on this page: the peak series has 337 years, not 659, and the gap years are left empty on purpose.</p>
+<figure class="nt-photo">
+<img src="/assets/img/nilometer/column-1864.webp" alt="Photograph of the nilometer interior: the octagonal measuring column between two pointed arches, its stone carved with fine horizontal marks." width="820" height="979" loading="lazy" decoding="async">
+<figcaption>The measuring column itself, photographed between 1864 and 1869. Rijksmuseum, CC0.</figcaption>
+</figure>
 <a class="back" href="/tools/">All the free tools</a>
 </article></div>
 
@@ -948,7 +973,7 @@ html[lang="ar"] footer .f-dt,html[lang="ar"] footer .f-cop{font-family:'Noto San
 <script src="/assets/js/events.js" defer></script>
 <script src="/assets/js/pages/tools-nilometer.js?v=2" defer></script>
 <script src="/assets/js/footer-pylon.js?v=2" defer></script>
-<script src="/assets/js/footer-nilometer.js?v=2" defer></script>
+<script src="/assets/js/footer-nilometer.js?v=3" defer></script>
 <script>/* The tool is the page: no splash screen to sit through. */
 document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('nilo-boot');if(b){b.classList.add('is-gone');setTimeout(function(){b.parentNode&&b.parentNode.removeChild(b)},300)}});</script>
 </body>
