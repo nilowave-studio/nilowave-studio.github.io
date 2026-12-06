@@ -51,10 +51,10 @@
     '.nvn-shaft{fill:none;stroke:currentColor;stroke-width:1.4;opacity:.85}' +
     '.nvn-tick{stroke:currentColor;stroke-width:1;opacity:.45}' +
     '.nvn-band{fill:currentColor;opacity:.14}' +
-    '.nvn-tex{stroke:currentColor;stroke-width:.45;opacity:.12}' +
-    '.nvn-water{fill:currentColor;opacity:.62}' +
+    '.nvn-tex{stroke:currentColor;stroke-width:.4;opacity:.07}' +
+    '.nvn-water{fill:currentColor;opacity:.8}' +
     '.nvn-refl{opacity:.9}' +
-    '.nvn-wave{fill:none;stroke:currentColor;stroke-width:1.2;opacity:.9;animation:nvnWave 8s linear infinite}' +
+    '.nvn-wave{fill:none;stroke:currentColor;stroke-width:1.7;opacity:1;animation:nvnWave 8s linear infinite}' +
     '@keyframes nvnWave{from{transform:translateX(0)}to{transform:translateX(16px)}}' +
     '@media(prefers-reduced-motion:reduce){.nvn-wave{animation:none}}' +
     '.nvn-mark{stroke:currentColor;stroke-width:1.6;opacity:.9}' +
@@ -87,7 +87,7 @@
     var out = '<svg viewBox="0 0 ' + w + ' ' + H + '" aria-hidden="true" focusable="false">';
     out += '<defs><clipPath id="nvn-clip"><rect x="' + x0 + '" y="' + wy.toFixed(1) + '" width="' + (x1 - x0) + '" height="' + wh.toFixed(1) + '"/></clipPath>' +
            '<linearGradient id="nvn-refl-g" x1="0" y1="0" x2="0" y2="1">' +
-           '<stop offset="0" stop-color="currentColor" stop-opacity=".5"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>';
+           '<stop offset="0" stop-color="currentColor" stop-opacity=".7"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>';
     out += '<path class="nvn-shaft" d="M' + x0 + ' ' + top + 'h' + (x1 - x0) + 'v' + (bot - top) + 'h-' + (x1 - x0) + 'z"/>';
     var i;
     /* the stone of the shaft: fine horizontal courses, just enough to read as cut masonry */
