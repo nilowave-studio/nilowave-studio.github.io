@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1220">
+<title>ب — الحرف هو البطل · معاينة</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{--navy:#0B1220;--ink:#E9E4D6;--gold:#C9A24B;--line:#1d2a41;
+--d:clamp(1.5rem,2.4vw,2.2rem);--s:clamp(.6rem,.7vw,.68rem)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--navy);color:var(--ink);font-family:Inter,'Noto Sans Arabic',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+p,h1,h2{margin:0}
+.skip{position:absolute;inset-inline-start:-999px}
+.skip:focus{inset-inline-start:1rem;top:1rem;background:var(--gold);color:var(--navy);padding:.5rem 1rem;z-index:9}
+.lang{position:fixed;top:.6rem;inset-inline-end:.8rem;z-index:20;background:none;border:0;font:inherit;font-size:.66rem;letter-spacing:.14em;color:var(--ink);opacity:.5;cursor:pointer}
+.lang:hover,.lang:focus-visible{opacity:1}
+/* two sizes, one accent */
+.d{font-size:var(--d);line-height:1.45}
+html[lang="ar"] .d{font-family:'Noto Sans Arabic',sans-serif;font-weight:400}
+.s{font-size:var(--s);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+html[lang="ar"] .s{letter-spacing:.05em;text-transform:none}
+html[lang="ar"] .en,html[lang="en"] .ar{display:none}
+
+.scene{min-height:112vh;display:grid;place-items:center;overflow:hidden;padding:0;position:relative}
+.hair{position:absolute;background:var(--gold);opacity:.5}
+
+/* 1 — the word, wider than the screen */
+.w1{width:100vw;display:grid;justify-items:center;gap:clamp(1.4rem,4vh,2.6rem);padding-block:2rem}
+.big{font-family:'Noto Sans Arabic',sans-serif;font-weight:700;font-size:clamp(4rem,16.5vw,15rem);line-height:.9;letter-spacing:.12em;margin-inline-start:-.12em;white-space:nowrap;color:var(--ink)}
+.w1 .rule{width:clamp(120px,26vw,300px);height:1px;background:var(--gold);transform-origin:center}
+
+/* 2 — one letter, cropped by the edge */
+.w2{width:100vw;overflow:hidden;display:grid}
+.letter{font-family:'Noto Sans Arabic',sans-serif;font-weight:700;font-size:clamp(14rem,52vw,44rem);line-height:.72;color:var(--gold);margin-inline-start:-14vw;margin-block-start:-6vw}
+.w2 .vline{position:absolute;top:0;bottom:0;inset-inline-start:26%;width:1px;background:var(--line)}
+.w2 .cap{position:absolute;inset-block-end:9vh;inset-inline-start:clamp(1.2rem,6vw,6rem);max-width:22ch;text-align:start}
+
+/* 3 — the latin lockup, wiped open */
+.w3{width:100vw;display:grid;justify-items:center;gap:1.1rem;text-align:center}
+.lat{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(2.4rem,7.4vw,7rem);letter-spacing:.16em;margin-inline-start:.16em;line-height:1;color:var(--ink);white-space:nowrap}
+.w3 .rule{width:min(760px,74vw);height:1px;background:var(--gold)}
+
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .big{animation:track linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+    .w1 .rule{animation:grow linear both;animation-timeline:view();animation-range:entry 20% cover 60%}
+    .letter{animation:push linear both;animation-timeline:view();animation-range:entry 0% cover 70%}
+    .lat{animation:open linear both;animation-timeline:view();animation-range:entry 15% cover 55%}
+    @keyframes track{from{transform:scale(.9);letter-spacing:.3em}to{transform:scale(1.04);letter-spacing:.12em}}
+    @keyframes push{from{transform:scale(.86)}to{transform:scale(1.06)}}
+    @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    @keyframes open{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#s1">تخطى</a>
+<button class="lang" type="button" aria-label="English">EN</button>
+<main>
+
+<section class="scene" id="s1">
+  <div class="w1">
+    <p class="s"><span class="ar">٠١ · الاسم</span><span class="en">01 · The name</span></p>
+    <p class="big"><span class="ar">نيلوويف</span><span class="en">NILOWAVE</span></p>
+    <div class="rule" aria-hidden="true"></div>
+    <h1 class="d"><span class="ar">قبل الحروف، كانت علامة واحدة.</span><span class="en">Before letters, there was one mark.</span></h1>
+  </div>
+</section>
+
+<section class="scene" id="s2">
+  <div class="w2">
+    <div class="vline" aria-hidden="true"></div>
+    <div class="letter" aria-hidden="true">ن</div>
+    <h2 class="d cap"><span class="ar">تعرّج واحد. الحرف اللي اسمنا بيبدأ بيه.</span><span class="en">One zigzag. The letter our name begins with.</span></h2>
+  </div>
+</section>
+
+<section class="scene" id="s3">
+  <div class="w3">
+    <p class="s"><span class="ar">من أرض النيل إلى العالم</span><span class="en">From the land of the Nile</span></p>
+    <p class="lat">NILOWAVE</p>
+    <div class="rule" aria-hidden="true"></div>
+    <h2 class="d"><span class="ar">من أرض النيل إلى العالم.</span><span class="en">From the land of the Nile to the world.</span></h2>
+  </div>
+</section>
+
+</main>
+<script>
+var b=document.querySelector('.lang'),r=document.documentElement;
+b.addEventListener('click',function(){var en=r.lang==='en';r.lang=en?'ar':'en';r.dir=en?'rtl':'ltr';b.textContent=en?'EN':'ع';});
+</script>
+</body>
+</html>

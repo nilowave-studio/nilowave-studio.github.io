@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B1220">
+<title>ج — صور النيل والمعالجة · معاينة</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{--navy:#0B1220;--ink:#E9E4D6;--gold:#C9A24B;--line:#1d2a41;
+--d:clamp(1.5rem,2.4vw,2.2rem);--s:clamp(.6rem,.7vw,.68rem)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--navy);color:var(--ink);font-family:Inter,'Noto Sans Arabic',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+p,h1,h2,figure{margin:0}
+.skip{position:absolute;inset-inline-start:-999px}
+.skip:focus{inset-inline-start:1rem;top:1rem;background:var(--gold);color:var(--navy);padding:.5rem 1rem;z-index:9}
+.lang{position:fixed;top:.6rem;inset-inline-end:.8rem;z-index:20;background:none;border:0;font:inherit;font-size:.66rem;letter-spacing:.14em;color:var(--ink);opacity:.5;cursor:pointer}
+.lang:hover,.lang:focus-visible{opacity:1}
+.d{font-size:var(--d);line-height:1.5}
+html[lang="ar"] .d{font-family:'Noto Sans Arabic',sans-serif;font-weight:400}
+.s{font-size:var(--s);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+html[lang="ar"] .s{letter-spacing:.05em;text-transform:none}
+html[lang="ar"] .en,html[lang="en"] .ar{display:none}
+
+.scene{min-height:100vh;display:grid;align-items:center;padding:0}
+.spread{width:100%;display:grid;grid-template-columns:1fr}
+@media(min-width:880px){
+  .spread{grid-template-columns:minmax(0,1fr) minmax(0,56vw);align-items:center}
+  .spread--flip{grid-template-columns:minmax(0,56vw) minmax(0,1fr)}
+}
+.copy{padding:clamp(2rem,8vh,6rem) clamp(1.3rem,6vw,6.5rem);display:grid;gap:1.2rem;justify-items:start;text-align:start}
+.copy .bar{width:clamp(90px,16vw,180px);height:1px;background:var(--gold);transform-origin:right}
+.plate{position:relative;margin:0;aspect-ratio:3/2;width:100%;overflow:hidden;border:1px solid rgba(201,162,75,.2)}
+.plate img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:center}
+.plate figcaption{position:absolute;inset-block-end:.75rem;inset-inline-start:1rem;color:var(--gold);font-size:var(--s);letter-spacing:.16em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    #s1 .plate img{animation:push linear both;animation-timeline:view();animation-range:entry 0% cover 70%}
+    #s2 .plate img{animation:wipe linear both;animation-timeline:view();animation-range:entry 10% cover 55%}
+    #s3 .plate img{animation:drift linear both;animation-timeline:view();animation-range:entry 0% cover 80%}
+    .copy .bar{animation:grow linear both;animation-timeline:view();animation-range:entry 25% cover 60%}
+    @keyframes push{from{transform:scale(1.12)}to{transform:scale(1)}}
+    @keyframes drift{from{transform:scale(1) translateX(2%)}to{transform:scale(1.08) translateX(-2%)}}
+    @keyframes wipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+    @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#s1">تخطى</a>
+<button class="lang" type="button" aria-label="English">EN</button>
+<main>
+
+<section class="scene" id="s1">
+  <div class="spread">
+    <div class="copy">
+      <div class="bar" aria-hidden="true"></div>
+      <p class="s"><span class="ar">صورة ١ · فيلة</span><span class="en">Plate 1 · Philae</span></p>
+      <h1 class="d"><span class="ar">من أرض النيل إلى العالم.</span><span class="en">From the land of the Nile to the world.</span></h1>
+    </div>
+    <figure class="plate">
+      <img src="img/c1.webp" width="690" height="315" alt="معبد فيلة على النيل">
+      <figcaption><span class="ar">فيلة · النيل</span><span class="en">Philae · the Nile</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="scene" id="s2">
+  <div class="spread spread--flip">
+    <figure class="plate">
+      <img src="img/c2.webp" width="690" height="288" alt="أهرامات الجيزة" loading="lazy">
+      <figcaption><span class="ar">الجيزة</span><span class="en">Giza</span></figcaption>
+    </figure>
+    <div class="copy">
+      <div class="bar" aria-hidden="true"></div>
+      <p class="s"><span class="ar">صورة ٢ · الجيزة</span><span class="en">Plate 2 · Giza</span></p>
+      <h2 class="d"><span class="ar">قبل الحروف، كانت علامة واحدة.</span><span class="en">Before letters, there was one mark.</span></h2>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="s3">
+  <div class="spread">
+    <div class="copy">
+      <div class="bar" aria-hidden="true"></div>
+      <p class="s"><span class="ar">صورة ٣ · الكرنك</span><span class="en">Plate 3 · Karnak</span></p>
+      <h2 class="d"><span class="ar">تعرّج واحد. الحرف اللي اسمنا بيبدأ بيه.</span><span class="en">One zigzag. The letter our name begins with.</span></h2>
+    </div>
+    <figure class="plate">
+      <img src="img/c3.webp" width="690" height="518" alt="أعمدة الكرنك" loading="lazy">
+      <figcaption><span class="ar">الكرنك</span><span class="en">Karnak</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+</main>
+<script>
+var b=document.querySelector('.lang'),r=document.documentElement;
+b.addEventListener('click',function(){var en=r.lang==='en';r.lang=en?'ar':'en';r.dir=en?'rtl':'ltr';b.textContent=en?'EN':'ع';});
+</script>
+</body>
+</html>

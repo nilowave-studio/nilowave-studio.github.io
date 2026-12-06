@@ -43,11 +43,17 @@ html[dir="rtl"] .lang{letter-spacing:.02em}
 .panel--land{max-width:min(560px,88vw)}
 .panel--port{max-width:min(420px,76vw)}
 .panel--square{max-width:min(460px,86vw)}
-/* the official mark is never redrawn by an image model: it stays our own SVG */
-.lock{width:46px;height:46px;margin-block-start:1.5rem}
+/* the official mark is never redrawn by an image model: it stays our own SVG,
+   and it sits inside panel 8 in the space the drawing leaves on the right */
+.panel--wordmark{position:relative}
+.lock{width:46px;height:46px}
+.panel--wordmark .lock{position:absolute;top:48%;left:69%;transform:translate(-50%,-50%);width:16%;height:auto;margin:0}
+@media(max-width:600px){
+  .panel--wordmark .lock{position:static;transform:none;width:44px;margin:1.1rem auto 0}
+}
 
 /* scene 7 keeps its one line of provenance under the drawing */
-.badge{margin:0}
+.badge{margin:1.1rem 0 0}
 /* scene 8 closes on the word and one quiet door out */
 .cta{display:inline-block;background:transparent;color:var(--gold);border:1px solid var(--gold);text-decoration:none;font-weight:600;font-size:.85rem;letter-spacing:.03em;padding:.72rem 1.9rem;border-radius:0}
 .cta:hover,.cta:focus-visible{background:var(--gold);color:var(--navy)}
@@ -116,7 +122,7 @@ html[dir="ltr"] .en{display:inline}
         <figure class="panel panel--land">
           <picture>
             <source type="image/webp" srcset="/preview/nile-mark/panels/p1.webp">
-            <img src="/preview/nile-mark/panels/p1.png" width="600" height="300" alt="" decoding="async" fetchpriority="high">
+            <img src="/preview/nile-mark/panels/p1.png" width="1120" height="560" alt="" decoding="async" fetchpriority="high">
           </picture>
         </figure>
       </div>
@@ -130,7 +136,7 @@ html[dir="ltr"] .en{display:inline}
         <figure class="panel panel--port">
           <picture>
             <source type="image/webp" srcset="/preview/nile-mark/panels/p2.webp">
-            <img src="/preview/nile-mark/panels/p2.png" width="480" height="600" alt="" loading="lazy" decoding="async">
+            <img src="/preview/nile-mark/panels/p2.png" width="840" height="1050" alt="" loading="lazy" decoding="async">
           </picture>
         </figure>
       </div>
@@ -144,7 +150,7 @@ html[dir="ltr"] .en{display:inline}
         <figure class="panel panel--wide">
           <picture>
             <source type="image/webp" srcset="/preview/nile-mark/panels/p3.webp">
-            <img src="/preview/nile-mark/panels/p3.png" width="640" height="200" alt="" loading="lazy" decoding="async">
+            <img src="/preview/nile-mark/panels/p3.png" width="1200" height="376" alt="" loading="lazy" decoding="async">
           </picture>
         </figure>
       </div>
@@ -158,11 +164,11 @@ html[dir="ltr"] .en{display:inline}
         <figure class="panel panel--land">
           <picture>
             <source type="image/webp" srcset="/preview/nile-mark/panels/p4.webp">
-            <img src="/preview/nile-mark/panels/p4.png" width="480" height="320" alt="" loading="lazy" decoding="async">
+            <img src="/preview/nile-mark/panels/p4.png" width="1086" height="724" alt="" loading="lazy" decoding="async">
           </picture>
         </figure>
       </div>
-      <h2 class="line"><span class="ar">قمح، حجر، دهب. كلهم عدّوا عليه، وسابوا علامة.</span><span class="en">Grain, stone, gold. All of them passed, and all left a mark.</span></h2>
+      <h2 class="line"><span class="ar">كل حاجة عدّت عليه، سابت علامة.</span><span class="en">Everything that passed left a sign.</span></h2>
     </div>
   </section>
 
@@ -172,7 +178,7 @@ html[dir="ltr"] .en{display:inline}
         <figure class="panel panel--square">
           <picture>
             <source type="image/webp" srcset="/preview/nile-mark/panels/p5.webp">
-            <img src="/preview/nile-mark/panels/p5.png" width="600" height="600" alt="" loading="lazy" decoding="async">
+            <img src="/preview/nile-mark/panels/p5.png" width="920" height="920" alt="" loading="lazy" decoding="async">
           </picture>
         </figure>
       </div>
@@ -186,7 +192,7 @@ html[dir="ltr"] .en{display:inline}
         <figure class="panel panel--land">
           <picture>
             <source type="image/webp" srcset="/preview/nile-mark/panels/p6.webp">
-            <img src="/preview/nile-mark/panels/p6.png" width="480" height="300" alt="" loading="lazy" decoding="async">
+            <img src="/preview/nile-mark/panels/p6.png" width="1120" height="700" alt="" loading="lazy" decoding="async">
           </picture>
         </figure>
       </div>
@@ -200,7 +206,7 @@ html[dir="ltr"] .en{display:inline}
         <figure class="panel panel--port">
           <picture>
             <source type="image/webp" srcset="/preview/nile-mark/panels/p7.webp">
-            <img src="/preview/nile-mark/panels/p7.png" width="480" height="600" alt="" loading="lazy" decoding="async">
+            <img src="/preview/nile-mark/panels/p7.png" width="840" height="1050" alt="" loading="lazy" decoding="async">
           </picture>
         </figure>
         <p class="kick badge">N35 · n · Nilowave</p>
@@ -212,17 +218,17 @@ html[dir="ltr"] .en{display:inline}
   <section class="scene" id="s8">
     <div class="stage">
       <div class="visual">
-        <figure class="panel panel--land">
+        <figure class="panel panel--land panel--wordmark">
           <picture>
             <source type="image/webp" srcset="/preview/nile-mark/panels/p8.webp">
-            <img src="/preview/nile-mark/panels/p8.png" width="480" height="240" alt="" loading="lazy" decoding="async">
+            <img src="/preview/nile-mark/panels/p8.png" width="1104" height="552" alt="" loading="lazy" decoding="async">
           </picture>
+          <svg class="lock" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="22" r="10" fill="var(--gold)"/>
+            <path d="M6 40c7-7 13-7 20 0s13 7 20 0 10-6 12-4" fill="none" stroke="var(--gold)" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M6 51c7-7 13-7 20 0s13 7 20 0 10-6 12-4" fill="none" stroke="var(--gold)" stroke-width="3.4" stroke-linecap="round" opacity=".5"/>
+          </svg>
         </figure>
-        <svg class="lock" viewBox="0 0 64 64" aria-hidden="true">
-          <circle cx="32" cy="22" r="10" fill="var(--gold)"/>
-          <path d="M6 40c7-7 13-7 20 0s13 7 20 0 10-6 12-4" fill="none" stroke="var(--gold)" stroke-width="3.4" stroke-linecap="round"/>
-          <path d="M6 51c7-7 13-7 20 0s13 7 20 0 10-6 12-4" fill="none" stroke="var(--gold)" stroke-width="3.4" stroke-linecap="round" opacity=".5"/>
-        </svg>
       </div>
       <h2 class="line"><span class="ar">من علامة على حجر، لأدوات في إيدك.</span><span class="en">From a mark on stone, to tools in your hands.</span></h2>
       <a class="cta" href="/catalog/"><span class="ar">شوف الأدوات</span><span class="en">See the tools</span></a>
