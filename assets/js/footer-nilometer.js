@@ -45,7 +45,7 @@
 
   var CSS =
     '.nv-nilo{display:block;margin:1.6rem auto .7rem;max-width:22rem;' +
-    'color:#C9A24B;font-family:"Inter",system-ui,sans-serif;text-align:start}' +
+    'color:#C9A24B;font-family:"Noto Sans Arabic","Inter",system-ui,sans-serif;text-align:start}' +
     '.nvn-row{display:flex;align-items:center;gap:.9rem}' +
     '.nv-nilo svg{display:block;width:52px;height:120px;flex:0 0 auto}' +
     '.nvn-shaft{fill:none;stroke:currentColor;stroke-width:1.4;opacity:.85}' +
@@ -59,7 +59,7 @@
     '@media(prefers-reduced-motion:reduce){.nvn-wave{animation:none}}' +
     '.nvn-mark{stroke:currentColor;stroke-width:1.6;opacity:.9}' +
     '.nvn-k{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;opacity:.8;margin:0 0 .25rem}' +
-    '.nvn-big{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.9rem;line-height:1;margin:0;color:#E8C876}' +
+    '.nvn-big{font-family:"Noto Sans Arabic","Cormorant Garamond",Georgia,serif;font-size:1.9rem;line-height:1;margin:0;color:#E8C876}' +
     
     '.nvn-sub{font-size:.74rem;line-height:1.5;margin:.3rem 0 0;opacity:.85}' +
     '.nvn-src{font-size:.6rem;line-height:1.45;margin:.55rem 0 0;opacity:.66;max-width:19rem}' +

@@ -122,7 +122,7 @@ section h2::after{
 .product-page .guarantee,.pinfo .guarantee{color:var(--nile-txt)}
 .nvn-src a,.alsoon a,.f-legal a,.desc a,.f-body a,.product-page .desc a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:rgba(201,162,75,.65)}
 [data-theme="light"] .nvn-src a,[data-theme="light"] .alsoon a,[data-theme="light"] .f-legal a,[data-theme="light"] .desc a{text-decoration-color:rgba(107,83,32,.5)}
-.desc h2.dh{font-family:'Inter',sans-serif;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:1.6rem 0 .8rem;font-weight:600}
+.desc h2.dh{font-family:'Noto Sans Arabic','Inter',sans-serif;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:1.6rem 0 .8rem;font-weight:600}
 /* nilometer source line: one treatment, light gold, contrast 9.9:1 on navy and 6.2:1 on the light footer */
 .nv-nilo .nvn-src{opacity:1!important;color:#D9B978!important}
 .nv-nilo .nvn-src a{color:#D9B978!important;text-decoration-color:rgba(217,185,120,.7)}
