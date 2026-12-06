@@ -158,7 +158,7 @@ function pngOut(){
 function applyLang(){
   var t=T[st.lang];document.documentElement.lang=st.lang;document.documentElement.dir=st.lang==='ar'?'rtl':'ltr';
   $('h1').textContent=t.h1;$('sub').textContent=t.sub;$('name').placeholder=t.ph;$('fullL').textContent=t.full;
-  $('dlSvgL').textContent=t.svg;$('dlPngL').textContent=t.png;$('rand').textContent=t.rand;$('note').textContent=t.note;$('foot').textContent=t.foot;$('xla').textContent=st.lang==='ar'?'استكشف خريطة مصر عبر العصور ›':'Explore the map: Egypt Through the Ages ›';$('xla').href=st.lang==='ar'?'/tools/egypt-map/':'/tools/egypt-map/en/';
+  $('dlSvgL').textContent=t.svg;$('dlPngL').textContent=t.png;$('rand').textContent=t.rand;$('note').textContent=t.note;$('foot').textContent=t.foot;$('xla').textContent=st.lang==='ar'?'استكشف خريطة مصر عبر العصور ›':'Explore the map: Egypt Through the Ages ›';$('xla').href=st.lang==='ar'?'/ar/tools/egypt-map/':'/tools/egypt-map/en/';
   [].forEach.call($('langSeg').children,function(b){b.classList.toggle('on',b.dataset.l===st.lang)});
   [['segStyle','style'],['segOri','ori'],['segCol','col']].forEach(function(p){[].forEach.call($(p[0]).children,function(b,i){b.textContent=t[p[1]][i]})});
   if(PACK_URL){$('cta').style.display='block';$('ctaA').href=PACK_URL;$('ctaA').textContent=t.cta}
