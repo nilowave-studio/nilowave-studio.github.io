@@ -919,8 +919,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <p class="fba-sub">The same twelve wedding budget lines, once typed in a plain sheet, once in the Nilowave file.</p>
   <div class="fba-leg" aria-hidden="true"><span class="fba-tag b">Before</span><span class="fba-tag a">After</span></div>
   <div class="fba" data-fba style="--p:50%">
-    <div class="fba-layer"><img src="/assets/img/fba/wedding-after-en.webp" width="1242" height="1754" alt="The same lines in the Nilowave wedding budget sheet" loading="lazy" decoding="async"></div>
-    <div class="fba-layer top"><img src="/assets/img/fba/wedding-before-en.webp" width="1242" height="1754" alt="The wedding budget lines typed in a plain white sheet" loading="lazy" decoding="async"></div>
+    <div class="fba-layer"><picture><source media="(max-width:520px)" srcset="/assets/img/fba/wedding-after-en-m.webp"><img src="/assets/img/fba/wedding-after-en.webp" width="1242" height="1754" alt="The same lines in the Nilowave wedding budget sheet" loading="lazy" decoding="async"></picture></div>
+    <div class="fba-layer top"><picture><source media="(max-width:520px)" srcset="/assets/img/fba/wedding-before-en-m.webp"><img src="/assets/img/fba/wedding-before-en.webp" width="1242" height="1754" alt="The wedding budget lines typed in a plain white sheet" loading="lazy" decoding="async"></picture></div>
     <span class="bar" aria-hidden="true"></span>
     <span class="knob" aria-hidden="true"></span>
     <input type="range" min="0" max="100" value="50" step="1" aria-label="Drag to compare before and after">
@@ -941,7 +941,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .fba .knob{position:absolute;top:50%;inset-inline-start:var(--p,50%);width:34px;height:34px;margin-block-start:-17px;margin-inline-start:-17px;border-radius:50%;background:#c9a24b;border:2px solid #0b1220;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.4)}
 .fba input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
 .fba-cap{margin:10px 0 0;text-align:center;color:#b9c3d2;font-size:14px}
-@media (max-width:520px){.fba-tag{font-size:11px;padding:2px 9px}.fba{max-width:100%;border-radius:10px}.fba-cap{font-size:13px}}
+@media (max-width:520px){.fba-tag{font-size:11px;padding:2px 9px}.fba{max-width:100%;border-radius:10px;aspect-ratio:1030/1137}.fba-cap{font-size:13px}}
 </style>
 <script src="/js/fba.js?v=2" defer></script>
 
