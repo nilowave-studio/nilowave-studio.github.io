@@ -164,7 +164,7 @@
     card.setAttribute('data-pv-ready', kind);
   }
   function start() {
-    if (location.search.indexOf('mode=replace') > -1) document.body.classList.add('pv-replace');
+    if (location.search.indexOf('mode=panel') > -1) document.body.classList.add('pv-panel');
     var cards = [].slice.call(document.querySelectorAll('.pcard'));
     cards.forEach(build);
     if (!('IntersectionObserver' in window)) { cards.forEach(function (c) { c.classList.add('pv-live'); }); return; }
