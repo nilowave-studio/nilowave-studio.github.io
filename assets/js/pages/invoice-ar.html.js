@@ -5,7 +5,7 @@ ar:{h1:'أنشئ <em>فاتورة احترافية</em> في دقيقة.',sub:'�
 const $=id=>document.getElementById(id);
 let L=DEF,logo='',items=[{d:'',q:1,r:0}];
 let F='a4';
-const loc=()=>L==='ar'?'ar-EG':'en-US';
+const loc=()=>L==='ar'?'ar-EG-u-nu-latn':'en-US';
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const money=v=>{try{return new Intl.NumberFormat(loc(),{style:'currency',currency:$('cur').value}).format(v)}catch(e){return v.toFixed(2)}};
 const dt=v=>{if(!v)return '';const d=new Date(v+'T00:00:00');return d.toLocaleDateString(loc(),{year:'numeric',month:'long',day:'numeric'})};
