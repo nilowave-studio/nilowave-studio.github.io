@@ -30,3 +30,6 @@ if(saved())set(true);
 var s=document.querySelector(".sun-btn"),m=document.querySelector(".moon-btn");
 if(s)s.addEventListener("click",function(){set(true)});
 if(m)m.addEventListener("click",function(){set(false)});})();
+
+/* the river, if the reader asks for it */
+(function(){if(document.querySelector("script[data-nile-sound]"))return;var s=document.createElement("script");s.src="/assets/nav/nile-sound.js?v=1";s.defer=true;s.setAttribute("data-nile-sound","");document.head.appendChild(s)})();
