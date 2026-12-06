@@ -1127,6 +1127,12 @@ function resizeCanvas () {
 function updateColors (dt) {
     if (!config.COLORFUL) return;
 
+    if (nightMix !== nightTarget) {
+        nightMix += (nightTarget - nightMix) * Math.min(1, dt * 3.5);
+        if (Math.abs(nightTarget - nightMix) < 0.002) nightMix = nightTarget;
+        pointers.forEach(p => { p.color = generateColor(); });
+    }
+
     colorUpdateTimer += dt * config.COLOR_UPDATE_SPEED;
     if (colorUpdateTimer >= 1) {
         colorUpdateTimer = wrap(colorUpdateTimer, 0, 1);
@@ -1470,16 +1476,39 @@ function correctDeltaY (delta) {
     return delta;
 }
 
+/* Two moods: the warm gold of the day sky, and a cold lunar silver once the hero sun has set.
+   nightMix eases between them so flipping the sky never snaps the cursor colour. */
+const NILO_PALETTE = [
+    { r: 0.79, g: 0.64, b: 0.29 },
+    { r: 0.91, g: 0.74, b: 0.42 },
+    { r: 0.66, g: 0.53, b: 0.24 },
+    { r: 0.25, g: 0.49, b: 0.55 }
+];
+const NIGHT_PALETTE = [
+    { r: 0.83, g: 0.89, b: 0.99 },
+    { r: 0.62, g: 0.73, b: 0.92 },
+    { r: 0.95, g: 0.97, b: 1.00 },
+    { r: 0.44, g: 0.60, b: 0.86 }
+];
+let nightTarget = 0, nightMix = 0;
+function readNight () {
+    try { return document.documentElement.getAttribute('data-night') === '1' ? 1 : 0; } catch (e) { return 0; }
+}
+nightTarget = readNight();
+try {
+    new MutationObserver(function () { nightTarget = readNight(); })
+        .observe(document.documentElement, { attributes: true, attributeFilter: ['data-night'] });
+} catch (e) {}
+
 function generateColor () {
-    const NILO_PALETTE = [
-        { r: 0.79, g: 0.64, b: 0.29 },
-        { r: 0.91, g: 0.74, b: 0.42 },
-        { r: 0.66, g: 0.53, b: 0.24 },
-        { r: 0.25, g: 0.49, b: 0.55 }
-    ];
-    let c = NILO_PALETTE[Math.floor(Math.random() * NILO_PALETTE.length)];
-    let m = 0.28 + Math.random() * 0.1;
-    return { r: c.r * m, g: c.g * m, b: c.b * m };
+    const i = Math.floor(Math.random() * NILO_PALETTE.length);
+    const d = NILO_PALETTE[i], n = NIGHT_PALETTE[i], k = nightMix;
+    const m = (0.28 + Math.random() * 0.1) * (1 - 0.34 * k);
+    return {
+        r: (d.r + (n.r - d.r) * k) * m,
+        g: (d.g + (n.g - d.g) * k) * m,
+        b: (d.b + (n.b - d.b) * k) * m
+    };
 }
 
 function HSVtoRGB (h, s, v) {
