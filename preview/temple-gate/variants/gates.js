@@ -25,6 +25,7 @@ var GLYPHS=[{"d":"M82 0V45L166 60L180 69Q179 73 179 80Q179 121 246 151L192 347Q1
   function defs(){
     var o='<defs>';
     o+='<linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22345a"/><stop offset=".45" stop-color="#16243f"/><stop offset="1" stop-color="#0a1226"/></linearGradient>';
+    o+='<linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2c4e"/><stop offset=".5" stop-color="#101b33"/><stop offset="1" stop-color="#080e1e"/></linearGradient>';
     o+='<linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".07"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".3"/></linearGradient>';
     o+='<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e7bd"/><stop offset=".34" stop-color="#d6ae5c"/><stop offset=".72" stop-color="#b0862f"/><stop offset="1" stop-color="#7a5c1c"/></linearGradient>';
     o+='<linearGradient id="goldH" x1="0" x2="1"><stop offset="0" stop-color="#7a5c1c"/><stop offset=".3" stop-color="#f6e2a8"/><stop offset=".7" stop-color="#c9a24b"/><stop offset="1" stop-color="#7a5c1c"/></linearGradient>';
@@ -33,10 +34,10 @@ var GLYPHS=[{"d":"M82 0V45L166 60L180 69Q179 73 179 80Q179 121 246 151L192 347Q1
     o+='<radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7a1" stop-opacity=".45"/><stop offset="1" stop-color="#c9a24b" stop-opacity="0"/></radialGradient>';
     o+='<radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffdf94" stop-opacity=".2"/><stop offset="1" stop-color="#c9a24b" stop-opacity="0"/></radialGradient>';
     o+='<filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>';
-    o+='<pattern id="motifs" width="58" height="58" patternUnits="userSpaceOnUse">';
+    o+='<pattern id="motifs" width="50" height="50" patternUnits="userSpaceOnUse">';
     for(var r=0;r<2;r++)for(var c=0;c<2;c++){
       var k=ORDER[(r*2+c)%8];
-      o+='<g transform="translate('+(14.5+c*29)+' '+(14.5+r*29)+') scale(.5)" fill="none" stroke="#e8c870" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity=".48">'+M[k]()+'</g>';
+      o+='<g transform="translate('+(12.5+c*25)+' '+(12.5+r*25)+') scale(.56)" fill="none" stroke="#e8c870" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".5">'+M[k]()+'</g>';
     }
     o+='</pattern></defs>';
     return o;
@@ -47,13 +48,13 @@ var GLYPHS=[{"d":"M82 0V45L166 60L180 69Q179 73 179 80Q179 121 246 151L192 347Q1
     var o='';
     [1,-1].forEach(function(s){
       for(var k=0;k<3;k++){
-        var y0=cy-6+k*5.6, th=4.2;
+        var y0=cy-8+k*6.6, th=5.6;
         o+='<path d="M'+(cx+s*12)+' '+n(y0)+'C'+(cx+s*half*.4)+' '+n(y0-7)+' '+(cx+s*half*.72)+' '+n(y0-6)+' '+(cx+s*half)+' '+n(y0-12)+
            'L'+(cx+s*half)+' '+n(y0-12+th)+'C'+(cx+s*half*.7)+' '+n(y0-5+th+1)+' '+(cx+s*half*.38)+' '+n(y0-6+th)+' '+(cx+s*12)+' '+n(y0+th)+'Z" fill="url(#gold)" stroke="#6b5015" stroke-width=".5"/>';
       }
       o+='<path d="M'+(cx+s*14)+' '+n(cy+1.4)+'C'+(cx+s*half*.45)+' '+n(cy-3)+' '+(cx+s*half*.75)+' '+n(cy-3)+' '+(cx+s*half)+' '+n(cy-6)+'" fill="none" stroke="#fff3c8" stroke-width=".7" opacity=".45"/>';
     });
-    o+='<circle cx="'+cx+'" cy="'+cy+'" r="11" fill="url(#gold)" stroke="#6b5015" stroke-width=".7"/>';
+    o+='<circle cx="'+cx+'" cy="'+cy+'" r="12" fill="url(#gold)" stroke="#6b5015" stroke-width=".7"/>';
     o+='<circle cx="'+cx+'" cy="'+cy+'" r="7.2" fill="none" stroke="#fff3c8" stroke-width=".7" opacity=".45"/>';
     o+='<path d="M'+(cx-3.4)+' '+(cy-10)+'q3.4-6 6.8 0" fill="none" stroke="url(#gold)" stroke-width="2.4" stroke-linecap="round"/>';
     return o;
@@ -61,13 +62,16 @@ var GLYPHS=[{"d":"M82 0V45L166 60L180 69Q179 73 179 80Q179 121 246 151L192 347Q1
 
   function cornice(sgn){
     var obt=195+sgn*143, ibt=195+sgn*43;
-    var b0=obt+sgn*1, b1=ibt-sgn*1, t0=b0+sgn*7, t1=b1-sgn*3;
-    var o='<path d="M'+b0+' 62L'+b0+' 52C'+b0+' 45 '+t0+' 42 '+t0+' 36L'+t1+' 36C'+t1+' 42 '+b1+' 45 '+b1+' 52L'+b1+' 62Z" fill="url(#gold)" stroke="#5b4311" stroke-width=".8"/>';
-    o+='<path d="M'+t0+' 38.5H'+t1+'" stroke="#fff3c8" stroke-width="1.1" opacity=".55"/>';
+    var b0=obt+sgn*1, b1=ibt-sgn*1, t0=b0+sgn*5, t1=b1-sgn*2;
+    var o='<path d="M'+b0+' 62L'+b0+' 54C'+b0+' 48 '+t0+' 46 '+t0+' 42L'+t1+' 42C'+t1+' 46 '+b1+' 48 '+b1+' 54L'+b1+' 62Z" fill="url(#gold)" stroke="#5b4311" stroke-width=".8"/>';
+    o+='<path d="M'+t0+' 44H'+t1+'" stroke="#fff3c8" stroke-width="1" opacity=".55"/>';
     o+='<path d="M'+b0+' 60H'+b1+'" stroke="#5b4311" stroke-width=".9" opacity=".8"/>';
     return o;
   }
 
+  function towerPath(sgn){
+    return 'M'+(195+sgn*37)+' 214L'+(195+sgn*43)+' 62L'+(195+sgn*143)+' 62L'+(195+sgn*179)+' 214Z';
+  }
   function pylon(sgn,face,id){
     var ib=195+sgn*37, ob=195+sgn*179, ibt=195+sgn*43, obt=195+sgn*143;
     var poly='M'+ib+' 214L'+ibt+' 62L'+obt+' 62L'+ob+' 214Z';
@@ -93,10 +97,10 @@ var GLYPHS=[{"d":"M82 0V45L166 60L180 69Q179 73 179 80Q179 121 246 151L192 347Q1
     return '<path d="'+g.d+'" transform="translate('+n(tx)+' '+n(ty)+') scale('+s.toFixed(4)+' '+(-s).toFixed(4)+')" fill="#f2dca4" fill-opacity=".92"/>';
   }
   function glyphs(sgn){
-    var ibt=195+sgn*43, o='', rows=8, size=14, step=15.6, top=88;
-    var xs=[0,1,2].map(function(i){return ibt+sgn*(15+i*19);});
-    o+='<path d="M'+(ibt+sgn*4)+' '+(top-8)+'V212M'+(ibt+sgn*4)+' '+(top-8)+'H'+(ibt+sgn*54)+'" stroke="'+GOLD+'" stroke-width=".7" opacity=".35" fill="none"/>';
-    o+='<path d="M'+(ibt+sgn*24.5)+' '+(top-8)+'V212M'+(ibt+sgn*43.5)+' '+(top-8)+'V212" stroke="'+GOLD+'" stroke-width=".5" opacity=".26"/>';
+    var ibt=195+sgn*43, o='', rows=9, size=11, step=13.4, top=88;
+    var xs=[0,1,2].map(function(i){return ibt+sgn*(13+i*16.5);});
+    o+='<path d="M'+(ibt+sgn*4)+' '+(top-8)+'V212M'+(ibt+sgn*4)+' '+(top-8)+'H'+(ibt+sgn*47)+'" stroke="'+GOLD+'" stroke-width=".7" opacity=".35" fill="none"/>';
+    o+='<path d="M'+(ibt+sgn*21)+' '+(top-8)+'V212M'+(ibt+sgn*37.5)+' '+(top-8)+'V212" stroke="'+GOLD+'" stroke-width=".5" opacity=".26"/>';
     xs.forEach(function(x,ci){
       for(var r=0;r<rows;r++){ o+=glyphAt(ci*rows+r,x,top+r*step,size); }
     });
@@ -116,7 +120,8 @@ var GLYPHS=[{"d":"M82 0V45L166 60L180 69Q179 73 179 80Q179 121 246 151L192 347Q1
     o+='<ellipse cx="195" cy="120" rx="160" ry="96" fill="url(#halo)"/>';
     o+=doorway(76,98);
     o+=pylon(-1,false,'A1')+pylon(1,false,'A2');
-    o+=glyphs(-1)+glyphs(1);
+    o+='<clipPath id="gA1"><path d="'+towerPath(-1)+'"/></clipPath><clipPath id="gA2"><path d="'+towerPath(1)+'"/></clipPath>';
+    o+='<g clip-path="url(#gA1)">'+glyphs(-1)+'</g><g clip-path="url(#gA2)">'+glyphs(1)+'</g>';
     o+='<rect x="150" y="90" width="90" height="9" fill="url(#gold)" stroke="#5b4311" stroke-width=".8"/>';
     o+=winged(195,76,74);
     o+='<ellipse cx="195" cy="214" rx="86" ry="11" fill="url(#pool)" filter="url(#soft)"/>';
@@ -127,7 +132,7 @@ var GLYPHS=[{"d":"M82 0V45L166 60L180 69Q179 73 179 80Q179 121 246 151L192 347Q1
   function gateB(){
     var o='';
     o+='<ellipse cx="195" cy="130" rx="150" ry="90" fill="url(#halo)"/>';
-    o+='<rect x="48" y="54" width="294" height="160" fill="url(#face)" stroke="'+GOLD+'" stroke-width="1.8"/>';
+    o+='<rect x="48" y="54" width="294" height="160" fill="url(#deep)" stroke="'+GOLD+'" stroke-width="1.8"/>';
     o+='<rect x="48" y="54" width="294" height="160" fill="url(#side)" opacity=".7"/>';
     o+='<rect x="55" y="61" width="280" height="146" fill="none" stroke="'+GOLD+'" stroke-width=".7" opacity=".38"/>';
     o+='<path d="M48 54H342" stroke="#fff3c8" stroke-width="1.1" opacity=".4"/>';
@@ -137,7 +142,8 @@ var GLYPHS=[{"d":"M82 0V45L166 60L180 69Q179 73 179 80Q179 121 246 151L192 347Q1
     o+='<path d="M155 214V146A40 40 0 0 1 235 146V214" fill="none" stroke="#e8c870" stroke-width=".9" opacity=".7"/>';
     o+=winged(195,90,36);
     o+='<ellipse cx="195" cy="214" rx="74" ry="10" fill="url(#pool)" filter="url(#soft)"/>';
-    o+='<path d="M8 214H382" stroke="'+GOLD+'" stroke-width="1.2" opacity=".55"/>';
+    o+='<path d="M40 214H350" stroke="'+GOLD+'" stroke-width="1.6" opacity=".7"/>';
+    o+='<path d="M8 214H382" stroke="'+GOLD+'" stroke-width="1.2" opacity=".4"/>';
     return o;
   }
 
