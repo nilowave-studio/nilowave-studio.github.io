@@ -116,3 +116,20 @@ section h2::after{
 
 /* keyboard focus ring on navy */
 :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid #C9A24B;outline-offset:3px}
+/* ---- Accessibility pass (Dec 2026): contrast + link distinction, template-wide ---- */
+:root{--nile-txt:#8FB9C4}
+[data-theme="light"]{--nile-txt:#2C6470}
+.product-page .guarantee,.pinfo .guarantee{color:var(--nile-txt)}
+.nvn-src a,.alsoon a,.f-legal a,.desc a,.f-body a,.product-page .desc a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:rgba(201,162,75,.65)}
+[data-theme="light"] .nvn-src a,[data-theme="light"] .alsoon a,[data-theme="light"] .f-legal a,[data-theme="light"] .desc a{text-decoration-color:rgba(107,83,32,.5)}
+.desc h2.dh{font-family:'Inter',sans-serif;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:1.6rem 0 .8rem;font-weight:600}
+/* nilometer source line: one treatment, light gold, contrast 9.9:1 on navy and 6.2:1 on the light footer */
+.nv-nilo .nvn-src{opacity:1!important;color:#D9B978!important}
+.nv-nilo .nvn-src a{color:#D9B978!important;text-decoration-color:rgba(217,185,120,.7)}
+[data-theme="light"] .nv-nilo .nvn-src,[data-theme="light"] .nv-nilo .nvn-src a{color:#6B5320!important}
+/* footer policy links: bigger tap targets */
+footer nav.f-policy{display:flex;flex-wrap:wrap;gap:.15rem .55rem}
+footer nav.f-policy a{display:inline-block;padding:.35rem .1rem;min-height:24px}
+/* one treatment for both footer source lines: light gold */
+.nv-nilo .nvn-more,.nv-nilo .nvn-more a{color:#D9B978!important;text-decoration-color:rgba(217,185,120,.7)}
+[data-theme="light"] .nv-nilo .nvn-more,[data-theme="light"] .nv-nilo .nvn-more a{color:#6B5320!important}
