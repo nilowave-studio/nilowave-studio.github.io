@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://nilowave.pages.dev/</loc></url>
   <url><loc>https://nilowave.pages.dev/ar/</loc></url>
+  <url><loc>https://nilowave.pages.dev/studio/</loc></url>
+  <url><loc>https://nilowave.pages.dev/ar/studio/</loc></url>
   <url><loc>https://nilowave.pages.dev/utm/</loc></url>
   <url><loc>https://nilowave.pages.dev/quote/</loc></url>
   <url><loc>https://nilowave.pages.dev/terms/</loc></url>
@@ -36,7 +38,7 @@
   <url><loc>https://nilowave.pages.dev/ar/tools/project-cost/</loc></url>
   <url><loc>https://nilowave.pages.dev/tools/email-signature/</loc></url>
   <url><loc>https://nilowave.pages.dev/tools/hieroglyph-name/</loc></url>
-  <url><loc>https://nilowave.pages.dev/tools/egypt-map/</loc></url>
+  <url><loc>https://nilowave.pages.dev/ar/tools/egypt-map/</loc></url>
   <url><loc>https://nilowave.pages.dev/tools/egypt-map/en/</loc></url>
   <url><loc>https://nilowave.pages.dev/tools/rate-calculator/</loc></url>
   <url><loc>https://nilowave.pages.dev/ar/tools/bio-generator/</loc></url>
