@@ -25,6 +25,7 @@
       if(r.status===429){m.textContent='Too many tries from this connection. Wait ten minutes and try again.';return}
       if(!r.ok||!d.ok||!d.app){m.textContent='That code did not work. Check it and try again.';return}
       Array.prototype.forEach.call(document.querySelectorAll('.nw-box'),function(el){el.remove()});
+      document.documentElement.classList.add('nw-app-open');
       box.src=d.app+'&lang=en';
       box.style.display='block';
       document.body.style.overflow='hidden';

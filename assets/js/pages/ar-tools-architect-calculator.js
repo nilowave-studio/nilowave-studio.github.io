@@ -25,6 +25,7 @@
       if(r.status===429){m.textContent='محاولات كتير من الاتصال ده. استنى عشر دقايق وجرّب تاني.';return}
       if(!r.ok||!d.ok||!d.app){m.textContent='الكود مش شغال. اتأكد منه وجرّب تاني.';return}
       Array.prototype.forEach.call(document.querySelectorAll('.nw-box'),function(el){el.remove()});
+      document.documentElement.classList.add('nw-app-open');
       box.src=d.app+'&lang=ar';
       box.style.display='block';
       document.body.style.overflow='hidden';
