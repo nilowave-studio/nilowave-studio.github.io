@@ -726,6 +726,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </style>
 <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}</style>
 <link rel="stylesheet" href="/assets/clock/clock.css?v=1">
+<style>
+/* the myth each product carries */
+.pcard{position:relative}
+.pcard .pimg{position:relative}
+.pcard .myt{position:absolute;top:14px;inset-inline-end:14px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(201,162,75,.55);background:rgba(3,7,15,.74);display:flex;align-items:center;justify-content:center;z-index:4;transition:border-color .3s,background .3s}
+.pcard .myt svg{width:20px;height:20px;stroke:#c9a24b;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pcard:hover .myt{border-color:rgba(201,162,75,.95);background:rgba(3,7,15,.9)}
+.pcard .myth{position:absolute;inset-inline:0;top:0;aspect-ratio:1/1;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;padding:0 20px 22px;background:linear-gradient(180deg,rgba(3,7,15,.62) 0%,rgba(3,7,15,.9) 55%,rgba(3,7,15,.96) 100%);color:#e9e3d5;font-size:12.5px;line-height:1.55;text-align:start;opacity:0;transition:opacity .3s;pointer-events:none}
+.pcard:hover .myth,.pcard:focus-visible .myth{opacity:1}
+.pcard .myth .mn{color:#c9a24b;font-weight:600}
+.pcard .myth .m2{display:block;color:#c9a24b;opacity:.92}
+@media (hover:none){
+  .pcard .myth{position:static;aspect-ratio:auto;opacity:1;background:none;padding:0;pointer-events:auto;margin:.1rem 0 .2rem;font-size:12px;line-height:1.5}
+}
+@media (prefers-reduced-motion:reduce){.pcard .myth{transition:none}}
+</style>
 </head>
 <body>
 <h1 class="sr-only">كتالوج نايلو ويف: منتجات رقمية وأدوات مجانية</h1>
@@ -767,65 +783,65 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <p class="lede reveal d2">يأتي كل منتج مع دليل استخدام PDF واضح وفيديو شرح قصير. تنزيل فوري، وملكية دائمة.</p>
   <div class="grid reveal d2">
     <a class="card pcard reveal d1" href="/ar/products/claude-skills-kit/">
-      <span class="pimg"><img width="600" height="600" src="/assets/covers/ar-claude-skills-kit.jpg" alt="غلاف حزمة مهارات Claude للفريلانسر" loading="lazy"></span>
+      <span class="pimg"><img width="600" height="600" src="/assets/covers/ar-claude-skills-kit.jpg" alt="غلاف حزمة مهارات Claude للفريلانسر" loading="lazy"><span class="myt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.4 8.6h13.4v9.8H4.4z"/><circle cx="8" cy="13.5" r="1.5"/><circle cx="11.8" cy="13.5" r="1.5"/><path d="M16.4 18.4 20.6 6.2"/><path d="M19.9 8.2l1.1.4-.5 1.2"/></svg></span></span>
       <span class="pbody">
         <span class="cat">مهارات</span>
         <h3>حزمة مهارات Claude للفريلانسر</h3>
-        <p>ست مهارات كلود جاهزة للتثبيت: موجزات، عروض، تسعير، متابعة العملاء والفواتير المتأخرة.</p>
+        <p>ست مهارات كلود جاهزة للتثبيت: موجزات، عروض، تسعير، متابعة العملاء والفواتير المتأخرة.</p><span class="myth"><span class="mn">تحوت</span> حفظ كتب الآلهة: الكتابة والحكمة وحساب القمر.<span class="m2">وهذه الحزمة على العادة نفسها: كل موجز وعرض وفاتورة مكتوبة.</span></span>
         <span class="price">$19</span>
       </span>
     </a>
     <a class="card pcard reveal d2" href="/ar/products/etsy-seller-profit-tracker/">
-      <span class="pimg"><img width="600" height="600" src="/assets/covers/ar-etsy-seller-profit-tracker.jpg" alt="غلاف متتبع أرباح بائع Etsy" loading="lazy"></span>
+      <span class="pimg"><img width="600" height="600" src="/assets/covers/ar-etsy-seller-profit-tracker.jpg" alt="غلاف متتبع أرباح بائع Etsy" loading="lazy"><span class="myt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.4c3.6 2.4 5.4 5.6 5.4 9.1 0 3.3-2.1 5.6-5.4 8.1-3.3-2.5-5.4-4.8-5.4-8.1 0-3.5 1.8-6.7 5.4-9.1Z"/><path d="M12 5.6v13.6"/><path d="M12 9.2l2.6-1.4M12 12.2l3-1.6M12 15.2l2.2-1.2"/><path d="M12 9.2L9.4 7.8M12 12.2l-3-1.6M12 15.2l-2.2-1.2"/></svg></span></span>
       <span class="pbody">
         <span class="cat">متتبعات</span>
         <h3>متتبع أرباح بائع Etsy</h3>
-        <p>ربحك الحقيقي من كل طلب ومنتج وشهر، بعد رسوم Etsy وتكلفة الشحن والمنتج.</p>
+        <p>ربحك الحقيقي من كل طلب ومنتج وشهر، بعد رسوم Etsy وتكلفة الشحن والمنتج.</p><span class="myth"><span class="mn">ماعت</span> هي الريشة التي تُوزن بها القلوب.<span class="m2">ربح حقيقي، موزون بإنصاف، بعد كل رسم.</span></span>
         <span class="price">$8</span>
       </span>
     </a>
     <a class="card pcard reveal d3" href="/ar/products/youtube-creator-income-tracker/">
-      <span class="pimg"><img width="600" height="600" src="/assets/covers/ar-youtube-creator-income-tracker.jpg" alt="غلاف متتبع دخل ومصروفات صانع المحتوى" loading="lazy"></span>
+      <span class="pimg"><img width="600" height="600" src="/assets/covers/ar-youtube-creator-income-tracker.jpg" alt="غلاف متتبع دخل ومصروفات صانع المحتوى" loading="lazy"><span class="myt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.00 1.40 L14.00 7.86 L20.29 5.39 L16.48 10.98 L22.33 14.36 L15.60 14.87 L16.60 21.55 L12.00 16.60 L7.40 21.55 L8.40 14.87 L1.67 14.36 L7.52 10.98 L3.71 5.39 L10.00 7.86 Z"/></svg></span></span>
       <span class="pbody">
         <span class="cat">صنّاع المحتوى</span>
         <h3>متتبع دخل ومصروفات صانع المحتوى</h3>
-        <p>سجّل كل مصدر دخل وصفقة رعاية، واعرف كم تكسب قناتك فعلًا ومن لم يدفع بعد.</p>
+        <p>سجّل كل مصدر دخل وصفقة رعاية، واعرف كم تكسب قناتك فعلًا ومن لم يدفع بعد.</p><span class="myth"><span class="mn">سشات</span> الكاتبة، تضع نجمة سباعية وتحفظ السجلات.<span class="m2">أرقام قناتك، محفوظة كما كانت تحفظها.</span></span>
         <span class="price">$7</span>
       </span>
     </a>
     <a class="card pcard reveal" href="/ar/products/rideshare-driver-tracker/">
-      <span class="pimg"><img width="600" height="600" src="/assets/covers/ar-rideshare-driver-tracker.jpg" alt="غلاف متتبع دخل ومصروفات سائق التطبيقات" loading="lazy"></span>
+      <span class="pimg"><img width="600" height="600" src="/assets/covers/ar-rideshare-driver-tracker.jpg" alt="غلاف متتبع دخل ومصروفات سائق التطبيقات" loading="lazy"><span class="myt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.6 3.6A9.2 9.2 0 1 0 15.6 20.4 7.4 7.4 0 0 1 15.6 3.6Z"/></svg></span></span>
       <span class="pbody">
         <span class="cat">متتبعات</span>
         <h3>متتبع دخل ومصروفات سائق التطبيقات</h3>
-        <p>صافي ربحك في الساعة، بعد نسبة التطبيق وتكلفة السيارة.</p>
+        <p>صافي ربحك في الساعة، بعد نسبة التطبيق وتكلفة السيارة.</p><span class="myth"><span class="mn">خونسو</span> هو إله القمر الذي سمّاه المصريون الهائم.<span class="m2">لمن يمضي يوم عمله في الطريق.</span></span>
         <span class="price">$6</span>
       </span>
     </a>
     <a class="card pcard reveal d1" href="/ar/products/cv-cover-letter-pack/">
-      <span class="pimg"><img width="600" height="600" src="/assets/covers/ar-cv-cover-letter-pack.jpg" alt="غلاف حزمة السيرة الذاتية وخطاب التقديم" loading="lazy"></span>
+      <span class="pimg"><img width="600" height="600" src="/assets/covers/ar-cv-cover-letter-pack.jpg" alt="غلاف حزمة السيرة الذاتية وخطاب التقديم" loading="lazy"><span class="myt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.8h10"/><path d="M8.4 4.8c0 2.2 1.2 3.2 3.6 3.2s3.6-1 3.6-3.2"/><path d="M9.8 8v8.4M14.2 8v8.4"/><path d="M8 16.4h8"/><path d="M6.2 18.4h11.6M5 20.8h14"/></svg></span></span>
       <span class="pbody">
         <span class="cat">توظيف</span>
         <h3>حزمة السيرة الذاتية وخطاب التقديم</h3>
-        <p>ثلاثة قوالب سيرة ذاتية متوافقة مع أنظمة الفرز ATS وخطاب تقديم، بالإنجليزية والعربية، لـ Word وGoogle Docs.</p>
+        <p>ثلاثة قوالب سيرة ذاتية متوافقة مع أنظمة الفرز ATS وخطاب تقديم، بالإنجليزية والعربية، لـ Word وGoogle Docs.</p><span class="myth"><span class="mn">بتاح</span> راعي الصنّاع وصانع الأشياء.<span class="m2">السيرة الذاتية شيء مصنوع؛ اجعلها متقنة.</span></span>
         <span class="price">$5</span>
       </span>
     </a>
     <a class="card pcard reveal d2" href="/ar/products/wedding-budget-planner/">
-      <span class="pimg"><img width="600" height="600" src="/assets/covers/ar-wedding-budget-planner.jpg" alt="غلاف مخطط ميزانية الفرح والمعازيم" loading="lazy"></span>
+      <span class="pimg"><img width="600" height="600" src="/assets/covers/ar-wedding-budget-planner.jpg" alt="غلاف مخطط ميزانية الفرح والمعازيم" loading="lazy"><span class="myt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21.4v-5.6"/><path d="M10.4 21.4h3.2"/><path d="M8.2 15.8V8.4a3.8 3.8 0 0 1 7.6 0v7.4"/><path d="M8.2 9.9h7.6M8.2 12.1h7.6M8.2 14.2h7.6"/><path d="M10.2 4.6h3.6"/></svg></span></span>
       <span class="pbody">
         <span class="cat">تخطيط</span>
         <h3>مخطط ميزانية الفرح والمعازيم</h3>
-        <p>الميزانية وقائمة المدعوين وتوزيع الطاولات والمدفوعات وقائمة المهام في ملف واحد. نسختان: إنجليزية وعربية.</p>
+        <p>الميزانية وقائمة المدعوين وتوزيع الطاولات والمدفوعات وقائمة المهام في ملف واحد. نسختان: إنجليزية وعربية.</p><span class="myth"><span class="mn">حتحور</span> تحمل السيستروم، آلة الفرح، وهي إلهة المحبة.<span class="m2">ليوم يلتقي فيه الحساب بالاحتفال.</span></span>
         <span class="price">$9</span>
       </span>
     </a>
     <a class="card pcard reveal d3" href="/ar/products/arabic-social-media-kit/">
-      <span class="pimg"><img width="600" height="600" src="/assets/covers/ar-arabic-social-media-kit.jpg" alt="غلاف حزمة السوشيال ميديا العربية" loading="lazy"></span>
+      <span class="pimg"><img width="600" height="600" src="/assets/covers/ar-arabic-social-media-kit.jpg" alt="غلاف حزمة السوشيال ميديا العربية" loading="lazy"><span class="myt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.6 3.4C4 8 4 16 7.6 20.6"/><path d="M7.6 3.4v17.2"/><path d="M6.4 12h13.8"/><path d="M17.4 9.6 20.2 12l-2.8 2.4"/><path d="M6.4 12 3.6 10.2M6.4 12 3.6 13.8"/></svg></span></span>
       <span class="pbody">
         <span class="cat">وسائل التواصل</span>
         <h3>حزمة السوشيال ميديا العربية</h3>
-        <p>٢٠ تصميمًا عربيًا جاهزًا للنشر على إنستجرام وفيسبوك ولينكدإن، مع محرر يعمل من المتصفح.</p>
+        <p>٢٠ تصميمًا عربيًا جاهزًا للنشر على إنستجرام وفيسبوك ولينكدإن، مع محرر يعمل من المتصفح.</p><span class="myth"><span class="mn">نيت</span> تحمل القوس، واسمها مرتبط بجذر «النسج».<span class="m2">عشرون تصميمًا منسوجة في حزمة واحدة.</span></span>
         <span class="price">$9</span>
       </span>
     </a>
