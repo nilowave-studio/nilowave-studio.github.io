@@ -24,7 +24,7 @@
   band.innerHTML=
    '<svg viewBox="0 0 390 132" preserveAspectRatio="xMidYMax meet">'+
      '<defs>'+
-       '<linearGradient id="fvWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2b3d"/><stop offset=".45" stop-color="#0f4257"/><stop offset="1" stop-color="#08202e"/></linearGradient>'+
+       '<linearGradient id="fvWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2b3d" stop-opacity="0"/><stop offset=".22" stop-color="#0b2b3d" stop-opacity=".95"/><stop offset=".55" stop-color="#0e3b4e"/><stop offset="1" stop-color="#071b27"/></linearGradient>'+
        '<linearGradient id="fvSail" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e8bd"/><stop offset="1" stop-color="#d8b464"/></linearGradient>'+
        '<radialGradient id="fvGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7fd0e8" stop-opacity=".16"/><stop offset="1" stop-color="#0b2b3d" stop-opacity="0"/></radialGradient>'+
      '</defs>'+
