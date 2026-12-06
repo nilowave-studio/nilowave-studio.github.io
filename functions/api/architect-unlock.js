@@ -35,10 +35,6 @@ async function payloadFor(masterKey, lang) {
   return new TextDecoder().decode(html);
 }
 
-/* TEMPORARY TEST BRANCH - removed after the live test */
-const TEST_SHA = '93dae274718c5092b704780e240f927921f24aefb0951aa9b489844639fe06d8';
-const TEST_HTML = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><body style="margin:0;font-family:system-ui;background:#0b1220;color:#f5efe2;display:grid;place-items:center;height:100vh;text-align:center"><div><div style="font:600 28px/1.3 Georgia,serif;color:#c9a24b">Nilowave</div><p style="font-size:18px;margin:18px 0 6px">اختبار مسار الدخول</p><p style="color:#a9b2c3;font-size:15px;max-width:32ch;line-height:1.7">لو شفت الشاشة دي، يبقى الكود عدّى على السيرفر والحاسبة وصلت بعد التحقق. الصفحة دي مؤقتة وهتتشال.</p></div></body></html>';
-async function sha256hex(str){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 export async function onRequestPost({ request }) {
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
   const cache = caches.default;
@@ -55,7 +51,6 @@ export async function onRequestPost({ request }) {
   const code = norm(body.code);
   if (code.length < 6) return json({ ok: false, error: 'code' }, 401);
 
-  if (await sha256hex(code) === TEST_SHA) return json({ ok: true, html: TEST_HTML });
   const master = await openWith(code);
   if (!master) return json({ ok: false, error: 'code' }, 401);
 
