@@ -65,6 +65,8 @@
     return wrap;
   }
 
+  function arNum(s) { return String(s).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); }); }
+
   function paint(wrap, ar) {
     var p = cairoParts(new Date());
     var h12 = p.hour % 12; if (h12 === 0) h12 = 12;
@@ -73,10 +75,10 @@
     var cop = copticFromGregorian(p.year, p.month, p.day);
     var months = ar ? COPTIC_AR : COPTIC_EN;
     var gmonths = ar ? GREG_AR : GREG_EN;
-    wrap.querySelector('.nvc-hm').textContent = hm;
+    wrap.querySelector('.nvc-hm').textContent = ar ? arNum(hm) : hm;
     wrap.querySelector('.nvc-suffix').textContent = suffix;
-    wrap.querySelector('.nvc-date').textContent = p.day + ' ' + gmonths[p.month - 1] + ' ' + p.year;
-    wrap.querySelector('.nvc-coptic').textContent = cop.day + ' ' + months[cop.month - 1] + ' ' + cop.year;
+    wrap.querySelector('.nvc-date').textContent = (ar ? arNum(p.day) : p.day) + ' ' + gmonths[p.month - 1] + ' ' + (ar ? arNum(p.year) : p.year);
+    wrap.querySelector('.nvc-coptic').textContent = (ar ? arNum(cop.day) : cop.day) + ' ' + months[cop.month - 1] + ' ' + (ar ? arNum(cop.year) : cop.year);
     var frac = (p.hour + p.minute / 60) / 24;
     var ang = Math.PI * (1 - frac);
     var cx = 48 + 34 * Math.cos(ang), cy = 46 - 34 * Math.sin(ang);

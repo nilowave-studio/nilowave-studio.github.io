@@ -27,6 +27,8 @@
   function box(html) { var d = document.createElement('div'); d.className = 'nw-box'; d.setAttribute('role', 'dialog'); d.dir = ar ? 'rtl' : 'ltr'; d.innerHTML = html; document.body.appendChild(d); return d; }
 
   /* ---- install ---- */
+  function arNum(s) { return String(s).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); }); }
+
   function steps() {
     var l = ios ? T.ios : T.gen;
     var d = box('<b>' + T.how + '</b><ol style="margin:8px 0 0;padding-inline-start:20px">' + l.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol><div class="nw-row"><button class="nw-b" type="button">' + T.got + '</button></div>');
@@ -40,6 +42,8 @@
     if (bar || standalone) return;
     /* keep the legal pages clear: the banner would sit over the policy links */
     if (/^\/(ar\/)?(privacy|terms|refunds|cookies)\//.test(location.pathname)) return;
+    /* and the interactive tools: a fixed banner would sit over the thing you came to use */
+    if (document.body && document.body.hasAttribute('data-no-install')) return;
     try { if (localStorage.getItem('nilowave-install-dismissed') === '1') return; } catch (e) {}
     bar = box('<b>' + T.t + '</b><div style="opacity:.85">' + (hint ? T.ios[0] + ' ' + T.ios[1] : T.d) + '</div><div class="nw-row"><button class="nw-g" data-x type="button">' + T.x + '</button>' + (hint ? '' : '<button class="nw-b" data-i type="button">' + T.i + '</button>') + '</div>');
     bar.querySelector('[data-x]').onclick = function () { try { localStorage.setItem('nilowave-install-dismissed', '1'); } catch (e) {} bar.remove(); };
@@ -64,7 +68,7 @@
   function footerRow() {
     var f = document.querySelector('footer'); if (!f || f.querySelector('.nw-ver')) return;
     var d = document.createElement('div'); d.className = 'nw-ver'; d.dir = ar ? 'rtl' : 'ltr';
-    d.innerHTML = T.ver + ' ' + VERSION + ' · <button type="button" data-c>' + T.chk + '</button><span data-s></span> <button type="button" data-u hidden>' + T.now + '</button>';
+    d.innerHTML = T.ver + ' ' + (ar ? arNum(VERSION) : VERSION) + ' · <button type="button" data-c>' + T.chk + '</button><span data-s></span> <button type="button" data-u hidden>' + T.now + '</button>';
     f.appendChild(d); st = d;
     d.querySelector('[data-c]').onclick = check; d.querySelector('[data-u]').onclick = apply;
   }

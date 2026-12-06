@@ -41,6 +41,9 @@
     }
   }
 
+  /* Arabic pages carry Arabic-Indic digits: ٠١٢٣٤٥٦٧٨٩ */
+  function arNum(v) { return String(v).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); }); }
+
   function paint() {
     var band = document.querySelector('.f-pylon');
     if (!band) return;
@@ -55,10 +58,10 @@
 
     var e = { hm: band.querySelector('.f-hm'), mer: band.querySelector('.f-mer'),
               dt: band.querySelector('.f-dt'), cop: band.querySelector('.f-cop') };
-    if (e.hm) e.hm.textContent = hm;
+    if (e.hm) e.hm.textContent = ar ? arNum(hm) : hm;
     if (e.mer) e.mer.textContent = mer;
-    if (e.dt) e.dt.textContent = p.day + ' ' + gm + ' ' + p.year;
-    if (e.cop) e.cop.textContent = cop.day + ' ' + cm + ' ' + cop.year;
+    if (e.dt) e.dt.textContent = (ar ? arNum(p.day) : p.day) + ' ' + gm + ' ' + (ar ? arNum(p.year) : p.year);
+    if (e.cop) e.cop.textContent = (ar ? arNum(cop.day) : cop.day) + ' ' + cm + ' ' + (ar ? arNum(cop.year) : cop.year);
 
     /* the sun: horizontal position is fixed by CSS at the door axis.
        Only height, size and strength follow the hour. */
