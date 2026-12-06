@@ -2,7 +2,6 @@
 (function(){
   var els=document.querySelectorAll('.reveal');
   function showAll(){els.forEach(function(e){e.classList.add('in')})}
-  setTimeout(showAll,2600);
   if(!('IntersectionObserver' in window)){showAll();return}
   var io;
   try{io=new IntersectionObserver(function(entries){
