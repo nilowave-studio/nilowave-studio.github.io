@@ -14,4 +14,10 @@
     out.innerHTML = '<p class="wt-big">' + perYear.toLocaleString('en-US') + ' ساعة في السنة</p>' +
       '<p class="wt-sub">يعني <span class="wt-num">' + money(moneyYear, 'ar') + ' جنيه</span> في السنة، و<span class="wt-num">' + money(perMonth, 'ar') + ' جنيه</span> في الشهر.</p>';
   };
+
+  /* The result is worked out as soon as the page opens, with the numbers
+     already in the fields, so nobody lands on a zero. */
+  function bootCalc() { if (typeof window.wtCalc === 'function') window.wtCalc(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootCalc);
+  else bootCalc();
 })();

@@ -342,6 +342,18 @@ canvas#nilo-liquid{position:fixed;inset:0;width:100%;height:100%;pointer-events:
 .wt-btn{box-sizing:border-box;width:100%;font:inherit;font-weight:600;letter-spacing:.04em;padding:13px 22px;border:0;border-radius:6px;cursor:pointer;background:linear-gradient(135deg,#e8d5a3,#c9a24b);color:#0b1220;box-shadow:0 8px 26px rgba(201,162,75,.28);transition:transform .2s,box-shadow .2s}
 .wt-btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(201,162,75,.38)}
 .wt-btn:active{transform:translateY(0)}
+.nt-drag{font-size:.95rem;color:#E8C876;margin:.5rem 0 0}
+[data-theme="light"] .nt-drag{color:#6d5219}
+.nt-handle{position:absolute;top:0;height:100%;width:2px;transform:translateX(-50%);pointer-events:none;
+ background:linear-gradient(180deg,rgba(242,220,164,.12),rgba(242,220,164,.95) 18%,rgba(242,220,164,.95) 82%,rgba(242,220,164,.12));
+ box-shadow:0 0 12px rgba(226,201,138,.45);border-radius:2px}
+.nt-handle:after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:19px;height:19px;border-radius:50%;
+ background:#F2DCA4;box-shadow:0 0 0 2px rgba(11,18,32,.75),0 3px 10px rgba(0,0,0,.5),inset 0 0 0 5px rgba(11,18,32,.18)}
+@keyframes ntNudge{0%,100%{transform:translateX(-50%)}22%{transform:translateX(calc(-50% - 10px))}55%{transform:translateX(calc(-50% + 10px))}80%{transform:translateX(-50%)}}
+.nt-handle.nt-hint{animation:ntNudge 1.15s ease-in-out 2}
+@media(prefers-reduced-motion:reduce){.nt-handle.nt-hint{animation:none}}
+[data-theme="light"] .nt-handle{background:linear-gradient(180deg,rgba(109,82,25,.1),#6d5219 18%,#6d5219 82%,rgba(109,82,25,.1))}
+[data-theme="light"] .nt-handle:after{background:#6d5219;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 3px 10px rgba(0,0,0,.25)}
 </style>
 <noscript><style>
 
@@ -808,9 +820,9 @@ html[lang="ar"] .nt-range{direction:rtl}
 .nt-range:focus{outline:none}
 .nt-range:focus-visible{outline:2px solid #C9A24B;outline-offset:6px;border-radius:8px}
 .nt-range::-webkit-slider-runnable-track{height:100%;background:transparent;border:0}
-.nt-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:4px;height:150px;border-radius:3px;background:#F2DCA4;border:0;box-shadow:0 0 0 1px rgba(11,18,32,.55),0 0 12px rgba(226,201,138,.45)}
+.nt-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:150px;border:0;background:transparent;opacity:0}
 .nt-range::-moz-range-track{height:100%;background:transparent;border:0}
-.nt-range::-moz-range-thumb{width:4px;height:150px;border-radius:3px;background:#F2DCA4;border:0;box-shadow:0 0 0 1px rgba(11,18,32,.55)}
+.nt-range::-moz-range-thumb{width:22px;height:150px;border:0;background:transparent;opacity:0}
 .nt-legend{display:flex;flex-wrap:wrap;gap:.5rem 1.3rem;margin:2.1rem 0 0;font-size:.76rem;color:#93a1b8}
 .nt-legend .lg{display:inline-flex;align-items:center;gap:.45rem}
 .nt-legend i{display:inline-block;width:22px;height:0;border-top:2px solid #C9A24B}
@@ -846,7 +858,7 @@ html[lang="ar"] .nt-range{direction:rtl}
 </style>
 <p class="kicker">أداة مجانية</p>
 <h1>قراءة النيل عبر الزمن</h1>
-<p class="meta">أدنى منسوب سنوي للنيل، سنة بسنة، من ٦٢٢ إلى ١٢٨٤</p>
+<p class="nt-drag">اسحب على الشريط لترى منسوب كل سنة، من ٦٢٢ إلى ١٢٨٤.</p>
 <p>ستمائة وثلاث وستون سنة من أدنى منسوب بلغه النيل في كل عام، محفوظة سنة بسنة. اسحب الخط، أو ركّز عليه واستخدم أسهم لوحة المفاتيح، واعرف موقع سنة واحدة بين السنين كلها.</p>
 <p class="nt-lead">هذه القيم أدنى منسوب سنوي، وليست ذروة الفيضان.</p>
 <div class="nt-wrap" id="nt-root">
@@ -952,5 +964,7 @@ html[lang="ar"] footer .f-dt,html[lang="ar"] footer .f-cop{font-family:'Noto San
 <script src="/assets/js/pages/tools-nilometer.js" defer></script>
 <script src="/assets/js/footer-pylon.js" defer></script>
 <script src="/assets/js/footer-nilometer.js?v=2" defer></script>
+<script>/* The tool is the page: no splash screen to sit through. */
+document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('nilo-boot');if(b){b.classList.add('is-gone');setTimeout(function(){b.parentNode&&b.parentNode.removeChild(b)},300)}});</script>
 </body>
 </html>

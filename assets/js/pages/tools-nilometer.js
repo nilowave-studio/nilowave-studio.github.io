@@ -41,6 +41,10 @@
     els.plot = root.querySelector('.nt-canvas');
     els.gauge = root.querySelector('.nt-gauge');
     els.legend = root.querySelector('.nt-legend');
+    els.handle = document.createElement('div');
+    els.handle.className = 'nt-handle';
+    els.handle.setAttribute('aria-hidden', 'true');
+    root.querySelector('.nt-plot').appendChild(els.handle);
     if (keys.length > 1) buildSwitch();
     drawGauge();
     setSeries(key);
@@ -157,6 +161,16 @@
       ? 'أعلى من ' + pct(p) + ' من السنين'
       : 'Higher than ' + pct(p) + ' of the years';
     paintGauge(v);
+    if (els.handle) els.handle.style.left = (2 + xOf(i) * 96).toFixed(3) + '%';
+    if (!root.dataset.hinted) {
+      root.dataset.hinted = '1';
+      var small = window.matchMedia && window.matchMedia('(max-width: 520px)').matches;
+      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (small && !calm && els.handle) {
+        els.handle.classList.add('nt-hint');
+        setTimeout(function () { els.handle.classList.remove('nt-hint'); }, 2400);
+      }
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fetchData);
