@@ -34,50 +34,18 @@ html[dir="rtl"] .kick{letter-spacing:.06em}
 .stage{width:100%;max-width:min(600px,88vw);display:grid;justify-items:center;gap:clamp(2rem,6vh,4rem);text-align:center}
 .visual{width:100%;display:grid;justify-items:center}
 
-/* 1. one mark, drawn by the scroll */
-.mark{width:min(300px,66vw);height:auto;overflow:visible}
-.mark path{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-dasharray:var(--len,340);stroke-dashoffset:var(--len,340)}
+/* the eight panels: the drawing carries the scene, the page only frames it */
+.panel{margin:0;width:100%;display:grid;justify-items:stretch}
+.panel picture{display:block;width:100%}
+.panel img{width:100%;height:auto;display:block;border-radius:2px}
+.panel--wide{max-width:min(620px,90vw)}
+.panel--land{max-width:min(560px,88vw)}
+.panel--port{max-width:min(420px,76vw)}
+.panel--square{max-width:min(460px,86vw)}
 
-/* 2. the band is still, the sun rises */
-.band{display:grid;gap:.85rem;justify-items:center}
-.band svg{width:min(280px,62vw);height:auto;overflow:visible}
-.band svg path{fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;opacity:.85}
-.band svg:nth-child(2){opacity:.55}
-.band svg:nth-child(3){opacity:.3}
-.sun{width:52px;height:52px;border-radius:50%;background:var(--gold);margin-top:1.6rem}
-
-/* 3. five channels still, one point travelling */
-.channels{display:grid;gap:1.5rem;width:100%}
-.ch{position:relative;height:18px}
-.ch svg{width:100%;height:18px;overflow:visible}
-.ch svg path{fill:none;stroke:var(--line);stroke-width:1.5;stroke-linecap:round}
-.ch .dot{position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--gold);inset-inline-start:0}
-
-/* 4. small marks, then a quiet grid */
-.tokens{display:flex;gap:1.6rem;justify-content:center}
-.tokens svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.6;opacity:.9}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;width:100%;max-width:360px;margin-top:2rem}
-.grid4 i{aspect-ratio:1;border:1px solid var(--line);border-radius:8px}
-
-/* 5. four tools, one line weight */
-.tools4{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;width:100%;max-width:340px}
-.tools4 svg{width:100%;height:auto;fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-
-/* 6. cards passing */
-.stream{display:flex;gap:1.1rem;justify-content:center;width:100%;overflow:hidden}
-.card{flex:0 0 45%;border:1px solid var(--line);border-radius:12px;padding:1rem;text-align:start}
-.card b{display:block;color:var(--gold);font-size:.82rem;font-weight:600;margin-bottom:.25rem}
-.card span{font-size:.68rem;color:var(--mute)}
-
-/* 7. the ripple and the letter */
-.ripple{width:min(260px,64vw);height:auto;overflow:visible}
-.ripple path{fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round}
-.letter{font-size:clamp(2.6rem,11vw,3.6rem);color:var(--gold);font-weight:700;line-height:1;margin-top:1.4rem}
-.badge{margin:1rem 0 0}
-
-/* 8. the lockup */
-.lock{display:grid;justify-items:center;gap:1.6rem}
-.lock svg{width:46px;height:46px}
+/* scene 7 keeps its one line of provenance under the drawing */
+.badge{margin:0}
+/* scene 8 closes on the word and one quiet door out */
 .cta{display:inline-block;background:var(--gold);color:var(--navy);text-decoration:none;font-weight:700;font-size:.85rem;padding:.75rem 1.7rem;border-radius:2rem}
 .cta:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
@@ -91,45 +59,43 @@ html[dir="ltr"] .en{display:inline}
     .progress i{animation:grow linear both;animation-timeline:scroll(root)}
     @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 
-    .mark path{animation:draw linear both;animation-timeline:view();animation-range:entry 25% cover 65%}
-    @keyframes draw{from{stroke-dashoffset:var(--len,340)}to{stroke-dashoffset:0}}
+    #s1 .panel{animation:ink linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    @keyframes ink{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
 
-    .sun{animation:rise linear both;animation-timeline:view();animation-range:entry 35% cover 75%}
-    @keyframes rise{from{transform:translateY(34px);opacity:.15}to{transform:none;opacity:1}}
+    #s2 .panel{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    @keyframes rise{from{opacity:.2;transform:translateY(18px)}to{opacity:1;transform:none}}
 
-    .ch .dot{animation:travel linear both;animation-timeline:view();animation-range:entry 20% cover 90%}
-    @keyframes travel{from{inset-inline-start:0}to{inset-inline-start:calc(100% - 7px)}}
+    #s3 .panel{animation:drift linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    @keyframes drift{from{transform:translateX(-3%)}to{transform:none}}
 
-    .grid4{animation:settle linear both;animation-timeline:view();animation-range:entry 25% cover 65%}
-    @keyframes settle{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    #s4 .panel{animation:settle linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    @keyframes settle{from{opacity:.2;transform:scale(.97)}to{opacity:1;transform:none}}
 
-    .tools4{animation:tools linear both;animation-timeline:view();animation-range:entry 20% cover 60%}
-    @keyframes tools{from{opacity:0}to{opacity:1}}
+    #s5 .panel{animation:wipe linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    @keyframes wipe{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
 
-    .stream{animation:pass linear both;animation-timeline:view();animation-range:entry 0% cover 100%}
-    @keyframes pass{from{transform:translateX(22%)}to{transform:translateX(-22%)}}
+    #s6 .panel{animation:pass linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    @keyframes pass{from{transform:translateX(3%)}to{transform:none}}
 
-    .letter{animation:letter linear both;animation-timeline:view();animation-range:entry 30% cover 60%}
-    @keyframes letter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    #s7 .panel{animation:quiet linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    @keyframes quiet{from{opacity:.15}to{opacity:1}}
 
-    .lock{animation:lock linear both;animation-timeline:view();animation-range:entry 25% cover 65%}
-    @keyframes lock{from{opacity:.4}to{opacity:1}}
+    #s8 .panel{animation:close linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    @keyframes close{from{opacity:.3;transform:scale(.985)}to{opacity:1;transform:none}}
   }
 }
 
-/* static fallback: everything readable, every state final, no movement */
+/* static fallback: every panel whole, every state final, no movement */
 @supports not (animation-timeline: view()) {
   .scene{min-height:auto;padding:12vh 1.2rem}
-  .mark path{stroke-dashoffset:0}
+  .panel{clip-path:none;opacity:1;transform:none}
   .progress i{transform:scaleY(1)}
-  .grid4,.tools4,.letter,.lock{opacity:1;transform:none}
 }
 @media (prefers-reduced-motion: reduce) {
   .scene{min-height:auto;padding:12vh 1.2rem}
-  .mark path{stroke-dashoffset:0}
+  .panel{clip-path:none;opacity:1;transform:none}
   .progress i{transform:scaleY(1)}
   *{animation:none!important;transition:none!important}
-  .grid4,.tools4,.letter,.lock{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -143,9 +109,12 @@ html[dir="ltr"] .en{display:inline}
   <section class="scene" id="s1">
     <div class="stage">
       <div class="visual">
-        <svg class="mark" viewBox="0 0 320 60" aria-hidden="true" style="--len:340">
-          <path d="M8 38c26-26 46-26 72 0s46 26 72 0 46-26 72 0 46 26 72 0"/>
-        </svg>
+        <figure class="panel panel--land">
+          <picture>
+            <source type="image/webp" srcset="/preview/nile-mark/panels/p1.webp">
+            <img src="/preview/nile-mark/panels/p1.png" width="600" height="300" alt="" decoding="async" fetchpriority="high">
+          </picture>
+        </figure>
       </div>
       <h1 class="line"><span class="ar">قبل الحروف، كانت علامة واحدة.</span><span class="en">Before letters, there was one mark.</span></h1>
     </div>
@@ -154,12 +123,12 @@ html[dir="ltr"] .en{display:inline}
   <section class="scene" id="s2">
     <div class="stage">
       <div class="visual">
-        <div class="band" aria-hidden="true">
-          <svg viewBox="0 0 300 40"><path d="M4 24c24-22 44-22 68 0s44 22 68 0 44-22 68 0 44 22 68 0"/></svg>
-          <svg viewBox="0 0 300 40"><path d="M4 24c24-22 44-22 68 0s44 22 68 0 44-22 68 0 44 22 68 0"/></svg>
-          <svg viewBox="0 0 300 40"><path d="M4 24c24-22 44-22 68 0s44 22 68 0 44-22 68 0 44 22 68 0"/></svg>
-        </div>
-        <div class="sun" aria-hidden="true"></div>
+        <figure class="panel panel--port">
+          <picture>
+            <source type="image/webp" srcset="/preview/nile-mark/panels/p2.webp">
+            <img src="/preview/nile-mark/panels/p2.png" width="480" height="600" alt="" loading="lazy" decoding="async">
+          </picture>
+        </figure>
       </div>
       <h2 class="line"><span class="ar">تلات تعرّجات. معناها: مية.</span><span class="en">Three zigzags. It means water.</span></h2>
     </div>
@@ -168,13 +137,12 @@ html[dir="ltr"] .en{display:inline}
   <section class="scene" id="s3">
     <div class="stage">
       <div class="visual">
-        <div class="channels" aria-hidden="true">
-          <div class="ch"><svg viewBox="0 0 600 18" preserveAspectRatio="none"><path d="M0 12c60-10 120-10 180 0s120 10 180 0 120-10 240 0"/></svg><span class="dot"></span></div>
-          <div class="ch"><svg viewBox="0 0 600 18" preserveAspectRatio="none"><path d="M0 8c60 10 120 10 180 0s120-10 180 0 120 10 240 0"/></svg></div>
-          <div class="ch"><svg viewBox="0 0 600 18" preserveAspectRatio="none"><path d="M0 12c60-10 120-10 180 0s120 10 180 0 120-10 240 0"/></svg></div>
-          <div class="ch"><svg viewBox="0 0 600 18" preserveAspectRatio="none"><path d="M0 8c60 10 120 10 180 0s120-10 180 0 120 10 240 0"/></svg></div>
-          <div class="ch"><svg viewBox="0 0 600 18" preserveAspectRatio="none"><path d="M0 12c60-10 120-10 180 0s120 10 180 0 120-10 240 0"/></svg></div>
-        </div>
+        <figure class="panel panel--wide">
+          <picture>
+            <source type="image/webp" srcset="/preview/nile-mark/panels/p3.webp">
+            <img src="/preview/nile-mark/panels/p3.png" width="640" height="200" alt="" loading="lazy" decoding="async">
+          </picture>
+        </figure>
       </div>
       <h2 class="line"><span class="ar">النهر كان بيعمل حاجة واحدة: بيوصّل.</span><span class="en">The river did one thing: it carried.</span></h2>
     </div>
@@ -183,13 +151,12 @@ html[dir="ltr"] .en{display:inline}
   <section class="scene" id="s4">
     <div class="stage">
       <div class="visual">
-        <div class="tokens" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M8 6h8l-1 12H9L8 6zM7 6h10"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M4 15h16l-2 4H6l-2-4zM12 4v11M12 4l6 8"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M9 20V9m0 0c0-2 1.5-4 4-4s4 2 4 4v6M9 9c-1.6 0-3 1.3-3 3s1.4 3 3 3"/></svg>
-          <svg viewBox="0 0 24 24"><path d="M4 14c4-6 8-6 12 0M14 8l4 2-2 4"/></svg>
-        </div>
-        <div class="grid4" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <figure class="panel panel--land">
+          <picture>
+            <source type="image/webp" srcset="/preview/nile-mark/panels/p4.webp">
+            <img src="/preview/nile-mark/panels/p4.png" width="480" height="320" alt="" loading="lazy" decoding="async">
+          </picture>
+        </figure>
       </div>
       <h2 class="line"><span class="ar">كل حاجة عدّت عليه، سابت علامة.</span><span class="en">Everything that passed left a sign.</span></h2>
     </div>
@@ -198,12 +165,12 @@ html[dir="ltr"] .en{display:inline}
   <section class="scene" id="s5">
     <div class="stage">
       <div class="visual">
-        <div class="tools4" aria-hidden="true">
-          <svg viewBox="0 0 64 64"><rect x="8" y="16" width="36" height="32" rx="6"/><path d="M16 38V26M24 38V26M32 38V26"/><path d="M52 24l3.5 3.5L59 24M52 40l3.5-3.5L59 40"/></svg>
-          <svg viewBox="0 0 64 64"><rect x="10" y="12" width="44" height="40" rx="4"/><path d="M10 24h44M24 24v28M40 24v28M10 38h44"/></svg>
-          <svg viewBox="0 0 64 64"><rect x="10" y="14" width="44" height="38" rx="5"/><path d="M10 26h44M22 14v12M42 14v12"/><rect x="30" y="34" width="9" height="9" rx="1.5" stroke-width="3"/></svg>
-          <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="21"/><path d="M27 23l16 9-16 9z"/></svg>
-        </div>
+        <figure class="panel panel--square">
+          <picture>
+            <source type="image/webp" srcset="/preview/nile-mark/panels/p5.webp">
+            <img src="/preview/nile-mark/panels/p5.png" width="600" height="600" alt="" loading="lazy" decoding="async">
+          </picture>
+        </figure>
       </div>
       <h2 class="line"><span class="ar">اتغيّر الإزميل، مش الفكرة.</span><span class="en">The chisel changed. The idea did not.</span></h2>
     </div>
@@ -212,11 +179,12 @@ html[dir="ltr"] .en{display:inline}
   <section class="scene" id="s6">
     <div class="stage">
       <div class="visual">
-        <div class="stream">
-          <div class="card"><b><span class="ar">حاسبة التشطيبات</span><span class="en">Finishing calculator</span></b><span><span class="ar">بنود وأسعار محدّثة</span><span class="en">Items and live prices</span></span></div>
-          <div class="card"><b><span class="ar">خريطة مصر</span><span class="en">Egypt map</span></b><span><span class="ar">خمسة آلاف سنة</span><span class="en">Five thousand years</span></span></div>
-          <div class="card"><b><span class="ar">كتاب العمل</span><span class="en">Workbook</span></b><span><span class="ar">دورة الفريلانسر</span><span class="en">The freelancer course</span></span></div>
-        </div>
+        <figure class="panel panel--land">
+          <picture>
+            <source type="image/webp" srcset="/preview/nile-mark/panels/p6.webp">
+            <img src="/preview/nile-mark/panels/p6.png" width="480" height="300" alt="" loading="lazy" decoding="async">
+          </picture>
+        </figure>
       </div>
       <h2 class="line"><span class="ar">أدوات تنساب كما ينساب النيل.</span><span class="en">Tools that flow like the Nile.</span></h2>
     </div>
@@ -225,27 +193,30 @@ html[dir="ltr"] .en{display:inline}
   <section class="scene" id="s7">
     <div class="stage">
       <div class="visual">
-        <svg class="ripple" viewBox="0 0 200 90" aria-hidden="true">
-          <path d="M14 66c26-30 50-30 76 0s50 30 76 0"/>
-        </svg>
-        <div class="letter" aria-hidden="true">ن</div>
+        <figure class="panel panel--port">
+          <picture>
+            <source type="image/webp" srcset="/preview/nile-mark/panels/p7.webp">
+            <img src="/preview/nile-mark/panels/p7.png" width="480" height="600" alt="" loading="lazy" decoding="async">
+          </picture>
+        </figure>
         <p class="kick badge">N35 · n · Nilowave</p>
       </div>
-      <h2 class="line"><span class="ar">تعرّج واحد. الحرف اللي اسمنا بيبدأ بيه.</span><span class="en">One ripple. The letter our name starts with.</span></h2>
+      <h2 class="line"><span class="ar">تعرّج واحد. الحرف اللي اسمنا بيبدأ بيه.</span><span class="en">One zigzag. The letter our name begins with.</span></h2>
     </div>
   </section>
 
   <section class="scene" id="s8">
     <div class="stage">
-      <div class="lock">
-        <svg viewBox="0 0 64 64" aria-hidden="true">
-          <circle cx="32" cy="22" r="10" fill="var(--gold)"/>
-          <path d="M6 40c7-7 13-7 20 0s13 7 20 0 10-6 12-4" fill="none" stroke="var(--gold)" stroke-width="3.4" stroke-linecap="round"/>
-          <path d="M6 51c7-7 13-7 20 0s13 7 20 0 10-6 12-4" fill="none" stroke="var(--gold)" stroke-width="3.4" stroke-linecap="round" opacity=".5"/>
-        </svg>
-        <h2 class="line"><span class="ar">من أرض النيل إلى العالم.</span><span class="en">From the land of the Nile to the world.</span></h2>
-        <a class="cta" href="/catalog/"><span class="ar">شوف الأدوات</span><span class="en">See the tools</span></a>
+      <div class="visual">
+        <figure class="panel panel--land">
+          <picture>
+            <source type="image/webp" srcset="/preview/nile-mark/panels/p8.webp">
+            <img src="/preview/nile-mark/panels/p8.png" width="480" height="240" alt="" loading="lazy" decoding="async">
+          </picture>
+        </figure>
       </div>
+      <h2 class="line"><span class="ar">من أرض النيل إلى العالم.</span><span class="en">From the land of the Nile to the world.</span></h2>
+      <a class="cta" href="/catalog/"><span class="ar">شوف الأدوات</span><span class="en">See the tools</span></a>
     </div>
   </section>
 
