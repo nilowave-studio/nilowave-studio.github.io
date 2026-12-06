@@ -97,8 +97,8 @@ var GLYPHS=[{"d":"M82 0V45L166 60L180 69Q179 73 179 80Q179 121 246 151L192 347Q1
     return '<path d="'+g.d+'" transform="translate('+n(tx)+' '+n(ty)+') scale('+s.toFixed(4)+' '+(-s).toFixed(4)+')" fill="#f2dca4" fill-opacity=".92"/>';
   }
   function glyphs(sgn){
-    var ibt=195+sgn*43, o='', rows=9, size=10.5, step=13.6, top=88;
-    var xs=[0,1,2].map(function(i){return ibt+sgn*(19+i*15.5);});
+    var ibt=195+sgn*43, o='', rows=10, size=9.2, step=12.6, top=88;
+    var xs=[0,1,2].map(function(i){return ibt+sgn*(17+i*14.5);});
     o+='<path d="M'+(ibt+sgn*11)+' '+(top-9)+'V212M'+(ibt+sgn*11)+' '+(top-9)+'H'+(ibt+sgn*51)+'" stroke="'+GOLD+'" stroke-width=".8" opacity=".4" fill="none"/>';
     o+='<path d="M'+(ibt+sgn*26.5)+' '+(top-9)+'V212M'+(ibt+sgn*42)+' '+(top-9)+'V212" stroke="'+GOLD+'" stroke-width=".6" opacity=".3"/>';
     xs.forEach(function(x,ci){
@@ -121,7 +121,9 @@ var GLYPHS=[{"d":"M82 0V45L166 60L180 69Q179 73 179 80Q179 121 246 151L192 347Q1
     o+=doorway(76,98);
     o+=pylon(-1,false,'A1')+pylon(1,false,'A2');
     o+='<clipPath id="gA1"><path d="'+towerPath(-1)+'"/></clipPath><clipPath id="gA2"><path d="'+towerPath(1)+'"/></clipPath>';
-    o+='<g clip-path="url(#gA1)">'+glyphs(-1)+'</g><g clip-path="url(#gA2)">'+glyphs(1)+'</g>';
+    o+='<clipPath id="pA1"><rect x="'+(195-43-11-40)+'" y="79" width="40" height="135"/></clipPath>';
+    o+='<clipPath id="pA2"><rect x="'+(195+43+11)+'" y="79" width="40" height="135"/></clipPath>';
+    o+='<g clip-path="url(#gA1)"><g clip-path="url(#pA1)">'+glyphs(-1)+'</g></g><g clip-path="url(#gA2)"><g clip-path="url(#pA2)">'+glyphs(1)+'</g></g>';
     o+='<rect x="150" y="90" width="90" height="9" fill="url(#gold)" stroke="#5b4311" stroke-width=".8"/>';
     o+=winged(195,76,74);
     o+='<ellipse cx="195" cy="214" rx="86" ry="11" fill="url(#pool)" filter="url(#soft)"/>';
