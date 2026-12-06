@@ -60,6 +60,9 @@
     '.nvn-src{font-size:.6rem;line-height:1.45;margin:.55rem 0 0;opacity:.66;max-width:19rem}' +
     '.nvn-src a{color:inherit;text-decoration:underline;text-decoration-color:rgba(201,162,75,.45);text-underline-offset:2px}' +
     '.nvn-src a:hover{opacity:.9}' +
+    '.nvn-more{font-size:.64rem;margin:.35rem 0 0}' +
+    '.nvn-more a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(201,162,75,.45);padding-bottom:1px}' +
+    '.nvn-more a:hover{border-bottom-color:currentColor}' +
     '[data-theme="light"] .nv-nilo{color:#8a6a28}' +
     '[data-theme="light"] .nvn-big{color:#6d5219}' +
     '@media(max-width:420px){.nv-nilo{max-width:19rem;gap:.7rem}.nv-nilo svg{width:38px;height:96px}}';
@@ -141,7 +144,9 @@
           '<p class="nvn-sub">' + sub + '</p>' +
         '</div>' +
       '</div>' +
-      '<p class="nvn-src"><a href="' + srcHref + '" target="_blank" rel="noopener">' + src + '</a></p>';
+      '<p class="nvn-src"><a href="' + srcHref + '" target="_blank" rel="noopener">' + src + '</a></p>' +
+      '<p class="nvn-more"><a href="' + (ar ? '/ar/tools/nilometer/' : '/tools/nilometer/') + '">' +
+        (ar ? 'السلسلة كاملة: ٦٦٣ سنة على خط واحد' : 'The full series: 663 years on one line') + '</a></p>';
   }
 
   function start() {
