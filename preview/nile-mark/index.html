@@ -43,8 +43,8 @@ html[dir="rtl"] .cap .kicker{letter-spacing:.12em}
 .band svg path{fill:none;stroke:var(--gold);stroke-width:3.2;stroke-linecap:round;opacity:.9}
 .band svg:nth-child(2){opacity:.72}
 .band svg:nth-child(3){opacity:.46}
-.horizon{position:relative;height:120px;display:grid;place-items:end center}
-.disc{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 50% 45%,var(--gold-soft),var(--gold) 60%,#8a6c2c);box-shadow:0 0 60px 18px rgba(201,162,75,.28);transform:translateY(70%)}
+.horizon{position:relative;height:150px;margin-bottom:3.4rem;display:grid;place-items:end center}
+.disc{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 50% 45%,var(--gold-soft),var(--gold) 60%,#8a6c2c);box-shadow:0 0 60px 18px rgba(201,162,75,.28);transform:translateY(28%)}
 
 /* scene 3: five channels with travelling dots */
 .channels{display:grid;gap:1.4rem;margin:1.2rem 0 1.8rem}
@@ -78,8 +78,9 @@ html[dir="rtl"] .cap .kicker{letter-spacing:.12em}
 .final-mark{position:relative;display:grid;place-items:center;margin:1rem auto 1.6rem;width:min(240px,60vw)}
 .final-mark svg{width:100%;height:auto}
 .final-mark .n{position:absolute;top:36%;font-family:var(--serif);font-size:3.4rem;color:var(--navy);font-weight:700;opacity:0}
-.name{display:flex;gap:.12em;justify-content:center;font-family:var(--serif);font-size:clamp(1.6rem,7vw,2.6rem);color:var(--gold-soft);letter-spacing:.06em}
-.name span{opacity:0;transform:translateY(10px);display:inline-block}
+.name{display:block;text-align:center;font-family:var(--sans);font-weight:700;font-size:clamp(1.5rem,6.4vw,2.2rem);color:var(--gold-soft);letter-spacing:.02em}
+html[dir="ltr"] .name{font-family:var(--serif);font-weight:600}
+.name b{opacity:0;transform:translateY(10px);display:inline-block;font-weight:inherit}
 
 /* scene 8: the lockup and one button */
 .lock{display:grid;place-items:center;gap:1rem;text-align:center}
@@ -125,7 +126,7 @@ html[dir="rtl"] .cap .kicker{letter-spacing:.12em}
     .final-mark .n{animation:nIn linear both;animation-timeline:view();animation-range:entry 30% cover 55%}
     @keyframes nIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 
-    .name span{animation:letter linear both;animation-timeline:view();animation-range:entry 40% cover 70%}
+    .name b{animation:letter linear both;animation-timeline:view();animation-range:entry 35% cover 65%}
     @keyframes letter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
     .lock .logo{animation:lockIn linear both;animation-timeline:view();animation-range:entry 20% cover 60%}
@@ -137,14 +138,14 @@ html[dir="rtl"] .cap .kicker{letter-spacing:.12em}
 @supports not (animation-timeline: view()) {
   .scene{min-height:auto;padding:12vh 1rem}
   .mark path{stroke-dashoffset:0}
-  .name span,.final-mark .n{opacity:1;transform:none}
+  .name b,.final-mark .n{opacity:1;transform:none}
   .tokens svg{opacity:.85}
   .stream{flex-wrap:wrap}
 }
 @media (prefers-reduced-motion: reduce) {
   .scene{min-height:auto;padding:10vh 1rem}
   .mark path{stroke-dashoffset:0}
-  .name span,.final-mark .n{opacity:1;transform:none}
+  .name b,.final-mark .n{opacity:1;transform:none}
   .stream{flex-wrap:wrap}
   *{animation:none!important;transition:none!important}
 }
@@ -166,8 +167,7 @@ html[dir="ltr"] .en{display:inline}
         <path d="M8 38c26-26 46-26 72 0s46 26 72 0 46-26 72 0 46 26 72 0" />
       </svg>
       <div class="cap" style="margin-top:2.4rem">
-        <p class="kicker"><span class="ar">من أرض النيل إلى العالم</span><span class="en">From the land of the Nile to the world</span></p>
-        <h1><span class="ar">علامة واحدة، تتعرّج كما يتعرّج النيل.</span><span class="en">One mark, bending the way the Nile bends.</span></h1>
+        <h1><span class="ar">قبل الحروف، كانت علامة واحدة.</span><span class="en">Before letters, there was one mark.</span></h1>
       </div>
     </div>
   </section>
@@ -181,7 +181,7 @@ html[dir="ltr"] .en{display:inline}
       </div>
       <div class="horizon"><div class="disc" aria-hidden="true"></div></div>
       <div class="cap">
-        <h2><span class="ar">تتكرر، فتصير شريطًا مموّجًا، وتشرق الشمس على الأفق.</span><span class="en">Repeated, it becomes a band; the sun rises over the horizon.</span></h2>
+        <h2><span class="ar">تلات تعرّجات. معناها: مية.</span><span class="en">Three zigzags. It means water.</span></h2>
       </div>
     </div>
   </section>
@@ -196,7 +196,7 @@ html[dir="ltr"] .en{display:inline}
         <div class="ch"><svg viewBox="0 0 600 26" preserveAspectRatio="none"><path d="M0 18c60-14 120-14 180 0s120 14 180 0 120-14 240 0"/></svg><span class="dot"></span></div>
       </div>
       <div class="cap">
-        <h2><span class="ar">الشريط يتفرّع خمس قنوات، وعلى كل قناة نقطة ذهبية تسير معك.</span><span class="en">The band splits into five channels, a gold point travelling on each.</span></h2>
+        <h2><span class="ar">النهر كان بيعمل حاجة واحدة: بيوصّل.</span><span class="en">The river did one thing: it carried.</span></h2>
       </div>
     </div>
   </section>
@@ -215,7 +215,7 @@ html[dir="ltr"] .en{display:inline}
         <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
       </div>
       <div class="cap" style="margin-top:1.6rem">
-        <h2><span class="ar">علامات صغيرة: جرة، مركّب، يد، طير. تظهر على القنوات وتترصّ في شبكة.</span><span class="en">Small marks: a jar, a boat, a hand, a bird, settling into a grid.</span></h2>
+        <h2><span class="ar">كل حاجة عدّت عليه، سابت علامة.</span><span class="en">Everything that passed left a sign.</span></h2>
       </div>
     </div>
   </section>
@@ -237,7 +237,7 @@ html[dir="ltr"] .en{display:inline}
         <div class="cell"><div class="tool counter"><i></i></div></div>
       </div>
       <div class="cap" style="margin-top:1.6rem">
-        <h2><span class="ar">كل خلية تصبح أداة، بنفس وزن الخط: جدول، عدّاد، تشغيل، تقويم.</span><span class="en">Each cell becomes a tool at the same line weight: table, counter, play, calendar.</span></h2>
+        <h2><span class="ar">اتغيّر الإزميل، مش الفكرة.</span><span class="en">The chisel changed. The idea did not.</span></h2>
       </div>
     </div>
   </section>
@@ -251,7 +251,7 @@ html[dir="ltr"] .en{display:inline}
         <div class="card"><b><span class="ar">حزمة المونتاج</span><span class="en">Editing pack</span></b><span><span class="ar">LUTs ومؤثرات وانتقالات</span><span class="en">LUTs, SFX and transitions</span></span></div>
       </div>
       <div class="cap" style="margin-top:1.4rem">
-        <h2><span class="ar">الشبكة تميل، وتصير تيارًا أفقيًا، والمنتجات تمرّ مع سكرولك.</span><span class="en">The grid tilts into a stream, and the products pass with your scroll.</span></h2>
+        <h2><span class="ar">أدوات تنساب كما ينساب النيل.</span><span class="en">Tools that flow like the Nile.</span></h2>
       </div>
     </div>
   </section>
@@ -266,9 +266,9 @@ html[dir="ltr"] .en{display:inline}
         </svg>
         <span class="n" aria-hidden="true">ن</span>
       </div>
-      <div class="name" aria-label="نايلو ويف"><span>ن</span><span>ا</span><span>ي</span><span>ل</span><span>و</span><span>&nbsp;</span><span>و</span><span>ي</span><span>ف</span></div>
+      <div class="name"><b>نايلو ويف</b></div>
       <div class="cap" style="margin-top:1rem">
-        <h2><span class="ar">كل شيء يعود إلى العلامة الأولى، والحرف يظهر داخل الشمس.</span><span class="en">Everything returns to the first mark; the letter appears inside the sun.</span></h2>
+        <h2><span class="ar">أول علامة كتبناها لسه أول حرف في اسمنا.</span><span class="en">Our first mark is still the first letter of our name.</span></h2>
       </div>
     </div>
   </section>
