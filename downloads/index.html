@@ -71,11 +71,12 @@ footer{margin-top:38px;text-align:center;font-size:12px;color:var(--kt-6c768a)}
 <p class="sub">Free files from Nilowave: course workbooks and Skill files, plus our free tools. Verified free today.</p>
 <p class="sub">Everything here is free to use under the <a href="/licence/">Nilowave Studio Licence</a>: no modification or redistribution without written permission.</p>
 <div class="signup">
-<h2>Unlock the free downloads</h2>
-<p>Enter your email and the free downloads open right away. You will also get one short email when a new free tool or template drops. No noise, unsubscribe anytime.</p>
+<h2>Get the free downloads</h2>
+<p>Enter your email and the download links show on this page. You will also get one short email when a new free tool or template drops. No noise, unsubscribe anytime.</p>
 <form class="frm" id="gate" action="https://buttondown.com/api/emails/embed-subscribe/nilowave" method="post" target="_blank" rel="noopener">
 <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
-<button type="submit">Unlock downloads</button>
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0">
+<button type="submit">Show the downloads</button>
 </form>
 <p class="note">You will get a confirmation email first (double opt-in). Powered by Buttondown.</p>
 </div>
@@ -131,6 +132,7 @@ html[lang="ar"] footer .f-dt,html[lang="ar"] footer .f-cop{font-family:'Noto San
   </div>
 Made by Nilowave &middot; <a href="/" style="color:var(--gold)">nilowave.pages.dev</a>
 </footer>
+<script src="/assets/js/forms-guard.js?v=1" defer></script>
 <script src="/assets/js/pages/downloads.js"></script>
 <script src="/assets/pwa/install.js?v=2" defer></script>
 <!-- Cloudflare Web Analytics -->

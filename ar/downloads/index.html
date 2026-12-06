@@ -71,11 +71,12 @@ footer{margin-top:38px;text-align:center;font-size:12px;color:var(--kt-6c768a)}
 <p class="sub">ملفات مجانية من نايلو ويف: ملفات التمارين وملفات Skill الخاصة بالدورات، إضافة إلى أدواتنا المجانية. تحققنا أنها مجانية اليوم.</p>
 <p class="sub">كل ما هنا مجاني للاستخدام بموجب <a href="/ar/licence/">رخصة نايلو ويف ستوديو</a>: لا تعديل ولا إعادة توزيع دون إذن كتابي.</p>
 <div class="signup">
-<h2>افتح التحميلات المجانية</h2>
+<h2>احصل على التحميلات المجانية</h2>
 <p>اكتب بريدك الإلكتروني وستظهر لك التحميلات فورًا. ستصلك أيضًا رسالة قصيرة عند نزول أداة أو قالب جديد. بدون إزعاج، ويمكنك إلغاء الاشتراك في أي وقت.</p>
 <form class="frm" id="gate" action="https://buttondown.com/api/emails/embed-subscribe/nilowave" method="post" target="_blank" rel="noopener">
 <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
-<button type="submit">افتح التحميلات</button>
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0">
+<button type="submit">أظهر التحميلات</button>
 </form>
 <p class="note">ستصلك رسالة تأكيد أولًا (اشتراك مزدوج). عبر Buttondown.</p>
 </div>
@@ -131,6 +132,7 @@ html[lang="ar"] footer .f-dt,html[lang="ar"] footer .f-cop{font-family:'Noto San
   </div>
 Made by Nilowave &middot; <a href="/" style="color:var(--gold)">nilowave.pages.dev</a>
 </footer>
+<script src="/assets/js/forms-guard.js?v=1" defer></script>
 <script src="/assets/js/pages/ar-downloads.js"></script>
 <script src="/assets/pwa/install.js?v=2" defer></script>
 <!-- Cloudflare Web Analytics -->
