@@ -13,7 +13,7 @@ const json = (obj, status) => new Response(JSON.stringify(obj), {
   headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }
 });
 
-async function openWith(code, dbg) {
+async function openWith(code) {
   const enc = new TextEncoder();
   const base = await crypto.subtle.importKey('raw', enc.encode(code), 'PBKDF2', false, ['deriveKey']);
   for (const s of SLOTS) {
@@ -23,7 +23,7 @@ async function openWith(code, dbg) {
         base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
       const raw = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b(s.i) }, k, b(s.c));
       return raw;
-    } catch (e) { if (dbg) dbg.push(String(e && e.message || e).slice(0,120)); }
+    } catch (e) { }
   }
   return null;
 }
@@ -51,9 +51,7 @@ export async function onRequestPost({ request }) {
   const code = norm(body.code);
   if (code.length < 6) return json({ ok: false, error: 'code' }, 401);
 
-  const dbg = request.headers.get('x-diag') ? [] : null;
-  const master = await openWith(code, dbg);
-  if (dbg) return json({ ok:false, diag: dbg, codeLen: code.length });
+  const master = await openWith(code);
   if (!master) return json({ ok: false, error: 'code' }, 401);
 
   const html = await payloadFor(master, body.lang === 'ar' ? 'ar' : 'en');
