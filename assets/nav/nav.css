@@ -209,11 +209,11 @@ html[lang="ar"] h1,html[lang="ar"] h2{text-wrap:balance}
   /* nothing of the page shows through: no soft glow behind the panel */
   body.nvbot-on .nvbot-scrim{background:rgba(5,9,16,.86)}
   body.nvbot-on .nvbot-sheet{
-    left:10px;right:10px;top:10px;bottom:auto;
+    left:10px;right:10px;top:64px;bottom:auto;
     background:linear-gradient(180deg,#121D33 0%,#0D1728 46%,#0A1220 100%);
     border:1px solid rgba(201,162,75,.4);border-radius:20px;
     box-shadow:0 28px 64px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);
-    padding:0 0 10px;overflow:hidden;max-height:calc(100dvh - 20px);
+    padding:0 0 10px;overflow:hidden;max-height:calc(100dvh - 76px);
     transform:translateY(-16px) scale(.995);opacity:0;
     transition:transform .3s cubic-bezier(.22,.7,.24,1),opacity .22s ease}
   body.nvbot-on.nvbot-open .nvbot-sheet{transform:none;opacity:1}
@@ -258,7 +258,8 @@ html[lang="ar"] h1,html[lang="ar"] h2{text-wrap:balance}
   body.nvbot-on header.nv .nv-burger{border-radius:50%;border:1px solid rgba(201,162,75,.55);
     background:rgba(9,15,26,.7);transition:background .2s ease,border-color .2s ease}
   body.nvbot-on.nvbot-open header.nv .nv-burger{border-color:rgba(201,162,75,.85);background:rgba(20,29,46,.9)}
-  body.nvbot-on.nvbot-open header.nv .nv-theme,
+  body.nvbot-on.nvbot-open header.nv .sun-btn,
+  body.nvbot-on.nvbot-open header.nv .moon-btn,
   body.nvbot-on.nvbot-open header.nv .nv-links{opacity:0;pointer-events:none;transition:opacity .18s ease}
 }
 @media(prefers-reduced-motion:reduce){
