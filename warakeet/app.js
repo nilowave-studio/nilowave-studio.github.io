@@ -135,6 +135,32 @@ function kfAt(p) {
   return o;
 }
 
+
+/* keep the parrot out of every card and every line of text */
+const PROT = '.sec-h,.sec-l,.cards,.g3,.end .inner h2,.end .inner .t';
+function safeY(px, pw, py, ph) {
+  const els = [...document.querySelectorAll(PROT)];
+  const hit = r => !(r.right < px - pw / 2 || r.left > px + pw / 2);
+  const cands = [py];
+  for (const el of els) {
+    const r = el.getBoundingClientRect();
+    if (!hit(r) || r.bottom < -200 || r.top > H + 200) continue;
+    cands.push(r.top - ph / 2 - 16, r.bottom + ph / 2 + 16);
+  }
+  let best = null, bestD = 1e9;
+  for (const c of cands) {
+    const y = Math.max(ph / 2 + 6, Math.min(H - ph / 2 - 6, c));
+    let ok = true;
+    for (const el of els) {
+      const r = el.getBoundingClientRect();
+      if (!hit(r)) continue;
+      if (y + ph / 2 > r.top - 12 && y - ph / 2 < r.bottom + 12) { ok = false; break; }
+    }
+    if (ok && Math.abs(y - py) < bestD) { bestD = Math.abs(y - py); best = y; }
+  }
+  return best;
+}
+
 function prog(el, lead, span) {
   const r = el.getBoundingClientRect();
   return clamp((H * lead - r.top) / (H * span));
@@ -216,8 +242,12 @@ function tick() {
   }
   const wob = reduce ? 0 : Math.sin(t * 5.5) * 2.6;
   const pulse = reduce ? 1 : 1 + Math.sin(t * 5.5) * 0.014;
-  const px = k[0] * W, py = k[1] * H, s = k[2] * pulse, rot = k[3] + wob, op = k[4];
-  parrotEl.style.transform = 'translate3d(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + s.toFixed(3) + ') rotate(' + rot.toFixed(2) + 'deg)';
+  const px = k[0] * W, py = k[1] * H, s = k[2] * pulse, rot = k[3] + wob;
+  const pw = (portrait ? 170 : 300) * s, ph = (portrait ? 230 : 404) * s;
+  const sy = safeY(px, pw, py, ph);
+  const op = sy === null ? 0 : k[4];
+  const yy = sy === null ? py : sy;
+  parrotEl.style.transform = 'translate3d(' + px.toFixed(1) + 'px,' + yy.toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + s.toFixed(3) + ') rotate(' + rot.toFixed(2) + 'deg)';
   parrotEl.style.opacity = op.toFixed(3);
 
   requestAnimationFrame(tick);
