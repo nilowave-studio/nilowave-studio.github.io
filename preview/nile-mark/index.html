@@ -17,6 +17,9 @@ html,body{margin:0;padding:0}
 body{background:var(--navy);color:var(--ink);font-family:Inter,'Noto Sans Arabic',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0;line-height:1.05;letter-spacing:.01em}
 html[dir="rtl"] h1,html[dir="rtl"] h2{font-family:'Noto Sans Arabic',Inter,system-ui,sans-serif;font-weight:700;letter-spacing:0;line-height:1.4}
+/* clean capture mode: ?clean=1 hides page chrome for a screen recording.
+   Visitors never see this; the published page keeps both controls. */
+html.clean .lang,html.clean .progress{display:none}
 .skip{position:absolute;inset-inline-start:-999px}
 .skip:focus{inset-inline-start:1rem;top:1rem;background:var(--gold);color:var(--navy);padding:.5rem 1rem;z-index:99}
 
@@ -215,6 +218,7 @@ html[dir="ltr"] .en{display:inline}
   </section>
 
 </main>
+<script>if(location.search.indexOf('clean')>-1)document.documentElement.classList.add('clean');</script>
 <script src="/preview/nile-mark/lang.js" defer></script>
 </body>
 </html>
