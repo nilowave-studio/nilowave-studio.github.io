@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Nilo Cars">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121c33"/><stop offset="1" stop-color="#0b1220"/></linearGradient>
+<radialGradient id="gl" cx=".5" cy=".08" r=".85"><stop offset="0" stop-color="#C9A24B" stop-opacity=".20"/><stop offset="1" stop-color="#C9A24B" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="320" height="200" rx="14" fill="url(#bg)"/>
+<rect width="320" height="200" rx="14" fill="url(#gl)"/>
+<rect x="9.5" y="9.5" width="301" height="181" rx="9" fill="none" stroke="#C9A24B" stroke-opacity=".40"/>
+<g fill="none" stroke="#C9A24B" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"><path d="M22 30 V22 H30"/><path d="M290 22 H298 V30"/><path d="M298 170 V178 H290"/><path d="M30 178 H22 V170"/></g>
+<path d="M160 44 C160 44 149 60 149 68 a11 11 0 0 0 22 0 C171 60 160 44 160 44 Z" fill="#3F7D8C" fill-opacity=".20" stroke="#3F7D8C" stroke-width="1.6" stroke-linejoin="round"/>
+<g fill="none" stroke="#C9A24B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M56 132 L56 128 C56 118 64 112 76 110 L118 104 L216 104 L246 112 C262 116 270 122 270 132 L270 136 C270 139 268 141 264 141 L62 141 C58 141 56 139 56 136 Z" fill="#C9A24B" fill-opacity=".11"/>
+<path d="M118 104 L140 88 L196 88 L216 104"/>
+<path d="M126 104 L143 92 L165 92 L165 104 Z" fill="#C9A24B" fill-opacity=".16"/>
+<path d="M171 92 L193 92 L211 104 L171 104 Z" fill="#C9A24B" fill-opacity=".16"/>
+<path d="M234 118 L252 118" stroke-opacity=".5" stroke-width="1.4"/>
+<path d="M64 118 L74 118" stroke-opacity=".5" stroke-width="1.4"/>
+</g>
+<g fill="none" stroke="#C9A24B" stroke-width="1.8">
+<circle cx="100" cy="144" r="13" fill="#0b1220"/>
+<circle cx="100" cy="144" r="4.5"/>
+<circle cx="226" cy="144" r="13" fill="#0b1220"/>
+<circle cx="226" cy="144" r="4.5"/>
+</g>
+<g stroke="#C9A24B" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round">
+<path d="M70 166 H250"/>
+<path d="M70 162 V170"/><path d="M100 164 V168"/><path d="M130 162 V170"/><path d="M160 164 V168"/><path d="M190 162 V170"/><path d="M220 164 V168"/><path d="M250 162 V170"/>
+</g>
+</svg>

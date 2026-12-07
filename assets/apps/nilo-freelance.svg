@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Nilo Freelance">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121c33"/><stop offset="1" stop-color="#0b1220"/></linearGradient>
+<radialGradient id="gl" cx=".5" cy=".08" r=".85"><stop offset="0" stop-color="#C9A24B" stop-opacity=".20"/><stop offset="1" stop-color="#C9A24B" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="320" height="200" rx="14" fill="url(#bg)"/>
+<rect width="320" height="200" rx="14" fill="url(#gl)"/>
+<rect x="9.5" y="9.5" width="301" height="181" rx="9" fill="none" stroke="#C9A24B" stroke-opacity=".40"/>
+<g fill="none" stroke="#C9A24B" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"><path d="M22 30 V22 H30"/><path d="M290 22 H298 V30"/><path d="M298 170 V178 H290"/><path d="M30 178 H22 V170"/></g>
+<g fill="none" stroke="#C9A24B" stroke-width="1.8" stroke-linejoin="round">
+<path d="M96 42 L204 42 L226 64 L226 166 L96 166 Z" fill="#C9A24B" fill-opacity=".09"/>
+<path d="M204 42 L204 64 L226 64"/>
+</g>
+<g stroke="#C9A24B" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round">
+<path d="M112 84 H202"/><path d="M112 98 H202"/><path d="M112 112 H180"/><path d="M112 126 H158"/>
+</g>
+<path d="M110 148 c10 -10 16 8 26 0 s16 8 26 0" fill="none" stroke="#3F7D8C" stroke-width="2" stroke-linecap="round"/>
+<circle cx="208" cy="144" r="18" fill="#0b1220" stroke="#C9A24B" stroke-width="1.6"/>
+<circle cx="208" cy="144" r="13" fill="none" stroke="#C9A24B" stroke-opacity=".45" stroke-width="1"/>
+<path d="M201 144 l5 6 l10 -12" fill="none" stroke="#E6C87A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="266" cy="74" r="17" fill="none" stroke="#3F7D8C" stroke-width="1.8" stroke-opacity=".9"/>
+<path d="M266 63 V74 L274 79" fill="none" stroke="#3F7D8C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".9"/>
+</svg>
