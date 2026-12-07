@@ -42,7 +42,7 @@
   var CSS =
     '.nse{--nse-gold:#C9A24B;--nse-line:rgba(201,162,75,.28);margin:2.4rem 0 1rem;color:#f4f1e8;' +
     'font-family:"Noto Sans Arabic",Inter,system-ui,sans-serif}' +
-    '.nse-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;margin-bottom:.9rem}' +
+    '.nse-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;margin-bottom:2.3rem}' +
     '.nse-k{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--nse-gold);opacity:.9}' +
     '.nse-d{font-size:.95rem;opacity:.78}' +
     '.nse-bar{position:relative;height:10px;border-radius:99px;background:rgba(255,255,255,.09);' +
