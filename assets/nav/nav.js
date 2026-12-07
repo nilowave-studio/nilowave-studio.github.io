@@ -111,7 +111,7 @@ function set(o){
   if(!o&&pill){try{pill.focus()}catch(e){}}
   else if(!o&&bg){try{bg.focus()}catch(e){}}
 }
-pill.addEventListener("click",function(e){e.stopPropagation();set(!document.body.classList.contains("nvbot-open"))});
+if(pill)pill.addEventListener("click",function(e){e.stopPropagation();set(!document.body.classList.contains("nvbot-open"))});
 scrim.addEventListener("click",function(){set(false)});
 document.addEventListener("click",function(e){
   if(!document.body.classList.contains("nvbot-open"))return;
