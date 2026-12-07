@@ -49,9 +49,10 @@
     var slim = matchMedia('(max-width: 640px)').matches;
     bar = box(slim
       ? '<span class="nw-txt"><b>' + T.t + '</b></span><span class="nw-row"><button class="nw-g" data-x type="button" aria-label="' + T.x + '">×</button>' + (hint ? '' : '<button class="nw-b" data-i type="button">' + T.i + '</button>') + '</span>'
-      : '<span class="nw-txt"><b>' + T.t + '</b> <span class="nw-d">' + (hint ? T.ios[0] : T.d) + '</span></span><span class="nw-row">' + (hint ? '' : '<button class="nw-b" data-i type="button">' + T.i + '</button>') + '<button class="nw-x" data-x type="button" aria-label="' + T.x + '" title="' + T.x + '">&times;</button></span>');
+      : '<span class="nw-txt"><b>' + T.t + '</b></span><span class="nw-row">' + (hint ? '' : '<button class="nw-b" data-i type="button">' + T.i + '</button>') + '<button class="nw-x" data-x type="button" aria-label="' + T.x + '" title="' + T.x + '">&times;</button></span>');
     if (slim) bar.classList.add('nw-slim'); else bar.classList.add('nw-slim', 'nw-toast');
     bar.querySelector('[data-x]').onclick = function () { try { localStorage.setItem('nilowave-install-dismissed', '1'); } catch (e) {} bar.remove(); };
+    bar.title = hint ? T.ios[0] : T.d;
     var b = bar.querySelector('[data-i]'); if (b) b.onclick = installNow;
     if (slim) reserve(bar); else pickSide(bar);
   }
@@ -72,12 +73,17 @@
         return sum;
       };
       var gap = 20, best = null;
-      for (var y = vh - h - gap; y > vh * 0.55; y -= 8) {
-        var aL = area(gap, y), aR = area(vw - w - gap, y);
-        if (aL === 0) { best = { y: y, right: false, a: 0 }; break; }
-        if (aR === 0) { best = { y: y, right: true, a: 0 }; break; }
-        var a = Math.min(aL, aR);
-        if (!best || a < best.a) best = { y: y, right: aR < aL, a: a };
+      var natRight = !(getComputedStyle(el).direction === 'rtl');
+      var order = natRight ? [true, false] : [false, true];
+      for (var k = 0; k < 2 && !best; k++) {
+        var right = order[k], x = right ? vw - w - gap : gap;
+        var least = null;
+        for (var y = vh - h - gap; y > vh * 0.5; y -= 6) {
+          var a = area(x, y);
+          if (a === 0) { least = { y: y, right: right, a: 0 }; break; }
+          if (!least || a < least.a) least = { y: y, right: right, a: a };
+        }
+        if (least && (least.a === 0 || k === 1)) best = least;
       }
       if (!best) return;
       el.style.bottom = (vh - best.y - h) + 'px';
