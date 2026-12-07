@@ -98,3 +98,7 @@ html.nv-foot header.nv .brand{opacity:0;pointer-events:none}
 html[lang="ar"] *{letter-spacing:normal !important}
 /* the install bar steps aside while the footer is on screen, on phones only */
 @media(max-width:600px){html.nv-foot .nw-box{opacity:0;pointer-events:none;transform:translateY(120%);transition:opacity .3s ease,transform .3s ease}}
+
+/* the install banner never covers a museum plaque */
+html.nv-wall .nw-box{opacity:0;pointer-events:none;transform:translateY(120%);transition:opacity .25s ease,transform .25s ease}
+@media(prefers-reduced-motion:reduce){html.nv-wall .nw-box{transition:none}}

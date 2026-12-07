@@ -45,3 +45,15 @@ var next=at?(top<vh-8):(top<vh-48);
 if(next!==at){at=next;document.documentElement.classList.toggle("nv-foot",at)}}
 function soon(){check();clearTimeout(t);t=setTimeout(check,150)}
 addEventListener("scroll",soon,{passive:true});addEventListener("resize",soon);addEventListener("load",soon);check();})();
+
+/* the install banner steps out of the way while the museum wall is on screen:
+   the wall's promise is the price of every piece, so nothing may sit over a
+   plaque. Same asymmetric threshold as the footer fade, so it cannot flicker. */
+(function(){var w=document.getElementById("museum");if(!w)return;
+var at=false,t=null;
+function check(){var vh=window.innerHeight||0;var r=w.getBoundingClientRect();
+var inView=r.top<vh-40&&r.bottom>40;
+var next=at?(r.top<vh-8&&r.bottom>8):inView;
+if(next!==at){at=next;document.documentElement.classList.toggle("nv-wall",at)}}
+function soon(){check();clearTimeout(t);t=setTimeout(check,150)}
+addEventListener("scroll",soon,{passive:true});addEventListener("resize",soon);addEventListener("load",soon);check();})();
