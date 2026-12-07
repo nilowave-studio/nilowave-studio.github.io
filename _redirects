@@ -2,6 +2,7 @@
 /products/index.html /catalog/ 301
 /ar/products/ /ar/catalog/ 301
 /ar/products/index.html /ar/catalog/ 301
+/invoice/ar/ /ar/invoice/ 301
 /invoice/ar.html /ar/invoice/ 301
 /invoice/ar /ar/invoice/ 301
 /articles// /articles/ 301

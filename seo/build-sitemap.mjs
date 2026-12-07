@@ -11,6 +11,21 @@ const base = cfg.baseUrl.replace(/\/+$/, '');
 const excluded = new Set(cfg.excludeFromSitemap || []);
 const skipDirs = new Set(['.git', 'node_modules', 'seo', 'nilo-cars', 'nilo-courses', 'assets', 'ar']);
 
+// A URL that _redirects answers with a redirect is not a page: listing it makes
+// Search Console report "Page with redirect". Collect those source paths.
+const redirected = new Set();
+try {
+  for (const line of readFileSync(join(root, '_redirects'), 'utf8').split('\n')) {
+    const [from, to, status] = line.trim().split(/\s+/);
+    if (!from || !to || !/^3\d\d$/.test(status || '') || from.includes('*')) continue;
+    const norm = (p) => p.replace(/\/+$/, '').replace(/\/index\.html$/, '');
+    // "/articles// /articles/" is a self-tidy, not a redirect away from a page.
+    if (norm(from) === norm(to)) continue;
+    redirected.add(norm(from));
+  }
+} catch {}
+const isRedirected = (url) => redirected.has(url.slice(base.length).replace(/\/+$/, ''));
+
 // lastmod: the file's last commit date; files changed in the working tree count as today.
 function lastmod(file) {
   const rel = relative(root, file).split('\\').join('/');
@@ -63,14 +78,17 @@ for (const file of files) {
   } else {
     url = base + '/' + rel.replace(/\.html$/, '');
   }
-  urls.set(url, file);
+  if (!isRedirected(url)) urls.set(url, file);
 }
 
 const APP_SHELLS = ['nilo-cars/index.html', 'nilo-courses/index.html', 'nilo-finishes/index.html', 'nilo-freelance/index.html', 'en/nilo-cars/index.html', 'en/nilo-courses/index.html'];
 for (const rel of APP_SHELLS) {
   try {
     const html = readFileSync(join(root, rel), 'utf8');
-    if (!/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(html)) urls.set(base + '/' + rel.replace(/index\.html$/, ''), join(root, rel));
+    if (!/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(html)) {
+      const u = base + '/' + rel.replace(/index\.html$/, '');
+      if (!isRedirected(u)) urls.set(u, join(root, rel));
+    }
   } catch {}
 }
 
