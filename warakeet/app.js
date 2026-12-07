@@ -17,7 +17,7 @@ const shTex=new THREE.CanvasTexture(cv);
 function shadow(x,y,w,h,z,op){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:shTex,transparent:true,opacity:op,depthWrite:false}));m.position.set(x,y,z);scene.add(m);}
 L.load('garden_far.png',t=>{t.minFilter=THREE.LinearFilter;plane(t,30,16.9,-5.2,0,0.35,0.9);});
 const portrait=W/H<0.95;
-L.load('parrot_ink.png',t=>{t.minFilter=THREE.LinearFilter;plane(t,portrait?0.95:2.05,portrait?1.28:2.77,-1.0,portrait?0.0:2.12,portrait?1.24:0.42,1);});
+L.load('parrot_ink.png',t=>{t.minFilter=THREE.LinearFilter;plane(t,portrait?0.95:2.05,portrait?1.28:2.77,-1.0,portrait?0.0:2.12,portrait?1.42:0.42,1);});
 L.load('garden_near.png',t=>{t.minFilter=THREE.LinearFilter;plane(t,portrait?13:20,portrait?4.3:6.6,1.7,0,portrait?-2.55:-2.75,1);});
 L.load('cover1.png',t=>{t.minFilter=THREE.LinearFilter;const m=plane(t,portrait?0.72:1.02,portrait?0.90:1.28,0.35,portrait?1.28:1.86,portrait?-1.95:-0.74,1,0.05);if(portrait)m.visible=false;});
 L.load('paper.png',t=>{t.minFilter=THREE.LinearFilter;plane(t,34,19,-7.0,0,0,1);});
