@@ -336,6 +336,7 @@
 </script>
 <link rel="stylesheet" href="/assets/clock/clock.css?v=1">
 <meta name="robots" content="noindex">
+<link rel="stylesheet" href="/assets/newsletter/nw.css?v=1">
 </head>
 <body>
 <header class="nv">
@@ -436,6 +437,19 @@ html[lang="ar"] footer .f-dt,html[lang="ar"] footer .f-cop{font-family:'Noto San
     <div class="f-clk"><span class="f-hm">--:--</span><span class="f-mer"></span><span class="f-dt"></span><span class="f-cop"></span></div>
   </div>
   <div class="f-body">
+    <div class="nw-sub" data-nw-sub>
+      <div class="nw-sub-t">
+        <h2 class="nw-sub-h">New tools, first.</h2>
+        <p class="nw-sub-p">A short email whenever a new free tool or template goes live. No noise, unsubscribe anytime.</p>
+      </div>
+      <form class="nw-sub-f" data-nw-form novalidate>
+        <label class="nw-sr" for="nw-footer-email">Email</label>
+        <input id="nw-footer-email" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com">
+        <button type="submit">Subscribe</button>
+        <p class="nw-note" data-invalid="Please check the email address." data-sent="Opening the confirmation page…" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    
     <a class="f-brand" href="/">
       <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <circle cx="24" cy="20" r="9" fill="#c9a24b"/>
@@ -468,5 +482,6 @@ html[lang="ar"] footer .f-dt,html[lang="ar"] footer .f-cop{font-family:'Noto San
 <script src="/assets/js/footer-pylon.js?v=2" defer></script>
 <script src="/assets/js/footer-nilometer.js?v=4" defer></script>
 <script src="/assets/js/pattern.js?v=5" defer></script>
+<script src="/assets/newsletter/nw.js?v=1" defer></script>
 </body>
 </html>

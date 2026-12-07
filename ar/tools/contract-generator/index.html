@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="05ed12b1">
+<meta name="build" content="ff007a8a">
 <script>try{if(localStorage.getItem("nw-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <script src="/assets/js/events.js" defer></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -102,6 +102,7 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/pwa/icon.svg" type="image/svg+xml">
 <style>body{font-family:'Noto Sans Arabic',Inter,system-ui,sans-serif}h1,h2,h3,.big,.lab,.brand span{font-family:'Noto Sans Arabic','Cormorant Garamond',serif}h1{line-height:1.35}html[dir=rtl] .brand span{font-family:'Cormorant Garamond',serif}input[type=url],input[type=email],input[type=number],input[type=date]{direction:ltr;text-align:right}html[dir=rtl] ol,html[dir=rtl] ul{padding-left:0;padding-right:20px}</style>
+<link rel="stylesheet" href="/assets/newsletter/nw.css?v=1">
 </head>
 
 <body class="nv-pad"><div class="wrap">
@@ -172,6 +173,19 @@ html[lang="ar"] footer .f-dt,html[lang="ar"] footer .f-cop{font-family:'Noto San
     <div class="f-clk"><span class="f-hm">--:--</span><span class="f-mer"></span><span class="f-dt"></span><span class="f-cop"></span></div>
   </div>
   <div class="f-body">
+    <div class="nw-sub" data-nw-sub dir="rtl">
+      <div class="nw-sub-t">
+        <h2 class="nw-sub-h">أدوات جديدة أول ما تنزل.</h2>
+        <p class="nw-sub-p">إيميل قصير كل ما ننشر أداة مجانية جديدة أو قالب جديد. من غير إزعاج، وتقدر تلغي الاشتراك في أي وقت.</p>
+      </div>
+      <form class="nw-sub-f" data-nw-form novalidate>
+        <label class="nw-sr" for="nw-footer-email">البريد الإلكتروني</label>
+        <input id="nw-footer-email" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="بريدك الإلكتروني">
+        <button type="submit">اشترك</button>
+        <p class="nw-note" data-invalid="راجع البريد الإلكتروني." data-sent="بيفتح صفحة التأكيد…" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    
     <a class="f-brand" href="/">
       <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <circle cx="24" cy="20" r="9" fill="#c9a24b"/>
@@ -203,4 +217,5 @@ html[lang="ar"] footer .f-dt,html[lang="ar"] footer .f-cop{font-family:'Noto San
 <script src="/assets/theme/theme.js?v=1" defer></script>
 <script src="/assets/js/footer-pylon.js?v=2" defer></script>
 <script src="/assets/js/footer-nilometer.js?v=5" defer></script>
+<script src="/assets/newsletter/nw.js?v=1" defer></script>
 </body></html>
