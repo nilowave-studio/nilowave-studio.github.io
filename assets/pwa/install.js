@@ -64,6 +64,8 @@
     watch();
     addEventListener('scroll', onS, { passive: true });
     addEventListener('resize', onS);
+    /* cards can move under the toast after it is placed (reveal animations, late fonts) */
+    var iv = setInterval(function () { if (!document.body.contains(bar)) { clearInterval(iv); return; } watch(); }, 500);
   }
   function throttle(fn, ms) {
     var t = 0, last = 0;
