@@ -173,3 +173,6 @@ body.nvbot-on .nvbot-sheet a.nvbot-lang{border-top:1px solid rgba(201,162,75,.3)
 body.nvbot-on .nvbot::before{content:"";position:fixed;left:0;right:0;bottom:0;height:104px;z-index:59;
  pointer-events:none;background:linear-gradient(180deg,rgba(11,18,32,0) 0%,rgba(11,18,32,.82) 55%,rgba(11,18,32,.98) 100%)}
 @media(min-width:901px){body.nvbot-on .nvbot::before{display:none}}
+
+/* desktop: the pill stays put and turns into the close control */
+@media(min-width:901px){body.nvbot-on.nvbot-open .nvbot-pill{opacity:1!important;pointer-events:auto!important;transform:none!important;border-color:rgba(201,162,75,.85)}}
