@@ -74,9 +74,9 @@ h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clam
 .ni-col2{width:min(300px,70vw);height:auto}
 
 /* scene 3 art: three columns */
-.ni-three{display:flex;align-items:flex-end;justify-content:center;gap:clamp(12px,2.4vw,26px)}
+.ni-three{display:flex;align-items:flex-end;justify-content:center;gap:clamp(16px,3vw,34px)}
 .ni-mini{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px}
-.ni-mini svg{width:clamp(46px,6vw,64px);height:auto}
+.ni-mini svg{width:clamp(56px,7vw,80px);height:auto}
 .ni-mini figcaption{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
 .ni-mini b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:1.5rem;line-height:1;
   color:rgba(244,241,232,.9)}
@@ -85,7 +85,7 @@ h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clam
 .ni-mini--mid span{color:rgba(201,162,75,.75)}
 
 /* scene 4 art: the mark */
-.ni-mark4{width:min(340px,74vw);height:auto}
+.ni-mark4{width:min(400px,80vw);height:auto}
 .ni-m4-col{stroke:var(--gold);stroke-width:1.2;fill:none;opacity:.45}
 .ni-m4-ring{stroke:var(--gold);stroke-width:2;fill:none}
 .ni-m4-disc{fill:var(--gold);opacity:.9}
@@ -105,13 +105,13 @@ h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clam
   @keyframes ni16{from{opacity:0}to{opacity:1}}
 
   .ni-mini .ni-w{animation:miniRise linear both;animation-timeline:--s3}
-  .ni-mini:nth-child(1) .ni-w{--rise:139px;animation-range:contain 4% contain 42%}
-  .ni-mini:nth-child(2) .ni-w{--rise:185px;animation-range:contain 30% contain 66%}
-  .ni-mini:nth-child(3) .ni-w{--rise:210px;animation-range:contain 56% contain 92%}
+  .ni-mini--lean .ni-w{--rise:139px;animation-range:contain 4% contain 42%}
+  .ni-mini--enough .ni-w{--rise:185px;animation-range:contain 30% contain 66%}
+  .ni-mini--high .ni-w{--rise:210px;animation-range:contain 56% contain 92%}
   @keyframes miniRise{from{transform:translateY(var(--rise))}to{transform:translateY(0)}}
 
   .ni-m4-col{animation:s4col linear both;animation-timeline:--s4;animation-range:contain 4% contain 52%}
-  @keyframes s4col{from{opacity:.45}to{opacity:0}}
+  @keyframes s4col{from{opacity:.45}to{opacity:.18}}
   .ni-m4-ring{stroke-dasharray:289;stroke-dashoffset:0;animation:s4ring linear both;animation-timeline:--s4;
     animation-range:contain 14% contain 66%}
   @keyframes s4ring{from{stroke-dashoffset:289}to{stroke-dashoffset:0}}
@@ -142,15 +142,15 @@ h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clam
 .ni-links a:hover{color:var(--gold);border-color:var(--gold)}
 
 @media(max-width:900px){
-  .ni-hero-in,.ni-scene-in{grid-template-columns:1fr;justify-items:center;text-align:center;gap:26px;
-    padding-block:92px 48px}
+  .ni-hero-in,.ni-scene-in{grid-template-columns:1fr;justify-items:center;text-align:center;gap:20px;
+    padding-block:84px 36px}
   .ni-copy{max-width:34ch}
   .ni-lede{margin-inline:auto}
   .ni-cue{justify-content:center}
   .ni-shaft{width:min(236px,60vw)}
   h1,h2{margin-inline:auto}
   .ni-scene{height:200svh}
-  .ni-col2{width:min(196px,50vw)}
-  .ni-mini svg{width:clamp(40px,13vw,54px)}
-  .ni-mark4{width:min(240px,62vw)}
+  .ni-col2{width:min(170px,46vw)}
+  .ni-mini svg{width:clamp(44px,14vw,58px)}
+  .ni-mark4{width:min(260px,64vw)}
 }
