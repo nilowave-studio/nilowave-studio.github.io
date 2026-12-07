@@ -76,12 +76,20 @@ var sheet=document.createElement("div");sheet.className="nvbot-sheet";sheet.id="
 sheet.setAttribute("role","dialog");sheet.setAttribute("aria-modal","true");sheet.setAttribute("aria-label",isAr?"القائمة":"Menu");
 sheet.setAttribute("aria-hidden","true");sheet.inert=true;
 var ar={studio:"الاستوديو",products:"المنتجات",tools:"الأدوات المجانية",courses:"الكورسات",updates:"التحديثات",shop:"المتجر",founder:"المؤسس",lang:"English"};
+var nvsIdx=0;
 [].forEach.call(nav.querySelectorAll("a"),function(a){
   var c=a.cloneNode(true);var k=a.getAttribute("data-k");
   var act=c.classList.contains("active");var hasLang=c.classList.contains("lang");
   c.className=act?"active":"";
   c.removeAttribute("aria-expanded");
   if(hasLang){c.classList.add("nvbot-lang")}
+  else{
+    nvsIdx++;
+    var num=document.createElement("i");num.className="nvs-n";num.setAttribute("aria-hidden","true");
+    var d=nvsIdx<10?"0"+nvsIdx:String(nvsIdx);
+    num.textContent=isAr?d.replace(/[0-9]/g,function(x){return "٠١٢٣٤٥٦٧٨٩".charAt(+x)}):d;
+    c.insertBefore(num,c.firstChild);
+  }
   sheet.appendChild(c);
 });
 var langRow=sheet.querySelector("a.nvbot-lang");
