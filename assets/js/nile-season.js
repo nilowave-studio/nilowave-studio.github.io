@@ -74,32 +74,35 @@
     var c = copticFromGregorian(t.year, t.month, t.day);
     var names = ar ? COPTIC_AR : COPTIC_EN;
     var doy = c.doy;
-    var pct, state, note;
+    var pct, state, note, mark;
     if (doy < START) {
       pct = 0; state = 'before';
       note = ar ? ('يبدأ موسم الفيضان بعد ' + arNum(START - doy) + ' يومًا، في ١١ بؤونة.')
                 : ('The flood season opens in ' + (START - doy) + ' day' + (START - doy === 1 ? '' : 's') + ', on 11 Paona.');
+      mark = ar ? ('النهارده · بعد ' + arNum(START - doy) + ' يومًا') : ('Today · in ' + (START - doy) + ' days');
     } else if (doy > END) {
       pct = 100; state = 'after';
       note = ar ? ('انتهى موسم الفيضان من ' + arNum(doy - END) + ' يومًا، في ٩ مسرى.')
                 : ('The flood season closed ' + (doy - END) + ' day' + (doy - END === 1 ? '' : 's') + ' ago, on 9 Mesra.');
+      mark = ar ? 'النهارده · انتهى الموسم' : 'Today · season closed';
     } else {
       var n = doy - START + 1;
       pct = ((n - 1) / (SPAN - 1)) * 100;
       state = 'in';
+      mark = todayLbl = ar ? 'النهارده' : 'Today';
       note = ar ? ('اليوم ' + arNum(n) + ' من ' + arNum(SPAN) + ' في موسم الفيضان.')
                 : ('Day ' + n + ' of ' + SPAN + ' in the flood season.');
     }
     var copticDate = (ar ? arNum(c.day) : c.day) + ' ' + names[c.month - 1];
     var head = ar ? 'موسم الفيضان' : 'The flood season';
-    var todayLbl = ar ? 'النهارده' : 'Today';
+
     var startLbl = ar ? '١١ بؤونة · ليلة القطر' : '11 Paona · the Night of the Drop';
     var endLbl = ar ? '٩ مسرى · وفاء النيل' : '9 Mesra · Wafaa El-Nil';
     el.innerHTML =
       '<div class="nse" role="img" aria-label="' + (ar ? 'موضع اليوم في موسم الفيضان: ' + copticDate : 'Where today sits in the flood season: ' + copticDate) + '">' +
         '<div class="nse-head"><span class="nse-k">' + head + '</span><span class="nse-d">' + copticDate + ' — ' + note + '</span></div>' +
         '<div class="nse-bar"><span class="nse-fill" style="width:' + pct.toFixed(2) + '%"></span>' +
-          '<span class="nse-today" style="inset-inline-start:' + pct.toFixed(2) + '%"' + (state === 'before' ? ' hidden' : '') + '><b>' + todayLbl + '</b></span></div>' +
+          '<span class="nse-today" style="inset-inline-start:' + pct.toFixed(2) + '%"' + (state === 'in' ? '' : ' data-off="1"') + '><b>' + mark + '</b></span></div>' +
         '<div class="nse-ends"><span>' + startLbl + '</span><span>' + endLbl + '</span></div>' +
       '</div>';
   }
