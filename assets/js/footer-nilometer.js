@@ -167,7 +167,7 @@
       '</div>' +
       '<p class="nvn-src"><a href="' + srcHref + '" target="_blank" rel="noopener">' + src + '</a></p>' +
       '<p class="nvn-more"><a href="' + (ar ? '/ar/tools/nilometer/' : '/tools/nilometer/') + '">' +
-        (ar ? 'السلسلة كاملة: ٦٦٣ سنة على خط واحد' : 'The full series: 663 years on one line') + '</a></p>';
+        (ar ? 'مقياس النيل: السلسلة كاملة ٦٦٣ سنة على خط واحد' : 'The nilometer: 663 years on one line') + '</a></p>';
   }
 
   function start() {
