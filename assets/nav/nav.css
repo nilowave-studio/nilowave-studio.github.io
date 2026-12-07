@@ -152,7 +152,8 @@ body.nvbot-on .nvbot-pill b{font-family:'Cormorant Garamond',serif;font-weight:6
 @media(min-width:901px){body.nvbot-on .nvbot-scrim{display:none!important}}
 @media(min-width:901px){
  body.nvbot-on header.nv .nv-links{display:none!important}
- body.nvbot-on .nvbot-pill{position:fixed;top:15px;inset-inline-end:calc(5vw + 68px);left:auto;bottom:auto;transform:none;height:44px;padding:0 16px 0 6px;z-index:61}
+ body.nvbot-on .nvbot-pill{position:fixed;top:15px;right:calc(5vw + 68px);left:auto;bottom:auto;transform:none;height:44px;padding:0 16px 0 6px;z-index:61}
+ html[dir="rtl"] body.nvbot-on .nvbot-pill{left:calc(5vw + 68px);right:auto}
  body.nvbot-on .nvbot-pill:active{transform:scale(.98)}
  body.nvbot-on .nvbot-orb{width:34px;height:34px;flex:0 0 34px}
  body.nvbot-on .nvbot-orb::before,body.nvbot-on .nvbot-orb::after{width:13px}
@@ -188,8 +189,9 @@ html.js .reveal.in{visibility:visible}
    wherever it happened to land. It now sits in the fixed header next to the theme
    toggle, so it is always reachable and never on top of the content. */
 @media(max-width:900px){
-  body.nvbot-on .nvbot-pill{position:fixed;top:9px;inset-inline-end:calc(5vw + 48px);left:auto;bottom:auto;
+  body.nvbot-on .nvbot-pill{position:fixed;top:9px;right:calc(5vw + 48px);left:auto;bottom:auto;
     transform:none;height:40px;padding:0 12px 0 5px;z-index:61}
+  html[dir="rtl"] body.nvbot-on .nvbot-pill{left:calc(5vw + 48px);right:auto}
   body.nvbot-on .nvbot-pill:active{transform:scale(.98)}
   body.nvbot-on .nvbot-pill b{display:none}
   body.nvbot-on .nvbot-orb{width:30px;height:30px;flex:0 0 30px}
