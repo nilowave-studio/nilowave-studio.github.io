@@ -67,6 +67,7 @@ if(/^\/(ar\/)?(tools|quote)(\/|$)/.test(location.pathname))return;
 var h=document.querySelector("header.nv");if(!h)return;
 var nav=h.querySelector(".nv-links");if(!nav)return;
 if(document.querySelector(".nvbot"))return;
+var bg=h.querySelector(".nv-burger");if(bg&&bg.parentNode)bg.parentNode.removeChild(bg);
 var isAr=/^ar/i.test(document.documentElement.lang||"");
 var bot=document.createElement("div");bot.className="nvbot";
 var scrim=document.createElement("div");scrim.className="nvbot-scrim";
