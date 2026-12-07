@@ -56,12 +56,14 @@
     var b = bar.querySelector('[data-i]'); if (b) b.onclick = installNow;
     if (slim) { reserve(bar); return; }
     document.body.classList.add('nw-toast-on');
-    var watch = function () {
+    var watch = function (reposition) {
       if (!document.body.contains(bar)) { removeEventListener('scroll', onS); document.body.classList.remove('nw-toast-on'); return; }
-      bar.style.visibility = pickSide(bar) ? '' : 'hidden';
+      if (reposition) pickSide(bar);
+      bar.style.visibility = fits(bar) ? '' : 'hidden';
     };
-    var onS = throttle(watch, 120);
-    watch();
+    var onS = throttle(function () { watch(true); }, 120);
+    watch(true);
+    setInterval(function () { if (!document.body.contains(bar)) return; watch(false); }, 400);
     addEventListener('scroll', onS, { passive: true });
     addEventListener('resize', onS);
 
@@ -73,6 +75,17 @@
       if (wait <= 0) { last = now; fn(); }
       else { clearTimeout(t); t = setTimeout(function () { last = Date.now(); fn(); }, wait); }
     };
+  }
+  function fits(el) {
+    try {
+      var r = el.getBoundingClientRect(), pad = 8, bad = 0;
+      [].slice.call(document.querySelectorAll('.card,.tcard,.mw-plaque,.tw-card,.grid a,article')).forEach(function (n) {
+        var c = n.getBoundingClientRect();
+        if (r.right <= c.left - pad || r.left >= c.right + pad || r.bottom <= c.top - pad || r.top >= c.bottom + pad) return;
+        bad++;
+      });
+      return bad === 0;
+    } catch (e) { return true; }
   }
   /* if every band in the bottom half is covered by a card, hold the toast back
      and show it the moment a clear spot exists (a section gap, the end of a list) */
