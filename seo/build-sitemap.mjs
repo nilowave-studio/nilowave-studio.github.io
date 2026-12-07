@@ -3,12 +3,26 @@
 // all listed in seo/site.config.json.
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { execSync } from 'node:child_process';
 
 const root = new URL('..', import.meta.url).pathname;
 const cfg = JSON.parse(readFileSync(join(root, 'seo/site.config.json'), 'utf8'));
 const base = cfg.baseUrl.replace(/\/+$/, '');
 const excluded = new Set(cfg.excludeFromSitemap || []);
 const skipDirs = new Set(['.git', 'node_modules', 'seo', 'nilo-cars', 'nilo-courses', 'assets', 'ar']);
+
+// lastmod: the file's last commit date; files changed in the working tree count as today.
+function lastmod(file) {
+  const rel = relative(root, file).split('\\').join('/');
+  try {
+    if (execSync(`git diff --quiet -- "${rel}" || echo dirty`).toString().includes('dirty')) {
+      return new Date().toISOString().slice(0, 10);
+    }
+    const d = execSync(`git log -1 --format=%cs -- "${rel}"`).toString().trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+  } catch {}
+  return '';
+}
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
@@ -35,7 +49,7 @@ files.push(join(root, 'index.html'));
 // Arabic tree
 walk(join(root, 'ar'), files);
 
-const urls = new Set();
+const urls = new Map();
 for (const file of files) {
   const rel = relative(root, file).split('\\').join('/');
   if (excluded.has(rel)) continue;
@@ -49,20 +63,23 @@ for (const file of files) {
   } else {
     url = base + '/' + rel.replace(/\.html$/, '');
   }
-  urls.add(url);
+  urls.set(url, file);
 }
 
-const APP_SHELLS = ['nilo-cars/index.html', 'nilo-courses/index.html'];
+const APP_SHELLS = ['nilo-cars/index.html', 'nilo-courses/index.html', 'nilo-finishes/index.html', 'nilo-freelance/index.html', 'en/nilo-cars/index.html', 'en/nilo-courses/index.html'];
 for (const rel of APP_SHELLS) {
   try {
     const html = readFileSync(join(root, rel), 'utf8');
-    if (!/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(html)) urls.add(base + '/' + rel.replace(/index\.html$/, ''));
+    if (!/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(html)) urls.set(base + '/' + rel.replace(/index\.html$/, ''), join(root, rel));
   } catch {}
 }
 
-const list = Array.from(urls).sort((a, b) => a.length - b.length || a.localeCompare(b));
+const list = Array.from(urls.keys()).sort((a, b) => a.length - b.length || a.localeCompare(b));
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-  + list.map(u => '  <url><loc>' + u + '</loc></url>').join('\n')
+  + list.map(u => {
+      const lm = lastmod(urls.get(u));
+      return '  <url><loc>' + u + '</loc>' + (lm ? '<lastmod>' + lm + '</lastmod>' : '') + '</url>';
+    }).join('\n')
   + '\n</urlset>\n';
 writeFileSync(join(root, 'sitemap.xml'), xml);
 
