@@ -147,6 +147,8 @@ body.nvbot-on .nvbot-orb::after{transform:translate(-50%,-50%) rotate(90deg);opa
 
 body.nvbot-on .nvbot-pill b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.02rem;letter-spacing:.04em}
 @media(max-width:900px){body.nvbot-on header.nv .nv-burger{display:none!important}body.nvbot-on{padding-bottom:92px}}
+@media(max-width:900px){body.nvbot-on.nvbot-burger header.nv .nv-burger{display:flex!important}body.nvbot-on.nvbot-burger{padding-bottom:0}}
+@media(min-width:901px){body.nvbot-on.nvbot-burger header.nv .nv-links{display:flex!important}}
 @media(min-width:901px){body.nvbot-on .nvbot-scrim{display:none!important}}
 @media(min-width:901px){
  body.nvbot-on header.nv .nv-links{display:none!important}
