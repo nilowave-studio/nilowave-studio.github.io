@@ -79,13 +79,15 @@ var ar={studio:"الاستوديو",products:"المنتجات",tools:"الأد�
   var act=c.classList.contains("active");
   c.className=act?"active":"";
   c.removeAttribute("aria-expanded");
-  if(!isAr&&k&&ar[k]){var s=document.createElement("span");s.className="nvbot-ar";s.textContent=ar[k];c.appendChild(s)}
+  if(c.classList.contains("lang")){c.classList.add("nvbot-lang")}
   sheet.appendChild(c);
 });
+var langRow=sheet.querySelector("a.lang");
+if(langRow)sheet.appendChild(langRow);
 var pill=document.createElement("button");pill.type="button";pill.className="nvbot-pill";
 pill.setAttribute("aria-expanded","false");pill.setAttribute("aria-controls","nvbot-sheet");
 pill.setAttribute("aria-label",isAr?"القائمة":"Menu");
-pill.innerHTML='<span class="nvbot-orb" aria-hidden="true"></span><b>Nilowave</b>';
+pill.innerHTML='<span class="nvbot-orb" aria-hidden="true"></span><b>'+(isAr?"القائمة":"Menu")+'</b>';
 bot.appendChild(scrim);bot.appendChild(sheet);bot.appendChild(pill);
 document.body.appendChild(bot);
 document.body.classList.add("nvbot-on");

@@ -159,3 +159,8 @@ body.nvbot-on .nvbot-pill b{font-family:'Cormorant Garamond',serif;font-weight:6
 body.nvbot-on .nw-box{bottom:calc(88px + env(safe-area-inset-bottom))!important}
 @media(min-width:901px){body.nvbot-on .nw-box{bottom:24px!important}}
 @media(prefers-reduced-motion:reduce){body.nvbot-on .nvbot-sheet,body.nvbot-on .nvbot-pill{transition:none}}
+
+/* sheet: one language only; the language row sits alone after a divider */
+body.nvbot-on .nvbot-sheet a.nvbot-lang{border-top:1px solid rgba(201,162,75,.3);margin-top:6px;color:#c9a24b!important;font-size:1.1rem!important;font-weight:400!important;letter-spacing:.02em!important;border-bottom:0}
+/* brand stays legible on the phone header */
+@media(max-width:900px){body.nvbot-on header.nv .brand span{color:#F4EFE2!important}body.nvbot-on header.nv .brand svg circle{fill:#C9A24B}}
