@@ -44,7 +44,8 @@
   .tcard{display:block;text-decoration:none;color:inherit;border:1px solid rgba(201,162,75,.28);border-radius:14px;padding:1.15rem 1.2rem;background:var(--ink-2);transition:border-color .2s,transform .2s}
   .tcard:hover{border-color:rgba(201,162,75,.6);transform:translateY(-2px)}
   .tcard h2{font-size:17px;font-weight:600;color:#f0d79b;margin-bottom:.35rem}
-  .tcard .ap-art{display:block;width:100%;height:auto;border-radius:10px;border:1px solid rgba(201,162,75,.3);background:#0b1220;margin:0 0 .8rem}.tcard p{font-size:13.5px;color:var(--mist);line-height:1.7}
+  .tw-grid.apps{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}
+.tcard .ap-art{display:block;width:100%;height:auto;border-radius:10px;border:1px solid rgba(201,162,75,.3);background:#0b1220;margin:0 0 .8rem}.tcard p{font-size:13.5px;color:var(--mist);line-height:1.7}
   .tw-h2{font-family:'Noto Sans Arabic','Cormorant Garamond',serif;font-size:clamp(22px,3.6vw,30px);font-weight:600;color:#f7f1e4;margin:2.6rem 0 .35rem}
   .tw-note{color:var(--mist);font-size:14px;margin:0 0 1rem}
   [data-theme="light"] body{background:#f1ece0;color:#0b1220}
@@ -101,7 +102,7 @@
 </div>
   <h2 class="tw-h2">التطبيقات</h2>
   <p class="tw-note">أربع تطبيقات تنزّلها على جهازك. مجانية، وبتشتغل من غير نت.</p>
-  <div class="tw-grid">
+  <div class="tw-grid apps">
       <a class="tcard" href="/nilo-courses/"><img class="ap-art" src="/assets/apps/nilo-courses.svg" alt="" width="320" height="200" loading="lazy" decoding="async"><h2>Nilo Courses</h2><p>كورساتك ودروسك وتقدّمك في مكان واحد، وشهادة عند الإتمام.</p></a>
       <a class="tcard" href="/nilo-cars/"><img class="ap-art" src="/assets/apps/nilo-cars.svg" alt="" width="320" height="200" loading="lazy" decoding="async"><h2>Nilo Cars</h2><p>بنزين وصيانة وأعطال ومشاوير عربيتك، مع سعر بيع عادل.</p></a>
       <a class="tcard" href="https://nilowave-studio.github.io/nilo-finishes/"><img class="ap-art" src="/assets/apps/nilo-finishes.svg" alt="" width="320" height="200" loading="lazy" decoding="async"><h2>Nilo Finishes</h2><p>حساب كميات التشطيب وأسعار البنود لمشروعك.</p></a>
