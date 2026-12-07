@@ -137,10 +137,14 @@ body.nvbot-on.nvbot-open .nvbot-pill{transform:translateX(-50%) translateY(6px);
 body.nvbot-on .nvbot-orb{width:42px;height:42px;border-radius:50%;flex:0 0 42px;position:relative;
   background:radial-gradient(circle at 34% 28%,#f0d79a,#c9a24b 62%,#a5813a 100%);
   box-shadow:0 4px 14px rgba(201,162,75,.38),inset 0 -2px 6px rgba(0,0,0,.22)}
-body.nvbot-on .nvbot-orb::before,body.nvbot-on .nvbot-orb::after{content:"";position:absolute;left:50%;top:50%;
-  width:16px;height:1.7px;background:#0b1220;border-radius:2px;transform:translate(-50%,-50%);box-shadow:0 -4.5px 0 #0b1220}
+body.nvbot-on .nvbot-orb::before{content:"";position:absolute;left:50%;top:52%;width:9px;height:9px;
+  border-left:2px solid #0b1220;border-top:2px solid #0b1220;border-radius:1px;
+  transform:translate(-50%,-50%) rotate(45deg)}
+body.nvbot-on .nvbot-orb::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;
+  background:#0b1220;border-radius:2px;transform:translate(-50%,-50%);opacity:0}
+body.nvbot-on.nvbot-open .nvbot-orb::before{transform:translate(-50%,-50%) rotate(225deg)}
 body.nvbot-on .nvbot-orb::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0}
-body.nvbot-on.nvbot-open .nvbot-orb::after{opacity:1;transform:translate(-50%,-50%)}
+
 body.nvbot-on .nvbot-pill b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.02rem;letter-spacing:.04em}
 @media(max-width:900px){body.nvbot-on header.nv .nv-burger{display:none!important}body.nvbot-on{padding-bottom:92px}}
 @media(min-width:901px){body.nvbot-on .nvbot-scrim{display:none!important}}
@@ -164,3 +168,8 @@ body.nvbot-on .nw-box{bottom:calc(88px + env(safe-area-inset-bottom))!important}
 body.nvbot-on .nvbot-sheet a.nvbot-lang{border-top:1px solid rgba(201,162,75,.3);margin-top:6px;color:#c9a24b!important;font-size:1.1rem!important;font-weight:400!important;letter-spacing:.02em!important;border-bottom:0}
 /* brand stays legible on the phone header */
 @media(max-width:900px){body.nvbot-on header.nv .brand span{color:#F4EFE2!important}body.nvbot-on header.nv .brand svg circle{fill:#C9A24B}}
+
+/* nothing peeks under the pill: a fade sits behind it */
+body.nvbot-on .nvbot::before{content:"";position:fixed;left:0;right:0;bottom:0;height:104px;z-index:59;
+ pointer-events:none;background:linear-gradient(180deg,rgba(11,18,32,0) 0%,rgba(11,18,32,.82) 55%,rgba(11,18,32,.98) 100%)}
+@media(min-width:901px){body.nvbot-on .nvbot::before{display:none}}
