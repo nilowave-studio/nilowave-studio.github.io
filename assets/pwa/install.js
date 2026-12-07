@@ -50,7 +50,7 @@
     bar = box(slim
       ? '<span class="nw-txt"><b>' + T.t + '</b></span><span class="nw-row"><button class="nw-g" data-x type="button" aria-label="' + T.x + '">×</button>' + (hint ? '' : '<button class="nw-b" data-i type="button">' + T.i + '</button>') + '</span>'
       : '<b>' + T.t + '</b><div style="opacity:.85">' + (hint ? T.ios[0] + ' ' + T.ios[1] : T.d) + '</div><div class="nw-row"><button class="nw-g" data-x type="button">' + T.x + '</button>' + (hint ? '' : '<button class="nw-b" data-i type="button">' + T.i + '</button>') + '</div>');
-    if (slim) { bar.classList.add('nw-slim'); bar.classList.add('nw-inline'); document.body.appendChild(bar); document.body.classList.remove('nv-pad-bottom'); document.body.style.paddingBottom = '0px'; var gap = document.createElement('div'); gap.className = 'nw-inline-gap'; gap.style.height = 'calc(84px + env(safe-area-inset-bottom,0px))'; document.body.appendChild(gap); }
+    if (slim) { bar.classList.add('nw-slim'); bar.classList.add('nw-inline'); document.body.appendChild(bar); }
     bar.querySelector('[data-x]').onclick = function () { try { localStorage.setItem('nilowave-install-dismissed', '1'); } catch (e) {} bar.remove(); };
     var b = bar.querySelector('[data-i]'); if (b) b.onclick = installNow;
     if (!slim) reserve(bar);
