@@ -176,3 +176,8 @@ body.nvbot-on .nvbot::before{content:"";position:fixed;left:0;right:0;bottom:0;h
 
 /* desktop: the pill stays put and turns into the close control */
 @media(min-width:901px){body.nvbot-on.nvbot-open .nvbot-pill{opacity:1!important;pointer-events:auto!important;transform:none!important;border-color:rgba(201,162,75,.85)}}
+
+/* a section that has not been revealed yet is not reachable by keyboard or a
+   screen reader: opacity 0 alone leaves it in the tab order */
+html.js .reveal:not(.in){visibility:hidden}
+html.js .reveal.in{visibility:visible}
