@@ -198,3 +198,8 @@ html.js .reveal.in{visibility:visible}
   body.nvbot-on .nvbot-orb::before,body.nvbot-on .nvbot-orb::after{width:12px}
   body.nvbot-on{padding-bottom:0}
 }
+
+/* Arabic headings: keep a parenthetical such as (إكسل وجوجل شيتس) in one piece and
+   balance the lines, so a closing bracket never lands alone on a line. */
+html[lang="ar"] h1,html[lang="ar"] h2{text-wrap:balance}
+.nw-nw{white-space:nowrap}
