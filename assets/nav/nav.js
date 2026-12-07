@@ -33,3 +33,13 @@ if(m)m.addEventListener("click",function(){set(false)});})();
 
 /* the river, if the reader asks for it */
 (function(){if(document.querySelector("script[data-nile-sound]"))return;var s=document.createElement("script");s.src="/assets/nav/nile-sound.js?v=1";s.defer=true;s.setAttribute("data-nile-sound","");document.head.appendChild(s)})();
+
+/* the header lockup fades out while the footer lockup is on screen, and comes
+   back when the footer leaves. The threshold is asymmetric so the boundary
+   cannot flicker. */
+(function(){var h=document.querySelector("header.nv");if(!h)return;var f=document.querySelector("footer");if(!f)return;
+var at=false;
+function check(){var vh=window.innerHeight||0;var top=f.getBoundingClientRect().top;
+var next=at?(top<vh-8):(top<vh-48);
+if(next!==at){at=next;document.documentElement.classList.toggle("nv-foot",at)}}
+addEventListener("scroll",check,{passive:true});addEventListener("resize",check);check();})();

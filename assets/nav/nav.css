@@ -86,3 +86,10 @@ header.nv .nv-links a.lang::after{-webkit-mask-image:url("data:image/svg+xml,%3C
 html[data-night="1"]{--ink:#03070f;--ink-2:#07101f}
 html[data-night="1"] body{background:#03070f}
 html[data-night="1"] header,html[data-night="1"] header.nv{background:rgba(3,7,15,.94)}
+
+/* scroll targets clear the fixed header (69px + air) */
+html{scroll-padding-top:84px}
+/* the header lockup steps aside while the footer lockup is on screen */
+header.nv .brand{transition:opacity .35s ease}
+html.nv-foot header.nv .brand{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){header.nv .brand{transition:none}}
