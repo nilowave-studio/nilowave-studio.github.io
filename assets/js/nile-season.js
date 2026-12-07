@@ -53,8 +53,11 @@
     '.nse-today{position:absolute;top:-6px;width:2px;height:22px;background:var(--nse-gold);' +
     'transform:translateX(-1px);border-radius:2px}' +
     '[dir=rtl] .nse-today{transform:translateX(1px)}' +
-    '.nse-today b{position:absolute;top:-1.55rem;inset-inline-start:50%;transform:translateX(-50%);' +
-    'font-size:.72rem;font-weight:600;letter-spacing:.04em;color:var(--nse-gold);white-space:nowrap}' +
+    '.nse-today b{position:absolute;top:-1.75rem;inset-inline-start:50%;transform:translateX(-50%);' +
+    'font-size:.72rem;font-weight:600;letter-spacing:.04em;color:var(--nse-gold);white-space:nowrap;' +
+    'background:#0b1220;padding:2px 7px;border-radius:99px;box-shadow:0 0 0 1px var(--nse-line)}' +
+    '.nse-today[data-edge="start"] b{inset-inline-start:-2px;transform:none}' +
+    '.nse-today[data-edge="end"] b{inset-inline-start:auto;inset-inline-end:-2px;transform:none}' +
     '.nse-ends{display:flex;justify-content:space-between;gap:1rem;margin-top:.55rem;font-size:.76rem;opacity:.62}' +
     '[dir=rtl] .nse-ends{flex-direction:row-reverse}' +
     '.nse-note{margin:.7rem 0 0;font-size:.85rem;opacity:.7}' +
@@ -102,7 +105,7 @@
       '<div class="nse" role="img" aria-label="' + (ar ? 'موضع اليوم في موسم الفيضان: ' + copticDate : 'Where today sits in the flood season: ' + copticDate) + '">' +
         '<div class="nse-head"><span class="nse-k">' + head + '</span><span class="nse-d">' + copticDate + ' — ' + note + '</span></div>' +
         '<div class="nse-bar"><span class="nse-fill" style="width:' + pct.toFixed(2) + '%"></span>' +
-          '<span class="nse-today" style="inset-inline-start:' + pct.toFixed(2) + '%"' + (state === 'in' ? '' : ' data-off="1"') + '><b>' + mark + '</b></span></div>' +
+          '<span class="nse-today" data-edge="' + (pct < 12 ? 'start' : (pct > 88 ? 'end' : 'mid')) + '" style="inset-inline-start:' + pct.toFixed(2) + '%"' + (state === 'in' ? '' : ' data-off="1"') + '><b>' + mark + '</b></span></div>' +
         '<div class="nse-ends"><span>' + startLbl + '</span><span>' + endLbl + '</span></div>' +
       '</div>';
   }
