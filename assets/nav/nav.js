@@ -70,6 +70,8 @@ sheet.setAttribute("role","dialog");sheet.setAttribute("aria-label","Menu");
 var ar={studio:"الاستوديو",products:"المنتجات",tools:"الأدوات المجانية",courses:"الكورسات",updates:"التحديثات",shop:"المتجر",founder:"المؤسس",lang:"English"};
 [].forEach.call(nav.querySelectorAll("a"),function(a){
   var c=a.cloneNode(true);var k=a.getAttribute("data-k");
+  var act=c.classList.contains("active");
+  c.className=act?"active":"";
   if(k&&ar[k]){var s=document.createElement("span");s.className="nvbot-ar";s.textContent=ar[k];c.appendChild(s)}
   sheet.appendChild(c);
 });
