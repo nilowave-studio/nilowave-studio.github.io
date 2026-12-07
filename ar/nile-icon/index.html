@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="build" content="ff007a8a">
+<link rel="preload" href="/assets/fonts/cormorantgaramond-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>العلامة — Nilowave</title>
+<meta name="description" content="مقياس النيل في جزيرة الروضة صار علامة Nilowave: قرص شمس فوق خطين من الماء. القصة تُروى وأنت تنزل بالصفحة.">
+<link rel="canonical" href="https://nilowave.pages.dev/ar/nile-icon/">
+<link rel="alternate" hreflang="en" href="https://nilowave.pages.dev/nile-icon/">
+<link rel="alternate" hreflang="ar" href="https://nilowave.pages.dev/ar/nile-icon/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nilowave">
+<meta property="og:title" content="العلامة — Nilowave">
+<meta property="og:description" content="مقياس النيل في جزيرة الروضة صار علامة Nilowave: قرص شمس فوق خطين من الماء. القصة تُروى وأنت تنزل بالصفحة.">
+<meta property="og:url" content="https://nilowave.pages.dev/ar/nile-icon/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230b1220'/%3E%3Ccircle cx='24' cy='18' r='8' fill='%23c9a24b'/%3E%3Cpath d='M6 32c5-6 9-6 14 0s9 6 14 0 9-6 12 0' stroke='%233f7d8c' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+  :root{--ink:#0b1220;--ink2:#0f1a2e;--gold:#c9a24b;--nile:#3f7d8c;--white:#f4f1e8;--line:rgba(201,162,75,.22)}
+  *{box-sizing:border-box}
+  html{background:var(--ink);color:var(--white);scroll-behavior:smooth}
+  body{margin:0;font-family:"Noto Sans Arabic",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .ni-top{position:fixed;inset-block-start:0;inset-inline:0;z-index:9;display:flex;align-items:center;
+    justify-content:space-between;padding:18px clamp(16px,4vw,48px);
+    background:linear-gradient(180deg,rgba(11,18,32,.94),rgba(11,18,32,0))}
+  .ni-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold);
+    font-size:.78rem;letter-spacing:.24em;text-transform:uppercase}
+  .ni-brand svg{width:26px;height:26px}
+  .ni-lang{text-decoration:none;font-size:.82rem;letter-spacing:.1em;color:rgba(244,241,232,.7);
+    border:1px solid var(--line);border-radius:999px;padding:.42rem .9rem}
+  .ni-lang:hover{color:var(--gold);border-color:var(--gold)}
+
+  /* ---------- first screen ---------- */
+  .ni-hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+    align-items:center;gap:clamp(24px,5vw,72px);padding:clamp(96px,12vh,140px) clamp(18px,5vw,72px) clamp(40px,8vh,80px);
+    position:relative;overflow:hidden}
+  .ni-hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(70% 55% at 72% 30%,rgba(63,125,140,.16),transparent 70%),
+               radial-gradient(60% 50% at 20% 80%,rgba(201,162,75,.1),transparent 72%)}
+  .ni-copy{position:relative;z-index:2;max-width:34ch}
+  .ni-kicker{margin:0 0 18px;color:var(--gold);font-size:.76rem;letter-spacing:.26em;text-transform:uppercase}
+  h1{font-family:"Noto Sans Arabic","Cormorant Garamond",serif;font-weight:400;font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.5;margin:0 0 22px;letter-spacing:.004em}
+  .ni-lede{margin:0;font-size:clamp(.96rem,1.15vw,1.08rem);line-height:1.85;color:rgba(244,241,232,.74);max-width:44ch}
+  .ni-cue{margin:clamp(28px,5vh,46px) 0 0;display:inline-flex;align-items:center;gap:10px;font-size:.8rem;
+    letter-spacing:.14em;text-transform:uppercase;color:rgba(244,241,232,.55)}
+  .ni-cue i{display:block;width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:niCue 2.4s ease-in-out infinite}
+  @keyframes niCue{0%,100%{transform:scaleY(.55);opacity:.5}50%{transform:scaleY(1);opacity:1}}
+  @media(prefers-reduced-motion:reduce){.ni-cue i{animation:none}}
+
+  .ni-stage{position:relative;z-index:2;display:flex;justify-content:center;align-items:flex-end}
+  .ni-shaft{width:min(320px,74vw);height:auto;overflow:visible}
+  .ni-col{fill:none;stroke:var(--gold);stroke-width:1.6;opacity:.9}
+  .ni-tick{stroke:var(--gold);stroke-width:1;opacity:.42}
+  .ni-tick--5{opacity:.8;stroke-width:1.4}
+  .ni-text{stroke:var(--gold);stroke-width:.5;opacity:.12}
+  .ni-water{fill:var(--nile);opacity:.62}
+  .ni-waterline{stroke:var(--white);stroke-width:1.4;opacity:.55}
+  .ni-cap{fill:none;stroke:var(--gold);stroke-width:1.4;opacity:.55}
+  .ni-label{position:absolute;inset-block-end:-1.6rem;inset-inline-start:50%;transform:translateX(-50%);
+    font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(201,162,75,.75);white-space:nowrap}
+  [dir=rtl] .ni-label{transform:translateX(50%)}
+
+  /* scroll-driven: the water climbs the shaft as the hero is scrolled */
+  @supports (animation-timeline: scroll()){
+    .ni-water-rise{animation:niRise linear both;animation-timeline:scroll(root block);animation-range:0 60vh}
+    @keyframes niRise{from{transform:translateY(210px)}to{transform:translateY(0)}}
+    .ni-hero .ni-copy{animation:niFade linear both;animation-timeline:scroll(root block);animation-range:0 40vh}
+    @keyframes niFade{from{opacity:1}to{opacity:.25}}
+  }
+  @media(max-width:900px){
+    .ni-hero{grid-template-columns:1fr;justify-items:center;text-align:center;gap:34px;padding-block:104px 56px}
+    .ni-copy{max-width:46ch}
+    .ni-lede{margin-inline:auto}
+    .ni-cue{justify-content:center}
+    .ni-shaft{width:min(200px,52vw)}
+  }
+</style>
+</head>
+<body>
+<header class="ni-top">
+  <a class="ni-brand" href="/ar/">
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="20" r="9" fill="#c9a24b"/><path d="M4 34c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/><path d="M4 41c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#c9a24b" stroke-width="3" stroke-linecap="round" opacity=".65"/></svg>
+    Nilowave
+  </a>
+  <a class="ni-lang" href="https://nilowave.pages.dev/nile-icon/">English</a>
+</header>
+
+<main>
+<section class="ni-hero">
+  <div class="ni-copy">
+    <p class="ni-kicker">العلامة</p>
+    <h1>بئرٌ وعمودٌ ورقمٌ كان يقول لمصر متى تزرع.</h1>
+    <p class="ni-lede">مقياس النيل في جزيرة الروضة أقدم أداة قياس ما زالت قائمة في وادي النيل. شكله صار علامتنا: قرص شمس فوق خطين من الماء.</p>
+    <p class="ni-cue"><i aria-hidden="true"></i>انزل — الماء يرتفع</p>
+  </div>
+  <div class="ni-stage">
+    <svg class="ni-shaft" viewBox="0 0 240 420" role="img" aria-label="عمود القياس">
+      <defs>
+        <clipPath id="niShaftClip"><rect x="86" y="24" width="68" height="368" rx="6"/></clipPath>
+      </defs>
+      <rect class="ni-cap" x="72" y="10" width="96" height="16" rx="4"/>
+      <rect class="ni-col" x="86" y="24" width="68" height="368" rx="6"/>
+      <g clip-path="url(#niShaftClip)">
+        <g class="ni-water-rise">
+          <path class="ni-water" d="M86 262h68v130H86z"/>
+          <path class="ni-waterline" d="M86 262c11 0 11 6 22 6s11-6 22-6 11 6 24 6"/>
+        </g>
+        <g class="ni-text">
+          <path d="M92 40v340M148 40v340M92 100h56M92 160h56M92 220h56M92 280h56M92 340h56"/>
+        </g>
+      </g>
+      <g class="ni-tick">
+        <path d="M74 60h12M74 100h12M74 140h12M74 180h12M74 220h12M74 260h12M74 300h12M74 340h12M74 380h12"/>
+        <path d="M154 60h12M154 100h12M154 140h12M154 180h12M154 220h12M154 260h12M154 300h12M154 340h12M154 380h12"/>
+      </g>
+      <g class="ni-tick--5">
+        <path d="M66 100h20M66 220h20M66 340h20"/>
+        <path d="M154 100h20M154 220h20M154 340h20"/>
+      </g>
+      <rect class="ni-cap" x="72" y="392" width="96" height="16" rx="4"/>
+    </svg>
+    <span class="ni-label">٢٨ هاتور</span>
+  </div>
+</section>
+</main>
+</body>
+</html>
