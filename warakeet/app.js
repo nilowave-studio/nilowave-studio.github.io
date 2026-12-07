@@ -19,7 +19,7 @@ L.load('garden_far.png',t=>{t.minFilter=THREE.LinearFilter;plane(t,30,16.9,-5.2,
 const portrait=W/H<0.95;
 L.load('parrot_ink.png',t=>{t.minFilter=THREE.LinearFilter;plane(t,portrait?0.95:2.05,portrait?1.28:2.77,-1.0,portrait?0.0:2.12,portrait?1.42:0.42,1);});
 L.load(portrait?'garden_near_m.png':'garden_near.png',t=>{t.minFilter=THREE.LinearFilter;
-  if(portrait){plane(t,12,5.0,1.7,0,-2.05,1);}else{plane(t,20,6.6,1.7,0,-2.75,1);}});
+  if(portrait){plane(t,12,1.75,1.7,0,-1.28,1);}else{plane(t,20,6.6,1.7,0,-2.75,1);}});
 L.load('cover1.png',t=>{t.minFilter=THREE.LinearFilter;const m=plane(t,portrait?0.72:1.02,portrait?0.90:1.28,0.35,portrait?1.28:1.86,portrait?-1.95:-0.74,1,0.05);if(portrait)m.visible=false;});
 L.load('paper.png',t=>{t.minFilter=THREE.LinearFilter;plane(t,34,19,-7.0,0,0,1);});
 shadow(1.86,-1.46,1.3,0.26,0.30,0.85);
