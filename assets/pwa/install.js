@@ -14,7 +14,7 @@
   var ua = navigator.userAgent, ios = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var deferred = null, bar = null, refreshing = false;
   var css = document.createElement('style');
-  css.textContent = '.nw-box{position:fixed;inset-inline-end:20px;inset-inline-start:auto;bottom:max(20px,env(safe-area-inset-bottom));z-index:9999;width:min(300px,calc(100vw - 40px));margin:0;background:#111a2e;color:#e9e4d6;border:1px solid #c9a24b;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.45);font:14px/1.5 system-ui,"Noto Sans Arabic",sans-serif}.nw-box b{color:#c9a24b}.nw-row{display:flex;gap:8px;margin-top:10px;justify-content:flex-end;align-items:center}.nw-b{background:#c9a24b;border:0;color:#0b1220;border-radius:8px;padding:7px 16px;font:inherit;font-weight:700;cursor:pointer}.nw-g{background:none;border:1px solid #3a4560;color:#e9e4d6;border-radius:8px;padding:7px 14px;cursor:pointer;font:inherit}.nw-box .nw-d{font-size:12.5px;opacity:.82;margin-top:3px}.nw-box .nw-x{background:none;border:0;color:#8693aa;font:inherit;font-size:19px;line-height:1;cursor:pointer;padding:0 4px;align-self:center}.nw-ver{margin-top:10px;font-size:12px;color:#8693aa;text-align:center}.nw-ver button{background:none;border:0;color:#c9a24b;cursor:pointer;font:inherit;text-decoration:underline;padding:0 4px}header.nv .nv-links a.nw-inst{border:1px solid #c9a24b;border-radius:2rem;padding:.3rem .85rem;font-size:.85rem;color:#c9a24b}header.nv .nv-links a.nw-inst::after{display:none}.nw-box.nw-slim{inset-inline:0;bottom:0;width:auto;margin:0;border-radius:0;border:0;border-top:1px solid #c9a24b;padding:8px 14px;padding-bottom:max(8px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.35}.nw-slim .nw-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nw-slim .nw-row{margin:0;flex:0 0 auto;gap:6px}.nw-slim .nw-b,.nw-slim .nw-g{padding:6px 12px;font-size:13px}';
+  css.textContent = '.nw-box{position:fixed;inset-inline-end:20px;inset-inline-start:auto;bottom:max(20px,env(safe-area-inset-bottom));z-index:9999;width:min(264px,calc(100vw - 40px));margin:0;background:#111a2e;color:#e9e4d6;border:1px solid #c9a24b;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.45);font:14px/1.5 system-ui,"Noto Sans Arabic",sans-serif}.nw-box b{color:#c9a24b}.nw-row{display:flex;gap:8px;margin-top:10px;justify-content:flex-end;align-items:center}.nw-b{background:#c9a24b;border:0;color:#0b1220;border-radius:8px;padding:7px 16px;font:inherit;font-weight:700;cursor:pointer}.nw-g{background:none;border:1px solid #3a4560;color:#e9e4d6;border-radius:8px;padding:7px 14px;cursor:pointer;font:inherit}.nw-box .nw-d{font-size:12.5px;opacity:.82;margin-top:3px}.nw-box .nw-x{background:none;border:0;color:#8693aa;font:inherit;font-size:19px;line-height:1;cursor:pointer;padding:0 4px;align-self:center}.nw-ver{margin-top:10px;font-size:12px;color:#8693aa;text-align:center}.nw-ver button{background:none;border:0;color:#c9a24b;cursor:pointer;font:inherit;text-decoration:underline;padding:0 4px}header.nv .nv-links a.nw-inst{border:1px solid #c9a24b;border-radius:2rem;padding:.3rem .85rem;font-size:.85rem;color:#c9a24b}header.nv .nv-links a.nw-inst::after{display:none}.nw-box.nw-slim{inset-inline:0;bottom:0;width:auto;margin:0;border-radius:0;border:0;border-top:1px solid #c9a24b;padding:8px 14px;padding-bottom:max(8px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.35}.nw-slim .nw-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nw-slim .nw-row{margin:0;flex:0 0 auto;gap:6px}.nw-slim .nw-b,.nw-slim .nw-g{padding:6px 12px;font-size:13px}';
   document.head.appendChild(css);
   /* reserve page space equal to the banner, so a fixed banner never sits on top of page content */
   function reserve(el) {
@@ -53,7 +53,31 @@
     if (slim) bar.classList.add('nw-slim');
     bar.querySelector('[data-x]').onclick = function () { try { localStorage.setItem('nilowave-install-dismissed', '1'); } catch (e) {} bar.remove(); };
     var b = bar.querySelector('[data-i]'); if (b) b.onclick = installNow;
-    if (slim) reserve(bar);
+    if (slim) reserve(bar); else pickSide(bar);
+  }
+  /* the toast must not sit on a card: measure both bottom corners and take the free one */
+  function pickSide(el) {
+    try {
+      var r = el.getBoundingClientRect();
+      var w = r.width || 264, h = r.height || 120;
+      var vh = innerHeight, vw = innerWidth;
+      var items = [].slice.call(document.querySelectorAll('.card,.tcard,.mw-plaque,.tw-card,.grid a,article')).map(function (n) { return n.getBoundingClientRect(); });
+      var area = function (x, y) {
+        var box = { left: x, right: x + w, top: y, bottom: y + h }, sum = 0;
+        items.forEach(function (c) {
+          var ox = Math.min(box.right, c.right) - Math.max(box.left, c.left);
+          var oy = Math.min(box.bottom, c.bottom) - Math.max(box.top, c.top);
+          if (ox > 0 && oy > 0) sum += ox * oy;
+        });
+        return sum;
+      };
+      var y = vh - h - 20, gap = 20;
+      var leftA = area(gap, y), rightA = area(vw - w - gap, y);
+      if (leftA === 0 && rightA === 0) return;
+      var wantRight = rightA < leftA;
+      el.style.insetInlineStart = wantRight ? 'auto' : gap + 'px';
+      el.style.insetInlineEnd = wantRight ? gap + 'px' : 'auto';
+    } catch (e) {}
   }
   /* the prompt waits for a real scroll (300px): it never opens on top of the page. */
   var armed = false, fired = false;
