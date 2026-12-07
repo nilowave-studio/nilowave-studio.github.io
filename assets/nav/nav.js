@@ -39,7 +39,9 @@ if(m)m.addEventListener("click",function(){set(false)});})();
    cannot flicker. */
 (function(){var h=document.querySelector("header.nv");if(!h)return;var f=document.querySelector("footer");if(!f)return;
 var at=false;
+var t=null;
 function check(){var vh=window.innerHeight||0;var top=f.getBoundingClientRect().top;
 var next=at?(top<vh-8):(top<vh-48);
 if(next!==at){at=next;document.documentElement.classList.toggle("nv-foot",at)}}
-addEventListener("scroll",check,{passive:true});addEventListener("resize",check);check();})();
+function soon(){check();clearTimeout(t);t=setTimeout(check,150)}
+addEventListener("scroll",soon,{passive:true});addEventListener("resize",soon);addEventListener("load",soon);check();})();
