@@ -143,6 +143,17 @@ h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clam
   border:1px solid var(--line);color:rgba(244,241,232,.82);transition:color .2s,border-color .2s}
 .ni-links a:hover{color:var(--gold);border-color:var(--gold)}
 
+
+/* ---------- sources ---------- */
+.ni-src{max-width:64ch;margin:0 auto;padding:0 clamp(18px,5vw,72px) clamp(64px,9vh,104px);
+  font-size:.8rem;line-height:1.95;color:rgba(244,241,232,.52);text-align:start}
+.ni-src b{display:block;margin:0 0 10px;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;
+  color:rgba(201,162,75,.72);font-weight:400}
+.ni-src a{color:rgba(244,241,232,.74);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.ni-src a:hover{color:var(--gold)}
+.ni-src p{margin:0 0 8px}
+@media(max-width:900px){.ni-src{text-align:start;padding-inline:22px}}
+
 @media(max-width:900px){
   .ni-hero-in,.ni-scene-in{grid-template-columns:1fr;justify-items:center;text-align:center;gap:20px;
     padding-block:84px 36px}
