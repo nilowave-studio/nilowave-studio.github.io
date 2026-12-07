@@ -97,6 +97,12 @@ pill.innerHTML='<span class="nvbot-orb" aria-hidden="true"></span><b>'+menuLabel
 bot.appendChild(scrim);bot.appendChild(sheet);if(pill)bot.appendChild(pill);
 document.body.insertBefore(bot,document.body.firstChild);
 document.body.classList.add("nvbot-on");
+if(!skipPill&&window.matchMedia("(max-width:900px)").matches){
+  var nvTop=function(){var y=window.pageYOffset||document.documentElement.scrollTop||0;var atTop=y<140;
+    document.body.classList.toggle("nvbot-top",atTop);
+    if(atTop&&document.body.classList.contains("nvbot-open")){try{set(false)}catch(e){}}};
+  addEventListener("scroll",nvTop,{passive:true});addEventListener("resize",nvTop);nvTop();
+}
 if(skipPill&&bg){document.body.classList.add("nvbot-burger");
  bg.setAttribute("aria-controls","nvbot-sheet");bg.setAttribute("aria-label",menuLabel);bg.setAttribute("aria-expanded","false");
  bg.addEventListener("click",function(e){e.stopPropagation();set(!document.body.classList.contains("nvbot-open"))});}

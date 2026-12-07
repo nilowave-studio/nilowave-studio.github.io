@@ -183,3 +183,11 @@ body.nvbot-on .nvbot::before{content:"";position:fixed;left:0;right:0;bottom:0;h
    screen reader: opacity 0 alone leaves it in the tab order */
 html.js .reveal:not(.in){visibility:hidden}
 html.js .reveal.in{visibility:visible}
+
+/* mobile: the floating menu pill waits until the first screen is scrolled past,
+   so it never sits on top of the page's opening lines */
+@media(max-width:900px){
+  body.nvbot-on.nvbot-top .nvbot-pill{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(16px)}
+  body.nvbot-on.nvbot-top header.nv .nv-burger{display:flex!important}
+  body.nvbot-on.nvbot-top{padding-bottom:0}
+}
