@@ -76,13 +76,13 @@ sheet.setAttribute("aria-hidden","true");sheet.inert=true;
 var ar={studio:"الاستوديو",products:"المنتجات",tools:"الأدوات المجانية",courses:"الكورسات",updates:"التحديثات",shop:"المتجر",founder:"المؤسس",lang:"English"};
 [].forEach.call(nav.querySelectorAll("a"),function(a){
   var c=a.cloneNode(true);var k=a.getAttribute("data-k");
-  var act=c.classList.contains("active");
+  var act=c.classList.contains("active");var hasLang=c.classList.contains("lang");
   c.className=act?"active":"";
   c.removeAttribute("aria-expanded");
-  if(c.classList.contains("lang")){c.classList.add("nvbot-lang")}
+  if(hasLang){c.classList.add("nvbot-lang")}
   sheet.appendChild(c);
 });
-var langRow=sheet.querySelector("a.lang");
+var langRow=sheet.querySelector("a.nvbot-lang");
 if(langRow)sheet.appendChild(langRow);
 var pill=document.createElement("button");pill.type="button";pill.className="nvbot-pill";
 pill.setAttribute("aria-expanded","false");pill.setAttribute("aria-controls","nvbot-sheet");
