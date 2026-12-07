@@ -36,8 +36,6 @@ html[dir="rtl"] .lang{letter-spacing:.02em}
 .scene{position:relative;height:160vh}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--navy);isolation:isolate}
 .art,.veil,.cap{position:absolute;inset:0}
-.plate{position:absolute;inset:0;overflow:hidden}
-.plate img{width:100%;height:100%;object-fit:cover;filter:blur(58px) saturate(.95) brightness(.5);transform:scale(1.34)}
 .grain{position:absolute;inset:-6%;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
   background:url(/preview/nile-mark/panels/grain.png) repeat;background-size:128px 128px}
 .art picture{display:contents}
@@ -79,11 +77,10 @@ html[dir="ltr"] .en{display:inline}
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .scene{view-timeline-name:--sc;view-timeline-axis:block}
-    .art,.cap,.grain,.plate{animation-duration:1s;animation-fill-mode:both;animation-timing-function:linear;animation-timeline:--sc;animation-range:cover 0% cover 100%}
+    .art,.cap,.grain{animation-duration:1s;animation-fill-mode:both;animation-timing-function:linear;animation-timeline:--sc;animation-range:cover 0% cover 100%}
     .art{animation-name:artmove}
     .cap{animation-name:capmove}
     .grain{animation-name:grainmove}
-    .plate{animation-name:platemove}
   }
 }
 @supports (animation-timeline: scroll()) {
@@ -95,10 +92,6 @@ html[dir="ltr"] .en{display:inline}
 @keyframes artmove{
   from{transform:translate(var(--ax0,0%),var(--ay0,0%)) scale(var(--az0,1))}
   to{transform:translate(var(--ax1,0%),var(--ay1,0%)) scale(var(--az1,1.04))}
-}
-@keyframes platemove{
-  from{transform:translate(0,0) scale(1.06)}
-  to{transform:translate(-2%,2%) scale(1.18)}
 }
 @keyframes grainmove{
   from{transform:translate(0,0)}
@@ -118,17 +111,10 @@ html[dir="ltr"] .en{display:inline}
 #s4{--bx0:2.5%;--bx1:-2.5%;--ax0:-1.5%;--ax1:1.5%;--az0:1.02;--az1:1.16;--pos:50% 50%}
 #s5{--by0:-2.5%;--by1:2.5%;--ay0:1.5%;--ay1:-1.5%;--az0:1.02;--az1:1.16;--pos:50% 50%}
 #s6{--bx0:2.5%;--bx1:-2.5%;--ax0:-1.5%;--ax1:1.5%;--az0:1.02;--az1:1.16;--pos:50% 50%}
-#s7{--by0:2%;--by1:-2.5%;--ay0:1.5%;--ay1:-1.5%;--az0:1;--az1:1.12;--pos:50% 50%}
+#s7{--by0:2%;--by1:-2.5%;--ay0:1.5%;--ay1:-1.5%;--az0:1.02;--az1:1.16;--pos:50% 50%}
 #s8{--by0:-2%;--by1:2.5%;--ay0:1.5%;--ay1:-1.5%;--az0:1.14;--az1:1.02;--pos:50% 50%}
 /* a portrait drawing that a landscape crop would cut in half keeps its whole page:
    its own edge colour carries the frame, so nothing reads as an empty band */
-/* scene 7: the glyph stays whole and uncut, feathered into a full-bleed field
-   of its own panel, so no band reads as empty and no box edge shows */
-@media(min-width:601px){
-  #s7 .art img{object-fit:contain;
-    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%,#000 70%,transparent 100%);
-    mask-image:linear-gradient(to right,transparent 0,#000 30%,#000 70%,transparent 100%)}
-}
 @media(max-width:600px){
   #s3{--pos:22% 50%}
   #s2,#s7{--pos:50% 50%}
@@ -198,7 +184,6 @@ html[dir="ltr"] .en{display:inline}
 
   <section class="scene" id="s7">
     <div class="stage">
-      <div class="plate" aria-hidden="true"><img src="/preview/nile-mark/panels/n7.webp" alt="" loading="lazy" decoding="async"></div>
       <figure class="art"><img src="/preview/nile-mark/panels/n7.webp" width="840" height="1050" alt="" loading="lazy" decoding="async"></figure>
       <div class="grain" aria-hidden="true"></div>
       <div class="veil" aria-hidden="true"></div>
