@@ -143,5 +143,19 @@ body.nvbot-on .nvbot-orb::after{transform:translate(-50%,-50%) rotate(90deg);opa
 body.nvbot-on.nvbot-open .nvbot-orb::after{opacity:1;transform:translate(-50%,-50%)}
 body.nvbot-on .nvbot-pill b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.02rem;letter-spacing:.04em}
 @media(max-width:900px){body.nvbot-on header.nv .nv-burger{display:none!important}body.nvbot-on{padding-bottom:92px}}
-@media(min-width:901px){body.nvbot-on .nvbot,body.nvbot-on .nvbot-scrim{display:none!important}}
+@media(min-width:901px){body.nvbot-on .nvbot-scrim{display:none!important}}
+@media(min-width:901px){
+ body.nvbot-on header.nv .nv-links{display:none!important}
+ body.nvbot-on .nvbot-pill{position:fixed;top:9px;inset-inline-end:5vw;left:auto;bottom:auto;transform:none;height:44px;padding:0 16px 0 6px;z-index:61}
+ body.nvbot-on .nvbot-pill:active{transform:scale(.98)}
+ body.nvbot-on .nvbot-orb{width:34px;height:34px;flex:0 0 34px}
+ body.nvbot-on .nvbot-orb::before,body.nvbot-on .nvbot-orb::after{width:13px}
+ body.nvbot-on .nvbot-pill b{font-size:.98rem}
+ body.nvbot-on .nvbot-sheet{top:62px;inset-inline-end:5vw;left:auto;bottom:auto;width:min(340px,92vw);border-radius:16px;transform:translateY(-14px);opacity:0;max-height:calc(100dvh - 90px)}
+ body.nvbot-on.nvbot-open .nvbot-sheet{transform:none;opacity:1}
+ body.nvbot-on .nvbot-sheet a{font-size:1.18rem;padding:.8rem 1.05rem}
+}
+/* the install banner must never sit on top of the pill */
+body.nvbot-on .nw-box{bottom:calc(88px + env(safe-area-inset-bottom))!important}
+@media(min-width:901px){body.nvbot-on .nw-box{bottom:24px!important}}
 @media(prefers-reduced-motion:reduce){body.nvbot-on .nvbot-sheet,body.nvbot-on .nvbot-pill{transition:none}}

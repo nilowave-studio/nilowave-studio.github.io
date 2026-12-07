@@ -58,33 +58,56 @@ if(next!==at){at=next;document.documentElement.classList.toggle("nv-wall",at)}}
 function soon(){check();clearTimeout(t);t=setTimeout(check,150)}
 addEventListener("scroll",soon,{passive:true});addEventListener("resize",soon);addEventListener("load",soon);check();})();
 
-/* bottom morph navigation on phones (not on /tools/ or /quote/) */
+/* bottom morph navigation: pill + sheet on phones, minimal top bar on desktop.
+   Skipped on /tools/ and /quote/ in both languages. Idempotent: nav.js can be
+   loaded twice on a page and must still build one pill. */
 (function(){
-if(/^\/(tools|quote)(\/|$)/.test(location.pathname))return;
+if(window.__nvbotBuilt)return;window.__nvbotBuilt=1;
+if(/^\/(ar\/)?(tools|quote)(\/|$)/.test(location.pathname))return;
 var h=document.querySelector("header.nv");if(!h)return;
 var nav=h.querySelector(".nv-links");if(!nav)return;
+if(document.querySelector(".nvbot"))return;
+var isAr=/^ar/i.test(document.documentElement.lang||"");
 var bot=document.createElement("div");bot.className="nvbot";
 var scrim=document.createElement("div");scrim.className="nvbot-scrim";
 var sheet=document.createElement("div");sheet.className="nvbot-sheet";sheet.id="nvbot-sheet";
-sheet.setAttribute("role","dialog");sheet.setAttribute("aria-label","Menu");
+sheet.setAttribute("role","dialog");sheet.setAttribute("aria-modal","true");sheet.setAttribute("aria-label",isAr?"القائمة":"Menu");
+sheet.setAttribute("aria-hidden","true");sheet.inert=true;
 var ar={studio:"الاستوديو",products:"المنتجات",tools:"الأدوات المجانية",courses:"الكورسات",updates:"التحديثات",shop:"المتجر",founder:"المؤسس",lang:"English"};
 [].forEach.call(nav.querySelectorAll("a"),function(a){
   var c=a.cloneNode(true);var k=a.getAttribute("data-k");
   var act=c.classList.contains("active");
   c.className=act?"active":"";
-  if(k&&ar[k]){var s=document.createElement("span");s.className="nvbot-ar";s.textContent=ar[k];c.appendChild(s)}
+  c.removeAttribute("aria-expanded");
+  if(!isAr&&k&&ar[k]){var s=document.createElement("span");s.className="nvbot-ar";s.textContent=ar[k];c.appendChild(s)}
   sheet.appendChild(c);
 });
 var pill=document.createElement("button");pill.type="button";pill.className="nvbot-pill";
 pill.setAttribute("aria-expanded","false");pill.setAttribute("aria-controls","nvbot-sheet");
-pill.innerHTML='<span class="nvbot-orb"></span><b>Nilowave</b>';
+pill.setAttribute("aria-label",isAr?"القائمة":"Menu");
+pill.innerHTML='<span class="nvbot-orb" aria-hidden="true"></span><b>Nilowave</b>';
 bot.appendChild(scrim);bot.appendChild(sheet);bot.appendChild(pill);
 document.body.appendChild(bot);
 document.body.classList.add("nvbot-on");
-function set(o){document.body.classList.toggle("nvbot-open",o);pill.setAttribute("aria-expanded",o?"true":"false")}
+var links=[].slice.call(sheet.querySelectorAll("a"));
+function set(o){
+  document.body.classList.toggle("nvbot-open",o);
+  pill.setAttribute("aria-expanded",o?"true":"false");
+  sheet.setAttribute("aria-hidden",o?"false":"true");
+  if(o){sheet.inert=false}else{sheet.inert=true}
+  if(o&&links[0]){setTimeout(function(){links[0].focus()},60)}
+  if(!o){try{pill.focus()}catch(e){}}
+}
 pill.addEventListener("click",function(e){e.stopPropagation();set(!document.body.classList.contains("nvbot-open"))});
 scrim.addEventListener("click",function(){set(false)});
 sheet.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});
-addEventListener("resize",function(){if(innerWidth>900)set(false)});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&document.body.classList.contains("nvbot-open")){set(false);return}
+  if(e.key!=="Tab"||!document.body.classList.contains("nvbot-open"))return;
+  if(!links.length)return;
+  var first=links[0],last=links[links.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+});
+addEventListener("resize",function(){if(innerWidth>900&&document.body.classList.contains("nvbot-open"))set(false)});
 })();
