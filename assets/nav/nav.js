@@ -101,6 +101,11 @@ if(skipPill&&bg)document.body.classList.add("nvbot-burger");
 if(bg){
  bg.setAttribute("aria-controls","nvbot-sheet");bg.setAttribute("aria-label",menuLabel);bg.setAttribute("aria-expanded","false");
  bg.addEventListener("click",function(e){e.stopPropagation();set(!document.body.classList.contains("nvbot-open"))});}
+var brandSvg=h.querySelector(".brand svg");
+var head=document.createElement("div");head.className="nvs-head";
+if(brandSvg)head.appendChild(brandSvg.cloneNode(true));
+var nm=document.createElement("b");nm.textContent="Nilowave";head.appendChild(nm);
+sheet.insertBefore(head,sheet.firstChild);
 var links=[].slice.call(sheet.querySelectorAll("a"));
 function set(o){
   document.body.classList.toggle("nvbot-open",o);

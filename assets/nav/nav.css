@@ -203,3 +203,64 @@ html[lang="ar"] h1,html[lang="ar"] h2{text-wrap:balance}
   body.nvbot-on header.nv .nv-burger{display:flex!important}
   body.nvbot-on #toTop,body.nvbot-on .toTop,body.nvbot-on #to-top{display:none!important}
 }
+
+/* ---------- phone menu sheet: a designed panel, not a list ---------- */
+@media(max-width:900px){
+  /* nothing of the page shows through: no soft glow behind the panel */
+  body.nvbot-on .nvbot-scrim{background:rgba(5,9,16,.86)}
+  body.nvbot-on .nvbot-sheet{
+    left:10px;right:10px;top:10px;bottom:auto;
+    background:linear-gradient(180deg,#121D33 0%,#0D1728 46%,#0A1220 100%);
+    border:1px solid rgba(201,162,75,.4);border-radius:20px;
+    box-shadow:0 28px 64px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);
+    padding:0 0 10px;overflow:hidden;max-height:calc(100dvh - 20px);
+    transform:translateY(-16px) scale(.995);opacity:0;
+    transition:transform .3s cubic-bezier(.22,.7,.24,1),opacity .22s ease}
+  body.nvbot-on.nvbot-open .nvbot-sheet{transform:none;opacity:1}
+  /* a single hairline of light across the top instead of a glowing mass */
+  body.nvbot-on .nvbot-sheet::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(201,162,75,.85) 30%,rgba(201,162,75,.85) 70%,transparent)}
+  body.nvbot-on .nvbot-sheet::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;pointer-events:none;
+    background:linear-gradient(180deg,rgba(63,125,140,0),rgba(63,125,140,.09))}
+  /* the panel's own header: the mark, the name, a thin rule */
+  body.nvbot-on .nvs-head{display:flex;align-items:center;gap:.55rem;padding:1.1rem 1.5rem .9rem;
+    border-bottom:1px solid rgba(201,162,75,.3)}
+  body.nvbot-on .nvs-head svg{height:26px;width:auto;flex:0 0 auto}
+  body.nvbot-on .nvs-head b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.3rem;
+    letter-spacing:.03em;color:#f4efe2}
+  /* items: heavier, roomier, separated by a hairline, no boxes */
+  body.nvbot-on .nvbot-sheet a,body.nvbot-on .nvbot-sheet a.active{
+    font-size:1.52rem!important;font-weight:600!important;letter-spacing:.005em!important;
+    padding:1.02rem 1.5rem!important;border-bottom:1px solid rgba(201,162,75,.13)!important;
+    color:#f4efe2!important;background:none!important;box-shadow:none!important;border-radius:0!important}
+  body.nvbot-on .nvbot-sheet a.active{color:#e8cf8f!important}
+  body.nvbot-on .nvbot-sheet a:active{background:rgba(201,162,75,.07)!important}
+  /* the language link reads as a switch, not as a page */
+  body.nvbot-on .nvbot-sheet a.nvbot-lang{
+    margin:12px 1.3rem 4px;border:1px solid rgba(201,162,75,.38)!important;border-radius:999px;
+    font-size:.95rem!important;font-weight:400!important;letter-spacing:.06em!important;
+    color:#c9a24b!important;justify-content:center;padding:.5rem 1rem!important}
+  /* motion: the panel settles, the items follow one after another */
+  body.nvbot-on .nvbot-sheet a,body.nvbot-on .nvs-head{opacity:0;transform:translateY(-7px);
+    transition:opacity .24s ease,transform .26s ease}
+  body.nvbot-on.nvbot-open .nvbot-sheet a,body.nvbot-on.nvbot-open .nvs-head{opacity:1;transform:none}
+  body.nvbot-on.nvbot-open .nvs-head{transition-delay:.05s}
+  body.nvbot-on.nvbot-open .nvbot-sheet a:nth-of-type(1){transition-delay:.09s}
+  body.nvbot-on.nvbot-open .nvbot-sheet a:nth-of-type(2){transition-delay:.13s}
+  body.nvbot-on.nvbot-open .nvbot-sheet a:nth-of-type(3){transition-delay:.17s}
+  body.nvbot-on.nvbot-open .nvbot-sheet a:nth-of-type(4){transition-delay:.21s}
+  body.nvbot-on.nvbot-open .nvbot-sheet a:nth-of-type(5){transition-delay:.25s}
+  body.nvbot-on.nvbot-open .nvbot-sheet a:nth-of-type(6){transition-delay:.29s}
+  body.nvbot-on.nvbot-open .nvbot-sheet a:nth-of-type(7){transition-delay:.33s}
+  body.nvbot-on.nvbot-open .nvbot-sheet a:nth-of-type(8){transition-delay:.37s}
+  body.nvbot-on.nvbot-open .nvbot-sheet a:nth-of-type(9){transition-delay:.41s}
+  /* close: a clean ringed X; the wave toggle steps aside while the panel is open */
+  body.nvbot-on header.nv .nv-burger{border-radius:50%;border:1px solid rgba(201,162,75,.55);
+    background:rgba(9,15,26,.7);transition:background .2s ease,border-color .2s ease}
+  body.nvbot-on.nvbot-open header.nv .nv-burger{border-color:rgba(201,162,75,.85);background:rgba(20,29,46,.9)}
+  body.nvbot-on.nvbot-open header.nv .nv-theme,
+  body.nvbot-on.nvbot-open header.nv .nv-links{opacity:0;pointer-events:none;transition:opacity .18s ease}
+}
+@media(prefers-reduced-motion:reduce){
+  body.nvbot-on .nvbot-sheet a,body.nvbot-on .nvs-head{transition:none!important;opacity:1!important;transform:none!important}
+}
