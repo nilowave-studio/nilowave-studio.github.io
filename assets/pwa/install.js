@@ -14,7 +14,7 @@
   var ua = navigator.userAgent, ios = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var deferred = null, bar = null, refreshing = false;
   var css = document.createElement('style');
-  css.textContent = '.nw-box{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:9999;max-width:460px;margin:0 auto;background:#111a2e;color:#e9e4d6;border:1px solid #c9a24b;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.45);font:14px/1.5 system-ui,"Noto Sans Arabic",sans-serif}.nw-box b{color:#c9a24b}.nw-row{display:flex;gap:8px;margin-top:10px;justify-content:flex-end;align-items:center}.nw-b{background:#c9a24b;border:0;color:#0b1220;border-radius:8px;padding:7px 16px;font:inherit;font-weight:700;cursor:pointer}.nw-g{background:none;border:1px solid #3a4560;color:#e9e4d6;border-radius:8px;padding:7px 14px;cursor:pointer;font:inherit}.nw-ver{margin-top:10px;font-size:12px;color:#8693aa;text-align:center}.nw-ver button{background:none;border:0;color:#c9a24b;cursor:pointer;font:inherit;text-decoration:underline;padding:0 4px}header.nv .nv-links a.nw-inst{border:1px solid #c9a24b;border-radius:2rem;padding:.3rem .85rem;font-size:.85rem;color:#c9a24b}header.nv .nv-links a.nw-inst::after{display:none}.nw-box.nw-slim{left:0;right:0;bottom:0;max-width:none;margin:0;border-radius:0;border:0;border-top:1px solid #c9a24b;padding:8px 14px;padding-bottom:max(8px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.35}.nw-slim .nw-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nw-slim .nw-row{margin:0;flex:0 0 auto;gap:6px}.nw-slim .nw-b,.nw-slim .nw-g{padding:6px 12px;font-size:13px}';
+  css.textContent = '.nw-box{position:fixed;inset-inline-end:20px;inset-inline-start:auto;bottom:max(20px,env(safe-area-inset-bottom));z-index:9999;width:min(300px,calc(100vw - 40px));margin:0;background:#111a2e;color:#e9e4d6;border:1px solid #c9a24b;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.45);font:14px/1.5 system-ui,"Noto Sans Arabic",sans-serif}.nw-box b{color:#c9a24b}.nw-row{display:flex;gap:8px;margin-top:10px;justify-content:flex-end;align-items:center}.nw-b{background:#c9a24b;border:0;color:#0b1220;border-radius:8px;padding:7px 16px;font:inherit;font-weight:700;cursor:pointer}.nw-g{background:none;border:1px solid #3a4560;color:#e9e4d6;border-radius:8px;padding:7px 14px;cursor:pointer;font:inherit}.nw-box .nw-d{font-size:12.5px;opacity:.82;margin-top:3px}.nw-box .nw-x{background:none;border:0;color:#8693aa;font:inherit;font-size:19px;line-height:1;cursor:pointer;padding:0 4px;align-self:center}.nw-ver{margin-top:10px;font-size:12px;color:#8693aa;text-align:center}.nw-ver button{background:none;border:0;color:#c9a24b;cursor:pointer;font:inherit;text-decoration:underline;padding:0 4px}header.nv .nv-links a.nw-inst{border:1px solid #c9a24b;border-radius:2rem;padding:.3rem .85rem;font-size:.85rem;color:#c9a24b}header.nv .nv-links a.nw-inst::after{display:none}.nw-box.nw-slim{inset-inline:0;bottom:0;width:auto;margin:0;border-radius:0;border:0;border-top:1px solid #c9a24b;padding:8px 14px;padding-bottom:max(8px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.35}.nw-slim .nw-txt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nw-slim .nw-row{margin:0;flex:0 0 auto;gap:6px}.nw-slim .nw-b,.nw-slim .nw-g{padding:6px 12px;font-size:13px}';
   document.head.appendChild(css);
   /* reserve page space equal to the banner, so a fixed banner never sits on top of page content */
   function reserve(el) {
@@ -49,21 +49,19 @@
     var slim = matchMedia('(max-width: 640px)').matches;
     bar = box(slim
       ? '<span class="nw-txt"><b>' + T.t + '</b></span><span class="nw-row"><button class="nw-g" data-x type="button" aria-label="' + T.x + '">×</button>' + (hint ? '' : '<button class="nw-b" data-i type="button">' + T.i + '</button>') + '</span>'
-      : '<b>' + T.t + '</b><div style="opacity:.85">' + (hint ? T.ios[0] + ' ' + T.ios[1] : T.d) + '</div><div class="nw-row"><button class="nw-g" data-x type="button">' + T.x + '</button>' + (hint ? '' : '<button class="nw-b" data-i type="button">' + T.i + '</button>') + '</div>');
+      : '<b>' + T.t + '</b><div class="nw-d">' + (hint ? T.ios[0] + ' ' + T.ios[1] : T.d) + '</div><div class="nw-row">' + (hint ? '' : '<button class="nw-b" data-i type="button">' + T.i + '</button>') + '<button class="nw-x" data-x type="button" aria-label="' + T.x + '" title="' + T.x + '">&times;</button></div>');
     if (slim) bar.classList.add('nw-slim');
     bar.querySelector('[data-x]').onclick = function () { try { localStorage.setItem('nilowave-install-dismissed', '1'); } catch (e) {} bar.remove(); };
     var b = bar.querySelector('[data-i]'); if (b) b.onclick = installNow;
-    reserve(bar);
+    if (slim) reserve(bar);
   }
-  /* the banner waits: 30 seconds, or a real scroll (300px), whichever comes first.
-     A first-time visitor must never meet a box on top of the content. */
+  /* the prompt waits for a real scroll (300px): it never opens on top of the page. */
   var armed = false, fired = false;
   function fire(hint) { if (fired) return; fired = true; banner(hint); }
   function onScroll() { if ((window.scrollY || document.documentElement.scrollTop || 0) > 300) fire(armedHint); }
   var armedHint = false;
   function arm(hint) {
     if (armed) return; armed = true; armedHint = !!hint;
-    setTimeout(function () { fire(armedHint); }, 30000);
     addEventListener('scroll', onScroll, { passive: true });
   }
   addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; arm(false); });
