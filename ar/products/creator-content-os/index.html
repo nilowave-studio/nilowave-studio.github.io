@@ -352,6 +352,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Nilowave", "item": "https://nilowave.pages.dev/ar/"}, {"@type": "ListItem", "position": 2, "name": "المنتجات", "item": "https://nilowave.pages.dev/ar/catalog/"}, {"@type": "ListItem", "position": 3, "name": "نظام صانع المحتوى: تقويم محتوى ومسار فيديو وتتبع الإيراد", "item": "https://nilowave.pages.dev/ar/products/creator-content-os/"}]}
 </script>
 <link rel="stylesheet" href="/assets/clock/clock.css?v=1">
+<style id="nv-prod-layout">
+  /* real product imagery sits inside the house frame */
+  .pmedia .pshot{padding:12px;background:#0B1220;border:1px solid rgba(var(--rgb-201-162-75),.30);border-radius:1.15rem}
+  .pmedia .pshot+.pimg2{margin-top:1rem}
+  @media(min-width:901px){
+    .pgrid{grid-template-columns:minmax(0,1fr)!important;gap:1.4rem!important}
+    .pmedia{max-width:640px}
+    .pinfo{display:flex;flex-direction:column;max-width:760px}
+    .pinfo>.desc{order:1}
+    .pinfo>.pprice{order:2;margin-top:1.2rem}
+    .pinfo>.buybtn{order:3;align-self:flex-start}
+    .pinfo>.alsoon{order:4}
+    .pinfo>.guarantee{order:5}
+  }
+</style>
 </head>
 <body>
 <header class="nv">
