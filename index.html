@@ -160,6 +160,10 @@
 /* /assets/nav/nav.css */
 header.nv{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.75rem 5vw;background:rgba(var(--rgb-11-18-32),.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(var(--rgb-201-162-75),.18);box-sizing:border-box}
 header.nv .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--kt-f4efe2);margin:0;flex-shrink:0}
+/* Arabic script must not be tracked: letter-spacing breaks the joins */
+html[lang="ar"] *{letter-spacing:normal !important}
+/* the install bar steps aside while the footer is on screen, on phones only */
+@media(max-width:600px){html.nv-foot .nw-box{opacity:0;pointer-events:none;transform:translateY(120%);transition:opacity .3s ease,transform .3s ease}}
 html{scroll-padding-top:84px}
 header.nv .brand{transition:opacity .35s ease}
 html.nv-foot header.nv .brand{opacity:0;pointer-events:none}

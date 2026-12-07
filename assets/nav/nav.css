@@ -93,3 +93,8 @@ html{scroll-padding-top:84px}
 header.nv .brand{transition:opacity .35s ease}
 html.nv-foot header.nv .brand{opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){header.nv .brand{transition:none}}
+
+/* Arabic script must not be tracked: letter-spacing breaks the joins */
+html[lang="ar"] *{letter-spacing:normal !important}
+/* the install bar steps aside while the footer is on screen, on phones only */
+@media(max-width:600px){html.nv-foot .nw-box{opacity:0;pointer-events:none;transform:translateY(120%);transition:opacity .3s ease,transform .3s ease}}
