@@ -121,3 +121,11 @@ document.addEventListener("keydown",function(e){
 });
 addEventListener("resize",function(){if(innerWidth>900&&document.body.classList.contains("nvbot-open"))set(false)});
 })();
+
+/* phones: the sheet is the only menu, so the old hidden links list leaves the
+   DOM instead of sitting in every page at 574px with nine unreachable links */
+(function(){
+if(!window.matchMedia||!matchMedia("(max-width:900px)").matches)return;
+var n=document.querySelector("header.nv .nv-links");
+if(n&&n.parentNode)n.parentNode.removeChild(n);
+})();

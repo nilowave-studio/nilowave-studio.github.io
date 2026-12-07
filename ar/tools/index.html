@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="9d6c8dc414">
+<meta name="build" content="33a42781d2">
 <script>try{if(localStorage.getItem("nw-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <script src="/assets/js/events.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,13 +20,22 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230b1220'/%3E%3Ccircle cx='24' cy='18' r='8' fill='%23c9a24b'/%3E%3Cpath d='M6 32c5-6 9-6 14 0s9 6 14 0 9-6 12 0' stroke='%233f7d8c' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M6 39c5-6 9-6 14 0s9 6 14 0 9-6 12 0' stroke='%23c9a24b' stroke-width='3' fill='none' stroke-linecap='round' opacity='.65'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/nav/nav.css?v=7">
+<link rel="stylesheet" href="/assets/nav/nav.css?v=8">
 <link rel="stylesheet" href="/assets/css/vision.css?v=10">
 <link rel="stylesheet" href="/assets/theme/theme.css?v=1">
 <style>
   :root{--ink:var(--kb-0b1220);--ink-2:#101a30;--gold:#c9a24b;--white:#f4f1e8;--mist:#93a1b8}
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:var(--ink);color:var(--white);font-family:'Noto Sans Arabic','Inter',sans-serif;line-height:1.8}
+  .signup{margin-top:2.6rem;border:1px solid rgba(201,162,75,.45);border-radius:18px;padding:28px;background:linear-gradient(180deg,#141d33,var(--ink-2))}
+  .signup h2{font-family:'Cormorant Garamond','Noto Sans Arabic',serif;font-weight:600;font-size:26px;margin:0 0 8px;color:#f7f1e4}
+  .signup p{margin:0 0 18px;font-size:14px;color:var(--mist)}
+  .frm{display:flex;gap:10px;flex-wrap:wrap}
+  .frm input{flex:1;min-width:220px;background:var(--ink);border:1px solid rgba(201,162,75,.28);border-radius:10px;color:var(--white);font:inherit;font-size:16px;padding:13px 14px;outline:none}
+  .frm input:focus{border-color:var(--gold)}
+  .frm button{background:var(--gold);border:0;border-radius:10px;color:var(--ink);font:inherit;font-weight:600;font-size:15px;padding:13px 22px;cursor:pointer}
+  .frm button:hover{filter:brightness(1.08)}
+  .signup .note{font-size:13px;color:var(--mist);margin:14px 0 0}
   .tw-wrap{max-width:1080px;margin:0 auto;padding:6.5rem 6vw 4rem}
   .tw-wrap h1{font-family:'Cormorant Garamond','Noto Sans Arabic',serif;font-size:clamp(28px,5vw,44px);font-weight:600;color:#f7f1e4;margin-bottom:.6rem}
   .tw-wrap h1 span{color:var(--gold)}
@@ -99,6 +108,17 @@
       <a class="tcard" href="https://nilowave-studio.github.io/nilo-freelance/"><h2>Nilo Freelance</h2><p>أسعارك وعروضك ومدفوعاتك ومتابعة عملائك.</p></a>
   </div>
 
+  <div class="signup">
+  <h2>الأدوات الجديدة تصلك أولًا.</h2>
+  <p>رسالة قصيرة عند صدور أداة أو قالب مجاني جديد. لا رسائل زائدة، ويمكنك إلغاء الاشتراك في أي وقت.</p>
+  <form class="frm" action="https://buttondown.com/api/emails/embed-subscribe/nilowave" method="post" target="_blank" rel="noopener">
+  <input type="email" name="email" placeholder="you@example.com" required aria-label="البريد الإلكتروني">
+  <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;opacity:0;pointer-events:none">
+  <button type="submit">اشترك</button>
+  </form>
+  <p class="note">نستخدم عنوانك لهذه النشرة فقط، ولا شيء غيرها. <a href="/ar/privacy/">إشعار الخصوصية</a>.</p>
+  <p class="note">ستصلك رسالة تأكيد أولًا (اشتراك مزدوج). عبر Buttondown.</p>
+  </div>
 </main>
 <footer>
   <style>
@@ -189,10 +209,11 @@ html[lang="ar"] footer .f-dt,html[lang="ar"] footer .f-cop{font-family:'Noto San
   <p class="f-legal">نايلو ويف استوديو مستقل يديره محمد عبد الرحيم، القاهرة، مصر · <a href="mailto:nilowave.studio@outlook.com">nilowave.studio@outlook.com</a></p>
   <nav class="f-policy" aria-label="قانوني"><a href="/ar/privacy/">الخصوصية</a><a href="/ar/terms/">الشروط</a><a href="/ar/refunds/">الاسترداد</a><a href="/ar/cookies/">ملفات تعريف الارتباط</a><a href="/ar/licence/">الرخصة</a></nav>
 </footer>
-<script src="/assets/nav/nav.js?v=5" defer></script>
+<script src="/assets/nav/nav.js?v=6" defer></script>
 <script src="/assets/theme/theme.js?v=1" defer></script>
 <script src="/assets/js/footer-pylon.js?v=2" defer></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5358fd3168ac44e5862691a6e0671831"}'></script>
 <script src="/assets/js/footer-nilometer.js?v=5" defer></script>
+<script src="/assets/js/forms-guard.js?v=1" defer></script>
 </body>
 </html>
