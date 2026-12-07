@@ -142,7 +142,6 @@ h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clam
 .ni-links a:hover{color:var(--gold);border-color:var(--gold)}
 
 @media(max-width:900px){
-  .ni-hero{height:auto}
   .ni-hero-in,.ni-scene-in{grid-template-columns:1fr;justify-items:center;text-align:center;gap:26px;
     padding-block:92px 48px}
   .ni-copy{max-width:34ch}
