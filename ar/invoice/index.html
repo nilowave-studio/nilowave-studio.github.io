@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="build" content="bd128e1c">
+<meta name="build" content="87dece18">
 <script>try{if(localStorage.getItem("nw-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مولّد فواتير مجاني بالعربي والإنجليزي | Nilowave</title>
@@ -128,6 +128,7 @@ html[dir=rtl] .paper.rc{font-family:'Noto Sans Arabic',Cairo,Inter,sans-serif;fo
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/pwa/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/newsletter/nw.css?v=2">
 </head><body class="nv-pad"><div class="wrap">
 <div class="top"><header class="nv">
   <a class="brand" href="/ar/"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="10" fill="#C9A24B"/><path d="M6 40c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round"/><path d="M6 50c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round" opacity=".55"/></svg><span>Nilowave</span></a>
@@ -168,7 +169,19 @@ html[dir=rtl] .paper.rc{font-family:'Noto Sans Arabic',Cairo,Inter,sans-serif;fo
 <p class="small noprint" id="hint" style="margin-top:10px"></p>
 <p class="cta noprint" style="margin-top:20px" id="cta"></p></div>
 </div>
-<footer>&copy; Nilowave</footer></div>
+<footer>&copy; Nilowave<div class="nw-sub-wrap"><div class="nw-sub" data-nw-sub dir="rtl">
+      <div class="nw-sub-t">
+        <h2 class="nw-sub-h">أدوات جديدة أولًا.</h2>
+        <p class="nw-sub-p">رسالة قصيرة عند صدور أداة أو قالب جديد. بلا إزعاج، ويمكنك إلغاء الاشتراك في أي وقت.</p>
+      </div>
+      <form class="nw-sub-f" data-nw-form novalidate>
+        <label class="nw-sr" for="nw-footer-email">البريد الإلكتروني</label>
+        <input id="nw-footer-email" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="بريدك الإلكتروني">
+        <button type="submit">اشترك</button>
+        <p class="nw-note" data-invalid="يُرجى مراجعة البريد الإلكتروني." data-sent="يجري فتح صفحة التأكيد…" role="status" aria-live="polite"></p>
+      </form>
+    </div></div>
+    </footer></div>
 <script src="/assets/js/pages/invoice-ar.html.js"></script><script src="/assets/nav/nav.js?v=8" defer></script>
 <script src="/assets/pwa/install.js" defer></script>
 <!-- Cloudflare Web Analytics -->
@@ -176,4 +189,5 @@ html[dir=rtl] .paper.rc{font-family:'Noto Sans Arabic',Cairo,Inter,sans-serif;fo
 <!-- End Cloudflare Web Analytics -->
 <script src="/assets/theme/theme.js?v=1" defer></script>
 <script src="/assets/js/footer-nilometer.js?v=1" defer></script>
+<script src="/assets/newsletter/nw.js?v=1" defer></script>
 </body></html>

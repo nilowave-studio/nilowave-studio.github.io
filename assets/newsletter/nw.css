@@ -1,3 +1,5 @@
+.nw-sub-wrap{padding:0 6vw;background:#0b1220;color:#F2EDE3}
+.nw-sub-wrap .nw-sub{margin:0 0 0;border-bottom:1px solid rgba(201,162,75,.2)}
 .nw-sub{--nw-gold:#C9A24B;--nw-ink:#F2EDE3;--nw-line:rgba(201,162,75,.28);
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;
   padding:26px 0 28px;margin:0 0 26px;border-bottom:1px solid var(--nw-line);color:var(--nw-ink)}
