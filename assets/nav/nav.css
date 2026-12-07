@@ -195,4 +195,7 @@ html.js .reveal.in{visibility:visible}
   body.nvbot-on.nvbot-top .nvbot-pill:active{transform:scale(.97)}
   body.nvbot-on.nvbot-top .nvbot-pill b{display:none}
   body.nvbot-on.nvbot-top .nvbot-orb{width:32px;height:32px;flex:0 0 32px}
+  /* the pill floats over the page bottom; product pages reserve room for it so the
+     last line of the page is never hidden underneath */
+  body.nv-pad-bottom{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }

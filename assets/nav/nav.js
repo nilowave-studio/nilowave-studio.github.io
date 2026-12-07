@@ -97,6 +97,7 @@ pill.innerHTML='<span class="nvbot-orb" aria-hidden="true"></span><b>'+menuLabel
 bot.appendChild(scrim);bot.appendChild(sheet);if(pill)bot.appendChild(pill);
 document.body.insertBefore(bot,document.body.firstChild);
 document.body.classList.add("nvbot-on");
+if(document.querySelector(".pgrid")){document.body.classList.add("nv-pad-bottom")}
 if(!skipPill&&window.matchMedia("(max-width:900px)").matches){
   var nvTop=function(){var y=window.pageYOffset||document.documentElement.scrollTop||0;var atTop=y<140;
     document.body.classList.toggle("nvbot-top",atTop);
