@@ -1,8 +1,9 @@
+var NV_SKIP=/^\/(ar\/)?(tools|quote)(\/|$)/.test(location.pathname);
 (function(){var h=document.querySelector("header.nv");if(!h)return;
 var b=h.querySelector(".nv-burger"),n=h.querySelector(".nv-links");
 function setH(){document.documentElement.style.setProperty("--nvh",h.offsetHeight+"px")}setH();addEventListener("resize",setH);
 function close(){n.classList.remove("open");b.setAttribute("aria-expanded","false")}
-b.addEventListener("click",function(e){e.stopPropagation();var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false")});
+b.addEventListener("click",function(e){e.stopPropagation();if(NV_SKIP&&document.body.classList.contains("nvbot-on"))return;var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false")});
 n.addEventListener("click",function(e){if(e.target.closest("a"))close()});
 document.addEventListener("click",function(e){if(!h.contains(e.target))close()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
@@ -63,11 +64,11 @@ addEventListener("scroll",soon,{passive:true});addEventListener("resize",soon);a
    loaded twice on a page and must still build one pill. */
 (function(){
 if(window.__nvbotBuilt)return;window.__nvbotBuilt=1;
-if(/^\/(ar\/)?(tools|quote)(\/|$)/.test(location.pathname))return;
+var skipPill=NV_SKIP;
 var h=document.querySelector("header.nv");if(!h)return;
 var nav=h.querySelector(".nv-links");if(!nav)return;
 if(document.querySelector(".nvbot"))return;
-var bg=h.querySelector(".nv-burger");if(bg&&bg.parentNode)bg.parentNode.removeChild(bg);
+var bg=h.querySelector(".nv-burger");if(bg&&bg.parentNode&&!skipPill)bg.parentNode.removeChild(bg);
 var isAr=/^ar/i.test(document.documentElement.lang||"");
 var bot=document.createElement("div");bot.className="nvbot";
 var scrim=document.createElement("div");scrim.className="nvbot-scrim";
@@ -85,23 +86,30 @@ var ar={studio:"الاستوديو",products:"المنتجات",tools:"الأد�
 });
 var langRow=sheet.querySelector("a.nvbot-lang");
 if(langRow)sheet.appendChild(langRow);
-var pill=document.createElement("button");pill.type="button";pill.className="nvbot-pill";
+var menuLabel=isAr?"القائمة":"Menu",closeLabel=isAr?"إغلاق":"Close";
+var pill=null;
+if(!skipPill){
+pill=document.createElement("button");pill.type="button";pill.className="nvbot-pill";
 pill.setAttribute("aria-expanded","false");pill.setAttribute("aria-controls","nvbot-sheet");
 pill.setAttribute("aria-label",isAr?"القائمة":"Menu");
-var menuLabel=isAr?"القائمة":"Menu",closeLabel=isAr?"إغلاق":"Close";
 pill.innerHTML='<span class="nvbot-orb" aria-hidden="true"></span><b>'+menuLabel+'</b>';
-bot.appendChild(scrim);bot.appendChild(sheet);bot.appendChild(pill);
+}
+bot.appendChild(scrim);bot.appendChild(sheet);if(pill)bot.appendChild(pill);
 document.body.insertBefore(bot,document.body.firstChild);
 document.body.classList.add("nvbot-on");
+if(skipPill&&bg){document.body.classList.add("nvbot-burger");
+ bg.setAttribute("aria-controls","nvbot-sheet");bg.setAttribute("aria-label",menuLabel);bg.setAttribute("aria-expanded","false");
+ bg.addEventListener("click",function(e){e.stopPropagation();set(!document.body.classList.contains("nvbot-open"))});}
 var links=[].slice.call(sheet.querySelectorAll("a"));
 function set(o){
   document.body.classList.toggle("nvbot-open",o);
-  pill.setAttribute("aria-expanded",o?"true":"false");
-  pill.querySelector("b").textContent=o?closeLabel:menuLabel;
+  if(pill){pill.setAttribute("aria-expanded",o?"true":"false");pill.querySelector("b").textContent=o?closeLabel:menuLabel}
+  else if(bg){bg.setAttribute("aria-expanded",o?"true":"false");bg.setAttribute("aria-label",o?closeLabel:menuLabel)}
   sheet.setAttribute("aria-hidden",o?"false":"true");
   if(o){sheet.inert=false}else{sheet.inert=true}
   if(o&&links[0]){setTimeout(function(){links[0].focus()},60)}
-  if(!o){try{pill.focus()}catch(e){}}
+  if(!o&&pill){try{pill.focus()}catch(e){}}
+  else if(!o&&bg){try{bg.focus()}catch(e){}}
 }
 pill.addEventListener("click",function(e){e.stopPropagation();set(!document.body.classList.contains("nvbot-open"))});
 scrim.addEventListener("click",function(){set(false)});
