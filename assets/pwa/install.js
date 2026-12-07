@@ -46,15 +46,11 @@
     /* and the interactive tools: a fixed banner would sit over the thing you came to use */
     if (document.body && document.body.hasAttribute('data-no-install')) return;
     try { if (localStorage.getItem('nilowave-install-dismissed') === '1') return; } catch (e) {}
-    var slim = matchMedia('(max-width: 640px)').matches;
-    bar = box(slim
-      ? '<span class="nw-txt"><b>' + T.t + '</b></span><span class="nw-row"><button class="nw-g" data-x type="button" aria-label="' + T.x + '">×</button>' + (hint ? '' : '<button class="nw-b" data-i type="button">' + T.i + '</button>') + '</span>'
-      : '<span class="nw-txt"><b>' + T.t + '</b></span><span class="nw-row">' + (hint ? '' : '<button class="nw-b" data-i type="button">' + T.i + '</button>') + '<button class="nw-x" data-x type="button" aria-label="' + T.x + '" title="' + T.x + '">&times;</button></span>');
-    if (slim) bar.classList.add('nw-slim'); else bar.classList.add('nw-slim', 'nw-toast');
+    bar = box('<span class="nw-txt"><b>' + T.t + '</b></span><span class="nw-row">' + (hint ? '' : '<button class="nw-b" data-i type="button">' + T.i + '</button>') + '<button class="nw-x" data-x type="button" aria-label="' + T.x + '" title="' + T.x + '">&times;</button></span>');
+    bar.classList.add('nw-slim', 'nw-toast');
     bar.querySelector('[data-x]').onclick = function () { try { localStorage.setItem('nilowave-install-dismissed', '1'); } catch (e) {} bar.remove(); };
     bar.title = hint ? T.ios[0] : T.d;
     var b = bar.querySelector('[data-i]'); if (b) b.onclick = installNow;
-    if (slim) { reserve(bar); return; }
     document.body.classList.add('nw-toast-on');
     var watch = function (reposition) {
       if (!document.body.contains(bar)) { removeEventListener('scroll', onS); document.body.classList.remove('nw-toast-on'); return; }
