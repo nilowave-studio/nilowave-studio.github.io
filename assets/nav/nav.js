@@ -57,3 +57,32 @@ var next=at?(r.top<vh-8&&r.bottom>8):inView;
 if(next!==at){at=next;document.documentElement.classList.toggle("nv-wall",at)}}
 function soon(){check();clearTimeout(t);t=setTimeout(check,150)}
 addEventListener("scroll",soon,{passive:true});addEventListener("resize",soon);addEventListener("load",soon);check();})();
+
+/* bottom morph navigation on phones (not on /tools/ or /quote/) */
+(function(){
+if(/^\/(tools|quote)(\/|$)/.test(location.pathname))return;
+var h=document.querySelector("header.nv");if(!h)return;
+var nav=h.querySelector(".nv-links");if(!nav)return;
+var bot=document.createElement("div");bot.className="nvbot";
+var scrim=document.createElement("div");scrim.className="nvbot-scrim";
+var sheet=document.createElement("div");sheet.className="nvbot-sheet";sheet.id="nvbot-sheet";
+sheet.setAttribute("role","dialog");sheet.setAttribute("aria-label","Menu");
+var ar={studio:"الاستوديو",products:"المنتجات",tools:"الأدوات المجانية",courses:"الكورسات",updates:"التحديثات",shop:"المتجر",founder:"المؤسس",lang:"English"};
+[].forEach.call(nav.querySelectorAll("a"),function(a){
+  var c=a.cloneNode(true);var k=a.getAttribute("data-k");
+  if(k&&ar[k]){var s=document.createElement("span");s.className="nvbot-ar";s.textContent=ar[k];c.appendChild(s)}
+  sheet.appendChild(c);
+});
+var pill=document.createElement("button");pill.type="button";pill.className="nvbot-pill";
+pill.setAttribute("aria-expanded","false");pill.setAttribute("aria-controls","nvbot-sheet");
+pill.innerHTML='<span class="nvbot-orb"></span><b>Nilowave</b>';
+bot.appendChild(scrim);bot.appendChild(sheet);bot.appendChild(pill);
+document.body.appendChild(bot);
+document.body.classList.add("nvbot-on");
+function set(o){document.body.classList.toggle("nvbot-open",o);pill.setAttribute("aria-expanded",o?"true":"false")}
+pill.addEventListener("click",function(e){e.stopPropagation();set(!document.body.classList.contains("nvbot-open"))});
+scrim.addEventListener("click",function(){set(false)});
+sheet.addEventListener("click",function(e){if(e.target.closest("a"))set(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)});
+addEventListener("resize",function(){if(innerWidth>900)set(false)});
+})();

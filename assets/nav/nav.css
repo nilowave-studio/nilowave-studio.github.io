@@ -102,3 +102,43 @@ html[lang="ar"] *{letter-spacing:normal !important}
 /* the install banner never covers a museum plaque */
 html.nv-wall .nw-box{opacity:0;pointer-events:none;transform:translateY(120%);transition:opacity .25s ease,transform .25s ease}
 @media(prefers-reduced-motion:reduce){html.nv-wall .nw-box{transition:none}}
+
+/* ---- bottom morph navigation (phone) ----------------------------------
+   Gated on body.nvbot-on, which assets/nav/nav.js sets only on pages that
+   are not /tools/ or /quote/. Inert everywhere else. */
+.nvbot{display:none}
+body.nvbot-on .nvbot{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;pointer-events:none}
+body.nvbot-on .nvbot-scrim{position:fixed;inset:0;background:rgba(6,10,18,.62);opacity:0;pointer-events:none;transition:opacity .26s ease;z-index:58}
+body.nvbot-on.nvbot-open .nvbot-scrim{opacity:1;pointer-events:auto}
+body.nvbot-on .nvbot-sheet{position:fixed;left:10px;right:10px;bottom:10px;z-index:60;pointer-events:auto;
+  background:linear-gradient(180deg,#16223c 0,#101b31 55%,#0b1220 100%);border:1px solid rgba(201,162,75,.32);
+  border-radius:20px 20px 16px 16px;box-shadow:0 22px 48px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05);
+  padding:6px 0 0;transform:translateY(calc(100% + 20px));opacity:0;
+  transition:transform .34s cubic-bezier(.2,.85,.25,1),opacity .2s ease;will-change:transform}
+body.nvbot-on.nvbot-open .nvbot-sheet{transform:translateY(0);opacity:1}
+body.nvbot-on .nvbot-sheet a{display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+  padding:.95rem 1.15rem;text-decoration:none;color:var(--kt-f4efe2,#f4efe2);
+  font-family:'Cormorant Garamond',serif;font-size:1.32rem;letter-spacing:.01em;
+  border-bottom:1px solid rgba(201,162,75,.14)}
+body.nvbot-on .nvbot-sheet a:last-child{border-bottom:0}
+body.nvbot-on .nvbot-sheet a span.nvbot-ar{font-family:'Inter',sans-serif;font-size:.72rem;color:#8d9ab0;letter-spacing:.04em}
+body.nvbot-on .nvbot-sheet a.active{color:#c9a24b}
+body.nvbot-on .nvbot-sheet a:active{background:rgba(201,162,75,.08)}
+body.nvbot-on .nvbot-pill{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  z-index:61;pointer-events:auto;display:flex;align-items:center;gap:.6rem;height:56px;padding:0 22px 0 8px;
+  border-radius:999px;border:1px solid rgba(201,162,75,.45);background:rgba(12,20,38,.96);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#f4efe2;cursor:pointer;
+  box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07);
+  transition:transform .22s ease,opacity .22s ease,border-color .22s ease}
+body.nvbot-on .nvbot-pill:active{transform:translateX(-50%) scale(.97)}
+body.nvbot-on.nvbot-open .nvbot-pill{transform:translateX(-50%) translateY(6px);opacity:0;pointer-events:none}
+body.nvbot-on .nvbot-orb{width:42px;height:42px;border-radius:50%;flex:0 0 42px;position:relative;
+  background:radial-gradient(circle at 34% 28%,#f0d79a,#c9a24b 62%,#a5813a 100%);
+  box-shadow:0 4px 14px rgba(201,162,75,.38),inset 0 -2px 6px rgba(0,0,0,.22)}
+body.nvbot-on .nvbot-orb::before,body.nvbot-on .nvbot-orb::after{content:"";position:absolute;left:50%;top:50%;
+  width:15px;height:1.6px;background:#0b1220;border-radius:2px;transform:translate(-50%,-50%)}
+body.nvbot-on .nvbot-orb::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0}
+body.nvbot-on.nvbot-open .nvbot-orb::after{opacity:1;transform:translate(-50%,-50%)}
+body.nvbot-on .nvbot-pill b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.02rem;letter-spacing:.04em}
+@media(min-width:901px){body.nvbot-on .nvbot,body.nvbot-on .nvbot-scrim{display:none!important}}
+@media(prefers-reduced-motion:reduce){body.nvbot-on .nvbot-sheet,body.nvbot-on .nvbot-pill{transition:none}}
