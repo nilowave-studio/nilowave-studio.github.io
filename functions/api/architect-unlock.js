@@ -6,7 +6,16 @@ const PAY_AR={"i":"GYJJBhMqGRvh6gR+","c":"iutdLlBtx6NZW63kQxOD3EG01AOxunl7XiypgT
 const LIMIT = 10;             /* attempts */
 const WINDOW = 600;           /* seconds */
 const TTL = 900;              /* token lifetime, seconds */
-const SECRET = 'nw-arch-2026-7c1f9a3e5b';   /* private: this file is not served */
+/* Only our own pages may call this. The site-wide Access-Control-Allow-Origin is set
+   per path in _headers, but the origin check here does not depend on any header. */
+const originOk = o => !o || o === 'https://nilowave.pages.dev' || /^https:\/\/[a-z0-9-]+\.nilowave\.pages\.dev$/.test(o);
+
+const SECRET_ENV = 'ARCH_SECRET';
+/* The secret itself lives in Cloudflare Pages > Settings > Environment variables (ARCH_SECRET).
+   Order matters: set the variable, deploy this, confirm unlock still works, then delete the
+   fallback below and rotate the old secret. Until then the fallback keeps the app working. */
+const SECRET_FALLBACK = 'nw-arch-2026-7c1f9a3e5b';
+const secretOf = env => (env && env[SECRET_ENV]) || SECRET_FALLBACK;
 const b = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const b64 = u8 => btoa(String.fromCharCode(...new Uint8Array(u8)));
 const json = (obj, status, extra) => new Response(JSON.stringify(obj), {
@@ -15,8 +24,8 @@ const json = (obj, status, extra) => new Response(JSON.stringify(obj), {
 });
 const hex = buf => [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, '0')).join('');
 
-async function hmac(data) {
-  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+async function hmac(secret, data) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return hex(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(data)));
 }
 
@@ -34,7 +43,8 @@ async function keyThatOpens(candidates) {
   return null;
 }
 
-export async function onRequestPost({ request }) {
+export async function onRequestPost({ request, env }) {
+  if (!originOk(request.headers.get('Origin'))) return json({ ok: false, error: 'origin' }, 403);
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
   const cache = caches.default;
   const key = new Request(new URL('/__architect_rl/' + encodeURIComponent(ip), request.url).toString());
@@ -55,7 +65,7 @@ export async function onRequestPost({ request }) {
 
   const exp = Math.floor(Date.now() / 1000) + TTL;
   const payload = good + '|' + exp;
-  const token = btoa(payload) + '.' + (await hmac(payload));
+  const token = btoa(payload) + '.' + (await hmac(secretOf(env), payload));
   return json({ ok: true, token, app: '/api/architect-app?t=' + encodeURIComponent(token) });
 }
 
