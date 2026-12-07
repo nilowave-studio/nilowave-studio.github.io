@@ -160,6 +160,11 @@
 /* /assets/nav/nav.css */
 header.nv{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.75rem 5vw;background:rgba(var(--rgb-11-18-32),.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(var(--rgb-201-162-75),.18);box-sizing:border-box}
 header.nv .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--kt-f4efe2);margin:0;flex-shrink:0}
+html{scroll-padding-top:84px}
+header.nv .brand{transition:opacity .35s ease}
+html.nv-foot header.nv .brand{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){header.nv .brand{transition:none}}
+
 header.nv .brand svg{height:30px;width:auto}
 header.nv .brand span{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;letter-spacing:.04em;color:var(--kt-f4efe2)}
 header.nv .nv-links{display:flex;align-items:center;gap:1.5rem}
