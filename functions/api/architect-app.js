@@ -7,11 +7,9 @@ const PAY_AR={"i":"GYJJBhMqGRvh6gR+","c":"iutdLlBtx6NZW63kQxOD3EG01AOxunl7XiypgT
 const originOk = o => !o || o === 'https://nilowave.pages.dev' || /^https:\/\/[a-z0-9-]+\.nilowave\.pages\.dev$/.test(o);
 
 const SECRET_ENV = 'ARCH_SECRET';
-/* The secret itself lives in Cloudflare Pages > Settings > Environment variables (ARCH_SECRET).
-   Order matters: set the variable, deploy this, confirm unlock still works, then delete the
-   fallback below and rotate the old secret. Until then the fallback keeps the app working. */
-const SECRET_FALLBACK = 'nw-arch-2026-7c1f9a3e5b';
-const secretOf = env => (env && env[SECRET_ENV]) || SECRET_FALLBACK;
+/* The secret lives in Cloudflare Pages > Settings > Environment variables (ARCH_SECRET) and
+   nowhere in this repo. No variable, no tokens: the gate fails closed instead of falling back. */
+const secretOf = env => (env && env[SECRET_ENV]) || null;
 const b = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const hex = buf => [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, '0')).join('');
 
@@ -34,6 +32,7 @@ const CSP = [
 
 export async function onRequestGet({ request, env }) {
   if (!originOk(request.headers.get('Origin'))) return new Response('Not found', { status: 404 });
+  if (!secretOf(env)) return new Response('Not found', { status: 404 });
   const url = new URL(request.url);
   const t = url.searchParams.get('t') || '';
   const lang = url.searchParams.get('lang') === 'ar' ? 'ar' : 'en';

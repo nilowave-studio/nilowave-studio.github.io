@@ -11,11 +11,9 @@ const TTL = 900;              /* token lifetime, seconds */
 const originOk = o => !o || o === 'https://nilowave.pages.dev' || /^https:\/\/[a-z0-9-]+\.nilowave\.pages\.dev$/.test(o);
 
 const SECRET_ENV = 'ARCH_SECRET';
-/* The secret itself lives in Cloudflare Pages > Settings > Environment variables (ARCH_SECRET).
-   Order matters: set the variable, deploy this, confirm unlock still works, then delete the
-   fallback below and rotate the old secret. Until then the fallback keeps the app working. */
-const SECRET_FALLBACK = 'nw-arch-2026-7c1f9a3e5b';
-const secretOf = env => (env && env[SECRET_ENV]) || SECRET_FALLBACK;
+/* The secret lives in Cloudflare Pages > Settings > Environment variables (ARCH_SECRET) and
+   nowhere in this repo. No variable, no tokens: the gate fails closed instead of falling back. */
+const secretOf = env => (env && env[SECRET_ENV]) || null;
 const b = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const b64 = u8 => btoa(String.fromCharCode(...new Uint8Array(u8)));
 const json = (obj, status, extra) => new Response(JSON.stringify(obj), {
@@ -45,6 +43,7 @@ async function keyThatOpens(candidates) {
 
 export async function onRequestPost({ request, env }) {
   if (!originOk(request.headers.get('Origin'))) return json({ ok: false, error: 'origin' }, 403);
+  if (!secretOf(env)) return json({ ok: false, error: 'config' }, 503);
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
   const cache = caches.default;
   const key = new Request(new URL('/__architect_rl/' + encodeURIComponent(ip), request.url).toString());
