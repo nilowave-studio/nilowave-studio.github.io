@@ -111,10 +111,12 @@ h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clam
   @keyframes miniRise{from{transform:translateY(var(--rise))}to{transform:translateY(0)}}
 
   .ni-m4-col{animation:s4col linear both;animation-timeline:--s4;animation-range:contain 4% contain 52%}
-  @keyframes s4col{from{opacity:.45}to{opacity:.18}}
-  .ni-m4-ring{stroke-dasharray:289;stroke-dashoffset:0;animation:s4ring linear both;animation-timeline:--s4;
-    animation-range:contain 14% contain 66%}
+  @keyframes s4col{from{opacity:.45}to{opacity:.12}}
+  .ni-m4-ring{stroke-dasharray:289;stroke-dashoffset:0;
+    animation:s4ring linear both,s4ringfade linear both;animation-timeline:--s4,--s4;
+    animation-range:contain 14% contain 66%,contain 74% contain 99%}
   @keyframes s4ring{from{stroke-dashoffset:289}to{stroke-dashoffset:0}}
+  @keyframes s4ringfade{from{opacity:1}to{opacity:.2}}
   .ni-m4-disc{animation:s4disc linear both;animation-timeline:--s4;animation-range:contain 50% contain 78%}
   @keyframes s4disc{from{opacity:0}to{opacity:.9}}
   .ni-m4-wave{stroke-dasharray:100;stroke-dashoffset:0;animation:s4wave linear both;animation-timeline:--s4;
