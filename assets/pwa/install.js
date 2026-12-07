@@ -92,7 +92,11 @@
       var r = el.getBoundingClientRect();
       var w = r.width || 264, h = r.height || 120;
       var vh = innerHeight, vw = innerWidth;
-      var items = [].slice.call(document.querySelectorAll('.card,.tcard,.mw-plaque,.tw-card,.grid a,article')).map(function (n) { return n.getBoundingClientRect(); });
+      var pad = 8;
+      var items = [].slice.call(document.querySelectorAll('.card,.tcard,.mw-plaque,.tw-card,.grid a,article')).map(function (n) {
+        var c = n.getBoundingClientRect();
+        return { left: c.left - pad, right: c.right + pad, top: c.top - pad, bottom: c.bottom + pad };
+      });
       var area = function (x, y) {
         var box = { left: x, right: x + w, top: y, bottom: y + h }, sum = 0;
         items.forEach(function (c) {
