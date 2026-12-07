@@ -195,3 +195,11 @@ html[lang="ar"] h1,html[lang="ar"] h2{text-wrap:balance}
   body.nvbot-away .nvbot-pill{opacity:0;visibility:hidden;transform:translateX(-50%) translateY(16px);pointer-events:none}
   body.nvbot-away.nvbot-open .nvbot-pill{opacity:1;visibility:visible;transform:translateX(-50%);pointer-events:auto}
 }
+
+/* Phones: no floating control at all. The header is fixed, so the menu lives in it
+   as a button and nothing hovers over the copy. */
+@media(max-width:900px){
+  body.nvbot-on .nvbot-pill{display:none!important}
+  body.nvbot-on header.nv .nv-burger{display:flex!important}
+  body.nvbot-on #toTop,body.nvbot-on .toTop,body.nvbot-on #to-top{display:none!important}
+}

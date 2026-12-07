@@ -68,7 +68,7 @@ var skipPill=NV_SKIP;
 var h=document.querySelector("header.nv");if(!h)return;
 var nav=h.querySelector(".nv-links");if(!nav)return;
 if(document.querySelector(".nvbot"))return;
-var bg=h.querySelector(".nv-burger");if(bg&&bg.parentNode&&!skipPill)bg.parentNode.removeChild(bg);
+var bg=h.querySelector(".nv-burger");
 var isAr=/^ar/i.test(document.documentElement.lang||"");
 var bot=document.createElement("div");bot.className="nvbot";
 var scrim=document.createElement("div");scrim.className="nvbot-scrim";
@@ -97,7 +97,8 @@ pill.innerHTML='<span class="nvbot-orb" aria-hidden="true"></span><b>'+menuLabel
 bot.appendChild(scrim);bot.appendChild(sheet);if(pill)bot.appendChild(pill);
 document.body.insertBefore(bot,document.body.firstChild);
 document.body.classList.add("nvbot-on");
-if(skipPill&&bg){document.body.classList.add("nvbot-burger");
+if(skipPill&&bg)document.body.classList.add("nvbot-burger");
+if(bg){
  bg.setAttribute("aria-controls","nvbot-sheet");bg.setAttribute("aria-label",menuLabel);bg.setAttribute("aria-expanded","false");
  bg.addEventListener("click",function(e){e.stopPropagation();set(!document.body.classList.contains("nvbot-open"))});}
 var links=[].slice.call(sheet.querySelectorAll("a"));
