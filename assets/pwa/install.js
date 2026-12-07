@@ -54,7 +54,20 @@
     bar.querySelector('[data-x]').onclick = function () { try { localStorage.setItem('nilowave-install-dismissed', '1'); } catch (e) {} bar.remove(); };
     bar.title = hint ? T.ios[0] : T.d;
     var b = bar.querySelector('[data-i]'); if (b) b.onclick = installNow;
-    if (slim) reserve(bar); else pickSide(bar);
+    if (slim) reserve(bar); else if (!pickSide(bar)) waitClear(bar);
+  }
+  /* if every band in the bottom half is covered by a card, hold the toast back
+     and show it the moment a clear spot exists (a section gap, the end of a list) */
+  function waitClear(el) {
+    el.style.visibility = 'hidden';
+    var tries = 0, t0 = Date.now();
+    var tick = function () {
+      if (!document.body.contains(el)) return;
+      if (pickSide(el)) { el.style.visibility = ''; return; }
+      if (Date.now() - t0 > 15000) { el.style.visibility = ''; return; }
+      tries++; if (tries < 60) setTimeout(tick, 250);
+    };
+    setTimeout(tick, 250);
   }
   /* the toast must not sit on a card: measure both bottom corners and take the free one */
   function pickSide(el) {
@@ -85,10 +98,11 @@
         }
         if (least && (least.a === 0 || k === 1)) best = least;
       }
-      if (!best) return;
+      if (!best) return false;
       el.style.bottom = (vh - best.y - h) + 'px';
       el.style.insetInlineStart = best.right ? 'auto' : gap + 'px';
       el.style.insetInlineEnd = best.right ? gap + 'px' : 'auto';
+      return best.a === 0;
     } catch (e) {}
   }
   /* the prompt waits for a real scroll (300px): it never opens on top of the page. */
