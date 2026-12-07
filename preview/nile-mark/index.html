@@ -8,132 +8,120 @@
 <meta name="description" content="معاينة داخلية: رحلة العلامة على صفحة واحدة، مبنية على سكرول الزائر.">
 <meta name="theme-color" content="#0B1220">
 <style>
-/* one accent, two type sizes, one moving element per scene */
-:root{--navy:#0B1220;--gold:#c9a24b;--ink:#e9e4d6;--mute:#8794ab;--line:#1d2a41}
+/* full-bleed: the drawing is the frame, the caption sits inside it,
+   and the camera never stops moving. */
+:root{--navy:#0B1220;--gold:#c9a24b;--ink:#e9e4d6}
 *{box-sizing:border-box}
+figure{margin:0}
 html,body{margin:0;padding:0}
-body{background:var(--navy);color:var(--ink);font-family:Inter,system-ui,'Noto Sans Arabic',sans-serif;line-height:1.6;overflow-x:hidden}
-h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0;line-height:1.1;letter-spacing:.01em}
-html[dir="rtl"] h1,html[dir="rtl"] h2{font-family:inherit;font-weight:700;letter-spacing:0}
+body{background:var(--navy);color:var(--ink);font-family:Inter,'Noto Sans Arabic',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0;line-height:1.05;letter-spacing:.01em}
+html[dir="rtl"] h1,html[dir="rtl"] h2{font-family:'Noto Sans Arabic',Inter,system-ui,sans-serif;font-weight:700;letter-spacing:0;line-height:1.4}
 .skip{position:absolute;inset-inline-start:-999px}
 .skip:focus{inset-inline-start:1rem;top:1rem;background:var(--gold);color:var(--navy);padding:.5rem 1rem;z-index:99}
 
 /* the only two sizes on the page */
-.line{font-size:clamp(1.55rem,5.2vw,2.9rem);max-width:16ch;margin:0 auto;text-wrap:balance}
-.kick{font-size:.7rem;letter-spacing:.18em;color:var(--gold);margin:0}
+.line{font-size:clamp(1.65rem,4.6vw,3.6rem);max-width:17ch;margin:0;text-wrap:balance;color:#f7f2e5;text-shadow:0 2px 26px rgba(6,10,18,.8)}
+.kick{font-size:.68rem;letter-spacing:.18em;color:var(--gold);margin:0}
 html[dir="rtl"] .kick{letter-spacing:.06em}
 
 /* quiet corner controls */
-.lang{position:fixed;top:.9rem;inset-inline-end:1.1rem;z-index:40;background:none;border:1px solid rgba(233,228,214,.2);padding:.34rem .62rem;font:inherit;font-size:.66rem;letter-spacing:.16em;color:var(--ink);opacity:.72;cursor:pointer;border-radius:0}
+.lang{position:fixed;top:.9rem;inset-inline-end:1.1rem;z-index:40;background:none;border:1px solid rgba(233,228,214,.24);padding:.34rem .62rem;font:inherit;font-size:.66rem;letter-spacing:.16em;color:var(--ink);opacity:.78;cursor:pointer;border-radius:0}
 .lang:hover,.lang:focus-visible{opacity:1;border-color:var(--gold);color:var(--gold)}
 html[dir="rtl"] .lang{letter-spacing:.02em}
-.progress{position:fixed;bottom:1.6rem;right:1.4rem;left:auto;z-index:40;width:2px;height:88px;background:rgba(201,162,75,.26)}
+.progress{position:fixed;bottom:1.6rem;inset-inline-end:1.4rem;z-index:40;width:2px;height:88px;background:rgba(201,162,75,.26)}
 .progress i{display:block;width:2px;height:100%;background:var(--gold);transform:scaleY(0);transform-origin:top}
 
-/* scenes: lots of air, one stage */
-.scene{min-height:130vh;display:grid;place-items:center;padding:14vh 1.2rem}
-.stage{width:100%;max-width:min(600px,88vw);display:grid;justify-items:center;gap:clamp(2rem,6vh,4rem);text-align:center}
-.visual{width:100%;display:grid;justify-items:center}
+/* one scene = one full screen that holds while the camera moves */
+.scene{position:relative;height:160vh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--navy);isolation:isolate}
+.art,.veil,.cap{position:absolute;inset:0}
+.grain{position:absolute;inset:-6%;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
+  background:url(/preview/nile-mark/panels/grain.png) repeat;background-size:128px 128px}
+.art picture{display:contents}
+.art img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
 
-/* the eight panels: the drawing carries the scene, the page only frames it */
-.panel{margin:0;width:100%;display:grid;justify-items:stretch}
-.panel picture{display:block;width:100%}
-.panel img{width:100%;height:auto;display:block;border-radius:2px}
-.panel--wide{max-width:min(620px,90vw)}
-.panel--land{max-width:min(560px,88vw)}
-.panel--port{max-width:min(420px,76vw)}
-.panel--square{max-width:min(460px,86vw)}
-/* the official lockup is never redrawn by an image model: the mark stays our own
-   SVG and the name stays set in Cormorant, exactly as the site header has it.
-   It sits inside panel 8, in the space the drawing leaves on the right. */
-@font-face{font-family:'NW Wordmark';src:url(/assets/fonts/cormorantgaramond-600-latin.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF}
-.panel--wordmark{position:relative}
-.lock{display:flex;align-items:center;gap:.6rem;color:#211d17;direction:ltr}
-.lock svg{height:40px;width:auto;flex:none}
-.lock span{font-family:'NW Wordmark','Cormorant Garamond',Georgia,serif;font-weight:600;font-size:1.9rem;letter-spacing:.04em;line-height:1}
-.panel--wordmark .lock{position:absolute;top:48%;left:69%;transform:translate(-50%,-50%)}
-@media(max-width:600px){
-  /* panel 3 swaps to its own 4:5 drawing on a phone: reserve that ratio, not the strip's */
-  #s3 .panel{max-width:min(420px,86vw)}
-  #s3 .panel img{aspect-ratio:840/1050}
-  .panel--wordmark .lock{position:static;transform:none;justify-content:center;margin:1.15rem auto 0}
-  .lock svg{height:28px}
-  .lock span{font-size:1.3rem}
-}
+/* a light navy gradient under the words only: the art carries the rest */
+.veil{pointer-events:none;background:
+  linear-gradient(to top,rgba(9,14,24,.94) 0%,rgba(9,14,24,.86) 14%,rgba(9,14,24,.52) 26%,rgba(9,14,24,0) 42%),
+  linear-gradient(to bottom,rgba(9,14,24,.5) 0%,rgba(9,14,24,0) 14%)}
 
-/* scene 7 keeps its one line of provenance under the drawing */
-.badge{margin:1.1rem 0 0}
-/* scene 8 closes on the word and one quiet door out */
+.cap{display:grid;align-content:end;justify-items:start;text-align:start;gap:1.05rem;padding:0 clamp(1.2rem,5vw,4.6rem) clamp(2.2rem,7vh,3.8rem)}
+
+/* scene 7 keeps its line of provenance, scene 8 closes on the word and one door out */
+.badge{margin:0}
 .cta{display:inline-block;background:transparent;color:var(--gold);border:1px solid var(--gold);text-decoration:none;font-weight:600;font-size:.85rem;letter-spacing:.03em;padding:.72rem 1.9rem;border-radius:0}
 .cta:hover,.cta:focus-visible{background:var(--gold);color:var(--navy)}
 .cta:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* the official lockup is never redrawn by an image model: the mark stays our own
+   SVG and the name stays set in Cormorant, as the site header has it. */
+.lock{display:flex;align-items:center;gap:.6rem;color:var(--ink);direction:ltr;line-height:1;opacity:.9}
+.lock svg{height:26px;width:auto;flex:none}
+.lock span{font-family:'NW Wordmark','Cormorant Garamond',Georgia,serif;font-weight:600;font-size:1.35rem;letter-spacing:.04em}
+@font-face{font-family:'NW Wordmark';src:url(/assets/fonts/cormorantgaramond-600-latin.woff2) format('woff2');font-weight:600;font-style:normal;font-display:block;unicode-range:U+0000-00FF}
 
 .en{display:none}
 html[dir="ltr"] .ar{display:none}
 html[dir="ltr"] .en{display:inline}
 
-/* ---------- one motion per scene, driven by the visitor's scroll ----------
-   only transform, clip-path, opacity and translate move: no reflow, no layout shift.
-   everything below sits inside @supports, so a browser without scroll timelines
-   gets the finished page with nothing hidden and nothing moving. */
+@media(max-width:600px){
+  .line{font-size:clamp(1.5rem,7.4vw,2.1rem);max-width:20ch}
+  .cap{padding-bottom:clamp(2rem,6vh,3rem);gap:.9rem}
+}
+
+/* ---------- one camera move per scene, driven by the visitor's scroll ----------
+   only transform and opacity move: no reflow, no layout shift. everything below
+   sits inside @supports, so a browser without scroll timelines gets the finished
+   page with nothing hidden and nothing moving. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .progress i{animation:grow linear both;animation-timeline:scroll(root)}
-    @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-
-    /* 1 — the page opens, and the mark is the last thing to arrive */
-    #s1 .panel{animation:s1open linear both;animation-timeline:view();animation-range:entry 8% cover 60%}
-    @keyframes s1open{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
-
-    /* 2 — a slow push in; the sun holds the centre of the frame */
-    #s2 .panel img{animation:s2zoom linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
-    @keyframes s2zoom{from{transform:scale(1.15)}to{transform:scale(1)}}
-
-    /* 3 — the strip trucks left, so the river is read across the screen */
-    #s3 .panel{animation:s3pan linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
-    @keyframes s3pan{from{transform:translateX(4%)}to{transform:translateX(-4%)}}
-
-    /* 4 — the frame stands still at full size; the five signs are laid in inside it,
-          one vertical slice at a time. nothing scales, nothing crops the drawing. */
-    #s4 .panel{background:#ece7dc;animation:s4box linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
-    @keyframes s4box{from{opacity:0}to{opacity:1}}
-    #s4 .panel img{animation:s4open steps(5,end) both;animation-timeline:view();animation-range:entry 5% cover 35%}
-    @keyframes s4open{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-
-    /* 5 — same construction, four beats */
-    #s5 .panel{background:#ece7dc;animation:s5box linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
-    @keyframes s5box{from{opacity:0}to{opacity:1}}
-    #s5 .panel img{animation:s5open steps(4,end) both;animation-timeline:view();animation-range:entry 5% cover 35%}
-    @keyframes s5open{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-
-    /* 6 — the drawing drifts up slower than the line under it */
-    #s6 .panel{animation:s6par linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
-    @keyframes s6par{from{translate:0 6%}to{translate:0 -6%}}
-
-    /* 7 — the ripple and the letter come up together */
-    #s7 .panel img{animation:s7zoom linear both;animation-timeline:view();animation-range:entry 0% cover 70%}
-    @keyframes s7zoom{from{transform:scale(.92)}to{transform:scale(1)}}
-
-    /* 8 — the lockup rises into place, the door opens last */
-    /* entry-based ranges so the last scene finishes inside the page, not past it */
-    #s8 .lock{animation:s8lock linear both;animation-timeline:view();animation-range:entry 12% entry 92%}
-    @keyframes s8lock{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
-    #s8 .cta{animation:s8cta linear both;animation-timeline:view();animation-range:entry 45% entry 100%}
-    @keyframes s8cta{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+    .scene{view-timeline-name:--sc;view-timeline-axis:block}
+    .art,.cap,.grain{animation-duration:1s;animation-fill-mode:both;animation-timing-function:linear;animation-timeline:--sc;animation-range:cover 0% cover 100%}
+    .art{animation-name:artmove}
+    .cap{animation-name:capmove}
+    .grain{animation-name:grainmove}
   }
 }
-
-/* static fallback: every panel whole, every state final, no movement */
-@supports not (animation-timeline: view()) {
-  .scene{min-height:auto;padding:12vh 1.2rem}
-  .panel,.panel img{clip-path:none;opacity:1;transform:none;translate:none}
-  .progress i{transform:scaleY(1)}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .progress i{animation:prog linear both;animation-timeline:scroll(root)}
+  }
 }
-@media (prefers-reduced-motion: reduce) {
-  .scene{min-height:auto;padding:12vh 1.2rem}
-  .panel,.panel img{clip-path:none;opacity:1;transform:none;translate:none}
-  .progress i{transform:scaleY(1)}
-  *{animation:none!important;transition:none!important}
+@keyframes prog{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes artmove{
+  from{transform:translate(var(--ax0,0%),var(--ay0,0%)) scale(var(--az0,1))}
+  to{transform:translate(var(--ax1,0%),var(--ay1,0%)) scale(var(--az1,1.04))}
+}
+@keyframes grainmove{
+  from{transform:translate(0,0)}
+  to{transform:translate(-5%,3.5%)}
+}
+@keyframes capmove{
+  0%{transform:translateY(36px);opacity:0}
+  16%{opacity:1}
+  72%{transform:translateY(-8px);opacity:1}
+  100%{transform:translateY(-28px);opacity:.12}
+}
+
+/* eight different camera moves: push, pull, drift, each against its own frame */
+#s1{--by0:2%;--by1:-2.5%;--ay0:1.5%;--ay1:-1.5%;--az0:1.06;--az1:1.2;--pos:50% 50%}
+#s2{--by0:-2.5%;--by1:2.5%;--ay0:-1.5%;--ay1:1.5%;--az0:1.02;--az1:1.16;--pos:50% 22%}
+#s3{--bx0:-2.5%;--bx1:2.5%;--ax0:1.5%;--ax1:-1.5%;--az0:1.06;--az1:1.2;--pos:32% 50%}
+#s4{--bx0:2.5%;--bx1:-2.5%;--ax0:-1.5%;--ax1:1.5%;--az0:1.02;--az1:1.16;--pos:50% 50%}
+#s5{--by0:-2.5%;--by1:2.5%;--ay0:1.5%;--ay1:-1.5%;--az0:1.02;--az1:1.16;--pos:50% 50%}
+#s6{--bx0:2.5%;--bx1:-2.5%;--ax0:-1.5%;--ax1:1.5%;--az0:1.02;--az1:1.16;--pos:50% 50%}
+#s7{--by0:2%;--by1:-2.5%;--ay0:1.5%;--ay1:-1.5%;--az0:1;--az1:1.12;--pos:50% 50%}
+#s8{--by0:-2%;--by1:2.5%;--ay0:1.5%;--ay1:-1.5%;--az0:1.14;--az1:1.02;--pos:50% 50%}
+/* a portrait drawing that a landscape crop would cut in half keeps its whole page:
+   its own edge colour carries the frame, so nothing reads as an empty band */
+@media(min-width:601px){
+  #s7 .art img{object-fit:contain}
+  #s7 .stage{background:#0e1112}
+}
+@media(max-width:600px){
+  #s3{--pos:22% 50%}
+  #s2,#s7{--pos:50% 50%}
 }
 </style>
 </head>
@@ -146,124 +134,87 @@ html[dir="ltr"] .en{display:inline}
 
   <section class="scene" id="s1">
     <div class="stage">
-      <div class="visual">
-        <figure class="panel panel--land">
-          <picture>
-            <source type="image/webp" srcset="/preview/nile-mark/panels/p1.webp">
-            <img src="/preview/nile-mark/panels/p1.png" width="1120" height="560" alt="" decoding="async" fetchpriority="high">
-          </picture>
-        </figure>
-      </div>
-      <h1 class="line"><span class="ar">قبل الحروف، كانت علامة واحدة.</span><span class="en">Before letters, there was one mark.</span></h1>
+      <figure class="art"><img src="/preview/nile-mark/panels/n1.webp" width="1120" height="560" alt="" decoding="async" fetchpriority="high"></figure>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="veil" aria-hidden="true"></div>
+      <div class="cap"><h1 class="line"><span class="ar">قبل الحروف، كانت علامة واحدة.</span><span class="en">Before letters, there was one mark.</span></h1></div>
     </div>
   </section>
 
   <section class="scene" id="s2">
     <div class="stage">
-      <div class="visual">
-        <figure class="panel panel--port">
-          <picture>
-            <source type="image/webp" srcset="/preview/nile-mark/panels/p2.webp">
-            <img src="/preview/nile-mark/panels/p2.png" width="840" height="1050" alt="" loading="lazy" decoding="async">
-          </picture>
-        </figure>
-      </div>
-      <h2 class="line"><span class="ar">تلات تعرّجات. معناها: مية.</span><span class="en">Three zigzags. It means water.</span></h2>
+      <figure class="art"><img src="/preview/nile-mark/panels/n2.webp" width="840" height="1050" alt="" loading="lazy" decoding="async"></figure>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="veil" aria-hidden="true"></div>
+      <div class="cap"><h2 class="line"><span class="ar">تلات تعرّجات. معناها: مية.</span><span class="en">Three zigzags. It means water.</span></h2></div>
     </div>
   </section>
 
   <section class="scene" id="s3">
     <div class="stage">
-      <div class="visual">
-        <figure class="panel panel--wide">
-          <picture>
-            <source media="(max-width: 600px)" type="image/webp" srcset="/preview/nile-mark/panels/p3m.webp">
-            <source type="image/webp" srcset="/preview/nile-mark/panels/p3.webp">
-            <img src="/preview/nile-mark/panels/p3.png" width="1200" height="376" alt="" loading="lazy" decoding="async">
-          </picture>
-        </figure>
-      </div>
-      <h2 class="line"><span class="ar">النهر كان بيعمل حاجة واحدة: بيوصّل.</span><span class="en">The river did one thing: it carried.</span></h2>
+      <figure class="art"><img src="/preview/nile-mark/panels/n3.webp" width="1200" height="376" alt="" loading="lazy" decoding="async"></figure>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="veil" aria-hidden="true"></div>
+      <div class="cap"><h2 class="line"><span class="ar">النهر كان بيعمل حاجة واحدة: بيوصّل.</span><span class="en">The river did one thing: it carried.</span></h2></div>
     </div>
   </section>
 
   <section class="scene" id="s4">
     <div class="stage">
-      <div class="visual">
-        <figure class="panel panel--land">
-          <picture>
-            <source type="image/webp" srcset="/preview/nile-mark/panels/p4.webp">
-            <img src="/preview/nile-mark/panels/p4.png" width="1086" height="724" alt="" loading="lazy" decoding="async">
-          </picture>
-        </figure>
-      </div>
-      <h2 class="line"><span class="ar">كل حاجة عدّت عليه، سابت علامة.</span><span class="en">Everything that passed left a sign.</span></h2>
+      <figure class="art"><img src="/preview/nile-mark/panels/n4.webp" width="1086" height="724" alt="" loading="lazy" decoding="async"></figure>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="veil" aria-hidden="true"></div>
+      <div class="cap"><h2 class="line"><span class="ar">كل حاجة عدّت عليه، سابت علامة.</span><span class="en">Everything that passed left a sign.</span></h2></div>
     </div>
   </section>
 
   <section class="scene" id="s5">
     <div class="stage">
-      <div class="visual">
-        <figure class="panel panel--square">
-          <picture>
-            <source type="image/webp" srcset="/preview/nile-mark/panels/p5.webp">
-            <img src="/preview/nile-mark/panels/p5.png" width="920" height="920" alt="" loading="lazy" decoding="async">
-          </picture>
-        </figure>
-      </div>
-      <h2 class="line"><span class="ar">اتغيّر الإزميل، مش الفكرة.</span><span class="en">The chisel changed. The idea did not.</span></h2>
+      <figure class="art"><img src="/preview/nile-mark/panels/n5.webp" width="920" height="920" alt="" loading="lazy" decoding="async"></figure>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="veil" aria-hidden="true"></div>
+      <div class="cap"><h2 class="line"><span class="ar">اتغيّر الإزميل، مش الفكرة.</span><span class="en">The chisel changed. The idea did not.</span></h2></div>
     </div>
   </section>
 
   <section class="scene" id="s6">
     <div class="stage">
-      <div class="visual">
-        <figure class="panel panel--land">
-          <picture>
-            <source type="image/webp" srcset="/preview/nile-mark/panels/p6.webp">
-            <img src="/preview/nile-mark/panels/p6.png" width="1120" height="700" alt="" loading="lazy" decoding="async">
-          </picture>
-        </figure>
-      </div>
-      <h2 class="line"><span class="ar">أدوات تنساب كما ينساب النيل.</span><span class="en">Tools that flow like the Nile.</span></h2>
+      <figure class="art"><img src="/preview/nile-mark/panels/n6.webp" width="1120" height="700" alt="" loading="lazy" decoding="async"></figure>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="veil" aria-hidden="true"></div>
+      <div class="cap"><h2 class="line"><span class="ar">أدوات تنساب كما ينساب النيل.</span><span class="en">Tools that flow like the Nile.</span></h2></div>
     </div>
   </section>
 
   <section class="scene" id="s7">
     <div class="stage">
-      <div class="visual">
-        <figure class="panel panel--port">
-          <picture>
-            <source type="image/webp" srcset="/preview/nile-mark/panels/p7.webp">
-            <img src="/preview/nile-mark/panels/p7.png" width="840" height="1050" alt="" loading="lazy" decoding="async">
-          </picture>
-        </figure>
+      <figure class="art"><img src="/preview/nile-mark/panels/n7.webp" width="840" height="1050" alt="" loading="lazy" decoding="async"></figure>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="veil" aria-hidden="true"></div>
+      <div class="cap">
         <p class="kick badge">N35 · n · Nilowave</p>
+        <h2 class="line"><span class="ar">تعرّج واحد. الحرف اللي اسمنا بيبدأ بيه.</span><span class="en">One zigzag. The letter our name begins with.</span></h2>
       </div>
-      <h2 class="line"><span class="ar">تعرّج واحد. الحرف اللي اسمنا بيبدأ بيه.</span><span class="en">One zigzag. The letter our name begins with.</span></h2>
     </div>
   </section>
 
   <section class="scene" id="s8">
     <div class="stage">
-      <div class="visual">
-        <figure class="panel panel--land panel--wordmark">
-          <picture>
-            <source type="image/webp" srcset="/preview/nile-mark/panels/p8.webp">
-            <img src="/preview/nile-mark/panels/p8.png" width="1104" height="552" alt="" loading="lazy" decoding="async">
-          </picture>
-          <div class="lock">
-            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-              <circle cx="24" cy="20" r="9" fill="#c9a24b"/>
-              <path d="M4 34c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/>
-              <path d="M4 41c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#c9a24b" stroke-width="3" stroke-linecap="round" opacity=".65"/>
-            </svg>
-            <span>Nilowave</span>
-          </div>
-        </figure>
+      <figure class="art"><img src="/preview/nile-mark/panels/n8.webp" width="1104" height="552" alt="" loading="lazy" decoding="async"></figure>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="veil" aria-hidden="true"></div>
+      <div class="cap">
+        <h2 class="line"><span class="ar">من علامة على حجر، لأدوات في إيدك.</span><span class="en">From a mark on stone, to tools in your hands.</span></h2>
+        <div class="lock">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="20" r="9" fill="#c9a24b"/>
+            <path d="M4 34c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/>
+            <path d="M4 41c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#c9a24b" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+          </svg>
+          <span>Nilowave</span>
+        </div>
+        <a class="cta" href="/catalog/"><span class="ar">شوف الأدوات</span><span class="en">See the tools</span></a>
       </div>
-      <h2 class="line"><span class="ar">من علامة على حجر، لأدوات في إيدك.</span><span class="en">From a mark on stone, to tools in your hands.</span></h2>
-      <a class="cta" href="/catalog/"><span class="ar">شوف الأدوات</span><span class="en">See the tools</span></a>
     </div>
   </section>
 
