@@ -184,16 +184,11 @@ body.nvbot-on .nvbot::before{content:"";position:fixed;left:0;right:0;bottom:0;h
 html.js .reveal:not(.in){visibility:hidden}
 html.js .reveal.in{visibility:visible}
 
-/* Small screens: the pill used to float over the page and cover a line of text
-   wherever it happened to land. It now sits in the fixed header next to the theme
-   toggle, so it is always reachable and never on top of the content. */
+/* Small screens: a pill floating over the page covers a line of copy wherever it
+   lands. It now waits until the page is scrolled 200px, so the opening screen is
+   always clear, and it keeps its full size and its label when it does appear. */
 @media(max-width:900px){
-  body.nvbot-on .nvbot-pill{position:fixed;top:9px;right:calc(5vw + 48px);left:auto;bottom:auto;
-    transform:none;height:40px;padding:0 12px 0 5px;z-index:61}
-  html[dir="rtl"] body.nvbot-on .nvbot-pill{left:calc(5vw + 48px);right:auto}
-  body.nvbot-on .nvbot-pill:active{transform:scale(.98)}
-  body.nvbot-on .nvbot-pill b{display:none}
-  body.nvbot-on .nvbot-orb{width:30px;height:30px;flex:0 0 30px}
-  body.nvbot-on .nvbot-orb::before,body.nvbot-on .nvbot-orb::after{width:12px}
-  body.nvbot-on{padding-bottom:0}
+  body.nvbot-away .nvbot-pill{opacity:0;visibility:hidden;transform:translateX(-50%) translateY(16px);pointer-events:none}
+  body.nvbot-away.nvbot-open .nvbot-pill{opacity:1;visibility:visible;transform:translateX(-50%);pointer-events:auto}
+  body.nvbot-away.nvbot-sheet-open .nvbot-pill{opacity:1;visibility:visible;transform:translateX(-50%);pointer-events:auto}
 }
