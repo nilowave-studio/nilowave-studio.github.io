@@ -71,12 +71,18 @@
         });
         return sum;
       };
-      var y = vh - h - 20, gap = 20;
-      var leftA = area(gap, y), rightA = area(vw - w - gap, y);
-      if (leftA === 0 && rightA === 0) return;
-      var wantRight = rightA < leftA;
-      el.style.insetInlineStart = wantRight ? 'auto' : gap + 'px';
-      el.style.insetInlineEnd = wantRight ? gap + 'px' : 'auto';
+      var gap = 20, best = null;
+      for (var y = vh - h - gap; y > vh * 0.55; y -= 8) {
+        var aL = area(gap, y), aR = area(vw - w - gap, y);
+        if (aL === 0) { best = { y: y, right: false, a: 0 }; break; }
+        if (aR === 0) { best = { y: y, right: true, a: 0 }; break; }
+        var a = Math.min(aL, aR);
+        if (!best || a < best.a) best = { y: y, right: aR < aL, a: a };
+      }
+      if (!best) return;
+      el.style.bottom = (vh - best.y - h) + 'px';
+      el.style.insetInlineStart = best.right ? 'auto' : gap + 'px';
+      el.style.insetInlineEnd = best.right ? gap + 'px' : 'auto';
     } catch (e) {}
   }
   /* the prompt waits for a real scroll (300px): it never opens on top of the page. */
