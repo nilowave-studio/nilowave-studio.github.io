@@ -356,20 +356,26 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   /* real product imagery sits inside the house frame */
   .pmedia .pshot{padding:12px;background:#0B1220;border:1px solid rgba(var(--rgb-201-162-75),.30);border-radius:1.15rem}
   .pmedia .pshot+.pimg2{margin-top:1rem}
+  /* one reading order at every width: kicker, name, line, images, what is inside, price, button */
+  .pgrid{display:flex!important;flex-direction:column;gap:1.1rem}
+  .pinfo{display:contents}
+  .pinfo>.kicker{order:1}
+  .pinfo>.ptitle{order:2}
+  .pinfo>.nv-pat{order:3}
+  .pinfo>.pline{order:4}
+  .pmedia{order:5;max-width:100%}
+  .pinfo>.desc{order:6}
+  .pinfo>.pprice{order:7;margin-top:1rem}
+  .pinfo>.buybtn{order:8;align-self:flex-start}
+  .pinfo>.alsoon{order:9}
+  .pinfo>.guarantee{order:10}
+  /* the buy button reads as an active gold button, not a ghost */
+  .pinfo>.buybtn{background:linear-gradient(180deg,#D9B96F,#C9A24B)!important;color:#0B1220!important;
+    border:1px solid rgba(232,207,143,.55)!important;font-weight:600!important;box-shadow:0 6px 18px rgba(201,162,75,.18)}
   @media(min-width:901px){
-    .pgrid{display:flex!important;flex-direction:column;gap:1.1rem;max-width:720px;margin-inline:auto}
-    .pinfo{display:contents}
-    .pmedia{order:5;display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start;max-width:100%}
+    .pgrid{max-width:720px;margin-inline:auto}
+    .pmedia{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
     .pmedia .pshot+.pimg2{margin-top:0}
-    .pinfo>.kicker{order:1}
-    .pinfo>.ptitle{order:2}
-    .pinfo>.nv-pat{order:3}
-    .pinfo>.pline{order:4}
-    .pinfo>.desc{order:6}
-    .pinfo>.pprice{order:7;margin-top:1rem}
-    .pinfo>.buybtn{order:8;align-self:flex-start}
-    .pinfo>.alsoon{order:9}
-    .pinfo>.guarantee{order:10}
   }
 </style>
 </head>
