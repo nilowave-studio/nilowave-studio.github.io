@@ -349,3 +349,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .cert{margin:0!important;page-break-after:avoid}
   .bnav,#nilo-fx,.afoot,.top,.noprint,.banner,.modal,.toast{display:none!important}
 }
+
+/* Phones: the install hint sits at the end of the page instead of hovering over the copy */
+@media(max-width:900px){
+  #install-banner{position:static;left:auto;right:auto;bottom:auto;top:auto;margin:12px 12px 0;max-width:none}
+  .has-install-banner .wrap{padding-bottom:0}
+}
