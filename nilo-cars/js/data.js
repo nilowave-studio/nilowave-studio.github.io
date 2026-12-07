@@ -1,5 +1,5 @@
 /* Nilo Cars reference data. General guidance only: always follow your car's owner manual. */
-window.NILO_VERSION = "0.9.16";
+window.NILO_VERSION = "0.9.19";
 window.NILO_UPDATES = [{ v: "0.9.7", date: "2026-12-04",
   ar: ["دليل الاستخدام داخل التطبيق: فيديو قصير بلا صوت بالعربية والإنجليزية مع أربع خطوات مكتوبة"],
   en: ["How-to section inside the app: a short silent walkthrough video in Arabic and English with four written steps"] },
