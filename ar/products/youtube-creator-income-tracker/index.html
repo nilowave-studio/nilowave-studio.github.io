@@ -360,7 +360,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .pmedia .pshot+.pimg2{margin-top:1rem}
   @media(min-width:901px){
     .pgrid{grid-template-columns:minmax(0,1fr)!important;gap:1.4rem!important;max-width:720px;margin-inline:auto}
-    .pmedia{max-width:100%}
+    .pmedia{max-width:100%;display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+    .pmedia .pshot+.pimg2{margin-top:0}
     .pinfo{display:flex;flex-direction:column;max-width:100%}
     .pinfo>.desc{order:1}
     .pinfo>.pprice{order:2;margin-top:1.2rem}
