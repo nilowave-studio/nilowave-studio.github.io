@@ -1084,9 +1084,26 @@ let lastUpdateTime = Date.now();
 let colorUpdateTimer = 0.0;
 update();
 
-var fpsFrames = 0, fpsStart = Date.now(), degraded = 0, liquidDead = false;
+var fpsFrames = 0, fpsStart = Date.now(), degraded = 0, resting = false, restedAt = 0;
+var REST_MS = 6000;
+/* the effect rests instead of dying: after a rest it comes back at the low
+   resolution, and the next pointer move can bring it back sooner. the canvas is
+   never removed, so the page never loses the effect for the rest of a visit. */
+function wake () {
+    if (!resting) return;
+    resting = false; degraded = 1;
+    config.DYE_RESOLUTION = 256; config.SIM_RESOLUTION = 32;
+    initFramebuffers();
+    fpsFrames = 0; fpsStart = Date.now();
+}
+window.addEventListener('pointermove', function () {
+    if (resting && Date.now() - restedAt > 1200) wake();
+}, { passive: true });
 function update () {
-    if (liquidDead) return;
+    if (resting) {
+        if (Date.now() - restedAt > REST_MS) wake();
+        else { requestAnimationFrame(update); return; }
+    }
     if (document.hidden) { lastUpdateTime = Date.now(); requestAnimationFrame(update); return; }
     const dt = calcDeltaTime();
     if (resizeCanvas())
@@ -1102,7 +1119,7 @@ function update () {
         let fps = fpsFrames / (el / 1000);
         fpsFrames = 0; fpsStart = Date.now();
         if (!force && fps < 25 && degraded === 0) { degraded = 1; config.DYE_RESOLUTION = 256; config.SIM_RESOLUTION = 32; initFramebuffers(); }
-        else if (!force && fps < 20 && degraded === 1) { degraded = 2; liquidDead = true; canvas.remove(); return; }
+        else if (!force && fps < 20 && degraded === 1) { resting = true; restedAt = Date.now(); }
     }
     requestAnimationFrame(update);
 }
