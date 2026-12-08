@@ -1,169 +1,72 @@
-:root{--ink:#0b1220;--ink2:#0f1a2e;--gold:#c9a24b;--nile:#3f7d8c;--white:#f4f1e8;--line:rgba(201,162,75,.22)}
+/* Nilowave — the mark, told in eight scenes.
+   Motion is CSS scroll-driven (animation-timeline: view()). No libraries.
+   Without scroll-timeline support every scene renders complete and still. */
+:root{
+  --navy:#0B1220; --navy-2:#101A2B; --gold:#C9A24B; --teal:#3F7D8C;
+  --ink:#EDE6D6; --ink-dim:#9DA7B5;
+}
 *{box-sizing:border-box}
-html{background:var(--ink);color:var(--white);scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.ni-top{position:fixed;inset-block-start:0;inset-inline:0;z-index:9;display:flex;align-items:center;
-  justify-content:space-between;padding:18px clamp(16px,4vw,48px);
-  background:linear-gradient(180deg,rgba(11,18,32,.94),rgba(11,18,32,0))}
-.ni-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold);
-  font-size:.78rem;letter-spacing:.24em;text-transform:uppercase}
+html,body{margin:0;padding:0;background:var(--navy);color:var(--ink)}
+body{font-family:Inter,"PlexAr",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body[dir="rtl"]{font-family:"PlexAr",Inter,system-ui,sans-serif}
+.ni-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  padding:14px clamp(16px,4vw,44px);background:rgba(11,18,32,.86);backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(201,162,75,.18)}
+.ni-brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;
+  font-family:"Cormorant Garamond",serif;font-size:20px;letter-spacing:.02em}
 .ni-brand svg{width:26px;height:26px}
-.ni-lang{text-decoration:none;font-size:.82rem;letter-spacing:.1em;color:rgba(244,241,232,.7);
-  border:1px solid var(--line);border-radius:999px;padding:.42rem .9rem}
-.ni-lang:hover{color:var(--gold);border-color:var(--gold)}
-
-/* ---------- first screen ---------- */
-.ni-hero{position:relative;height:190svh}
-.ni-hero-in{position:sticky;top:0;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
-  align-items:center;gap:clamp(24px,5vw,72px);padding:clamp(96px,12vh,140px) clamp(18px,5vw,72px) clamp(40px,8vh,80px);
-  overflow:hidden}
-.ni-hero::before,.ni-scene-in::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(70% 55% at 72% 30%,rgba(63,125,140,.16),transparent 70%),
-             radial-gradient(60% 50% at 20% 80%,rgba(201,162,75,.1),transparent 72%)}
-.ni-copy{position:relative;z-index:2;max-width:min(46ch,100%)}
-.ni-kicker{margin:0 0 18px;color:var(--gold);font-size:.76rem;letter-spacing:.26em;text-transform:uppercase}
-h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clamp(2.2rem,4.6vw,3.6rem);
-  line-height:1.08;margin:0 0 22px;letter-spacing:.004em;max-width:19ch}
-h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clamp(1.75rem,3.1vw,2.7rem);
-  line-height:1.14;margin:0 0 20px;letter-spacing:.004em;max-width:20ch}
-.ni-lede{margin:0;font-size:clamp(.96rem,1.15vw,1.08rem);line-height:1.85;color:rgba(244,241,232,.74);max-width:44ch}
-.ni-cue{margin:clamp(28px,5vh,46px) 0 0;display:inline-flex;align-items:center;gap:10px;font-size:.8rem;
-  letter-spacing:.14em;text-transform:uppercase;color:rgba(244,241,232,.55)}
-.ni-cue i{display:block;width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:niCue 2.4s ease-in-out infinite}
-@keyframes niCue{0%,100%{transform:scaleY(.55);opacity:.5}50%{transform:scaleY(1);opacity:1}}
-
-.ni-stage{position:relative;z-index:2;display:flex;justify-content:center;align-items:flex-end}
-.ni-shaft{width:min(320px,74vw);height:auto;overflow:visible}
-.ni-col{fill:none;stroke:var(--gold);stroke-width:1.6;opacity:.9}
-.ni-tick{stroke:var(--gold);stroke-width:1;opacity:.42}
-.ni-tick--5{opacity:.8;stroke-width:1.4}
-.ni-text{stroke:var(--gold);stroke-width:.5;opacity:.12}
-.ni-water{fill:var(--nile);opacity:.62}
-.ni-waterline{stroke:var(--white);stroke-width:1.4;opacity:.55}
-.ni-cap{fill:none;stroke:var(--gold);stroke-width:1.4;opacity:.55}
-.ni-mark-line{stroke:var(--gold);stroke-width:1.4;opacity:.85}
-.ni-svgtxt{font-family:Inter,"Noto Sans Arabic",system-ui,sans-serif;font-size:12px;letter-spacing:.1em;
-  fill:var(--gold);opacity:.9}
-.ni-label{position:absolute;inset-block-end:-1.6rem;inset-inline-start:50%;transform:translateX(-50%);
-  font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(201,162,75,.75);white-space:nowrap}
-[dir=rtl] .ni-label{transform:translateX(50%)}
-
-/* scroll-driven: the water climbs the shaft as the hero is scrolled */
-@supports (animation-timeline: scroll()){
-  .ni-water-rise{animation:niRise linear both;animation-timeline:scroll(root block);animation-range:0 90vh}
-  @keyframes niRise{from{transform:translateY(122px)}to{transform:translateY(0)}}
-  .ni-hero-in .ni-copy{animation:niFade linear both;animation-timeline:scroll(root block);animation-range:0 80vh}
-  @keyframes niFade{from{opacity:1}to{opacity:.62}}
-}
-@supports not (animation-timeline: scroll()){
-  .ni-water-rise{transform:translateY(46px)}
-}
-
-/* ---------- scenes ---------- */
-.ni-scene{position:relative;height:215svh}
-.ni-scene--2{view-timeline-name:--s2}
-.ni-scene--3{view-timeline-name:--s3}
-.ni-scene--4{view-timeline-name:--s4}
-.ni-scene-in{position:sticky;top:0;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
-  align-items:center;gap:clamp(24px,5vw,72px);padding:clamp(80px,10vh,120px) clamp(18px,5vw,72px);overflow:hidden}
-.ni-art{position:relative;z-index:2;display:flex;justify-content:center;align-items:flex-end}
-.ni-art svg{overflow:visible}
-
-/* scene 2 art */
-.ni-col2{width:min(300px,70vw);height:auto}
-
-/* scene 3 art: three columns */
-.ni-three{display:flex;align-items:flex-end;justify-content:center;gap:clamp(16px,3vw,34px)}
-.ni-mini{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px}
-.ni-mini svg{width:clamp(56px,7vw,80px);height:auto}
-.ni-mini figcaption{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
-.ni-mini b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:1.5rem;line-height:1;
-  color:rgba(244,241,232,.9)}
-.ni-mini span{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,241,232,.5)}
-.ni-mini--mid b{color:var(--gold)}
-.ni-mini--mid span{color:rgba(201,162,75,.75)}
-
-/* scene 4 art: the mark */
-.ni-mark4{width:min(400px,80vw);height:auto}
-.ni-m4-col{stroke:var(--gold);stroke-width:1.2;fill:none;opacity:.45}
-.ni-m4-ring{stroke:var(--gold);stroke-width:2;fill:none}
-.ni-m4-disc{fill:var(--gold);opacity:.9}
-.ni-m4-wave{stroke:var(--nile);stroke-width:3.4;fill:none;stroke-linecap:round}
-.ni-m4-wave2{stroke:var(--gold);stroke-width:3.4;fill:none;stroke-linecap:round;opacity:.6}
-
+.ni-lang{color:var(--gold);text-decoration:none;font-size:14px;border:1px solid rgba(201,162,75,.45);
+  border-radius:999px;padding:6px 14px}
+.ni-lang:hover,.ni-lang:focus-visible{background:rgba(201,162,75,.12)}
+main{display:block}
+.ni-hero{min-height:88vh;display:flex;align-items:center;justify-content:center;padding:8vh clamp(20px,6vw,80px);text-align:center}
+.ni-hero-in{max-width:900px}
+.ni-kicker{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--teal);margin:0 0 18px}
+.ni-hero-line{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(34px,6vw,72px);
+  line-height:1.12;margin:0 0 28px;color:#F3ECDC}
+.ni-cue{display:inline-flex;align-items:center;gap:10px;color:var(--ink-dim);font-size:13px;margin:0}
+.ni-cue i{width:22px;height:34px;border:1px solid rgba(201,162,75,.5);border-radius:12px;position:relative}
+.ni-cue i::after{content:"";position:absolute;left:50%;top:7px;width:2px;height:8px;margin-left:-1px;
+  background:var(--gold);border-radius:2px;animation:niDrop 1.8s ease-in-out infinite}
+@keyframes niDrop{0%,100%{opacity:.2;transform:translateY(0)}50%{opacity:1;transform:translateY(10px)}}
+.ni-scene{min-height:92vh;display:flex;align-items:center;justify-content:center;padding:10vh clamp(20px,6vw,80px)}
+.ni-scene:nth-of-type(even){background:linear-gradient(180deg,rgba(16,26,43,.65),rgba(11,18,32,1))}
+.ni-scene-in{max-width:1120px;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(24px,5vw,72px);align-items:center}
+.ni-text{min-width:0}
+.ni-art{min-width:0;display:flex;align-items:center;justify-content:center}
+.ni-num{font-family:"Cormorant Garamond",serif;font-size:12px;letter-spacing:.34em;
+  color:rgba(201,162,75,.65);margin:0 0 10px}
+.ni-line{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(26px,3.4vw,44px);
+  line-height:1.28;margin:0;color:#F3ECDC}
+body[dir="rtl"] .ni-line{font-family:"PlexAr",sans-serif;font-weight:500;font-size:clamp(24px,3vw,38px);line-height:1.6}
+.ni-fig{width:100%;height:auto;overflow:visible}
+.ni-fig .d{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1000;stroke-dashoffset:0}
+.ni-fig .w{stroke:var(--teal)}
+.ni-fig .g{stroke:var(--gold)}
+.ni-fig .s{stroke:rgba(237,230,214,.55)}
+.ni-fig .k{stroke:rgba(237,230,214,.9)}
+.ni-fig rect.d{fill:none}
+.ni-fig .fade{opacity:.35}
+.ni-src{padding:12vh clamp(20px,6vw,80px) 16vh;border-top:1px solid rgba(201,162,75,.18)}
+.ni-src-in{max-width:760px;margin:0 auto}
+.ni-src h2{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(22px,2.6vw,32px);margin:0 0 18px;color:var(--gold)}
+.ni-src ul{margin:0;padding-inline-start:20px;color:var(--ink-dim);line-height:1.9;font-size:15px}
+/* motion: only where the browser has scroll-driven animations */
 @supports (animation-timeline: view()){
-  .ni-scene--2 .ni-copy,.ni-scene--3 .ni-copy,.ni-scene--4 .ni-copy{animation:niDim linear both;
-    animation-timeline:--s2;animation-range:contain 0% contain 100%}
-  .ni-scene--3 .ni-copy{animation-timeline:--s3}
-  .ni-scene--4 .ni-copy{animation-timeline:--s4}
-  @keyframes niDim{0%{opacity:1}60%{opacity:1}100%{opacity:.58}}
-
-  .ni-rise2{animation:niRise2 linear both;animation-timeline:--s2;animation-range:contain 8% contain 82%}
-  @keyframes niRise2{from{transform:translateY(320px)}to{transform:translateY(0)}}
-  .ni-16mark{animation:ni16 linear both;animation-timeline:--s2;animation-range:contain 62% contain 88%}
-  @keyframes ni16{from{opacity:0}to{opacity:1}}
-
-  .ni-mini .ni-w{animation:miniRise linear both;animation-timeline:--s3}
-  .ni-mini--lean .ni-w{--rise:139px;animation-range:contain 4% contain 42%}
-  .ni-mini--enough .ni-w{--rise:185px;animation-range:contain 30% contain 66%}
-  .ni-mini--high .ni-w{--rise:210px;animation-range:contain 56% contain 92%}
-  @keyframes miniRise{from{transform:translateY(var(--rise))}to{transform:translateY(0)}}
-
-  .ni-m4-col{animation:s4col linear both;animation-timeline:--s4;animation-range:contain 4% contain 52%}
-  @keyframes s4col{from{opacity:.45}to{opacity:.12}}
-  .ni-m4-ring{stroke-dasharray:289;stroke-dashoffset:0;
-    animation:s4ring linear both,s4ringfade linear both;animation-timeline:--s4,--s4;
-    animation-range:contain 14% contain 66%,contain 74% contain 99%}
-  @keyframes s4ring{from{stroke-dashoffset:289}to{stroke-dashoffset:0}}
-  @keyframes s4ringfade{from{opacity:1}to{opacity:.2}}
-  .ni-m4-disc{animation:s4disc linear both;animation-timeline:--s4;animation-range:contain 50% contain 78%}
-  @keyframes s4disc{from{opacity:0}to{opacity:.9}}
-  .ni-m4-wave{stroke-dasharray:100;stroke-dashoffset:0;animation:s4wave linear both;animation-timeline:--s4;
-    animation-range:contain 44% contain 92%}
-  .ni-m4-wave2{stroke-dasharray:100;stroke-dashoffset:0;animation:s4wave linear both;animation-timeline:--s4;
-    animation-range:contain 58% contain 98%}
-  @keyframes s4wave{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+  .ni-fig .d{stroke-dashoffset:1000;animation:niDraw linear both;animation-timeline:view();animation-range:entry 15% cover 55%}
+  .ni-line,.ni-kicker,.ni-num{opacity:0;transform:translateY(14px);animation:niRise linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
 }
-@media(prefers-reduced-motion:reduce){
-  .ni-cue i{animation:none}
-  .ni-water-rise,.ni-hero-in .ni-copy,.ni-scene .ni-copy,.ni-rise2,.ni-16mark,.ni-mini .ni-w,
-  .ni-m4-col,.ni-m4-ring,.ni-m4-disc,.ni-m4-wave,.ni-m4-wave2{animation:none!important}
+@keyframes niDraw{to{stroke-dashoffset:0}}
+@keyframes niRise{to{opacity:1;transform:none}}
+@media (max-width:820px){
+  .ni-scene-in{grid-template-columns:1fr;gap:22px}
+  body[dir="rtl"] .ni-scene-in{grid-template-columns:1fr}
+  .ni-scene{min-height:auto;padding:8vh 20px}
+  .ni-hero{min-height:78vh}
 }
-
-/* ---------- close ---------- */
-.ni-close{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;
-  padding:clamp(80px,12vh,140px) clamp(18px,5vw,72px) clamp(90px,14vh,150px);text-align:center;
-  background:radial-gradient(60% 60% at 50% 20%,rgba(63,125,140,.14),transparent 72%)}
-.ni-close svg{width:min(150px,40vw);height:auto}
-.ni-tagline{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.4rem,2.4vw,1.9rem);
-  color:rgba(244,241,232,.88)}
-.ni-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:6px}
-.ni-links a{text-decoration:none;font-size:.86rem;letter-spacing:.06em;padding:.7rem 1.15rem;border-radius:999px;
-  border:1px solid var(--line);color:rgba(244,241,232,.82);transition:color .2s,border-color .2s}
-.ni-links a:hover{color:var(--gold);border-color:var(--gold)}
-
-
-/* ---------- sources ---------- */
-.ni-src{max-width:64ch;margin:0 auto;padding:0 clamp(18px,5vw,72px) clamp(64px,9vh,104px);
-  font-size:.8rem;line-height:1.95;color:rgba(244,241,232,.52);text-align:start}
-.ni-src b{display:block;margin:0 0 10px;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;
-  color:rgba(201,162,75,.72);font-weight:400}
-.ni-src a{color:rgba(244,241,232,.74);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.ni-src a:hover{color:var(--gold)}
-.ni-src p{margin:0 0 8px}
-@media(max-width:900px){.ni-src{text-align:start;padding-inline:22px}}
-
-@media(max-width:900px){
-  .ni-hero-in,.ni-scene-in{grid-template-columns:1fr;justify-items:center;text-align:center;gap:20px;
-    padding-block:84px 36px}
-  .ni-copy{max-width:34ch}
-  .ni-lede{margin-inline:auto}
-  .ni-cue{justify-content:center}
-  .ni-shaft{width:min(236px,60vw)}
-  h1,h2{margin-inline:auto}
-  .ni-scene{height:200svh}
-  .ni-col2{width:min(170px,46vw)}
-  .ni-mini svg{width:clamp(44px,14vw,58px)}
-  .ni-mark4{width:min(260px,64vw)}
+@media (prefers-reduced-motion:reduce){
+  .ni-cue i::after{animation:none}
+  .ni-fig .d,.ni-line,.ni-kicker,.ni-num{animation:none;opacity:1;transform:none;stroke-dashoffset:0}
 }
