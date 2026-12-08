@@ -101,7 +101,8 @@ a{color:inherit}
   padding:12px;transition:transform .35s cubic-bezier(.2,.8,.25,1),box-shadow .35s,border-color .35s}
 .card:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(14,31,22,.3);border-color:var(--gold)}
 .card .plate{background:var(--paper);border:1px solid rgba(201,162,75,.55);position:relative;overflow:hidden}
-.card .plate svg{width:100%;height:auto;display:block}
+.card .plate svg,.card .plate img{width:100%;height:auto;display:block}
+.card .plate img{aspect-ratio:3/4;object-fit:cover}
 .card .badge{position:absolute;top:10px;inset-inline-start:10px;background:rgba(14,31,22,.92);
   border:1px solid var(--gold);color:var(--gold-3);font-size:10.5px;letter-spacing:.1em;padding:4px 9px;z-index:3}
 .card .meta{padding:14px 6px 4px;text-align:center}
@@ -112,6 +113,18 @@ a{color:inherit}
   display:flex;align-items:center;justify-content:center;gap:7px}
 .card .go svg{width:13px;height:13px}
 .card:hover .go{color:var(--gold-3)}
+
+/* ---------- nav ---------- */
+.wk-nav{position:fixed;top:0;inset-inline:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:16px;padding:10px clamp(16px,4vw,44px);background:rgba(14,31,22,.94);
+  border-bottom:1px solid rgba(201,162,75,.45);backdrop-filter:blur(6px)}
+.wk-brand{display:flex;align-items:baseline;gap:9px;text-decoration:none;color:var(--gold-3);
+  font-size:15px;letter-spacing:.08em}
+.wk-brand span{font-family:'Corm';font-size:10px;letter-spacing:.32em;color:var(--gold)}
+.wk-links{display:flex;gap:clamp(14px,3vw,28px)}
+.wk-links a{color:rgba(239,227,200,.82);text-decoration:none;font-size:12.5px;letter-spacing:.08em;
+  padding:6px 2px;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+.wk-links a:hover{color:var(--gold-3);border-color:var(--gold)}
 
 /* ---------- close ---------- */
 .close{background:radial-gradient(120% 100% at 50% 0%,#132A1D 0%,#0E1F16 60%,#0A1710 100%);
