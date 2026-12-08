@@ -188,3 +188,10 @@ footer{border-top:1px solid var(--line);padding:36px 0 60px;color:var(--gold-dim
   .gridmap{grid-template-columns:repeat(6,1fr)}
   .gridmap i:nth-child(n+7){display:none}
 }
+
+/* ── English mirror (/design/en/) ───────────────────── */
+.en-page{font-family:"Inter",system-ui,sans-serif}
+.en-page .rule-no{text-align:left}
+.en-page .brief pre{direction:ltr;text-align:left}
+.en-page .demo63 .txt small{letter-spacing:.18em}
+.en-page .lead{max-width:72ch}
