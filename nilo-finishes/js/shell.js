@@ -220,15 +220,20 @@
     document.querySelectorAll('.content .stat b').forEach(function (el) {
       if (el.dataset.anim) return; el.dataset.anim = '1';
       var text = el.textContent, finals = [], orig = [];
-      if (/\d{4}-\d{1,2}-\d{1,2}/.test(text)) { el.dataset.anim = '1'; return; } /* dates are not counters */
+      /* dates and years are not counters: never count them up, never group their digits */
+      if (/\d{4}-\d{1,2}-\d{1,2}/.test(text) ||
+          /[\u0660-\u0669]/.test(text) ||
+          /(يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)/.test(text) ||
+          /(^|[^\d])(19|20)\d{2}([^\d]|$)/.test(text)) { el.dataset.anim = '1'; return; }
       text.replace(/[\d,]+(\.\d+)?/g, function (m) { orig.push(m); finals.push(parseFloat(m.replace(/,/g, ''))); });
       if (!finals.length) return;
       var start = null, dur = 850;
+      function isYear(o) { return /^\d{4}$/.test(o) && +o >= 1900 && +o <= 2099; }
       function fmtv(v, o) { var d = (o.split('.')[1] || '').length; return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
       function frame(ts) {
         if (!start) start = ts;
         var k = Math.min(1, (ts - start) / dur), e = 1 - Math.pow(1 - k, 3), i = 0;
-        el.textContent = text.replace(/[\d,]+(\.\d+)?/g, function () { var v = finals[i] * e; return fmtv(v, orig[i++]); });
+        el.textContent = text.replace(/[\d,]+(\.\d+)?/g, function () { var o = orig[i], v = finals[i] * e; i++; return isYear(o) ? o : fmtv(v, o); });
         if (k < 1) requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);
