@@ -11,6 +11,7 @@ the scene's text in place and keeps an empty, marked slot.
 import pathlib
 import re
 import sys
+import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ART = ROOT / 'assets' / 'nile-icon' / 'art'
@@ -31,20 +32,63 @@ SCENES = [
 DRAWABLE = ('path', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'rect')
 
 
-def normalise(svg, idx):
-    svg = re.sub(r'\s(width|height)="[^"]*"', '', svg, count=2)
-    svg = svg.replace('<svg', '<svg class="ni-draw"', 1)
-    # Eight inlined drawings share the same gradient and filter ids; namespace
-    # them per scene so every url(#...) resolves inside its own drawing.
-    for gid in sorted(set(re.findall(r'id="([^"]+)"', svg))):
+def _open_tag(svg):
+    """The opening <svg ...> tag only, so size stripping cannot eat a shape's attrs."""
+    m = re.match(r'<svg\b[^>]*>', svg)
+    return m.group(0) if m else ''
+
+
+def _attrs(tag):
+    return dict(re.findall(r'([a-zA-Z:-]+)="([^"]*)"', tag))
+
+
+def drop_noise(svg):
+    """Remove full-bleed feTurbulence overlays: a 5% blend that repaints every
+    scroll frame and reads as nothing on screen. Subject shapes are untouched."""
+    vb = re.search(r'viewBox="([-\d.]+)[ ,]+([-\d.]+)[ ,]+([-\d.]+)[ ,]+([-\d.]+)"', svg)
+    full_w, full_h = (vb.group(3), vb.group(4)) if vb else ('1200', '1200')
+    noisy = []
+    for m in re.finditer(r'<filter\b[^>]*id="([^"]+)"[^>]*>(.*?)</filter>', svg, re.S):
+        if 'feTurbulence' in m.group(2):
+            noisy.append(m.group(1))
+    for fid in noisy:
+        def drop(m):
+            attrs = _attrs(m.group(0))
+            w, h = attrs.get('width', ''), attrs.get('height', '')
+            covers = w in ('100%', full_w) and h in ('100%', full_h)
+            return '' if covers else m.group(0)
+        svg = re.sub(r'<[a-zA-Z]+\b[^>]*filter="url\(#%s\)"[^>]*?/?>' % re.escape(fid), drop, svg)
+    return svg
+
+
+def namespace_ids(svg, idx):
+    """Eight inlined drawings reuse ids (stone, water, soft...). Per-scene
+    prefix keeps every url(#...) pointing inside its own drawing."""
+    for gid in sorted(set(re.findall(r'\bid="([^"]+)"', svg)), key=len, reverse=True):
         new_id = 's%d-%s' % (idx, gid)
         svg = svg.replace('id="%s"' % gid, 'id="%s"' % new_id)
         svg = svg.replace('url(#%s)' % gid, 'url(#%s)' % new_id)
         svg = svg.replace('href="#%s"' % gid, 'href="#%s"' % new_id)
-    # The drawings carry a full-bleed feTurbulence noise overlay. It is a 5%
-    # blend that repaints on every scroll frame, so it is dropped here: the
-    # noise reads as nothing on screen and costs the whole scene's frame time.
-    svg = re.sub(r'<rect[^>]*filter="url\(#s\d+-noise\)"[^>]*/>', '', svg)
+        svg = svg.replace("href='#%s'" % gid, "href='#%s'" % new_id)
+        svg = svg.replace('xlink:href="#%s"' % gid, 'xlink:href="#%s"' % new_id)
+    return svg
+
+
+def normalise(svg, idx):
+    """Make one supplied drawing ready to inline and to draw on scroll.
+
+    Tolerates a different viewBox, missing width/height, fills only, <use> and
+    xlink references, and any filter ids: only the size attributes on the
+    opening tag are touched, and every id is namespaced.
+    """
+    svg = svg.strip()
+    tag = _open_tag(svg)
+    if not tag:
+        raise ValueError('scene %d: no opening <svg> tag' % idx)
+    svg = re.sub(r'\s(?:width|height)="[^"]*"', '', tag, count=2) + svg[len(tag):]
+    svg = svg.replace('<svg', '<svg class="ni-draw"', 1)
+    svg = drop_noise(svg)
+    svg = namespace_ids(svg, idx)
 
     def shape(m):
         tag, attrs = m.group(1), m.group(2)
@@ -63,7 +107,11 @@ def normalise(svg, idx):
 
     for tag in DRAWABLE:
         svg = re.sub(r'<(%s)((?:\s[^>]*)?)/?>' % tag, shape, svg)
-    return svg.strip()
+    try:
+        ET.fromstring(svg.encode('utf-8'))
+    except ET.ParseError as exc:
+        raise SystemExit('scene %d: the supplied SVG does not parse (%s)' % (idx, exc))
+    return svg
 
 
 def art(i):
@@ -154,7 +202,9 @@ def main():
         html = (ROOT / rel).read_text(encoding='utf-8')
         bad = re.findall(r'/>[\s]*[A-Za-z-]+=', html)
         assert not bad, 'malformed self-closing tag in %s: %s' % (rel, bad[:3])
-        assert html.count('pathLength="1000"') >= 400, rel
+        assert html.count('class="ni-art" data-art') == 0, 'empty art slot in %s' % rel
+        assert html.count('class="ni-draw"') == 8, rel
+        assert html.count('pathLength="1000"') >= 8, rel
     print('built both pages; drawings missing for scenes: %s'
           % (', '.join(map(str, missing)) if missing else 'none'))
     return 0
