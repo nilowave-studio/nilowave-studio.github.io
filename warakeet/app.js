@@ -29,16 +29,16 @@ function shadow(x, y, w, h, z, op) {
   m.position.set(x, y, z); scene.add(m);
 }
 /* depth order: paper(-7) far garden(-5.2) mid garden(-3.2) card(0.35) near reeds(1.7) + parrot DOM(3) */
-L.load('paper.png', t => { t.minFilter = THREE.LinearFilter; plane(t, 40, 23, -7.0, 0, 0, 1); });
-L.load('garden_far.png', t => { t.minFilter = THREE.LinearFilter; plane(t, 34, 19.2, -5.2, 0, 0.35, 0.92); });
-L.load('garden_mid.png', t => { t.minFilter = THREE.LinearFilter; plane(t, 24, 13.6, -3.2, 0, -0.85, 0.22); });
-L.load('moon.png', t => { t.minFilter = THREE.LinearFilter; plane(t, 3.6, 2.6, -6.3, 3.1, 1.7, 0.55); });
-L.load('cover1.png', t => {
+L.load('paper.webp', t => { t.minFilter = THREE.LinearFilter; plane(t, 40, 23, -7.0, 0, 0, 1); });
+L.load('garden_far.webp', t => { t.minFilter = THREE.LinearFilter; plane(t, 34, 19.2, -5.2, 0, 0.35, 0.92); });
+L.load('garden_mid.webp', t => { t.minFilter = THREE.LinearFilter; plane(t, 24, 13.6, -3.2, 0, -0.85, 0.22); });
+L.load('moon.webp', t => { t.minFilter = THREE.LinearFilter; plane(t, 3.6, 2.6, -6.3, 3.1, 1.7, 0.55); });
+L.load('cover1.webp', t => {
   t.minFilter = THREE.LinearFilter;
   const m = plane(t, portrait ? 0.72 : 1.02, portrait ? 0.90 : 1.28, 0.35, portrait ? 1.28 : 1.86, portrait ? -1.95 : -0.74, 1);
   if (portrait) m.visible = false;
 });
-L.load(portrait ? 'garden_near_m.png' : 'garden_near.png', t => {
+L.load(portrait ? 'garden_near_m.webp' : 'garden_near.webp', t => {
   t.minFilter = THREE.LinearFilter;
   if (portrait) plane(t, 12, 1.75, 1.7, 0, -1.28, 1);
   else plane(t, 20, 6.6, 1.7, 0, -2.75, 1);
