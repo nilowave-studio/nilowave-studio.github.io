@@ -151,7 +151,8 @@ body.nvbot-on .nvbot-pill b{font-family:'Cormorant Garamond',serif;font-weight:6
 @media(min-width:901px){body.nvbot-on.nvbot-burger header.nv .nv-links{display:flex!important}}
 @media(min-width:901px){body.nvbot-on .nvbot-scrim{display:none!important}}
 @media(min-width:901px){
- body.nvbot-on header.nv .nv-links{display:none!important}
+ body.nvbot-on .nvbot{display:none!important}
+ body.nvbot-on header.nv .nv-links{display:flex!important}
  body.nvbot-on .nvbot-pill{position:fixed;top:12px;right:calc(5vw + 150px);left:auto;bottom:auto;transform:none;height:44px;padding:0 16px 0 6px;z-index:61}
  html[dir="rtl"] body.nvbot-on .nvbot-pill{left:calc(5vw + 150px);right:auto}
  body.nvbot-on .nvbot-pill:active{transform:scale(.98)}
@@ -274,4 +275,15 @@ html[lang="ar"] h1,html[lang="ar"] h2{text-wrap:balance}
     color:rgba(201,162,75,.65);flex:0 0 1.75rem;letter-spacing:.03em;line-height:1;
     font-variant-numeric:lining-nums}
   body.nvbot-on .nvbot-sheet a.active .nvs-n{color:rgba(232,207,143,.75)}
+}
+
+/* 901-1080px: the inline link row stays on screen, just tighter, so nothing is
+   clipped and the sheet stays a phone feature. */
+@media(min-width:901px) and (max-width:1080px){
+  header.nv{padding-inline:3vw!important;gap:.6rem!important}
+  header.nv .nv-links{gap:.8rem!important}
+  header.nv .nv-links a{font-size:.84rem!important}
+  header.nv .nv-links a.lang{font-size:.78rem!important;padding:.28rem .7rem!important}
+  header.nv .nv-links a.cta{padding:.45rem .95rem!important}
+  header.nv .nv-links a.nw-inst{padding:.45rem .7rem!important;font-size:.82rem!important}
 }
