@@ -8,8 +8,12 @@ Run before any merge to main:
 1. Every local `src`/`href` in every page resolves to a file on disk. This is
    the check that would have caught the page-script rewrite that pointed 50+
    pages at files that did not exist.
-2. Every page's build stamp matches a hash of its own bytes (see
-   scripts/stamp-build.py).
+2. Every page's build stamp names a commit on this branch (see
+   scripts/stamp-build.mjs, which writes `git rev-parse --short HEAD`). The stamp
+   is the build the page was last cut in, not a hash of its bytes, so editing a
+   page does not invalidate it: a stamp passes when it equals HEAD or is an
+   ancestor of HEAD. A stamp naming a commit this branch does not have means the
+   page came in from another build.
 3. If google-chrome is installed, five page types (both homepages, catalogue, a
    product, a tool) are loaded and two computed values of rules that live in
    assets/nav/nav.css are read back. This is the check that fails loudly when a
@@ -68,15 +72,31 @@ def check_refs():
 
 
 def check_stamps():
+    """Stamp = the commit the page was stamped at (scripts/stamp-build.mjs writes
+    `git rev-parse --short HEAD`). Pass when it is HEAD or an ancestor of HEAD."""
+    try:
+        head = subprocess.run(
+            ['git', 'rev-parse', '--short', 'HEAD'], cwd=str(ROOT),
+            capture_output=True, text=True, check=True).stdout.strip()
+        history = subprocess.run(
+            ['git', 'rev-list', '--abbrev-commit', 'HEAD'], cwd=str(ROOT),
+            capture_output=True, text=True, check=True).stdout.split()
+    except (subprocess.CalledProcessError, OSError) as exc:
+        return ['git could not read HEAD: %s' % exc]
+    known = set(history)
     bad = []
     for p in pages():
+        rel = p.relative_to(ROOT).as_posix()
+        if rel.startswith('preview/'):
+            continue  # stamp-build.mjs leaves preview/ alone
         text = p.read_text(encoding='utf-8')
         m = STAMP.search(text)
         if not m:
+            bad.append('%s: no build stamp' % rel)
             continue
-        got = hashlib.sha256(META.sub('', text).encode('utf-8')).hexdigest()[:10]
-        if got != m.group(1):
-            bad.append('%s: stamp %s, bytes hash %s' % (p.relative_to(ROOT), m.group(1), got))
+        stamp = m.group(1)
+        if stamp not in known:
+            bad.append('%s: stamp %s is not a commit on this branch (HEAD %s)' % (rel, stamp, head))
     return bad
 
 
