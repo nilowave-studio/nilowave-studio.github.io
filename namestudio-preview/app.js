@@ -33,10 +33,10 @@
   function setLang(l){
     document.documentElement.lang=l;
     document.documentElement.dir=(l==='en'?'ltr':'rtl');
-    document.querySelectorAll('[data-ar][data-en]').forEach(function(n){n.textContent=n.dataset[l==='en'?'en':'ar'];});
+    document.querySelectorAll('[data-ar][data-en]:not(.sw)').forEach(function(n){n.textContent=n.dataset[l==='en'?'en':'ar'];});
     document.getElementById('lar').classList.toggle('on',l!=='en');
     document.getElementById('len').classList.toggle('on',l==='en');
-    document.title=(l==='en'?'Name Studio':'استوديو الاسم')+' · Nilowave';
+    document.title='Name Studio · Nilowave';
   }
   document.getElementById('lar').addEventListener('click',function(){setLang('ar');});
   document.getElementById('len').addEventListener('click',function(){setLang('en');});
