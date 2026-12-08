@@ -77,6 +77,9 @@ html[lang=en] .hx-eyebrow,html[lang=en] .hx-desc,html[lang=en] .hx-facts li,html
   .hx-cta{padding:15px 22px;font-size:15px}
   .hx-sec-h{margin:40px 0 18px}
   .hx-sec-h h2{font-size:22px}
+  .hx-art{padding:16px}
+  .hx-art img{border-color:var(--gold)}
+  .hx-art figcaption{font-size:11px}
   .hx-lessons{grid-template-columns:1fr;gap:16px}
   .hx-acts{grid-template-columns:1fr}
   .hx-act+.hx-act{border-inline-start:0;border-top:3px solid #26324d}
