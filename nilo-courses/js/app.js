@@ -130,7 +130,7 @@ function niloEmblem(kind) {
     }).join('') + '</nav>';
     return '<header class="top"><a class="brand" href="#/">' + NILO_MARK(30) + '' + t('brand') + '</a><span class="sp"></span>' +
       (standalone() ? '' : '<button class="btn sm" id="ib" type="button">' + t('install') + '</button>') + '<button class="langseg" id="lp" type="button" aria-label="Language" dir="ltr"><span class="' + (l === 'ar' ? 'on' : '') + '">ع</span><span class="' + (l === 'en' ? 'on' : '') + '">EN</span></button></header>' +
-      '<main class="wrap">' + (navigator.onLine ? '' : '<div class="offline noprint">' + t('offline') + '</div>') + body + footHtml() + '</main>' + nav;
+      '<main class="wrap' + (active === '' ? ' hx' : '') + '">' + (navigator.onLine ? '' : '<div class="offline noprint">' + t('offline') + '</div>') + body + footHtml() + '</main>' + nav;
   }
   function legalLinks() {
     var a = st.lang === 'ar';
@@ -265,21 +265,35 @@ function niloEmblem(kind) {
   }
 
   function home() {
-    var c0 = C[0];
-    var h = '<section class="hero nh-hero">' + niloEmblem('book') + '<div class="eyebrow">' + t('eyebrow') + '</div><h1 class="nh-title">' + t('welcome') + '</h1><p class="nh-tag">' + t('welcomeSub') + '</p>' + waves() + '</section>';
-    h += '<div class="qsearch"><a href="#/search">' + ic('search', 20) + '<span>' + t('searchPh') + '</span></a></div>';
-    var tiles = [
-      ['courses', 'book', t('navCourses')],
-      ['search', 'search', t('navSearch')],
-      ['progress', 'chart', t('navProgress')],
-      ['course/' + c0.id + '/cert', 'award', t('qaCert')]
-    ];
-    h += '<div class="tiles">' + tiles.map(function (x) {
-      return '<a class="tile" href="#/' + x[0] + '"><span class="tile-ic">' + ic(x[1], 26) + '</span><b>' + x[2] + '</b></a>';
-    }).join('') + '<a class="tile" href="' + c0.workbook[st.lang] + '" target="_blank" rel="noopener"><span class="tile-ic">' + ic('down', 26) + '</span><b>' + t('qaWorkbook') + '</b></a></div>';
-    h += '<h2 class="sec">' + t('niloApps') + '</h2><div class="lnks cards-l">' + LINKS.map(function (x) { return '<a class="appr" href="' + x[1] + '" target="_blank" rel="noopener"><span class="tile-ic">' + ic(x[2], 20) + '</span><b>' + x[0] + '</b></a>'; }).join('') + '</div>';
+    var c0 = C[0], L = st.lang, n = c0.lessons.length, A = L === 'ar';
+    var h = '<section class="hx-hero">'
+      + '<div class="hx-copy">'
+      + '<p class="hx-eyebrow">' + (A ? 'دورات مجانية قصيرة · من أرض النيل إلى العالم' : 'Short free courses · From the Nile to the world') + '</p>'
+      + '<h1 class="hx-title">' + esc(c0.title[L]) + '</h1>'
+      + '<p class="hx-desc">' + esc(c0.desc[L]) + '</p>'
+      + '<ul class="hx-facts">'
+      + '<li><b>' + num(n) + '</b>' + (A ? 'دروس قصيرة' : 'short lessons') + '</li>'
+      + '<li><b>' + (A ? 'شهادة' : 'Certificate') + '</b>' + (A ? 'إتمام بعد آخر درس' : 'on completion') + '</li>'
+      + '<li><b>' + (A ? 'على جهازك' : 'On device') + '</b>' + (A ? 'التقدم محفوظ عندك' : 'stays on your device') + '</li>'
+      + '</ul>'
+      + '<div class="hx-ctas"><a class="hx-cta" href="#/course/' + c0.id + '/1">' + (A ? 'ابدأ الدرس الأول' : 'Start lesson one') + '</a>'
+      + '<a class="hx-cta hx-cta2" href="#/course/' + c0.id + '">' + (A ? 'افتح الدورة' : 'Open the course') + '</a></div>'
+      + '</div>'
+      + '<div class="hx-art"><figure><img src="/assets/img/nilometer/planche-section.webp" width="835" height="1100" alt="' + (A ? 'لوحة محفورة لمقياس النيل من أرشيف Nilowave' : 'Engraved plate of the Nilometer, from the Nilowave archive') + '">'
+      + '<figcaption>' + (A ? 'من أرشيف Nilowave · لوحة محفورة' : 'From the Nilowave archive · engraved plate') + '</figcaption></figure></div>'
+      + '</section>';
+    h += '<div class="hx-sec-h"><h2>' + (A ? 'أول تلات دروس' : 'First three lessons') + '</h2><a class="hx-more" href="#/courses">' + (A ? 'كل الدروس' : 'All lessons') + '</a></div>';
+    h += '<div class="hx-lessons">' + c0.lessons.slice(0, 3).map(function (l) {
+      return '<a class="hx-l" href="#/course/' + c0.id + '/' + l.n + '"><img src="/assets/course/l' + l.n + '.jpg" width="1280" height="720" loading="lazy" alt="' + esc(l[L].title) + '">'
+        + '<span><small>' + (A ? 'الدرس ' : 'LESSON ') + num(l.n) + ' · ' + l.dur + '</small><b>' + esc(l[L].title) + '</b></span></a>';
+    }).join('') + '</div>';
+    h += '<div class="hx-acts">'
+      + '<a class="hx-act" href="#/progress">' + (A ? 'تقدّمك في الدورة' : 'Your progress') + '<span class="hx-arw" aria-hidden="true">←</span></a>'
+      + '<a class="hx-act" href="' + c0.workbook[L] + '" target="_blank" rel="noopener">' + t('qaWorkbook') + '<span class="hx-arw" aria-hidden="true">↗</span></a>'
+      + '<a class="hx-act" href="#/more">' + (A ? 'حول التطبيق' : 'About the app') + '<span class="hx-arw" aria-hidden="true">←</span></a>'
+      + '</div>';
     var last = (window.NILO_UPDATES || [])[0];
-    h += '<a class="card cont" href="#/more" style="margin-top:16px"><div class="cont-t"><div class="eyebrow">' + t('qaAbout') + '</div><h3>' + t('updates') + ' · v' + V + '</h3>' + (last ? '<p class="meta">' + t('latestUpd') + ': ' + esc(last[st.lang][0]) + '</p>' : '') + '</div><span class="pbtn">' + ic('more', 26) + '</span></a>';
+    h += '<a class="card cont" href="#/more"><div class="cont-t"><div class="eyebrow">' + t('qaAbout') + '</div><h3>' + t('updates') + ' · v' + V + '</h3>' + (last ? '<p class="meta">' + t('latestUpd') + ': ' + esc(last[L][0]) + '</p>' : '') + '</div><span class="pbtn">' + ic('more', 26) + '</span></a>';
     return shell(h, '');
   }
   function courses() {
