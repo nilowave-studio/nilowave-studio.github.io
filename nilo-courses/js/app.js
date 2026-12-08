@@ -121,7 +121,7 @@ function niloEmblem(kind) {
       '<text x="296" y="164" text-anchor="end" font-family="Cormorant Garamond, serif" font-size="64" font-weight="600" fill="#C9A24B" opacity=".85">' + n + '</text>');
   }
 
-  function shell(body, active) {
+  function shell(body, active, pageClass) {
     var l = st.lang;
     document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
     var tabs = [['', 'home', t('navHome')], ['courses', 'book', t('navCourses')], ['search', 'search', t('navSearch')], ['progress', 'chart', t('navProgress')], ['more', 'more', t('navMore')]];
@@ -130,7 +130,7 @@ function niloEmblem(kind) {
     }).join('') + '</nav>';
     return '<header class="top"><a class="brand" href="#/">' + NILO_MARK(30) + '' + t('brand') + '</a><span class="sp"></span>' +
       (standalone() ? '' : '<button class="btn sm" id="ib" type="button">' + t('install') + '</button>') + '<button class="langseg" id="lp" type="button" aria-label="Language" dir="ltr"><span class="' + (l === 'ar' ? 'on' : '') + '">ع</span><span class="' + (l === 'en' ? 'on' : '') + '">EN</span></button></header>' +
-      '<main class="wrap' + (active === '' ? ' hx' : '') + '">' + (navigator.onLine ? '' : '<div class="offline noprint">' + t('offline') + '</div>') + body + footHtml() + '</main>' + nav;
+      '<main class="wrap' + (active === '' || pageClass ? ' hx' : '') + (pageClass ? ' ' + pageClass : '') + '">' + (navigator.onLine ? '' : '<div class="offline noprint">' + t('offline') + '</div>') + body + footHtml() + '</main>' + nav;
   }
   function legalLinks() {
     var a = st.lang === 'ar';
@@ -392,7 +392,12 @@ function niloEmblem(kind) {
     var L = l[st.lang], dn = done(c).indexOf(n) > -1, vid = l.yt[st.lang];
     var h = '<p class="noprint"><a href="#/course/' + c.id + '">← ' + t('back') + '</a></p><div class="eyebrow">' + esc(c.title[st.lang]) + ' · ' + t('lesson') + ' ' + num(n) + ' ' + t('of') + ' ' + num(c.lessons.length) + '</div><h1>' + esc(L.title) + '</h1>' +
       '<div class="bar"><i style="width:' + pct(c) + '%"></i></div>' +
-      '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/' + vid + '?rel=0&modestbranding=1" title="' + esc(L.title) + '" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+      '<div class="video hx-video" data-vid="' + vid + '" data-title="' + esc(L.title) + '">'
+        + '<button class="hx-play" type="button" aria-label="' + (st.lang === 'ar' ? 'شغّل الدرس' : 'Play the lesson') + '">'
+        + '<span class="hx-poster"><span class="hx-pk">' + esc(c.title[st.lang]) + ' · ' + t('lesson') + ' ' + num(n) + '</span>'
+        + '<span class="hx-pt">' + esc(L.title) + '</span>'
+        + '<span class="hx-tri"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 4.5l12 7.5-12 7.5z" fill="#C9A24B"/></svg></span></span>'
+        + '</button></div>' +
       '<p class="meta"><a href="https://youtu.be/' + vid + '" target="_blank" rel="noopener">' + t('watchYT') + '</a></p>' +
       '<div class="card"><h3>' + t('summary') + '</h3><p>' + esc(L.summary) + '</p><h3>' + t('steps') + '</h3><ul class="steps">' + L.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' + (L.note ? '<p class="meta">' + esc(L.note) + '</p>' : '') + '</div>' +
       (function () {
@@ -409,7 +414,7 @@ function niloEmblem(kind) {
     })() + '<label class="chk"><input type="checkbox" id="dn" ' + (dn ? 'checked' : '') + '><span>' + t('mark') + '</span></label>' +
       '<div class="nav2">' + (n > 1 ? '<a class="btn ghost" href="#/course/' + c.id + '/' + (n - 1) + '">' + t('prev') + '</a>' : '<span></span>') +
       (n < c.lessons.length ? '<a class="btn" href="#/course/' + c.id + '/' + (n + 1) + '">' + t('next') + '</a>' : '<a class="btn" href="#/course/' + c.id + '/cert">' + t('cert') + '</a>') + '</div>';
-    return shell(h, 'courses');
+    return shell(h, 'courses', 'hx-lesson');
   }
 
   /* Reference code for the certificate: derived from the course and the learner
@@ -482,6 +487,11 @@ function niloEmblem(kind) {
     var uc = document.getElementById('upd-chk'); if (uc) uc.onclick = checkUpdates;
     var un = document.getElementById('upd-now'); if (un) un.onclick = applyUpdate;
     if (updState) setUpd(updState);
+    var pv = document.querySelector('.hx-play');
+    if (pv) pv.onclick = function () {
+      var d = pv.parentNode, v = d.getAttribute('data-vid'), tt = d.getAttribute('data-title');
+      d.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + v + '?rel=0&modestbranding=1&autoplay=1" title="' + tt + '" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    };
     var pr = document.getElementById('pr'); if (pr) pr.onclick = function () { window.print(); };
     var nt = document.getElementById('nt'); if (nt) nt.oninput = function () { st.n[pk(c) + '-' + parseInt(r[2] || r[1], 10)] = nt.value; save(); };
     var qg = document.getElementById('qz-go'); if (qg) qg.onclick = function () {
