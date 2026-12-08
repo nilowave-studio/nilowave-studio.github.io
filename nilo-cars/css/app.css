@@ -404,3 +404,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .has-install-banner .afoot{padding-bottom:0}
 .has-upd-banner .top #ib{display:none!important}
 .has-upd-banner .wrap{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
+
+/* Phones: the install hint sits at the end of the page instead of hovering over the copy */
+@media(max-width:900px){
+  #install-banner{position:static;left:auto;right:auto;bottom:auto;top:auto;margin:12px 12px 0;max-width:none}
+  .has-install-banner .wrap{padding-bottom:0}
+}

@@ -8,9 +8,19 @@ Run before any merge to main:
 1. Every local `src`/`href` in every page resolves to a file on disk. This is
    the check that would have caught the page-script rewrite that pointed 50+
    pages at files that did not exist.
-2. Every page's build stamp matches a hash of its own bytes (see
-   scripts/stamp-build.py).
-3. If google-chrome is installed, five page types (both homepages, catalogue, a
+2. Every page's build stamp names a commit on this branch (see
+   scripts/stamp-build.mjs, which writes `git rev-parse --short HEAD`). The stamp
+   is the build the page was last cut in, not a hash of its bytes, so editing a
+   page does not invalidate it: a stamp passes when it equals HEAD or is an
+   ancestor of HEAD. A stamp naming a commit this branch does not have means the
+   page came in from another build.
+3. Every page that carries a header also carries a non-empty og:title, so a
+   shared link never falls back to the bare URL. The six pages that shipped
+   without one were only caught by hand.
+4. Every page loads assets/nav/nav.css with the same, newest ?v=. A page left on
+   an older version keeps the old sheet in visitors' caches after a nav change,
+   and a page with no ?v= cannot be busted at all.
+5. If google-chrome is installed, five page types (both homepages, catalogue, a
    product, a tool) are loaded and two computed values of rules that live in
    assets/nav/nav.css are read back. This is the check that fails loudly when a
    shared rule reaches only the pages that link nav.css.
@@ -29,6 +39,9 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = re.compile(r'<meta name="build" content="[^"]*">\n?')
 STAMP = re.compile(r'<meta name="build" content="([^"]*)">')
+HEADER = re.compile(r'<header\b', re.I)
+OG_TITLE = re.compile(r'<meta property="og:title" content="([^"]*)"')
+NAV_CSS_REF = re.compile(r'nav\.css(\?v=(\d+))?["\']')
 REF = re.compile(r'(?:src|href)="(/[^"#?]+\.(?:js|css|webp|png|jpg|jpeg|svg|woff2|json|webmanifest))(?:\?[^"]*)?"')
 
 PROBE_PAGES = {
@@ -68,15 +81,84 @@ def check_refs():
 
 
 def check_stamps():
+    """Stamp = the commit the page was stamped at (scripts/stamp-build.mjs writes
+    `git rev-parse --short HEAD`). Pass when it is HEAD or an ancestor of HEAD."""
+    try:
+        head = subprocess.run(
+            ['git', 'rev-parse', '--short', 'HEAD'], cwd=str(ROOT),
+            capture_output=True, text=True, check=True).stdout.strip()
+        history = subprocess.run(
+            ['git', 'rev-list', '--abbrev-commit', 'HEAD'], cwd=str(ROOT),
+            capture_output=True, text=True, check=True).stdout.split()
+    except (subprocess.CalledProcessError, OSError) as exc:
+        return ['git could not read HEAD: %s' % exc]
+    known = set(history)
     bad = []
     for p in pages():
+        rel = p.relative_to(ROOT).as_posix()
+        if rel.startswith('preview/'):
+            continue  # stamp-build.mjs leaves preview/ alone
         text = p.read_text(encoding='utf-8')
         m = STAMP.search(text)
         if not m:
+            bad.append('%s: no build stamp' % rel)
             continue
-        got = hashlib.sha256(META.sub('', text).encode('utf-8')).hexdigest()[:10]
-        if got != m.group(1):
-            bad.append('%s: stamp %s, bytes hash %s' % (p.relative_to(ROOT), m.group(1), got))
+        stamp = m.group(1)
+        if stamp not in known:
+            hint = ''
+            if re.fullmatch(r'[0-9a-f]{10}', stamp):
+                hint = (' - a 10-hex id is a content hash from the retired '
+                        'scripts/stamp-build.py; re-stamp with scripts/stamp-build.mjs')
+            bad.append('%s: stamp %s is not a commit on this branch (HEAD %s)%s'
+                       % (rel, stamp, head, hint))
+    return bad
+
+
+def html_files():
+    return sorted(p for p in ROOT.rglob('*.html') if '.git' not in p.parts)
+
+
+def check_og_title():
+    """A page with a header is a page people land on from a link: it needs an
+    og:title, or the share card shows the bare URL."""
+    bad = []
+    for p in html_files():
+        rel = p.relative_to(ROOT).as_posix()
+        if rel.startswith('preview/'):
+            continue
+        text = p.read_text(encoding='utf-8')
+        if not HEADER.search(text):
+            continue
+        m = OG_TITLE.search(text)
+        if not m:
+            bad.append('%s: has a header but no og:title' % rel)
+        elif not m.group(1).strip():
+            bad.append('%s: og:title is empty' % rel)
+    return bad
+
+
+def check_nav_version():
+    """Every page must load nav.css with one and the same ?v=: the newest one in
+    the tree. Bumping the version means bumping every page; this lists the pages
+    left behind, and any page that loads the sheet with no ?v= at all."""
+    refs = {}
+    for p in html_files():
+        rel = p.relative_to(ROOT).as_posix()
+        if rel.startswith('preview/'):
+            continue
+        for m in NAV_CSS_REF.finditer(p.read_text(encoding='utf-8')):
+            refs.setdefault(rel, []).append(m.group(2))
+    versions = [int(v) for vs in refs.values() for v in vs if v]
+    if not versions:
+        return []
+    newest = max(versions)
+    bad = []
+    for rel, vs in sorted(refs.items()):
+        if None in vs:
+            bad.append('%s: loads nav.css with no ?v=, so a nav change never reaches it' % rel)
+        stale = sorted({v for v in vs if v and int(v) != newest})
+        if stale:
+            bad.append('%s: nav.css?v=%s, newest in the tree is v=%d' % (rel, ','.join(stale), newest))
     return bad
 
 
@@ -127,7 +209,9 @@ def check_nav_css():
 
 def main():
     failed = False
-    for label, fn in (('asset references', check_refs), ('build stamps', check_stamps)):
+    for label, fn in (('asset references', check_refs), ('build stamps', check_stamps),
+                      ('og:title on pages with a header', check_og_title),
+                      ('nav.css version', check_nav_version)):
         bad = fn()
         if bad:
             failed = True

@@ -68,7 +68,7 @@ var skipPill=NV_SKIP;
 var h=document.querySelector("header.nv");if(!h)return;
 var nav=h.querySelector(".nv-links");if(!nav)return;
 if(document.querySelector(".nvbot"))return;
-var bg=h.querySelector(".nv-burger");if(bg&&bg.parentNode&&!skipPill)bg.parentNode.removeChild(bg);
+var bg=h.querySelector(".nv-burger");
 var isAr=/^ar/i.test(document.documentElement.lang||"");
 var bot=document.createElement("div");bot.className="nvbot";
 var scrim=document.createElement("div");scrim.className="nvbot-scrim";
@@ -76,12 +76,20 @@ var sheet=document.createElement("div");sheet.className="nvbot-sheet";sheet.id="
 sheet.setAttribute("role","dialog");sheet.setAttribute("aria-modal","true");sheet.setAttribute("aria-label",isAr?"القائمة":"Menu");
 sheet.setAttribute("aria-hidden","true");sheet.inert=true;
 var ar={studio:"الاستوديو",products:"المنتجات",tools:"الأدوات المجانية",courses:"الكورسات",updates:"التحديثات",shop:"المتجر",founder:"المؤسس",lang:"English"};
+var nvsIdx=0;
 [].forEach.call(nav.querySelectorAll("a"),function(a){
   var c=a.cloneNode(true);var k=a.getAttribute("data-k");
   var act=c.classList.contains("active");var hasLang=c.classList.contains("lang");
   c.className=act?"active":"";
   c.removeAttribute("aria-expanded");
   if(hasLang){c.classList.add("nvbot-lang")}
+  else{
+    nvsIdx++;
+    var num=document.createElement("i");num.className="nvs-n";num.setAttribute("aria-hidden","true");
+    var d=nvsIdx<10?"0"+nvsIdx:String(nvsIdx);
+    num.textContent=isAr?d.replace(/[0-9]/g,function(x){return "٠١٢٣٤٥٦٧٨٩".charAt(+x)}):d;
+    c.insertBefore(num,c.firstChild);
+  }
   sheet.appendChild(c);
 });
 var langRow=sheet.querySelector("a.nvbot-lang");
@@ -97,9 +105,15 @@ pill.innerHTML='<span class="nvbot-orb" aria-hidden="true"></span><b>'+menuLabel
 bot.appendChild(scrim);bot.appendChild(sheet);if(pill)bot.appendChild(pill);
 document.body.insertBefore(bot,document.body.firstChild);
 document.body.classList.add("nvbot-on");
-if(skipPill&&bg){document.body.classList.add("nvbot-burger");
+if(skipPill&&bg)document.body.classList.add("nvbot-burger");
+if(bg){
  bg.setAttribute("aria-controls","nvbot-sheet");bg.setAttribute("aria-label",menuLabel);bg.setAttribute("aria-expanded","false");
  bg.addEventListener("click",function(e){e.stopPropagation();set(!document.body.classList.contains("nvbot-open"))});}
+var brandSvg=h.querySelector(".brand svg");
+var head=document.createElement("div");head.className="nvs-head";
+if(brandSvg)head.appendChild(brandSvg.cloneNode(true));
+var nm=document.createElement("b");nm.textContent="Nilowave";head.appendChild(nm);
+sheet.insertBefore(head,sheet.firstChild);
 var links=[].slice.call(sheet.querySelectorAll("a"));
 function set(o){
   document.body.classList.toggle("nvbot-open",o);
