@@ -427,26 +427,68 @@ function niloEmblem(kind) {
     return 'NC-' + a + '-' + b;
   }
 
+  /* Certificate: one printed sheet on the same system as the rest of the app. */
+  function certMinutes(c) {
+    var s = 0;
+    c.lessons.forEach(function (l) { var p = String(l.dur).split(':'); s += (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0); });
+    return Math.round(s / 60);
+  }
+  function sealSvg(px) {
+    return '<svg class="hx-cert-seal" viewBox="0 0 120 120" width="' + px + '" height="' + px + '" aria-hidden="true">'
+      + '<circle cx="60" cy="60" r="56.5" fill="none" stroke="#C9A24B" stroke-width="3"/>'
+      + '<circle cx="60" cy="60" r="49" fill="none" stroke="#0B1220" stroke-width="1.5" opacity=".55"/>'
+      + '<circle cx="60" cy="60" r="45" fill="none" stroke="#C9A24B" stroke-width="1" opacity=".8"/>'
+      + '<circle cx="60" cy="36" r="8" fill="#C9A24B"/>'
+      + '<path d="M27 57c7-8 12-8 19 0s12 8 19 0 12-8 19 0 6 6 9 3" fill="none" stroke="#3F7D8C" stroke-width="3" stroke-linecap="round"/>'
+      + '<path d="M27 68c7-8 12-8 19 0s12 8 19 0 12-8 19 0 6 6 9 3" fill="none" stroke="#C9A24B" stroke-width="3" stroke-linecap="round"/>'
+      + '<path d="M27 79c7-8 12-8 19 0s12 8 19 0 12-8 19 0 6 6 9 3" fill="none" stroke="#C9A24B" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>'
+      + '</svg>';
+  }
   function cert(c) {
-    var ok = done(c).length === c.lessons.length, d = new Date().toLocaleDateString(st.lang === 'ar' ? 'ar-EG' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
-    var h = '<p class="noprint"><a href="#/course/' + c.id + '">← ' + t('back') + '</a></p><h1 class="noprint">' + t('cert') + '</h1>';
-    if (!ok) return shell(h + '<div class="card"><p>' + t('certLock') + '</p><div class="bar"><i style="width:' + pct(c) + '%"></i></div><a class="btn" href="#/course/' + c.id + '/' + (st.last[pk(c)] || 1) + '">' + t('resume') + '</a></div>', 'progress');
-    var crt = '<div class="cert" dir="' + (st.lang === 'ar' ? 'rtl' : 'ltr') + '" lang="' + st.lang + '">' +
-      '<svg class="mark" viewBox="0 0 120 64" aria-hidden="true"><circle cx="60" cy="18" r="11" fill="#C9A24B"/><path d="M8 40c9-11 15-11 24 0s15 11 24 0 15-11 24 0 15 11 24 0" fill="none" stroke="#3f7d8c" stroke-width="5" stroke-linecap="round"/><path d="M8 54c9-11 15-11 24 0s15 11 24 0 15-11 24 0 15 11 24 0" fill="none" stroke="#C9A24B" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg>' +
-      '<p class="studio">Nilowave Studio</p>' +
-      '<div class="cbody"><p class="kicker">Nilo Courses</p><h1>' + t('certTitle') + '</h1>' +
-      '<p class="lead">' + (st.lang === 'ar' ? 'تشهد Nilowave Studio بأن' : 'Nilowave Studio certifies that') + '</p>' +
-      '<div class="who" id="who">' + esc(st.name || '…') + '</div>' +
-      '<p class="mid">' + t('certText') + '</p>' +
-      '<p class="course">' + esc(c.title[st.lang]) + '</p>' +
-      '<p class="cmeta">' + num(c.lessons.length) + ' ' + t('lessons') + ' · ' + d + '</p></div>' +
-      '<div class="cfoot"><div class="ccode"><span class="lbl">' + t('codeLbl') + '</span><span class="val">' + certCode(c.id, st.name || '') + '</span></div>' +
-      '<div class="csig"><svg class="wave" viewBox="0 0 120 32" aria-hidden="true"><path d="M2 10c10-9 16-9 26 0s16 9 26 0 16-9 26 0 16 9 26 0" fill="none" stroke="#C9A24B" stroke-width="3.2" stroke-linecap="round"/><path d="M2 24c10-9 16-9 26 0s16 9 26 0 16-9 26 0 16 9 26 0" fill="none" stroke="#C9A24B" stroke-width="3.2" stroke-linecap="round" opacity=".55"/></svg><span class="url">nilowave.pages.dev</span></div></div>' +
-      '<p class="disclaim">' + t('certNote') + '</p></div>';
-    h += '<div class="card noprint"><label class="meta" for="nm">' + t('certName') + '</label><br><input class="txt" id="nm" value="' + esc(st.name || '') + '" maxlength="60"></div>' +
-      crt +
-      '<div class="row noprint"><button class="btn" id="pr">' + t('print') + '</button><button class="btn ghost" id="ci">' + t('shareImg') + '</button></div>';
-    return shell(h, 'progress');
+    var A = st.lang === 'ar', ok = done(c).length === c.lessons.length;
+    var d = new Date().toLocaleDateString(A ? 'ar-EG' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+    var back = '<p class="noprint"><a href="#/course/' + c.id + '">← ' + t('back') + '</a></p>';
+    if (!ok) {
+      return shell(back + '<section class="hx-certlock">'
+        + '<p class="eyebrow">' + t('cert') + '</p>'
+        + '<h1>' + (A ? 'الشهادة لسه مقفولة' : 'The certificate is still locked') + '</h1>'
+        + '<p class="hx-certlock-p">' + t('certLock') + '</p>'
+        + '<div class="hx-certlock-bar"><i style="width:' + pct(c) + '%"></i></div>'
+        + '<p class="hx-certlock-n"><b>' + num(done(c).length) + '</b> / ' + num(c.lessons.length) + ' ' + t('lessons') + '</p>'
+        + '<a class="hx-cta" href="#/course/' + c.id + '/' + (st.last[pk(c)] || 1) + '">' + t('resume') + '</a>'
+        + '</section>', 'progress', 'hx-certpage');
+    }
+    var nm = st.name || '';
+    var bar = '<div class="hx-certbar noprint">'
+      + '<label class="hx-certfield" for="nm"><span>' + t('certName') + '</span>'
+      + '<input id="nm" type="text" maxlength="60" autocomplete="name" value="' + esc(nm) + '" placeholder="' + (A ? 'اكتب اسمك هنا' : 'Type your name here') + '"></label>'
+      + '<div class="hx-certbtns"><button class="hx-cta" id="pr" type="button">' + t('print') + '</button>'
+      + '<button class="hx-cta hx-cta2" id="ci" type="button">' + t('shareImg') + '</button></div></div>';
+    var sheet = '<div class="hx-cert" dir="' + (A ? 'rtl' : 'ltr') + '" lang="' + st.lang + '">'
+      + '<div class="hx-cert-in">'
+      + '<div class="hx-cert-head">'
+      + '<span class="hx-cert-brand">' + NILO_MARK(30) + '<span>Nilowave Studio</span></span>'
+      + '<span class="hx-cert-tag">' + (A ? 'من أرض النيل إلى العالم' : 'From the Nile to the world') + '</span>'
+      + '</div>'
+      + '<p class="hx-cert-kicker">Nilo Courses</p>'
+      + '<h1 class="hx-cert-h1">' + t('certTitle') + '</h1>'
+      + '<p class="hx-cert-lead">' + (A ? 'تشهد Nilowave Studio بأن' : 'Nilowave Studio certifies that') + '</p>'
+      + '<p class="hx-cert-who' + (nm ? '' : ' is-empty') + '" id="who">' + esc(nm || (A ? 'اسم المتعلم' : 'Learner name')) + '</p>'
+      + '<p class="hx-cert-mid">' + t('certText') + '</p>'
+      + '<p class="hx-cert-course">' + esc(c.title[st.lang]) + '</p>'
+      + '<ul class="hx-cert-facts">'
+      + '<li><b>' + num(c.lessons.length) + '</b><span>' + t('lessons') + '</span></li>'
+      + '<li><b>' + num(certMinutes(c)) + '</b><span>' + (A ? 'دقيقة' : 'minutes') + '</span></li>'
+      + '<li><b>' + num(c.lessons.length) + '/' + num(c.lessons.length) + '</b><span>' + t('done') + '</span></li>'
+      + '</ul>'
+      + '<div class="hx-cert-foot">'
+      + '<div class="hx-cert-f1"><span class="lbl">' + t('codeLbl') + '</span><span class="val">' + certCode(c.id, nm) + '</span></div>'
+      + '<div class="hx-cert-sealc">' + sealSvg(88) + '</div>'
+      + '<div class="hx-cert-f2"><span class="lbl">' + (A ? 'تاريخ الإصدار' : 'Issued') + '</span><span class="val">' + d + '</span></div>'
+      + '</div>'
+      + '<p class="hx-cert-note">' + t('certNote') + '</p>'
+      + '</div></div>';
+    return shell(back + bar + sheet, 'progress', 'hx-certpage');
   }
 
   function render() {
