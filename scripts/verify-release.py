@@ -14,7 +14,13 @@ Run before any merge to main:
    page does not invalidate it: a stamp passes when it equals HEAD or is an
    ancestor of HEAD. A stamp naming a commit this branch does not have means the
    page came in from another build.
-3. If google-chrome is installed, five page types (both homepages, catalogue, a
+3. Every page that carries a header also carries a non-empty og:title, so a
+   shared link never falls back to the bare URL. The six pages that shipped
+   without one were only caught by hand.
+4. Every page loads assets/nav/nav.css with the same, newest ?v=. A page left on
+   an older version keeps the old sheet in visitors' caches after a nav change,
+   and a page with no ?v= cannot be busted at all.
+5. If google-chrome is installed, five page types (both homepages, catalogue, a
    product, a tool) are loaded and two computed values of rules that live in
    assets/nav/nav.css are read back. This is the check that fails loudly when a
    shared rule reaches only the pages that link nav.css.
@@ -33,6 +39,9 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 META = re.compile(r'<meta name="build" content="[^"]*">\n?')
 STAMP = re.compile(r'<meta name="build" content="([^"]*)">')
+HEADER = re.compile(r'<header\b', re.I)
+OG_TITLE = re.compile(r'<meta property="og:title" content="([^"]*)"')
+NAV_CSS_REF = re.compile(r'nav\.css(\?v=(\d+))?["\']')
 REF = re.compile(r'(?:src|href)="(/[^"#?]+\.(?:js|css|webp|png|jpg|jpeg|svg|woff2|json|webmanifest))(?:\?[^"]*)?"')
 
 PROBE_PAGES = {
@@ -100,6 +109,54 @@ def check_stamps():
     return bad
 
 
+def html_files():
+    return sorted(p for p in ROOT.rglob('*.html') if '.git' not in p.parts)
+
+
+def check_og_title():
+    """A page with a header is a page people land on from a link: it needs an
+    og:title, or the share card shows the bare URL."""
+    bad = []
+    for p in html_files():
+        rel = p.relative_to(ROOT).as_posix()
+        if rel.startswith('preview/'):
+            continue
+        text = p.read_text(encoding='utf-8')
+        if not HEADER.search(text):
+            continue
+        m = OG_TITLE.search(text)
+        if not m:
+            bad.append('%s: has a header but no og:title' % rel)
+        elif not m.group(1).strip():
+            bad.append('%s: og:title is empty' % rel)
+    return bad
+
+
+def check_nav_version():
+    """Every page must load nav.css with one and the same ?v=: the newest one in
+    the tree. Bumping the version means bumping every page; this lists the pages
+    left behind, and any page that loads the sheet with no ?v= at all."""
+    refs = {}
+    for p in html_files():
+        rel = p.relative_to(ROOT).as_posix()
+        if rel.startswith('preview/'):
+            continue
+        for m in NAV_CSS_REF.finditer(p.read_text(encoding='utf-8')):
+            refs.setdefault(rel, []).append(m.group(2))
+    versions = [int(v) for vs in refs.values() for v in vs if v]
+    if not versions:
+        return []
+    newest = max(versions)
+    bad = []
+    for rel, vs in sorted(refs.items()):
+        if None in vs:
+            bad.append('%s: loads nav.css with no ?v=, so a nav change never reaches it' % rel)
+        stale = sorted({v for v in vs if v and int(v) != newest})
+        if stale:
+            bad.append('%s: nav.css?v=%s, newest in the tree is v=%d' % (rel, ','.join(stale), newest))
+    return bad
+
+
 def check_nav_css():
     chrome = shutil.which('google-chrome') or shutil.which('chromium')
     if not chrome:
@@ -147,7 +204,9 @@ def check_nav_css():
 
 def main():
     failed = False
-    for label, fn in (('asset references', check_refs), ('build stamps', check_stamps)):
+    for label, fn in (('asset references', check_refs), ('build stamps', check_stamps),
+                      ('og:title on pages with a header', check_og_title),
+                      ('nav.css version', check_nav_version)):
         bad = fn()
         if bad:
             failed = True
