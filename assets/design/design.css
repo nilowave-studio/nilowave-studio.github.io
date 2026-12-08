@@ -195,3 +195,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 60px;color:var(--gold-dim
 .en-page .brief pre{direction:ltr;text-align:left}
 .en-page .demo63 .txt small{letter-spacing:.18em}
 .en-page .lead{max-width:72ch}
+
+/* scope note under the colour rule */
+.scope{margin:0 0 26px;padding:18px 22px;border:3px solid rgba(201,162,75,.45);border-inline-start:8px solid #C9A24B;background:#101A2B;color:#F3ECDC;font-size:1rem;line-height:1.9;max-width:78ch}
+.scope b{color:#C9A24B}
