@@ -19,8 +19,9 @@
   var scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x140d07, 0.018);
   var camera = new THREE.PerspectiveCamera(46, 1, 0.1, 300);
+  var narrow = window.innerWidth < 700;
   var basePos = new THREE.Vector3(0, 1.92, 17.5);
-  var baseLook = new THREE.Vector3(0, 1.46, -26);
+  var baseLook = new THREE.Vector3(0, narrow ? 0.55 : 1.46, -26);
   camera.position.copy(basePos);
   camera.lookAt(baseLook);
 

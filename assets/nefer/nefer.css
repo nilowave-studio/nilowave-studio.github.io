@@ -4,7 +4,7 @@
   --nf-ink:#0B1220; --nf-gold:#C9A24B; --nf-teal:#3F7D8C; --nf-cream:#F3ECDC;
 }
 .nf-body{background:var(--nf-ink);color:var(--nf-cream)}
-.nf-hero{position:relative;min-height:100svh;overflow:hidden;background:#070b12;isolation:isolate}
+.nf-hero{box-sizing:border-box;position:relative;min-height:100svh;overflow:hidden;background:#070b12;isolation:isolate}
 #nf-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .nf-hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:
@@ -15,7 +15,7 @@ html[dir="rtl"] .nf-hero::before{--nf-start:left}
   background:radial-gradient(58% 48% at 52% 46%,rgba(255,226,170,.16) 0%,rgba(255,226,170,0) 62%);
   animation:nf-breathe 9s ease-in-out infinite}
 @keyframes nf-breathe{0%,100%{opacity:.75}50%{opacity:1}}
-.nf-copy{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;
+.nf-copy{box-sizing:border-box;position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;
   justify-content:center;align-items:flex-start;gap:1rem;max-width:1240px;margin:0 auto;padding:6.5rem 1.5rem 6rem}
 html[dir="rtl"] .nf-copy{align-items:flex-start;text-align:right}
 .nf-kicker{margin:0;font:600 .7rem/1.4 Inter,system-ui,sans-serif;letter-spacing:.34em;
@@ -51,9 +51,9 @@ html[dir="ltr"] .nf-title{font-family:'Cormorant Garamond',Georgia,serif;font-we
 .nf-sheet-in{max-width:1080px;margin:0 auto}
 .nf-note{margin:0;max-width:60ch;font:400 1rem/1.8 Inter,system-ui,sans-serif;color:rgba(243,236,220,.72)}
 @media (max-width:640px){
-  .nf-copy{justify-content:center;padding:5.5rem 1.15rem 4.5rem;gap:.7rem;align-items:flex-start}
+  .nf-copy{justify-content:flex-end;padding:5.5rem 1.15rem 3.2rem;gap:.65rem;align-items:flex-start}
   html[dir="rtl"] .nf-copy{align-items:flex-start;text-align:right}
-  .nf-title{font-size:clamp(2.15rem,8.4vw,2.9rem);max-width:none}
+  .nf-title{font-size:clamp(1.95rem,7.8vw,2.6rem);max-width:none}
   .nf-title-ar{font-size:.95rem;letter-spacing:.14em;margin-top:.6rem}
   .nf-lede{max-width:none;font-size:.95rem;line-height:1.8}
   .nf-foot-row{margin-top:1.2rem}
