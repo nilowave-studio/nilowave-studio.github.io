@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nefer Studio — the walk</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#0A0805;color:#EADFCB;font-family:Inter,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+#sky,#stars,#pylons,#sandcanvas,.floor,.haze{position:fixed;inset:0;pointer-events:none}
+#sky{background:radial-gradient(ellipse 90% 60% at 50% 78%,#3A2413 0%,#1B1208 38%,#0A0805 72%)}
+#stars{background-image:radial-gradient(1px 1px at 12% 18%,rgba(255,235,200,.55),transparent),radial-gradient(1px 1px at 32% 8%,rgba(255,235,200,.4),transparent),radial-gradient(1.5px 1.5px at 68% 14%,rgba(255,235,200,.5),transparent),radial-gradient(1px 1px at 84% 26%,rgba(255,235,200,.35),transparent),radial-gradient(1px 1px at 48% 32%,rgba(255,235,200,.3),transparent);opacity:.8}
+#pylons{display:flex;justify-content:center;align-items:flex-end;opacity:.17;filter:blur(2.6px) saturate(.55) brightness(.85)}
+#pylons svg{width:min(600px,74vw);height:auto;margin-bottom:16vh}
+#sandcanvas{width:100%;height:100%;opacity:.55}
+.floor{top:auto;height:38vh;bottom:0;background:linear-gradient(180deg,rgba(120,84,44,.10),#241708 42%,#120C06)}
+.haze{background:radial-gradient(ellipse 46% 34% at 50% 46%,rgba(255,214,150,.16),transparent 72%),linear-gradient(180deg,rgba(10,8,5,.55),rgba(10,8,5,0) 40%,rgba(10,8,5,.5))}
+.gate{position:relative;z-index:5;min-height:100vh;display:grid;place-items:center;text-align:center;padding:2rem}
+.gate .in{max-width:640px}
+.gate .k{font-size:.66rem;letter-spacing:.5em;text-transform:uppercase;color:#C9A24B;margin-bottom:2rem}
+.gate h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(3rem,9vw,6.4rem);line-height:1;margin:0 0 1.2rem;letter-spacing:.01em}
+.gate p{color:rgba(234,223,203,.55);font-size:.95rem;line-height:1.7;max-width:40ch;margin:0 auto}
+.enter{margin-top:2.4rem;display:inline-flex;align-items:center;gap:.8rem;background:none;border:1px solid rgba(201,162,75,.5);color:#EADFCB;padding:1rem 2rem;font-family:Inter,sans-serif;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;cursor:pointer;transition:background .5s,border-color .5s}
+.enter:hover{background:rgba(201,162,75,.12);border-color:#C9A24B}
+.enter .dot{width:6px;height:6px;border-radius:50%;background:#C9A24B;box-shadow:0 0 12px #C9A24B}
+.corridor{position:relative;z-index:4;padding:0 0 6rem}
+.alcove{min-height:78vh;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:center;gap:2.2rem;padding:4rem 14vw;position:relative;transition:opacity .25s linear}
+.alcove:nth-child(even){grid-template-columns:1fr 1fr}
+.col{position:absolute;top:0;bottom:0;width:96px;background-image:url(stone.jpg),linear-gradient(90deg,rgba(10,6,3,.97) 0%,rgba(78,52,30,.98) 11%,rgba(226,186,128,.99) 21%,rgba(186,140,88,.99) 40%,rgba(112,76,44,.99) 66%,rgba(48,32,18,.99) 86%,rgba(6,4,2,1) 100%);background-size:260px,auto;background-blend-mode:soft-light,normal;box-shadow:0 26px 44px rgba(0,0,0,.72),inset 0 0 30px rgba(0,0,0,.35)}.col::before,.col::after{content:"";position:absolute;left:-12px;right:-12px;height:28px;background-image:url(stone.jpg),linear-gradient(90deg,rgba(10,6,3,.95) 0%,rgba(96,66,38,.96) 14%,rgba(214,172,116,.97) 24%,rgba(150,108,64,.97) 52%,rgba(70,46,26,.97) 84%,rgba(6,4,2,1) 100%);background-size:240px,auto;background-blend-mode:soft-light,normal;border-top:1px solid rgba(201,162,75,.18);border-bottom:1px solid rgba(0,0,0,.5)}.col::before{top:0}.col::after{bottom:0}
+.col.l{left:2vw}.col.r{right:2vw}
+.stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:min(66vh,640px)}
+.niche{position:relative;z-index:0;isolation:isolate;display:flex;flex-direction:column-reverse;align-items:center;width:max-content;max-width:100%}
+.plinth{position:relative;z-index:0;width:calc(100% + 56px);max-width:96vw;height:70px;border-radius:0 0 3px 3px;background-image:linear-gradient(180deg,rgba(52,45,32,1) 0%,rgba(38,33,23,1) 26%,rgba(26,22,16,1) 62%,rgba(16,13,10,1) 100%),url(stone-top.png);background-size:auto,240px 240px;background-blend-mode:multiply,normal;box-shadow:0 30px 54px rgba(0,0,0,.72),inset 0 1px 0 rgba(224,196,140,.10)}
+.plinth::before{content:"";position:absolute;left:0;right:0;top:-21px;height:22px;background-image:linear-gradient(180deg,rgba(255,246,226,.11) 0%,rgba(255,246,226,0) 58%),linear-gradient(180deg,rgba(114,102,76,1) 0%,rgba(98,88,65,1) 34%,rgba(78,70,51,1) 68%,rgba(62,56,42,1) 100%),url(stone-top.png);background-size:auto,auto,240px 240px;background-blend-mode:normal,multiply,normal;box-shadow:inset 0 1px 0 rgba(0,0,0,.26),inset 0 -1px 0 rgba(0,0,0,.20);clip-path:polygon(2% 0,98% 0,100% 100%,0 100%)}
+.plinth::after{content:"";position:absolute;left:0;right:0;top:-1.5px;height:2px;border-radius:1px;background:linear-gradient(90deg,transparent 0%,rgba(206,182,138,.10) 9%,rgba(219,196,150,.17) 50%,rgba(206,182,138,.10) 91%,transparent 100%)}
+.artefact{position:relative;z-index:1;isolation:isolate;display:flex;align-items:flex-end;justify-content:center;margin-bottom:32px}
+
+.plinth .contact{display:none}
+.plinth .cast{position:absolute;top:-14px;left:-2%;right:14%;height:34px;border-radius:50%;background:radial-gradient(ellipse at 34% 34%,rgba(0,0,0,.72),rgba(0,0,0,.44) 38%,rgba(0,0,0,.16) 64%,transparent 86%);filter:blur(12px);pointer-events:none}
+.pair{display:flex;align-items:flex-end;justify-content:center;gap:12px;width:auto}
+.pair img{height:44vh!important;width:auto!important;max-width:48%!important}
+body.closeup{overflow:hidden}
+body.closeup .gate{display:none}
+body.closeup .alcove{min-height:100vh;padding-top:0;padding-bottom:0;opacity:1!important}
+body.closeup .alcove.close{display:block;padding:0;position:relative;min-height:100vh}
+body.closeup .alcove.close .stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;min-height:0}
+body.closeup .alcove.close .copy{position:absolute;right:5vw;top:50%;transform:translateY(-50%);width:min(28vw,380px);margin:0}
+body.closeup .col{display:none}
+body.closeup .stage{min-height:86vh}
+body.closeup .alcove.close .artefact img{height:70vh;width:auto;max-width:100%}
+body.closeup .pair img{height:52vh!important}
+body.closeup .pair{transform:translateX(-56px)}
+body.closeup .plinth{width:100vw;max-width:none;flex:0 0 auto}
+body.closeup .plinth .cast{left:calc(50% - 300px);right:auto;width:600px}
+.artefact .glow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74%;aspect-ratio:1/1;border-radius:50%;z-index:-1;background:radial-gradient(circle,rgba(201,162,75,.28),transparent 68%);filter:blur(18px);animation:breathe 7s ease-in-out infinite}
+.artefact img{position:relative;height:52vh;width:auto;max-width:100%;object-fit:contain;transform-origin:50% 100%;transform:perspective(1600px) rotateY(13deg);filter:brightness(.74) saturate(.93) sepia(.09) drop-shadow(0 1.5px 1.5px rgba(0,0,0,.9)) drop-shadow(0 7px 12px rgba(0,0,0,.42))}
+@keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.02)}}
+.copy{position:relative;z-index:2}
+.copy .no{font-size:.6rem;letter-spacing:.4em;color:#C9A24B}
+.copy h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(1.8rem,3.6vw,2.9rem);line-height:1.06;margin:.9rem 0 .5rem}
+.copy .ar{font-size:1rem;color:rgba(234,223,203,.55);direction:rtl;text-align:left;margin-bottom:1rem}
+.copy p{color:rgba(234,223,203,.6);font-size:.92rem;line-height:1.8;max-width:34ch}
+.copy .row{display:flex;align-items:center;gap:1.4rem;margin-top:1.8rem}
+.copy .price{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#C9A24B}
+.copy a.buy{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:#EADFCB;text-decoration:none;border-bottom:1px solid rgba(201,162,75,.5);padding-bottom:.35rem}
+.shop{position:relative;z-index:5;background:rgba(10,8,5,.92);border-top:1px solid rgba(201,162,75,.16);padding:4rem 6vw 6rem}
+.shop h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:1.9rem;margin-bottom:2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.6rem}
+.card{border:1px solid rgba(201,162,75,.14);padding:1.4rem;text-decoration:none;color:inherit;display:block}
+.card img{width:100%;display:block;margin-bottom:1rem}
+.card h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:1.1rem}
+.card .p{color:#C9A24B;font-size:.85rem;margin-top:.3rem}
+@media(max-width:760px){
+ .alcove{grid-template-columns:1fr;gap:1.4rem;padding:3.4rem 7vw;min-height:auto}
+ .col{display:none}
+ .artefact img{height:36vh}
+ .pair img{height:30vh!important}
+ .plinth{width:calc(100% + 40px)}
+}
+@media(prefers-reduced-motion:reduce){
+ #sandcanvas{display:none}
+ .artefact img,.artefact .glow{animation:none}
+ html{scroll-behavior:auto}
+}
+</style></head><body>
+<div id="sky"></div><div id="stars"></div>
+<div id="pylons"><svg viewBox="0 0 1100 300" aria-hidden="true"><defs><filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="4" seed="9" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 0.26  0 0 0 0 0.17  0 0 0 0 0.10  0 0 0 0.85 0" result="c"/><feComposite in="c" in2="SourceGraphic" operator="in" result="g"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge></filter><linearGradient id="warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A3220"/><stop offset="1" stop-color="#1C1209"/></linearGradient></defs><g fill="url(#warm)" filter="url(#grain)" stroke="#C9A24B" stroke-opacity=".18" stroke-width="1"><path d="M120 300 L150 120 L190 120 L220 300 Z"/><path d="M880 300 L910 120 L950 120 L980 300 Z"/><path d="M60 300 L80 190 L110 190 L130 300 Z"/><path d="M970 300 L990 190 L1020 190 L1040 300 Z"/><rect x="140" y="96" width="60" height="10"/><rect x="900" y="96" width="60" height="10"/></g></svg></div>
+<canvas id="sandcanvas"></canvas><div class="floor"></div><div class="haze"></div>
+<section class="gate"><div class="in">
+ <h1>Nefer Studio</h1>
+ <div class="k">The temple walk</div>
+ <p>Enter the temple of the scribe. Ten objects cut from paper, lit as they were lit then. Walk forward, and the corridor will show them one by one.</p>
+ <button class="enter" id="enter"><span class="dot"></span> Enter the temple</button>
+</div></section>
+<div class="corridor" id="corridor"></div>
+<section class="shop"><h2>All objects</h2><div class="grid" id="grid"></div></section>
+<script src="D.js"></script></body></html>
