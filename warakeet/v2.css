@@ -1,0 +1,154 @@
+@font-face{font-family:'PlexAr';src:url('/assets/fonts/ibmplexsansarabic-400-arabic.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'PlexAr';src:url('/assets/fonts/ibmplexsansarabic-500-arabic.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'PlexAr';src:url('/assets/fonts/ibmplexsansarabic-600-arabic.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'PlexAr';src:url('/assets/fonts/ibmplexsansarabic-700-arabic.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Corm';src:url('/assets/fonts/cormorantgaramond-400-latin.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Corm';src:url('/assets/fonts/cormorantgaramond-600-latin.woff2') format('woff2');font-weight:600;font-display:swap}
+
+:root{
+  --paper:#EFE3C8; --paper-2:#E6D7B4; --ink:#16261C; --ink-soft:#3B4B3D;
+  --gold:#C9A24B; --gold-2:#8A6B2A; --gold-3:#E6C87F; --green:#0E1F16;
+  --sheet:min(1440px,100vw);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'PlexAr',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block}
+a{color:inherit}
+
+/* ---------- shell ---------- */
+.stage{position:relative}
+.act{position:relative;overflow:hidden;isolation:isolate}
+.wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,96px);position:relative;z-index:6}
+
+/* engraved paper grain */
+.grain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:radial-gradient(rgba(22,38,28,.10) 1px,transparent 1px),radial-gradient(rgba(22,38,28,.07) 1px,transparent 1px);
+  background-size:7px 7px,11px 11px;background-position:0 0,3px 5px}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;
+  background:radial-gradient(120% 90% at 78% 18%,#F6EDD8 0%,#EFE3C8 46%,#E4D4AE 100%)}
+.hero .wrap{display:contents}
+.copy{padding:clamp(24px,4vw,64px) clamp(20px,7vw,120px);position:relative;z-index:7;text-align:right;max-width:min(720px,58vw)}
+.eyebrow{font-size:13px;letter-spacing:.34em;color:var(--gold-2);padding-right:.34em}
+.title{font-size:clamp(52px,7.2vw,104px);font-weight:700;line-height:1.02;margin-top:18px;letter-spacing:-.01em}
+.title em{font-style:normal;color:var(--gold-2)}
+.latin{font-family:'Corm';font-size:clamp(15px,1.5vw,21px);letter-spacing:.42em;color:var(--gold-2);margin-top:14px;direction:ltr;text-align:right}
+.lede{font-size:clamp(16px,1.5vw,20px);line-height:1.85;color:var(--ink-soft);margin-top:20px;max-width:34ch}
+.cta{display:inline-flex;align-items:center;gap:12px;margin-top:30px;padding:15px 30px;background:var(--green);
+  color:var(--paper);border:1px solid rgba(201,162,75,.9);border-radius:2px;text-decoration:none;font-weight:600;font-size:15px;
+  letter-spacing:.02em;transition:transform .3s cubic-bezier(.2,.8,.25,1),box-shadow .3s,background .3s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(14,31,22,.28);background:#123024}
+.cta .arw{width:18px;height:18px;flex:none}
+
+/* scene stack */
+.scene{position:absolute;inset:0;z-index:1;overflow:hidden}
+.layer{position:absolute;inset:0;will-change:transform}
+.layer svg{width:100%;height:100%}
+.l-sky{z-index:0}
+.l-far{z-index:1;opacity:.62}
+.l-mid{z-index:2;opacity:.9}
+.l-parrot{z-index:4}
+.l-near{z-index:5;pointer-events:none}
+.l-frame{z-index:8;pointer-events:none}
+
+/* ---------- the parrot ---------- */
+#parrot{position:absolute;left:5%;right:auto;bottom:13%;width:min(34vw,420px);z-index:4;
+  transform:translate3d(0,calc(var(--py,0) * 1px),0) rotate(var(--pRot,0deg));transform-origin:50% 92%}
+#parrot svg{width:100%;height:auto;overflow:visible}
+#parrot .p-body{transform:scaleY(calc(1 + var(--breath,0) * .012));transform-origin:50% 100%}
+#parrot .p-head{transform:rotate(calc(var(--head,0) * 1deg));transform-origin:66% 62%}
+#parrot .p-wing-up{transform:rotate(calc(var(--wing,0) * 1deg));transform-origin:62% 34%}
+#parrot .p-wing-lo{transform:rotate(calc(var(--wing2,0) * 1deg));transform-origin:60% 52%}
+#parrot .p-tail{transform:rotate(calc(var(--tail,0) * 1deg));transform-origin:56% 66%}
+#parrot .p-lid{transform:scaleY(var(--blink,0));transform-origin:center;transform-box:fill-box}
+#parrot .p-beak-lo{transform:rotate(calc(var(--beak,0) * 1deg));transform-origin:36% 44%}
+#parrot .p-crest{transform:rotate(calc(var(--crest,0) * 1deg));transform-origin:52% 78%}
+.ink{fill:none;stroke:var(--ink);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.ink-f{fill:var(--ink);stroke:none}
+.gold-line{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round}
+.gold-f{fill:var(--gold)}
+.paper-f{fill:var(--paper)}
+.hatch{opacity:.5}
+
+/* ---------- dividers / ornaments ---------- */
+.rule{position:relative;height:78px;display:grid;place-items:center;z-index:6}
+.rule svg{width:min(760px,84vw);height:auto;color:var(--gold)}
+.rule .draw{stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 1.6s ease}
+.rule.in .draw{stroke-dashoffset:0}
+
+/* ---------- story act ---------- */
+.story{background:linear-gradient(180deg,#E9DBBB 0%,#EFE3C8 40%,#F3E9D2 100%);padding:clamp(60px,8vw,120px) 0}
+.story-head{text-align:center;max-width:900px;margin:0 auto}
+.kicker{font-size:12.5px;letter-spacing:.34em;color:var(--gold-2);padding-right:.34em}
+.h2{font-size:clamp(34px,4.4vw,62px);font-weight:700;line-height:1.12;margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,34px);margin-top:clamp(36px,5vw,64px)}
+.step{position:relative;background:rgba(255,255,255,.34);border:1px solid rgba(201,162,75,.5);
+  padding:clamp(18px,2vw,30px);border-radius:3px;box-shadow:0 18px 40px rgba(22,38,28,.07)}
+.step .num{font-family:'Corm';font-size:15px;letter-spacing:.3em;color:var(--gold-2)}
+.step h3{font-size:clamp(20px,2vw,26px);margin-top:8px;font-weight:700}
+.step p{margin-top:10px;font-size:16px;line-height:1.8;color:var(--ink-soft)}
+.step .art{margin-bottom:16px}
+.step .art svg{width:100%;height:auto}
+
+/* ---------- products ---------- */
+.shop{background:var(--paper);padding:clamp(56px,7vw,110px) 0 clamp(70px,8vw,130px)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.8vw,26px);margin-top:clamp(30px,4vw,54px)}
+.card{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;
+  background:linear-gradient(180deg,#13251B,#0E1F16);border:1px solid rgba(201,162,75,.7);
+  padding:12px;transition:transform .35s cubic-bezier(.2,.8,.25,1),box-shadow .35s,border-color .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(14,31,22,.3);border-color:var(--gold)}
+.card .plate{background:var(--paper);border:1px solid rgba(201,162,75,.55);position:relative;overflow:hidden}
+.card .plate svg{width:100%;height:auto;display:block}
+.card .badge{position:absolute;top:10px;inset-inline-start:10px;background:rgba(14,31,22,.92);
+  border:1px solid var(--gold);color:var(--gold-3);font-size:10.5px;letter-spacing:.1em;padding:4px 9px;z-index:3}
+.card .meta{padding:14px 6px 4px;text-align:center}
+.card .name{font-size:14px;letter-spacing:.06em;color:var(--gold-3);font-weight:600}
+.card .price{font-family:'Corm';font-size:26px;color:var(--gold);margin-top:6px;direction:ltr}
+.card .note{font-size:11px;letter-spacing:.05em;color:rgba(239,227,200,.6);margin-top:5px}
+.card .go{margin-top:12px;font-size:12px;letter-spacing:.08em;color:rgba(239,227,200,.75);
+  display:flex;align-items:center;justify-content:center;gap:7px}
+.card .go svg{width:13px;height:13px}
+.card:hover .go{color:var(--gold-3)}
+
+/* ---------- close ---------- */
+.close{background:radial-gradient(120% 100% at 50% 0%,#132A1D 0%,#0E1F16 60%,#0A1710 100%);
+  color:var(--paper);padding:clamp(70px,9vw,140px) 0;text-align:center;position:relative}
+.close .h2{color:var(--paper)}
+.close .latin{color:var(--gold)}
+.close .sig{margin-top:26px;font-size:13px;letter-spacing:.3em;color:rgba(239,227,200,.6)}
+.close .orn{margin:0 auto 28px;width:min(420px,70vw);color:var(--gold)}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.25,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.09s}.rv.d2{transition-delay:.18s}.rv.d3{transition-delay:.27s}.rv.d4{transition-delay:.36s}
+
+/* ---------- responsive ---------- */
+@media(max-width:1080px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  #parrot{width:min(48vw,400px);left:3%;right:auto}
+}
+@media(max-width:860px){
+  .hero{flex-direction:column;min-height:auto;padding-top:0}
+  .copy{max-width:none;padding:8px 22px 56px;text-align:right}
+  .scene{position:relative;inset:auto;height:58svh;width:100%;order:-1}
+  #parrot{width:min(70vw,340px);left:auto;right:8%;bottom:4%}
+  .steps{grid-template-columns:1fr}
+  .title{font-size:clamp(44px,11vw,64px)}
+  .lede{max-width:none}
+}
+@media(max-width:520px){
+  .grid{grid-template-columns:1fr}
+  .card{flex-direction:row;align-items:center;gap:12px}
+  .card .plate{width:44%;flex:none}
+  .card .meta{padding:0;text-align:right;flex:1}
+  .card .go{justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .rule .draw{stroke-dashoffset:0;transition:none}
+  #parrot{transform:none}
+}

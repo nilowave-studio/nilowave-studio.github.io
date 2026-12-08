@@ -1,207 +1,442 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <title>ورقيت · WARAKEET</title>
-<meta name="description" content="ورقيت · WARAKEET — دفاتر ورقية بحبر محفور وذهب معدني، أربع نسخ رقمية وجاهزة للطبع. من أرض النيل إلى العالم.">
-<link rel="canonical" href="https://nilowave.pages.dev/warakeet/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Nilowave">
-<meta property="og:title" content="ورقيت · WARAKEET">
-<meta property="og:description" content="دفاتر ورقية بحبر محفور وذهب معدني، أربع نسخ رقمية وجاهزة للطبع. من أرض النيل إلى العالم.">
-<meta property="og:url" content="https://nilowave.pages.dev/warakeet/">
-<meta property="og:image" content="https://nilowave.pages.dev/warakeet/og-warakeet.jpg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#EFE3C8">
-<link rel="preload" as="image" href="paper.webp" fetchpriority="high">
-<link rel="preload" as="image" href="cover1.webp" fetchpriority="high">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{background:#EFE3C8;font-family:"Noto Naskh Arabic",serif;color:#16261C}
-#bg{position:fixed;inset:0;z-index:0}
-canvas{display:block;width:100vw;height:100vh}
-#ov{position:relative;z-index:2}
-section{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
-.wrap{width:100%;padding:0 112px;display:flex;justify-content:space-between;align-items:center;gap:60px;position:relative;z-index:2}
-.copy{width:560px;text-align:right;position:relative;z-index:2}
-.lbl{font-family:"Noto Kufi Arabic",sans-serif;font-size:14px;letter-spacing:.42em;color:#8A6B2A;padding-right:.42em}
-h1{margin-top:14px;font-size:96px;font-weight:700;line-height:1.05;color:#16261C}
-.lat{direction:ltr;text-align:right;margin-top:10px;font-family:"Cormorant Garamond",serif;font-size:20px;letter-spacing:.4em;color:#8A6B2A;padding-right:.4em}
-.sub{margin-top:16px;font-size:23px;line-height:1.7;color:#3B4B3D}
-.btn{display:inline-block;margin-top:26px;padding:15px 38px;background:#0E1F16;color:#EFE3C8;border:1px solid rgba(201,162,75,.85);font-family:"Noto Kufi Arabic",sans-serif;font-size:14px;letter-spacing:.24em;padding-right:calc(38px + .24em);text-decoration:none}
-.orn{margin-top:30px;color:#9A7429;width:430px}
-.orn svg{display:block;width:100%;height:auto}
-.spacer{width:620px;flex:none}
-.paper{background:#EFE3C8 url('paper.webp') center/1600px 2000px no-repeat}
-.sec-in{width:100%;padding:96px 112px;position:relative;z-index:2}
-.sec-h{text-align:center;font-size:58px;font-weight:700}
-.sec-l{text-align:center;margin-top:10px;font-family:"Noto Kufi Arabic",sans-serif;font-size:13px;letter-spacing:.34em;color:#8A6B2A;padding-right:.34em}
-.cards{display:flex;gap:26px;justify-content:center;margin-top:46px}
-.card{width:296px;background:#13251B;border:1px solid rgba(201,162,75,.65);padding:14px;text-align:center;position:relative}
-.card:after{content:"";position:absolute;inset:6px;border:1px solid rgba(201,162,75,.25)}
-.card .mat{background:#EFE3C8;padding:9px;border:1px solid rgba(201,162,75,.5)}
-.card img{width:100%;display:block}
-.card .ty{margin-top:14px;font-family:"Noto Kufi Arabic",sans-serif;font-size:13px;letter-spacing:.12em;color:#C9A24B;padding-right:.22em;white-space:nowrap}
-.card .badge{position:absolute;top:20px;left:20px;background:#0E1F16;border:1px solid #C9A24B;color:#C9A24B;font-family:"Noto Kufi Arabic",sans-serif;font-size:11px;letter-spacing:.14em;padding:4px 10px;z-index:3}
-.card.print .mat{box-shadow:7px 9px 0 rgba(22,38,28,.22)}
-a.cardlink{display:block;color:inherit;text-decoration:none;transition:transform .25s ease}
-a.cardlink:hover{transform:translateY(-3px)}
-a.cardlink:hover .ty{color:#E6C87F}
-.card .pr{font-family:"Cormorant Garamond",serif;font-size:24px;color:#C9A24B;margin-top:8px}
-.card .note{margin-top:6px;font-family:"Noto Kufi Arabic",sans-serif;font-size:11px;letter-spacing:.06em;color:rgba(239,227,200,.55)}
-.green{background:#0E1F16;color:#EFE3C8}
-.green .sec-h{color:#EFE3C8}
-.green .sec-l{color:#C9A24B}
-.g3{display:flex;gap:40px;justify-content:center;margin-top:54px}
-.g3 div{width:340px;background:rgba(239,227,200,.075);border:1px solid rgba(201,162,75,.8);box-shadow:inset 0 0 0 5px rgba(201,162,75,.13);padding:28px 24px;text-align:right;position:relative}
-.g3 h5{font-size:24px;color:#EFE3C8}
-.g3 p{margin-top:10px;font-size:18px;line-height:1.8;color:rgba(239,227,200,.96)}
-.end{min-height:78vh;background:#0E1F16;color:#EFE3C8;text-align:center}
-.end .inner{width:100%;padding:90px;position:relative;z-index:2}
-.end h2{font-size:64px;font-weight:700}
-.end .t{margin-top:14px;font-family:"Cormorant Garamond",serif;letter-spacing:.4em;font-size:14px;color:#C9A24B}
-#snd{position:fixed;left:40px;bottom:32px;z-index:6;display:flex;align-items:center;gap:10px;border:1px solid rgba(22,38,28,.45);border-radius:26px;padding:6px 16px 6px 6px;background:rgba(239,227,200,.9);font-family:"Noto Kufi Arabic",sans-serif;font-size:11px;color:#16261C;direction:rtl;cursor:pointer}
-#snd .c{width:34px;height:34px;border-radius:50%;border:1px solid rgba(22,38,28,.5);display:grid;place-items:center;font-size:15px}
-#bar{position:fixed;top:0;left:0;right:0;height:2px;z-index:9;background:rgba(201,162,75,.12)}
-#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8A6B2A,#E6C87F,#8A6B2A)}
-#parrot{position:fixed;left:0;top:0;width:300px;height:404px;z-index:3;pointer-events:none;will-change:transform,opacity;transform-origin:50% 50%}
-#parrot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
-#parrot .pgold{opacity:0}
-.cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;color:#B08A3A;width:30px;text-align:center}
-.cue .ln{display:block;width:1px;height:46px;margin:0 auto;background:linear-gradient(180deg,rgba(176,138,58,0),rgba(176,138,58,.9))}
-.cue .dt{display:block;width:7px;height:7px;background:#B08A3A;transform:rotate(45deg);margin:-3px auto 0;animation:cue 1.9s ease-in-out infinite}
-@keyframes cue{0%,100%{transform:translateY(-6px) rotate(45deg);opacity:.35}50%{transform:translateY(4px) rotate(45deg);opacity:1}}
-.frame{position:absolute;inset:26px;pointer-events:none;color:#C9A24B}
-.fsvg{position:absolute;inset:0;width:100%;height:100%}
-.fsvg rect{fill:none;stroke:rgba(201,162,75,.5);stroke-width:1.1}
-.corner{position:absolute;width:84px;height:84px;color:rgba(201,162,75,.8)}
-.corner svg{width:100%;height:100%;display:block}
-.c-tl{top:-6px;left:-6px}
-.c-tr{top:-6px;right:-6px;transform:scaleX(-1)}
-.c-bl{bottom:-6px;left:-6px;transform:scaleY(-1)}
-.c-br{bottom:-6px;right:-6px;transform:scale(-1,-1)}
-.fan{position:absolute;left:-210px;top:50%;width:1150px;height:1150px;margin-top:-575px;color:#8A6B2A;opacity:.30;pointer-events:none;z-index:0;will-change:transform}
-.fan svg{width:100%;height:100%;display:block}
-.medal{position:absolute;left:96px;bottom:9vh;width:170px;height:170px;color:#B08A3A;pointer-events:none;z-index:1}
-.medal .ring{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
-.medal .mp{position:absolute;left:16%;top:16%;width:68%;height:68%;object-fit:contain;opacity:.9}
-.medal2{position:absolute;left:50%;bottom:1%;width:300px;height:300px;margin:0 0 -90px -150px;color:#C9A24B;opacity:.16;pointer-events:none;z-index:0}
-.medal2 .ring{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
-.medal2 .mp{position:absolute;left:22%;top:22%;width:56%;height:56%;object-fit:contain;opacity:.5}
-.edge{position:absolute;pointer-events:none;z-index:1;will-change:transform}
-.edge.el{left:-30px;bottom:-40px;width:250px;opacity:.5}
-.edge.er{right:-40px;top:-30px;width:330px;opacity:.45}
-.edge.erb{right:-30px;bottom:-30px;width:290px;opacity:.35}
-.edge.ela{left:-20px;top:-20px;width:230px;opacity:.4}
-.edge.re{left:50%;margin-left:-300px;bottom:-110px;width:600px;opacity:.16}
-.edge.moon{left:8%;top:8vh;width:170px;opacity:.75}
-.green .edge{opacity:.55}
-.trans{width:min(880px,86%);margin:0 auto 6px;color:#9A7429;will-change:transform,opacity}
-.trans svg{width:100%;height:auto;display:block}
-.rev .w{display:inline-block;overflow:hidden;vertical-align:bottom}
-.rev .wi{display:inline-block;will-change:transform,opacity}
-.draw svg path,.draw svg rect,.draw svg circle,.draw svg line{stroke-dasharray:0 1}
-@media (max-width:820px){
-  .wrap{padding:0 26px;flex-direction:column;align-items:flex-start}
-  .spacer{display:none}
-  .copy{width:100%;margin-top:22vh}
-  h1{font-size:46px;margin-top:10px}
-  .lat{font-size:14px}
-  .sub{font-size:16px;margin-top:12px}
-  .orn{margin-top:20px;width:240px}
-  .sec-in{padding:64px 22px}
-  .sec-h{font-size:36px}
-  .sec-l{font-size:11px}
-  .cards{flex-direction:column;align-items:center;gap:18px;margin-top:28px}
-  .card{width:100%;max-width:320px}
-  .g3{flex-direction:column;align-items:center;gap:16px;margin-top:30px}
-  .g3 div{width:100%;max-width:340px}
-  .end h2{font-size:34px}
-  #snd{left:14px;bottom:14px}
-  section{min-height:92vh}
-  section.hero{align-items:center;justify-content:center;padding-top:0}
-  .btn{margin-top:20px;padding:13px 30px;font-size:13px}
-  .cue{bottom:14px}
-  .fan{width:600px;height:600px;right:-190px;margin-top:-300px;opacity:.3}
-  .medal{display:none}
-  .frame{inset:14px}
-  .corner{width:52px;height:52px}
-  .edge.el{width:130px;opacity:.28}
-  .edge.er{width:170px;opacity:.28}
-  .edge.erb{width:150px}
-  .edge.ela{width:120px}
-  .edge.re{width:300px;margin-left:-150px}
-  .edge.moon{width:100px}
-  #parrot{width:170px;height:230px}
-  .trans{width:94%}
-  .fsvg rect:last-child{display:none}
-}
+<meta name="description" content="ورقيت: دفاتر وملفات جاهزة للطبع بحبر محفور وذهب معدني، من أرض النيل إلى العالم.">
+<link rel="stylesheet" href="v2.css">
+</head>
+<body>
+<div class="stage">
 
-</style></head><body>
-<div id="bar"><i></i></div>
-<div id="bg"></div>
-<div id="parrot"><img class="pink" decoding="async" src="parrot_ink.webp" alt=""><img class="pgold" decoding="async" src="parrot_light.webp" alt=""></div>
-<div id="ov">
+<!-- ============================ ACT 1 ============================ -->
+<section class="act hero">
+  <div class="scene" aria-hidden="true">
+    <div class="layer l-sky">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#F7EFDB"/><stop offset=".55" stop-color="#EFE3C8"/><stop offset="1" stop-color="#E2D1A9"/>
+          </linearGradient>
+          <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#E6C87F" stop-opacity=".55"/><stop offset="1" stop-color="#E6C87F" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="1440" height="900" fill="url(#skyG)"/>
+        <circle cx="1090" cy="236" r="190" fill="url(#glow)"/>
+        <!-- crescent -->
+        <g transform="translate(1090 236)">
+          <circle r="104" fill="none" stroke="#8A6B2A" stroke-width="1.2" opacity=".55"/>
+          <path d="M34 -96a100 100 0 1 0 0 192 82 82 0 1 1 0-192Z" fill="#EFE3C8" stroke="#16261C" stroke-width="1.6"/>
+          <path d="M34 -96a100 100 0 1 0 0 192 82 82 0 1 1 0-192Z" fill="none" stroke="#C9A24B" stroke-width="2.4"/>
+        </g>
+        <!-- stars -->
+        <g stroke="#8A6B2A" stroke-width="1.3" stroke-linecap="round" opacity=".8">
+          <path d="M1230 96v20M1220 106h20M1300 300v14M1293 307h14M900 120v16M892 128h16"/>
+        </g>
+        <!-- far dunes -->
+        <g fill="none" stroke="#16261C" stroke-width="1.1" opacity=".28">
+          <path d="M-40 700c180-70 300-40 430 10s260 60 420 0 300-70 500-6 200 44 300 30"/>
+          <path d="M-40 740c200-60 330-24 470 20s250 44 400-6 320-60 520 4 180 30 300 18"/>
+        </g>
+      </svg>
+    </div>
 
-  <section class="hero" id="hero">
-    <div class="fan" id="fan"><svg viewBox="0 0 1000 1000" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><path d="M712.0 500.0L970.0 500.0"/><path d="M711.2 518.5L930.4 537.7"/><path d="M708.8 536.8L962.9 581.6"/><path d="M704.8 554.9L917.3 611.8"/><path d="M699.2 572.5L941.7 660.7"/><path d="M692.1 589.6L891.5 682.6"/><path d="M683.6 606.0L907.0 735.0"/><path d="M673.7 621.6L853.9 747.8"/><path d="M662.4 636.3L860.0 802.1"/><path d="M649.9 649.9L805.5 805.5"/><path d="M636.3 662.4L802.1 860.0"/><path d="M621.6 673.7L747.8 853.9"/><path d="M606.0 683.6L735.0 907.0"/><path d="M589.6 692.1L682.6 891.5"/><path d="M572.5 699.2L660.7 941.7"/><path d="M554.9 704.8L611.8 917.3"/><path d="M536.8 708.8L581.6 962.9"/><path d="M518.5 711.2L537.7 930.4"/><path d="M500.0 712.0L500.0 970.0"/><path d="M481.5 711.2L462.3 930.4"/><path d="M463.2 708.8L418.4 962.9"/><path d="M445.1 704.8L388.2 917.3"/><path d="M427.5 699.2L339.3 941.7"/><path d="M410.4 692.1L317.4 891.5"/><path d="M394.0 683.6L265.0 907.0"/><path d="M378.4 673.7L252.2 853.9"/><path d="M363.7 662.4L197.9 860.0"/><path d="M350.1 649.9L194.5 805.5"/><path d="M337.6 636.3L140.0 802.1"/><path d="M326.3 621.6L146.1 747.8"/><path d="M316.4 606.0L93.0 735.0"/><path d="M307.9 589.6L108.5 682.6"/><path d="M300.8 572.5L58.3 660.7"/><path d="M295.2 554.9L82.7 611.8"/><path d="M291.2 536.8L37.1 581.6"/><path d="M288.8 518.5L69.6 537.7"/><path d="M288.0 500.0L30.0 500.0"/><path d="M288.8 481.5L69.6 462.3"/><path d="M291.2 463.2L37.1 418.4"/><path d="M295.2 445.1L82.7 388.2"/><path d="M300.8 427.5L58.3 339.3"/><path d="M307.9 410.4L108.5 317.4"/><path d="M316.4 394.0L93.0 265.0"/><path d="M326.3 378.4L146.1 252.2"/><path d="M337.6 363.7L140.0 197.9"/><path d="M350.1 350.1L194.5 194.5"/><path d="M363.7 337.6L197.9 140.0"/><path d="M378.4 326.3L252.2 146.1"/><path d="M394.0 316.4L265.0 93.0"/><path d="M410.4 307.9L317.4 108.5"/><path d="M427.5 300.8L339.3 58.3"/><path d="M445.1 295.2L388.2 82.7"/><path d="M463.2 291.2L418.4 37.1"/><path d="M481.5 288.8L462.3 69.6"/><path d="M500.0 288.0L500.0 30.0"/><path d="M518.5 288.8L537.7 69.6"/><path d="M536.8 291.2L581.6 37.1"/><path d="M554.9 295.2L611.8 82.7"/><path d="M572.5 300.8L660.7 58.3"/><path d="M589.6 307.9L682.6 108.5"/><path d="M606.0 316.4L735.0 93.0"/><path d="M621.6 326.3L747.8 146.1"/><path d="M636.3 337.6L802.1 140.0"/><path d="M649.9 350.1L805.5 194.5"/><path d="M662.4 363.7L860.0 197.9"/><path d="M673.7 378.4L853.9 252.2"/><path d="M683.6 394.0L907.0 265.0"/><path d="M692.1 410.4L891.5 317.4"/><path d="M699.2 427.5L941.7 339.3"/><path d="M704.8 445.1L917.3 388.2"/><path d="M708.8 463.2L962.9 418.4"/><path d="M711.2 481.5L930.4 462.3"/><circle cx="991.3" cy="525.7" r="2.4"/><circle cx="983.8" cy="589.7" r="2.4"/><circle cx="967.9" cy="652.0" r="2.4"/><circle cx="944.1" cy="711.8" r="2.4"/><circle cx="912.6" cy="768.0" r="2.4"/><circle cx="874.1" cy="819.5" r="2.4"/><circle cx="829.2" cy="865.6" r="2.4"/><circle cx="778.7" cy="905.5" r="2.4"/><circle cx="723.4" cy="938.4" r="2.4"/><circle cx="664.2" cy="963.8" r="2.4"/><circle cx="602.3" cy="981.2" r="2.4"/><circle cx="538.6" cy="990.5" r="2.4"/><circle cx="474.3" cy="991.3" r="2.4"/><circle cx="410.3" cy="983.8" r="2.4"/><circle cx="348.0" cy="967.9" r="2.4"/><circle cx="288.2" cy="944.1" r="2.4"/><circle cx="232.0" cy="912.6" r="2.4"/><circle cx="180.5" cy="874.1" r="2.4"/><circle cx="134.4" cy="829.2" r="2.4"/><circle cx="94.5" cy="778.7" r="2.4"/><circle cx="61.6" cy="723.4" r="2.4"/><circle cx="36.2" cy="664.2" r="2.4"/><circle cx="18.8" cy="602.3" r="2.4"/><circle cx="9.5" cy="538.6" r="2.4"/><circle cx="8.7" cy="474.3" r="2.4"/><circle cx="16.2" cy="410.3" r="2.4"/><circle cx="32.1" cy="348.0" r="2.4"/><circle cx="55.9" cy="288.2" r="2.4"/><circle cx="87.4" cy="232.0" r="2.4"/><circle cx="125.9" cy="180.5" r="2.4"/><circle cx="170.8" cy="134.4" r="2.4"/><circle cx="221.3" cy="94.5" r="2.4"/><circle cx="276.6" cy="61.6" r="2.4"/><circle cx="335.8" cy="36.2" r="2.4"/><circle cx="397.7" cy="18.8" r="2.4"/><circle cx="461.4" cy="9.5" r="2.4"/><circle cx="525.7" cy="8.7" r="2.4"/><circle cx="589.7" cy="16.2" r="2.4"/><circle cx="652.0" cy="32.1" r="2.4"/><circle cx="711.8" cy="55.9" r="2.4"/><circle cx="768.0" cy="87.4" r="2.4"/><circle cx="819.5" cy="125.9" r="2.4"/><circle cx="865.6" cy="170.8" r="2.4"/><circle cx="905.5" cy="221.3" r="2.4"/><circle cx="938.4" cy="276.6" r="2.4"/><circle cx="963.8" cy="335.8" r="2.4"/><circle cx="981.2" cy="397.7" r="2.4"/><circle cx="990.5" cy="461.4" r="2.4"/><path d="M940.0 500.0A440 440 0 0 1 933.3 576.4"/><path d="M925.0 613.9A440 440 0 0 1 898.8 686.0"/><path d="M881.1 720.0A440 440 0 0 1 837.1 782.8"/><path d="M811.1 811.1A440 440 0 0 1 752.4 860.4"/><path d="M720.0 881.1A440 440 0 0 1 650.5 913.5"/><path d="M613.9 925.0A440 440 0 0 1 538.3 938.3"/><path d="M500.0 940.0A440 440 0 0 1 423.6 933.3"/><path d="M386.1 925.0A440 440 0 0 1 314.0 898.8"/><path d="M280.0 881.1A440 440 0 0 1 217.2 837.1"/><path d="M188.9 811.1A440 440 0 0 1 139.6 752.4"/><path d="M118.9 720.0A440 440 0 0 1 86.5 650.5"/><path d="M75.0 613.9A440 440 0 0 1 61.7 538.3"/><path d="M60.0 500.0A440 440 0 0 1 66.7 423.6"/><path d="M75.0 386.1A440 440 0 0 1 101.2 314.0"/><path d="M118.9 280.0A440 440 0 0 1 162.9 217.2"/><path d="M188.9 188.9A440 440 0 0 1 247.6 139.6"/><path d="M280.0 118.9A440 440 0 0 1 349.5 86.5"/><path d="M386.1 75.0A440 440 0 0 1 461.7 61.7"/><path d="M500.0 60.0A440 440 0 0 1 576.4 66.7"/><path d="M613.9 75.0A440 440 0 0 1 686.0 101.2"/><path d="M720.0 118.9A440 440 0 0 1 782.8 162.9"/><path d="M811.1 188.9A440 440 0 0 1 860.4 247.6"/><path d="M881.1 280.0A440 440 0 0 1 913.5 349.5"/><path d="M925.0 386.1A440 440 0 0 1 938.3 461.7"/><circle cx="500" cy="500" r="206"/><circle cx="500" cy="500" r="196"/><path d="M696.0 500.0L706.0 500.0"/><path d="M693.0 534.0L702.9 535.8"/><path d="M684.2 567.0L693.6 570.5"/><path d="M669.7 598.0L678.4 603.0"/><path d="M650.1 626.0L657.8 632.4"/><path d="M626.0 650.1L632.4 657.8"/><path d="M598.0 669.7L603.0 678.4"/><path d="M567.0 684.2L570.5 693.6"/><path d="M534.0 693.0L535.8 702.9"/><path d="M500.0 696.0L500.0 706.0"/><path d="M466.0 693.0L464.2 702.9"/><path d="M433.0 684.2L429.5 693.6"/><path d="M402.0 669.7L397.0 678.4"/><path d="M374.0 650.1L367.6 657.8"/><path d="M349.9 626.0L342.2 632.4"/><path d="M330.3 598.0L321.6 603.0"/><path d="M315.8 567.0L306.4 570.5"/><path d="M307.0 534.0L297.1 535.8"/><path d="M304.0 500.0L294.0 500.0"/><path d="M307.0 466.0L297.1 464.2"/><path d="M315.8 433.0L306.4 429.5"/><path d="M330.3 402.0L321.6 397.0"/><path d="M349.9 374.0L342.2 367.6"/><path d="M374.0 349.9L367.6 342.2"/><path d="M402.0 330.3L397.0 321.6"/><path d="M433.0 315.8L429.5 306.4"/><path d="M466.0 307.0L464.2 297.1"/><path d="M500.0 304.0L500.0 294.0"/><path d="M534.0 307.0L535.8 297.1"/><path d="M567.0 315.8L570.5 306.4"/><path d="M598.0 330.3L603.0 321.6"/><path d="M626.0 349.9L632.4 342.2"/><path d="M650.1 374.0L657.8 367.6"/><path d="M669.7 402.0L678.4 397.0"/><path d="M684.2 433.0L693.6 429.5"/><path d="M693.0 466.0L702.9 464.2"/></svg></div>
-    <div class="medal" id="medal"><svg class="ring" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="90"/><path d="M190.0 100.0L196.0 100.0"/><path d="M192.3 106.0L195.8 106.3"/><path d="M189.2 111.7L195.2 112.5"/><path d="M190.7 118.0L194.2 118.7"/><path d="M186.9 123.3L192.7 124.8"/><path d="M187.6 129.7L190.9 130.9"/><path d="M183.1 134.4L188.7 136.7"/><path d="M183.0 140.9L186.1 142.5"/><path d="M177.9 145.0L183.1 148.0"/><path d="M176.9 151.4L179.8 153.3"/><path d="M171.4 154.8L176.2 158.4"/><path d="M169.5 161.0L172.2 163.3"/><path d="M163.6 163.6L167.9 167.9"/><path d="M161.0 169.5L163.3 172.2"/><path d="M154.8 171.4L158.4 176.2"/><path d="M151.4 176.9L153.3 179.8"/><path d="M145.0 177.9L148.0 183.1"/><path d="M140.9 183.0L142.5 186.1"/><path d="M134.4 183.1L136.7 188.7"/><path d="M129.7 187.6L130.9 190.9"/><path d="M123.3 186.9L124.8 192.7"/><path d="M118.0 190.7L118.7 194.2"/><path d="M111.7 189.2L112.5 195.2"/><path d="M106.0 192.3L106.3 195.8"/><path d="M100.0 190.0L100.0 196.0"/><path d="M94.0 192.3L93.7 195.8"/><path d="M88.3 189.2L87.5 195.2"/><path d="M82.0 190.7L81.3 194.2"/><path d="M76.7 186.9L75.2 192.7"/><path d="M70.3 187.6L69.1 190.9"/><path d="M65.6 183.1L63.3 188.7"/><path d="M59.1 183.0L57.5 186.1"/><path d="M55.0 177.9L52.0 183.1"/><path d="M48.6 176.9L46.7 179.8"/><path d="M45.2 171.4L41.6 176.2"/><path d="M39.0 169.5L36.7 172.2"/><path d="M36.4 163.6L32.1 167.9"/><path d="M30.5 161.0L27.8 163.3"/><path d="M28.6 154.8L23.8 158.4"/><path d="M23.1 151.4L20.2 153.3"/><path d="M22.1 145.0L16.9 148.0"/><path d="M17.0 140.9L13.9 142.5"/><path d="M16.9 134.4L11.3 136.7"/><path d="M12.4 129.7L9.1 130.9"/><path d="M13.1 123.3L7.3 124.8"/><path d="M9.3 118.0L5.8 118.7"/><path d="M10.8 111.7L4.8 112.5"/><path d="M7.7 106.0L4.2 106.3"/><path d="M10.0 100.0L4.0 100.0"/><path d="M7.7 94.0L4.2 93.7"/><path d="M10.8 88.3L4.8 87.5"/><path d="M9.3 82.0L5.8 81.3"/><path d="M13.1 76.7L7.3 75.2"/><path d="M12.4 70.3L9.1 69.1"/><path d="M16.9 65.6L11.3 63.3"/><path d="M17.0 59.1L13.9 57.5"/><path d="M22.1 55.0L16.9 52.0"/><path d="M23.1 48.6L20.2 46.7"/><path d="M28.6 45.2L23.8 41.6"/><path d="M30.5 39.0L27.8 36.7"/><path d="M36.4 36.4L32.1 32.1"/><path d="M39.0 30.5L36.7 27.8"/><path d="M45.2 28.6L41.6 23.8"/><path d="M48.6 23.1L46.7 20.2"/><path d="M55.0 22.1L52.0 16.9"/><path d="M59.1 17.0L57.5 13.9"/><path d="M65.6 16.9L63.3 11.3"/><path d="M70.3 12.4L69.1 9.1"/><path d="M76.7 13.1L75.2 7.3"/><path d="M82.0 9.3L81.3 5.8"/><path d="M88.3 10.8L87.5 4.8"/><path d="M94.0 7.7L93.7 4.2"/><path d="M100.0 10.0L100.0 4.0"/><path d="M106.0 7.7L106.3 4.2"/><path d="M111.7 10.8L112.5 4.8"/><path d="M118.0 9.3L118.7 5.8"/><path d="M123.3 13.1L124.8 7.3"/><path d="M129.7 12.4L130.9 9.1"/><path d="M134.4 16.9L136.7 11.3"/><path d="M140.9 17.0L142.5 13.9"/><path d="M145.0 22.1L148.0 16.9"/><path d="M151.4 23.1L153.3 20.2"/><path d="M154.8 28.6L158.4 23.8"/><path d="M161.0 30.5L163.3 27.8"/><path d="M163.6 36.4L167.9 32.1"/><path d="M169.5 39.0L172.2 36.7"/><path d="M171.4 45.2L176.2 41.6"/><path d="M176.9 48.6L179.8 46.7"/><path d="M177.9 55.0L183.1 52.0"/><path d="M183.0 59.1L186.1 57.5"/><path d="M183.1 65.6L188.7 63.3"/><path d="M187.6 70.3L190.9 69.1"/><path d="M186.9 76.7L192.7 75.2"/><path d="M190.7 82.0L194.2 81.3"/><path d="M189.2 88.3L195.2 87.5"/><path d="M192.3 94.0L195.8 93.7"/><circle cx="184.0" cy="100.0" r="2.2"/><circle cx="177.6" cy="132.1" r="2.2"/><circle cx="159.4" cy="159.4" r="2.2"/><circle cx="132.1" cy="177.6" r="2.2"/><circle cx="100.0" cy="184.0" r="2.2"/><circle cx="67.9" cy="177.6" r="2.2"/><circle cx="40.6" cy="159.4" r="2.2"/><circle cx="22.4" cy="132.1" r="2.2"/><circle cx="16.0" cy="100.0" r="2.2"/><circle cx="22.4" cy="67.9" r="2.2"/><circle cx="40.6" cy="40.6" r="2.2"/><circle cx="67.9" cy="22.4" r="2.2"/><circle cx="100.0" cy="16.0" r="2.2"/><circle cx="132.1" cy="22.4" r="2.2"/><circle cx="159.4" cy="40.6" r="2.2"/><circle cx="177.6" cy="67.9" r="2.2"/><circle cx="100" cy="100" r="78"/></svg><img class="mp" src="parrot_ink.webp" alt=""></div>
-    <div class="frame hf"><svg class="draw fsvg" viewBox="0 0 1000 600" preserveAspectRatio="none"><rect x="7" y="7" width="986" height="586" vector-effect="non-scaling-stroke"/><rect x="22" y="22" width="956" height="556" vector-effect="non-scaling-stroke"/></svg><div class="corner c-tl"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M6 94 C6 44 44 6 94 6"/><path d="M18 94 C18 52 52 18 94 18"/><path d="M30 94 C30 60 60 30 94 30"/><path d="M22 48 C34 46 44 36 46 24 C34 26 24 36 22 48"/><path d="M48 22 C50 34 60 44 72 46 C70 34 60 24 48 22"/><circle cx="6" cy="94" r="2.2"/></svg></div><div class="corner c-tr"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M6 94 C6 44 44 6 94 6"/><path d="M18 94 C18 52 52 18 94 18"/><path d="M30 94 C30 60 60 30 94 30"/><path d="M22 48 C34 46 44 36 46 24 C34 26 24 36 22 48"/><path d="M48 22 C50 34 60 44 72 46 C70 34 60 24 48 22"/><circle cx="6" cy="94" r="2.2"/></svg></div><div class="corner c-bl"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M6 94 C6 44 44 6 94 6"/><path d="M18 94 C18 52 52 18 94 18"/><path d="M30 94 C30 60 60 30 94 30"/><path d="M22 48 C34 46 44 36 46 24 C34 26 24 36 22 48"/><path d="M48 22 C50 34 60 44 72 46 C70 34 60 24 48 22"/><circle cx="6" cy="94" r="2.2"/></svg></div><div class="corner c-br"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M6 94 C6 44 44 6 94 6"/><path d="M18 94 C18 52 52 18 94 18"/><path d="M30 94 C30 60 60 30 94 30"/><path d="M22 48 C34 46 44 36 46 24 C34 26 24 36 22 48"/><path d="M48 22 C50 34 60 44 72 46 C70 34 60 24 48 22"/><circle cx="6" cy="94" r="2.2"/></svg></div></div>
-    <div class="wrap">
-      <div class="spacer"></div>
-      <div class="copy">
-        <div class="lbl rev">دفاتر وملفات جاهزة للطبع</div>
-        <h1 class="rev">دفتر رمضان</h1>
-        <div class="lat rev">RAMADAN JOURNAL</div>
-        <div class="sub rev">متابعة الصلاة والقرآن والأذكار والصدقة · يوم بيوم</div>
-        <a class="btn rv" href="#products">تسوّق الدفاتر</a>
-        <div class="orn draw"><svg viewBox="0 0 720 100" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><g><path d="M4 50 C60 50 110 50 148 50"/><path d="M148 50 C170 50 176 22 198 22 C214 22 218 34 232 40 C242 44 248 50 258 50"/><path d="M174 40 C186 46 191 59 189 72 C176 67 171 53 174 40"/><path d="M204 24 C206 36 214 46 226 49 C222 37 214 27 204 24"/><path d="M120 50 C132 42 140 32 141 20 C129 24 121 36 120 50"/><path d="M120 50 C132 58 140 68 141 80 C129 76 121 64 120 50"/><circle cx="148" cy="50" r="3.4"/><circle cx="72" cy="50" r="1.8"/><circle cx="96" cy="50" r="1.8"/><path d="M258 50 C280 50 300 50 322 50"/></g><g transform="translate(720,0) scale(-1,1)"><path d="M4 50 C60 50 110 50 148 50"/><path d="M148 50 C170 50 176 22 198 22 C214 22 218 34 232 40 C242 44 248 50 258 50"/><path d="M174 40 C186 46 191 59 189 72 C176 67 171 53 174 40"/><path d="M204 24 C206 36 214 46 226 49 C222 37 214 27 204 24"/><path d="M120 50 C132 42 140 32 141 20 C129 24 121 36 120 50"/><path d="M120 50 C132 58 140 68 141 80 C129 76 121 64 120 50"/><circle cx="148" cy="50" r="3.4"/><circle cx="72" cy="50" r="1.8"/><circle cx="96" cy="50" r="1.8"/><path d="M258 50 C280 50 300 50 322 50"/></g><circle cx="360" cy="50" r="26"/><circle cx="360" cy="50" r="19"/><path transform="rotate(0 360 50)" d="M360 31 C367 36 367 44 360 48 C353 44 353 36 360 31"/><path transform="rotate(30 360 50)" d="M360 31 C367 36 367 44 360 48 C353 44 353 36 360 31"/><path transform="rotate(60 360 50)" d="M360 31 C367 36 367 44 360 48 C353 44 353 36 360 31"/><path transform="rotate(90 360 50)" d="M360 31 C367 36 367 44 360 48 C353 44 353 36 360 31"/><path transform="rotate(120 360 50)" d="M360 31 C367 36 367 44 360 48 C353 44 353 36 360 31"/><path transform="rotate(150 360 50)" d="M360 31 C367 36 367 44 360 48 C353 44 353 36 360 31"/><path transform="rotate(180 360 50)" d="M360 31 C367 36 367 44 360 48 C353 44 353 36 360 31"/><path transform="rotate(210 360 50)" d="M360 31 C367 36 367 44 360 48 C353 44 353 36 360 31"/><path transform="rotate(240 360 50)" d="M360 31 C367 36 367 44 360 48 C353 44 353 36 360 31"/><path transform="rotate(270 360 50)" d="M360 31 C367 36 367 44 360 48 C353 44 353 36 360 31"/><path transform="rotate(300 360 50)" d="M360 31 C367 36 367 44 360 48 C353 44 353 36 360 31"/><path transform="rotate(330 360 50)" d="M360 31 C367 36 367 44 360 48 C353 44 353 36 360 31"/><circle cx="360" cy="50" r="4.2"/><circle cx="387.7" cy="61.5" r="1.7"/><circle cx="371.5" cy="77.7" r="1.7"/><circle cx="348.5" cy="77.7" r="1.7"/><circle cx="332.3" cy="61.5" r="1.7"/><circle cx="332.3" cy="38.5" r="1.7"/><circle cx="348.5" cy="22.3" r="1.7"/><circle cx="371.5" cy="22.3" r="1.7"/><circle cx="387.7" cy="38.5" r="1.7"/></svg></div>
+    <div class="layer l-far" data-depth="0.06">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <g fill="none" stroke="#16261C" stroke-width="1.4" opacity=".35">
+          <path d="M120 900V560M120 640c-40-20-70-56-78-96M120 690c44-18 74-52 84-92M120 600c-30-26-44-60-44-96"/>
+          <path d="M1380 900V520M1380 600c-44-22-76-60-84-104M1380 660c48-20 80-56 90-100"/>
+          <path d="M60 900V640M60 700c-30-16-52-44-58-76"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="layer l-mid" data-depth="0.13">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <!-- papyrus cluster, left -->
+        <g fill="none" stroke="#16261C" stroke-width="2.2" stroke-linecap="round" opacity=".75">
+          <path d="M150 900c-6-120-2-210 14-286"/>
+          <path d="M164 614c-34-10-58-34-70-70 34 4 58 22 70 70Z" fill="#EFE3C8"/>
+          <path d="M164 614c30-16 48-44 54-84-34 12-52 36-54 84Z" fill="#EFE3C8"/>
+          <path d="M104 900c2-90 10-160 30-226"/>
+          <path d="M134 674c-30-12-50-38-58-74 32 8 52 28 58 74Z" fill="#EFE3C8"/>
+          <path d="M196 900c4-96 16-168 40-232"/>
+          <path d="M236 668c28-18 44-46 48-86-32 14-48 38-48 86Z" fill="#EFE3C8"/>
+        </g>
+        <!-- palm fronds, right -->
+        <g transform="translate(96 -30)" fill="none" stroke="#16261C" stroke-width="2" stroke-linecap="round" opacity=".62">
+          <path d="M1290 900c10-190 6-330-14-470"/>
+          <path d="M1276 430c-70-40-120-96-146-168 78 30 128 84 146 168Z" fill="#EFE3C8"/>
+          <path d="M1276 430c78-30 132-80 168-150-84 22-140 72-168 150Z" fill="#EFE3C8"/>
+          <path d="M1276 470c-84-8-150-40-200-96 86-4 152 24 200 96Z" fill="#EFE3C8"/>
+          <path d="M1276 470c88 0 160-26 216-78-88-12-160 12-216 78Z" fill="#EFE3C8"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- ===== the parrot ===== -->
+    <div id="parrot">
+      <svg viewBox="0 0 460 520" role="img" aria-label="ببغاء ورقيت مرسوم بالحبر">
+        <defs>
+          <pattern id="eng" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+            <line x1="0" y1="0" x2="0" y2="5" stroke="#16261C" stroke-width="1.05" opacity=".45"/>
+          </pattern>
+          <pattern id="eng2" width="4.2" height="4.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-44)">
+            <line x1="0" y1="0" x2="0" y2="4.2" stroke="#16261C" stroke-width=".85" opacity=".4"/>
+          </pattern>
+          <clipPath id="bird"><path d="M300 366C334 306 336 252 310 212c-16-24-42-36-68-42-10-32-32-50-60-50-42 0-70 28-72 58-2 20 6 34 20 44 20 16 34 38 40 74 6 38 26 64 58 80 22 12 46 6 72-10Z"/></clipPath>
+        </defs>
+
+        <!-- perch -->
+        <g stroke="#16261C" fill="none" stroke-linecap="round">
+          <path d="M30 424c84-26 178-32 274-18 46 7 88 18 126 32" stroke-width="7"/>
+          <path d="M30 434c84-26 178-32 274-18 46 7 88 18 126 32" stroke-width="1.5" opacity=".55"/>
+          <g stroke-width="1.1" opacity=".45">
+            <path d="M86 418l12 14M126 413l11 15M168 409l10 15M210 407l9 15M254 407l8 15M298 409l8 15M342 414l7 15M386 421l6 14"/>
+          </g>
+        </g>
+
+        <!-- tail: three feathers, gold tipped -->
+        <g class="p-tail">
+          <path d="M296 344c30 42 54 82 70 120-30-8-56-28-78-58-12-16-18-38-18-58Z" fill="#EFE3C8" stroke="#16261C" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M296 344c30 42 54 82 70 120-30-8-56-28-78-58-12-16-18-38-18-58Z" fill="url(#eng2)" opacity=".85"/>
+          <path d="M312 372c22 30 38 58 50 86M300 396c16 24 30 46 40 70" stroke="#16261C" stroke-width="1.4" fill="none" opacity=".65"/>
+          <path d="M358 452c8 4 14 9 18 15" stroke="#C9A24B" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <!-- the bird: one outline, head and body together -->
+        <g class="p-body">
+          <path d="M300 366C334 306 336 252 310 212c-16-24-42-36-68-42-10-32-32-50-60-50-42 0-70 28-72 58-2 20 6 34 20 44 20 16 34 38 40 74 6 38 26 64 58 80 22 12 46 6 72-10Z"
+                fill="#EFE3C8" stroke="#16261C" stroke-width="2.8" stroke-linejoin="round"/>
+          <g clip-path="url(#bird)">
+            <rect x="80" y="100" width="280" height="300" fill="url(#eng)" opacity=".7"/>
+            <g fill="none" stroke="#16261C" stroke-width="1.25" opacity=".5">
+              <path d="M176 262c26 14 54 16 82 4M170 292c30 16 60 18 92 4M168 322c30 14 60 14 90 0M176 350c26 10 50 8 74-4"/>
+              <path d="M196 214c18 10 38 12 58 4"/>
+            </g>
+            <path d="M120 330c34 26 76 38 118 32" stroke="#16261C" stroke-width="1" fill="none" opacity=".35"/>
+          </g>
+        </g>
+
+        <!-- wing -->
+        <g class="p-wing-up">
+          <path d="M262 214c44 10 74 40 82 84 6 34-6 60-34 78-8-52-26-94-50-128-5-7-4-22 2-34Z"
+                fill="#EFE3C8" stroke="#16261C" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M262 214c44 10 74 40 82 84 6 34-6 60-34 78-8-52-26-94-50-128-5-7-4-22 2-34Z"
+                fill="url(#eng2)" opacity=".9"/>
+          <g fill="none" stroke="#16261C" stroke-width="1.7" opacity=".85">
+            <path d="M278 240c24 18 40 44 46 76M270 264c22 20 36 46 40 74M262 288c18 20 30 44 34 68"/>
+          </g>
+          <g fill="#EFE3C8" stroke="#16261C" stroke-width="1.6">
+            <path d="M270 228c10 4 20 12 28 22-12 2-22-2-30-10-2-4-1-9 2-12Z"/>
+            <path d="M282 244c10 6 19 15 26 26-12 0-22-5-29-14-1-4 0-9 3-12Z"/>
+          </g>
+          <path d="M310 376c12 2 20 6 26 12" stroke="#C9A24B" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <!-- feet gripping the perch -->
+        <g stroke="#16261C" stroke-width="2.8" fill="none" stroke-linecap="round">
+          <path d="M226 372v40M226 412c-12 2-22 6-30 12M226 412c10 2 18 6 24 12M226 412v14"/>
+          <path d="M254 366v46M254 412c-12 2-22 6-30 12M254 412c10 2 18 6 24 12"/>
+        </g>
+
+        <!-- head: crest, eye, beak -->
+        <g class="p-head">
+          <g class="p-crest">
+            <path d="M186 122c-6-34 2-62 22-84 6 30 0 58-12 82Z" fill="#EFE3C8" stroke="#16261C" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M206 118c6-30 20-54 40-70 2 30-10 56-26 76Z" fill="#EFE3C8" stroke="#16261C" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M166 124c-14-26-18-52-10-78 16 22 24 46 26 72Z" fill="#EFE3C8" stroke="#16261C" stroke-width="2.4" stroke-linejoin="round"/>
+            <g stroke="#C9A24B" stroke-width="2.6" fill="none" stroke-linecap="round">
+              <path d="M206 40c2-7 6-12 11-15M244 50c3-7 8-11 13-13M158 48c-2-7-6-11-11-13"/>
+            </g>
+          </g>
+          <g>
+            <circle cx="160" cy="166" r="15" fill="#EFE3C8" stroke="#16261C" stroke-width="1.8"/>
+            <circle cx="160" cy="166" r="15" fill="none" stroke="#C9A24B" stroke-width="1.6" opacity=".9"/>
+            <circle cx="157" cy="167" r="7.4" fill="#16261C"/>
+            <circle cx="154" cy="164" r="2.3" fill="#EFE3C8"/>
+            <rect class="p-lid" x="145" y="149" width="30" height="34" fill="#EFE3C8"/>
+            <path class="p-lid" d="M145 166h30" stroke="#16261C" stroke-width="2.4"/>
+          </g>
+          <g>
+            <path d="M118 178c-16 10-24 26-22 44 2 16 12 26 26 28-8-10-10-22-8-34 2-14 6-26 4-38Z" fill="#EFE3C8" stroke="#16261C" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M118 178c-16 10-24 26-22 44 2 16 12 26 26 28-8-10-10-22-8-34 2-14 6-26 4-38Z" fill="#C9A24B" opacity=".38"/>
+            <g class="p-beak-lo">
+              <path d="M112 224c8 10 18 14 30 12-8 10-20 14-32 8Z" fill="#EFE3C8" stroke="#16261C" stroke-width="2.4" stroke-linejoin="round"/>
+            </g>
+          </g>
+          <path d="M136 220c10 8 22 10 34 6" stroke="#16261C" stroke-width="1.4" fill="none" opacity=".55"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="layer l-near" data-depth="-0.05">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <g fill="none" stroke="#16261C" stroke-width="3" stroke-linecap="round" opacity=".85">
+          <path d="M0 900c40-90 60-170 66-244M66 656c-18-8-30-24-34-46 22 4 34 18 34 46Z" fill="#EFE3C8"/>
+          <path d="M96 900c30-80 44-150 46-214M142 686c-16-8-26-22-28-42 20 4 30 16 28 42Z" fill="#EFE3C8"/>
+          <path d="M1440 900c-44-96-66-180-70-256M1370 644c18-8 30-24 34-46-22 4-34 18-34 46Z" fill="#EFE3C8"/>
+        </g>
+        <rect y="820" width="1440" height="80" fill="#E2D1A9" opacity=".8"/>
+      </svg>
+    </div>
+
+    <div class="layer l-frame">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="none" style="width:100%;height:100%">
+        <g fill="none" stroke="#C9A24B" stroke-width="1.2" opacity=".85">
+          <rect x="26" y="26" width="1388" height="848"/>
+          <rect x="36" y="36" width="1368" height="828" stroke-opacity=".45"/>
+        </g>
+        <g fill="none" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round">
+          <path d="M26 108c30-4 52-24 58-58M26 130c40-6 70-34 78-78M1408 108c-30-4-52-24-58-58M1408 130c-40-6-70-34-78-78"/>
+          <path d="M26 792c30 4 52 24 58 58M26 770c40 6 70 34 78 78M1408 792c-30 4-52 24-58 58M1408 770c-40 6-70 34-78 78"/>
+          <circle cx="26" cy="26" r="5" fill="#C9A24B"/><circle cx="1414" cy="26" r="5" fill="#C9A24B"/>
+          <circle cx="26" cy="874" r="5" fill="#C9A24B"/><circle cx="1414" cy="874" r="5" fill="#C9A24B"/>
+        </g>
+      </svg>
+    </div>
+    <div class="grain"></div>
+  </div>
+
+  <div class="copy">
+    <div class="eyebrow rv">دفاتر وملفات جاهزة للطبع</div>
+    <h1 class="title rv d1">دفتر <em>رمضان</em></h1>
+    <div class="latin rv d2">RAMADAN JOURNAL</div>
+    <p class="lede rv d3">متابعة الصلاة والقرآن والأذكار والصدقة، يوم بيوم. حبر محفور على ورق بيفضل.</p>
+    <a class="cta rv d4" href="#shop">تسوّق الدفاتر
+      <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- gold ornament divider -->
+<div class="rule" aria-hidden="true">
+  <svg viewBox="0 0 760 78" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+    <path class="draw" d="M8 39h250"/>
+    <path class="draw" d="M502 39h250"/>
+    <g class="draw">
+      <path d="M258 39c14-14 30-14 44 0-14 14-30 14-44 0Z"/>
+      <path d="M502 39c-14-14-30-14-44 0 14 14 30 14 44 0Z"/>
+      <circle cx="380" cy="39" r="13"/>
+      <circle cx="380" cy="39" r="5" fill="currentColor"/>
+      <path d="M380 8v10M380 60v10M340 39h14M406 39h14"/>
+      <path d="M352 39c10-16 46-16 56 0-10 16-46 16-56 0Z"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ============================ ACT 2 ============================ -->
+<section class="act story">
+  <div class="wrap">
+    <div class="story-head">
+      <div class="kicker rv">الطريقة</div>
+      <h2 class="h2 rv d1">من ورق إلى دفتر</h2>
+    </div>
+    <div class="steps">
+      <div class="step rv">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 300 190" fill="none">
+            <rect x="46" y="30" width="208" height="130" rx="2" fill="#F7EFDB" stroke="#16261C" stroke-width="2"/>
+            <path d="M46 30h208M70 52h150M70 70h120M70 88h150M70 106h90" stroke="#16261C" stroke-width="1.4" opacity=".55"/>
+            <path d="M232 22c22 30 26 62 12 96-8-30-14-56-12-96Z" fill="#EFE3C8" stroke="#16261C" stroke-width="2"/>
+            <path d="M232 22c-10 16-14 34-12 54" stroke="#C9A24B" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="num">01</div><h3>حبر على ورق</h3>
+        <p>كل صفحة بترسم بخط حفر واحد، مفيش لون مسطح ولا صورة جاهزة.</p>
+      </div>
+      <div class="step rv d1">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 300 190" fill="none">
+            <path d="M40 150c40-70 90-110 150-120" stroke="#16261C" stroke-width="1.6" stroke-dasharray="6 7"/>
+            <g stroke="#16261C" stroke-width="2" fill="#EFE3C8">
+              <path d="M120 96c-18 0-30-12-30-28 0-18 14-30 32-30 16 0 28 10 28 26 0 20-12 32-30 32Z"/>
+              <path d="M120 96c14 22 14 44 0 66-14-22-14-44 0-66Z"/>
+              <path d="M118 66c-14-14-16-28-6-42 12 10 16 24 6 42Z"/>
+            </g>
+            <circle cx="108" cy="58" r="4" fill="#16261C"/><circle cx="108" cy="58" r="9" stroke="#C9A24B" stroke-width="1.4"/>
+            <path d="M126 60c-8 2-12 8-12 16" stroke="#16261C" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="num">02</div><h3>الببغاء يفتح الطريق</h3>
+        <p>الببغاء بيرافقك في الصفحات: بيطير بين الأقسام وبيوقف عند كل خطوة.</p>
+      </div>
+      <div class="step rv d2">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 300 190" fill="none">
+            <rect x="58" y="34" width="184" height="122" fill="#EFE3C8" stroke="#16261C" stroke-width="2"/>
+            <path d="M74 52h152M74 70h152M74 88h152M74 106h152M74 124h152" stroke="#16261C" stroke-width="1.2" opacity=".45"/>
+            <path d="M150 34v122" stroke="#16261C" stroke-width="2.4"/>
+            <g stroke="#C9A24B" stroke-width="2" stroke-linecap="round">
+              <path d="M40 34h12M34 34v12M260 34h-12M266 34v12M40 156h12M34 156v-12M260 156h-12M266 156v-12"/>
+            </g>
+          </svg>
+        </div>
+        <div class="num">03</div><h3>جاهز للمطبعة</h3>
+        <p>ملف PDF بهامش قص، توديه لأي مطبعة وتطلع منه كتاب ورقي.</p>
       </div>
     </div>
-    <div class="cue"><span class="ln"></span><span class="dt"></span></div>
-  </section>
+  </div>
+</section>
 
-  <section class="paper" id="products">
-    <img class="edge el" src="edge_l.webp" alt="">
-    <img class="edge er" src="edge_r.webp" alt="">
-    <div class="frame "><svg class="draw fsvg" viewBox="0 0 1000 600" preserveAspectRatio="none"><rect x="7" y="7" width="986" height="586" vector-effect="non-scaling-stroke"/><rect x="22" y="22" width="956" height="556" vector-effect="non-scaling-stroke"/></svg><div class="corner c-tl"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M6 94 C6 44 44 6 94 6"/><path d="M18 94 C18 52 52 18 94 18"/><path d="M30 94 C30 60 60 30 94 30"/><path d="M22 48 C34 46 44 36 46 24 C34 26 24 36 22 48"/><path d="M48 22 C50 34 60 44 72 46 C70 34 60 24 48 22"/><circle cx="6" cy="94" r="2.2"/></svg></div><div class="corner c-tr"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M6 94 C6 44 44 6 94 6"/><path d="M18 94 C18 52 52 18 94 18"/><path d="M30 94 C30 60 60 30 94 30"/><path d="M22 48 C34 46 44 36 46 24 C34 26 24 36 22 48"/><path d="M48 22 C50 34 60 44 72 46 C70 34 60 24 48 22"/><circle cx="6" cy="94" r="2.2"/></svg></div><div class="corner c-bl"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M6 94 C6 44 44 6 94 6"/><path d="M18 94 C18 52 52 18 94 18"/><path d="M30 94 C30 60 60 30 94 30"/><path d="M22 48 C34 46 44 36 46 24 C34 26 24 36 22 48"/><path d="M48 22 C50 34 60 44 72 46 C70 34 60 24 48 22"/><circle cx="6" cy="94" r="2.2"/></svg></div><div class="corner c-br"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M6 94 C6 44 44 6 94 6"/><path d="M18 94 C18 52 52 18 94 18"/><path d="M30 94 C30 60 60 30 94 30"/><path d="M22 48 C34 46 44 36 46 24 C34 26 24 36 22 48"/><path d="M48 22 C50 34 60 44 72 46 C70 34 60 24 48 22"/><circle cx="6" cy="94" r="2.2"/></svg></div></div>
-    <div class="sec-in">
-      <div class="trans draw"><svg viewBox="0 0 980 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><g transform="translate(0,10)"><path d="M4 50 C60 50 110 50 148 50"/><path d="M148 50 C170 50 176 22 198 22 C214 22 218 34 232 40 C242 44 248 50 258 50"/><path d="M174 40 C186 46 191 59 189 72 C176 67 171 53 174 40"/><path d="M204 24 C206 36 214 46 226 49 C222 37 214 27 204 24"/><path d="M120 50 C132 42 140 32 141 20 C129 24 121 36 120 50"/><path d="M120 50 C132 58 140 68 141 80 C129 76 121 64 120 50"/><circle cx="148" cy="50" r="3.4"/><circle cx="72" cy="50" r="1.8"/><circle cx="96" cy="50" r="1.8"/><path d="M258 50 C280 50 300 50 322 50"/></g><g transform="translate(980,10) scale(-1,1)"><path d="M4 50 C60 50 110 50 148 50"/><path d="M148 50 C170 50 176 22 198 22 C214 22 218 34 232 40 C242 44 248 50 258 50"/><path d="M174 40 C186 46 191 59 189 72 C176 67 171 53 174 40"/><path d="M204 24 C206 36 214 46 226 49 C222 37 214 27 204 24"/><path d="M120 50 C132 42 140 32 141 20 C129 24 121 36 120 50"/><path d="M120 50 C132 58 140 68 141 80 C129 76 121 64 120 50"/><circle cx="148" cy="50" r="3.4"/><circle cx="72" cy="50" r="1.8"/><circle cx="96" cy="50" r="1.8"/><path d="M258 50 C280 50 300 50 322 50"/></g><path d="M436 60 C456 60 470 60 484 60"/><path d="M496 60 C510 60 524 60 544 60"/><circle cx="490" cy="60" r="26"/><circle cx="490" cy="60" r="19"/><path transform="rotate(0 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(30 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(60 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(90 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(120 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(150 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(180 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(210 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(240 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(270 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(300 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(330 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><circle cx="490" cy="60" r="4.2"/><circle cx="517.7" cy="71.5" r="1.7"/><circle cx="501.5" cy="87.7" r="1.7"/><circle cx="478.5" cy="87.7" r="1.7"/><circle cx="462.3" cy="71.5" r="1.7"/><circle cx="462.3" cy="48.5" r="1.7"/><circle cx="478.5" cy="32.3" r="1.7"/><circle cx="501.5" cy="32.3" r="1.7"/><circle cx="517.7" cy="48.5" r="1.7"/></svg></div>
-      <div class="sec-h rev">الدفاتر</div>
-      <div class="sec-l rev">أربع نسخ · رقمية وجاهزة للطبع</div>
-      <div class="cards"><a class="cardlink" href="https://warakeet.gumroad.com/l/ramadan-journal" target="_blank" rel="noopener"><div class="card rv" style="--d:0.00"><div class="mat"><img src="cover1.webp" alt="دفتر رمضان — نسخة رقمية"></div><div class="ty">دفتر رمضان · رقمي</div><div class="pr">$4.99</div><div class="note">ملف PDF للتحميل</div></div></a><a class="cardlink" href="https://warakeet.gumroad.com/l/ramadan-journal-print" target="_blank" rel="noopener"><div class="card print rv" style="--d:0.12"><div class="badge">جاهز للطبع</div><div class="mat"><img loading="lazy" decoding="async" src="cover2.webp" alt="دفتر رمضان — نسخة جاهزة للطبع"></div><div class="ty">دفتر رمضان · جاهز للطبع</div><div class="pr">$7.99</div><div class="note">ملف PDF للتحميل</div></div></a><a class="cardlink" href="https://warakeet.gumroad.com/l/kids-activity-book" target="_blank" rel="noopener"><div class="card rv" style="--d:0.24"><div class="mat"><img loading="lazy" decoding="async" src="cover3.webp" alt="كتاب النشاط — نسخة رقمية"></div><div class="ty">كتاب النشاط · رقمي</div><div class="pr">$3.99</div><div class="note">ملف PDF للتحميل</div></div></a><a class="cardlink" href="https://warakeet.gumroad.com/l/kids-activity-book-print" target="_blank" rel="noopener"><div class="card print rv" style="--d:0.36"><div class="badge">جاهز للطبع</div><div class="mat"><img loading="lazy" decoding="async" src="cover4.webp" alt="كتاب النشاط — نسخة جاهزة للطبع"></div><div class="ty">كتاب النشاط · جاهز للطبع</div><div class="pr">$6.99</div><div class="note">ملف PDF للتحميل</div></div></a></div>
+<!-- ============================ ACT 3 ============================ -->
+<section class="act shop" id="shop">
+  <div class="wrap">
+    <div class="story-head">
+      <div class="kicker rv">الدفاتر</div>
+      <h2 class="h2 rv d1">أربع نسخ، رقمي وجاهز للطبع</h2>
     </div>
-    <div class="cue"><span class="ln"></span><span class="dt"></span></div>
-  </section>
+    <div class="grid">
 
-  <section class="green" id="why">
-    <img class="edge erb" src="edge_r_light.webp" alt="">
-    <img class="edge ela" src="flower_b_light.webp" alt="">
-    <div class="frame "><svg class="draw fsvg" viewBox="0 0 1000 600" preserveAspectRatio="none"><rect x="7" y="7" width="986" height="586" vector-effect="non-scaling-stroke"/><rect x="22" y="22" width="956" height="556" vector-effect="non-scaling-stroke"/></svg><div class="corner c-tl"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M6 94 C6 44 44 6 94 6"/><path d="M18 94 C18 52 52 18 94 18"/><path d="M30 94 C30 60 60 30 94 30"/><path d="M22 48 C34 46 44 36 46 24 C34 26 24 36 22 48"/><path d="M48 22 C50 34 60 44 72 46 C70 34 60 24 48 22"/><circle cx="6" cy="94" r="2.2"/></svg></div><div class="corner c-tr"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M6 94 C6 44 44 6 94 6"/><path d="M18 94 C18 52 52 18 94 18"/><path d="M30 94 C30 60 60 30 94 30"/><path d="M22 48 C34 46 44 36 46 24 C34 26 24 36 22 48"/><path d="M48 22 C50 34 60 44 72 46 C70 34 60 24 48 22"/><circle cx="6" cy="94" r="2.2"/></svg></div><div class="corner c-bl"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M6 94 C6 44 44 6 94 6"/><path d="M18 94 C18 52 52 18 94 18"/><path d="M30 94 C30 60 60 30 94 30"/><path d="M22 48 C34 46 44 36 46 24 C34 26 24 36 22 48"/><path d="M48 22 C50 34 60 44 72 46 C70 34 60 24 48 22"/><circle cx="6" cy="94" r="2.2"/></svg></div><div class="corner c-br"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M6 94 C6 44 44 6 94 6"/><path d="M18 94 C18 52 52 18 94 18"/><path d="M30 94 C30 60 60 30 94 30"/><path d="M22 48 C34 46 44 36 46 24 C34 26 24 36 22 48"/><path d="M48 22 C50 34 60 44 72 46 C70 34 60 24 48 22"/><circle cx="6" cy="94" r="2.2"/></svg></div></div>
-    <div class="medal2" id="medal2"><svg class="ring" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="90"/><path d="M190.0 100.0L196.0 100.0"/><path d="M192.3 106.0L195.8 106.3"/><path d="M189.2 111.7L195.2 112.5"/><path d="M190.7 118.0L194.2 118.7"/><path d="M186.9 123.3L192.7 124.8"/><path d="M187.6 129.7L190.9 130.9"/><path d="M183.1 134.4L188.7 136.7"/><path d="M183.0 140.9L186.1 142.5"/><path d="M177.9 145.0L183.1 148.0"/><path d="M176.9 151.4L179.8 153.3"/><path d="M171.4 154.8L176.2 158.4"/><path d="M169.5 161.0L172.2 163.3"/><path d="M163.6 163.6L167.9 167.9"/><path d="M161.0 169.5L163.3 172.2"/><path d="M154.8 171.4L158.4 176.2"/><path d="M151.4 176.9L153.3 179.8"/><path d="M145.0 177.9L148.0 183.1"/><path d="M140.9 183.0L142.5 186.1"/><path d="M134.4 183.1L136.7 188.7"/><path d="M129.7 187.6L130.9 190.9"/><path d="M123.3 186.9L124.8 192.7"/><path d="M118.0 190.7L118.7 194.2"/><path d="M111.7 189.2L112.5 195.2"/><path d="M106.0 192.3L106.3 195.8"/><path d="M100.0 190.0L100.0 196.0"/><path d="M94.0 192.3L93.7 195.8"/><path d="M88.3 189.2L87.5 195.2"/><path d="M82.0 190.7L81.3 194.2"/><path d="M76.7 186.9L75.2 192.7"/><path d="M70.3 187.6L69.1 190.9"/><path d="M65.6 183.1L63.3 188.7"/><path d="M59.1 183.0L57.5 186.1"/><path d="M55.0 177.9L52.0 183.1"/><path d="M48.6 176.9L46.7 179.8"/><path d="M45.2 171.4L41.6 176.2"/><path d="M39.0 169.5L36.7 172.2"/><path d="M36.4 163.6L32.1 167.9"/><path d="M30.5 161.0L27.8 163.3"/><path d="M28.6 154.8L23.8 158.4"/><path d="M23.1 151.4L20.2 153.3"/><path d="M22.1 145.0L16.9 148.0"/><path d="M17.0 140.9L13.9 142.5"/><path d="M16.9 134.4L11.3 136.7"/><path d="M12.4 129.7L9.1 130.9"/><path d="M13.1 123.3L7.3 124.8"/><path d="M9.3 118.0L5.8 118.7"/><path d="M10.8 111.7L4.8 112.5"/><path d="M7.7 106.0L4.2 106.3"/><path d="M10.0 100.0L4.0 100.0"/><path d="M7.7 94.0L4.2 93.7"/><path d="M10.8 88.3L4.8 87.5"/><path d="M9.3 82.0L5.8 81.3"/><path d="M13.1 76.7L7.3 75.2"/><path d="M12.4 70.3L9.1 69.1"/><path d="M16.9 65.6L11.3 63.3"/><path d="M17.0 59.1L13.9 57.5"/><path d="M22.1 55.0L16.9 52.0"/><path d="M23.1 48.6L20.2 46.7"/><path d="M28.6 45.2L23.8 41.6"/><path d="M30.5 39.0L27.8 36.7"/><path d="M36.4 36.4L32.1 32.1"/><path d="M39.0 30.5L36.7 27.8"/><path d="M45.2 28.6L41.6 23.8"/><path d="M48.6 23.1L46.7 20.2"/><path d="M55.0 22.1L52.0 16.9"/><path d="M59.1 17.0L57.5 13.9"/><path d="M65.6 16.9L63.3 11.3"/><path d="M70.3 12.4L69.1 9.1"/><path d="M76.7 13.1L75.2 7.3"/><path d="M82.0 9.3L81.3 5.8"/><path d="M88.3 10.8L87.5 4.8"/><path d="M94.0 7.7L93.7 4.2"/><path d="M100.0 10.0L100.0 4.0"/><path d="M106.0 7.7L106.3 4.2"/><path d="M111.7 10.8L112.5 4.8"/><path d="M118.0 9.3L118.7 5.8"/><path d="M123.3 13.1L124.8 7.3"/><path d="M129.7 12.4L130.9 9.1"/><path d="M134.4 16.9L136.7 11.3"/><path d="M140.9 17.0L142.5 13.9"/><path d="M145.0 22.1L148.0 16.9"/><path d="M151.4 23.1L153.3 20.2"/><path d="M154.8 28.6L158.4 23.8"/><path d="M161.0 30.5L163.3 27.8"/><path d="M163.6 36.4L167.9 32.1"/><path d="M169.5 39.0L172.2 36.7"/><path d="M171.4 45.2L176.2 41.6"/><path d="M176.9 48.6L179.8 46.7"/><path d="M177.9 55.0L183.1 52.0"/><path d="M183.0 59.1L186.1 57.5"/><path d="M183.1 65.6L188.7 63.3"/><path d="M187.6 70.3L190.9 69.1"/><path d="M186.9 76.7L192.7 75.2"/><path d="M190.7 82.0L194.2 81.3"/><path d="M189.2 88.3L195.2 87.5"/><path d="M192.3 94.0L195.8 93.7"/><circle cx="184.0" cy="100.0" r="2.2"/><circle cx="177.6" cy="132.1" r="2.2"/><circle cx="159.4" cy="159.4" r="2.2"/><circle cx="132.1" cy="177.6" r="2.2"/><circle cx="100.0" cy="184.0" r="2.2"/><circle cx="67.9" cy="177.6" r="2.2"/><circle cx="40.6" cy="159.4" r="2.2"/><circle cx="22.4" cy="132.1" r="2.2"/><circle cx="16.0" cy="100.0" r="2.2"/><circle cx="22.4" cy="67.9" r="2.2"/><circle cx="40.6" cy="40.6" r="2.2"/><circle cx="67.9" cy="22.4" r="2.2"/><circle cx="100.0" cy="16.0" r="2.2"/><circle cx="132.1" cy="22.4" r="2.2"/><circle cx="159.4" cy="40.6" r="2.2"/><circle cx="177.6" cy="67.9" r="2.2"/><circle cx="100" cy="100" r="78"/></svg></div>
-    <div class="sec-in">
-      <div class="trans draw"><svg viewBox="0 0 980 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><g transform="translate(0,10)"><path d="M4 50 C60 50 110 50 148 50"/><path d="M148 50 C170 50 176 22 198 22 C214 22 218 34 232 40 C242 44 248 50 258 50"/><path d="M174 40 C186 46 191 59 189 72 C176 67 171 53 174 40"/><path d="M204 24 C206 36 214 46 226 49 C222 37 214 27 204 24"/><path d="M120 50 C132 42 140 32 141 20 C129 24 121 36 120 50"/><path d="M120 50 C132 58 140 68 141 80 C129 76 121 64 120 50"/><circle cx="148" cy="50" r="3.4"/><circle cx="72" cy="50" r="1.8"/><circle cx="96" cy="50" r="1.8"/><path d="M258 50 C280 50 300 50 322 50"/></g><g transform="translate(980,10) scale(-1,1)"><path d="M4 50 C60 50 110 50 148 50"/><path d="M148 50 C170 50 176 22 198 22 C214 22 218 34 232 40 C242 44 248 50 258 50"/><path d="M174 40 C186 46 191 59 189 72 C176 67 171 53 174 40"/><path d="M204 24 C206 36 214 46 226 49 C222 37 214 27 204 24"/><path d="M120 50 C132 42 140 32 141 20 C129 24 121 36 120 50"/><path d="M120 50 C132 58 140 68 141 80 C129 76 121 64 120 50"/><circle cx="148" cy="50" r="3.4"/><circle cx="72" cy="50" r="1.8"/><circle cx="96" cy="50" r="1.8"/><path d="M258 50 C280 50 300 50 322 50"/></g><path d="M436 60 C456 60 470 60 484 60"/><path d="M496 60 C510 60 524 60 544 60"/><circle cx="490" cy="60" r="26"/><circle cx="490" cy="60" r="19"/><path transform="rotate(0 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(30 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(60 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(90 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(120 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(150 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(180 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(210 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(240 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(270 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(300 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(330 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><circle cx="490" cy="60" r="4.2"/><circle cx="517.7" cy="71.5" r="1.7"/><circle cx="501.5" cy="87.7" r="1.7"/><circle cx="478.5" cy="87.7" r="1.7"/><circle cx="462.3" cy="71.5" r="1.7"/><circle cx="462.3" cy="48.5" r="1.7"/><circle cx="478.5" cy="32.3" r="1.7"/><circle cx="501.5" cy="32.3" r="1.7"/><circle cx="517.7" cy="48.5" r="1.7"/></svg></div>
-      <div class="sec-h rev">ليه ورقيت؟</div>
-      <div class="sec-l rev">ورق حقيقي · حبر محفور · ذهب معدني</div>
-      <div class="g3">
-        <div class="rv"><h5 class="rev">ورق بيفضل</h5><p class="rev">دفاتر تتكتب بإيدك، مش تطبيق بيتقفل.</p></div>
-        <div class="rv"><h5 class="rev">حفر واحد</h5><p class="rev">الببغاء والزخرفة بخط حفر واحد، مفيش لون مسطح.</p></div>
-        <div class="rv"><h5 class="rev">جاهز للمطبعة</h5><p class="rev">ملفات عالية الجودة تسلّمها للمطبعة على طول.</p></div>
-      </div>
-    </div>
-  </section>
+      <a class="card rv" href="https://warakeet.gumroad.com/l/ramadan-journal" target="_blank" rel="noopener">
+        <div class="plate" aria-hidden="true">
+          <svg viewBox="0 0 300 380">
+            <rect width="300" height="380" fill="#F7EFDB"/>
+            <rect x="18" y="18" width="264" height="344" fill="none" stroke="#16261C" stroke-width="1.4"/>
+            <rect x="26" y="26" width="248" height="328" fill="none" stroke="#C9A24B" stroke-width="1.2" opacity=".8"/>
+            <g transform="translate(150 128)">
+              <path d="M30-56a58 58 0 1 0 0 116 47 47 0 1 1 0-116Z" fill="#EFE3C8" stroke="#16261C" stroke-width="2"/>
+              <path d="M30-56a58 58 0 1 0 0 116 47 47 0 1 1 0-116Z" fill="none" stroke="#C9A24B" stroke-width="1.8"/>
+            </g>
+            <g stroke="#8A6B2A" stroke-width="1.2" stroke-linecap="round" opacity=".85">
+              <path d="M92 62v12M86 68h12M206 92v10M201 97h10M214 44v8M210 48h8"/>
+            </g>
+            <!-- lantern -->
+            <g transform="translate(150 232)" stroke="#16261C" stroke-width="2" fill="#EFE3C8">
+              <path d="M0-26v-14" stroke-linecap="round"/>
+              <path d="M-22-22h44l-6 44H-16Z"/>
+              <path d="M-26-22h52M-18 22h36"/>
+              <path d="M-14-10h28M-12 4h24" stroke-width="1.2" opacity=".6"/>
+            </g>
+            <text x="150" y="318" text-anchor="middle" font-family="PlexAr" font-size="19" font-weight="700" fill="#16261C">دفتر رمضان</text>
+            <text x="150" y="342" text-anchor="middle" font-family="Corm" font-size="11" letter-spacing="4" fill="#8A6B2A">RAMADAN JOURNAL</text>
+          </svg>
+        </div>
+        <div class="meta">
+          <div class="name">دفتر رمضان · رقمي</div>
+          <div class="price">$4.99</div>
+          <div class="note">ملف PDF للتحميل</div>
+          <div class="go">افتح صفحته <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></div>
+        </div>
+      </a>
 
-  <section class="end" id="end">
-    <img class="edge moon" src="moon_light.webp" alt="">
-    <img class="edge re" src="reed_a_light.webp" alt="">
-    <div class="frame "><svg class="draw fsvg" viewBox="0 0 1000 600" preserveAspectRatio="none"><rect x="7" y="7" width="986" height="586" vector-effect="non-scaling-stroke"/><rect x="22" y="22" width="956" height="556" vector-effect="non-scaling-stroke"/></svg><div class="corner c-tl"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M6 94 C6 44 44 6 94 6"/><path d="M18 94 C18 52 52 18 94 18"/><path d="M30 94 C30 60 60 30 94 30"/><path d="M22 48 C34 46 44 36 46 24 C34 26 24 36 22 48"/><path d="M48 22 C50 34 60 44 72 46 C70 34 60 24 48 22"/><circle cx="6" cy="94" r="2.2"/></svg></div><div class="corner c-tr"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M6 94 C6 44 44 6 94 6"/><path d="M18 94 C18 52 52 18 94 18"/><path d="M30 94 C30 60 60 30 94 30"/><path d="M22 48 C34 46 44 36 46 24 C34 26 24 36 22 48"/><path d="M48 22 C50 34 60 44 72 46 C70 34 60 24 48 22"/><circle cx="6" cy="94" r="2.2"/></svg></div><div class="corner c-bl"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M6 94 C6 44 44 6 94 6"/><path d="M18 94 C18 52 52 18 94 18"/><path d="M30 94 C30 60 60 30 94 30"/><path d="M22 48 C34 46 44 36 46 24 C34 26 24 36 22 48"/><path d="M48 22 C50 34 60 44 72 46 C70 34 60 24 48 22"/><circle cx="6" cy="94" r="2.2"/></svg></div><div class="corner c-br"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M6 94 C6 44 44 6 94 6"/><path d="M18 94 C18 52 52 18 94 18"/><path d="M30 94 C30 60 60 30 94 30"/><path d="M22 48 C34 46 44 36 46 24 C34 26 24 36 22 48"/><path d="M48 22 C50 34 60 44 72 46 C70 34 60 24 48 22"/><circle cx="6" cy="94" r="2.2"/></svg></div></div>
-    <div class="inner">
-      <div class="trans draw"><svg viewBox="0 0 980 120" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><g transform="translate(0,10)"><path d="M4 50 C60 50 110 50 148 50"/><path d="M148 50 C170 50 176 22 198 22 C214 22 218 34 232 40 C242 44 248 50 258 50"/><path d="M174 40 C186 46 191 59 189 72 C176 67 171 53 174 40"/><path d="M204 24 C206 36 214 46 226 49 C222 37 214 27 204 24"/><path d="M120 50 C132 42 140 32 141 20 C129 24 121 36 120 50"/><path d="M120 50 C132 58 140 68 141 80 C129 76 121 64 120 50"/><circle cx="148" cy="50" r="3.4"/><circle cx="72" cy="50" r="1.8"/><circle cx="96" cy="50" r="1.8"/><path d="M258 50 C280 50 300 50 322 50"/></g><g transform="translate(980,10) scale(-1,1)"><path d="M4 50 C60 50 110 50 148 50"/><path d="M148 50 C170 50 176 22 198 22 C214 22 218 34 232 40 C242 44 248 50 258 50"/><path d="M174 40 C186 46 191 59 189 72 C176 67 171 53 174 40"/><path d="M204 24 C206 36 214 46 226 49 C222 37 214 27 204 24"/><path d="M120 50 C132 42 140 32 141 20 C129 24 121 36 120 50"/><path d="M120 50 C132 58 140 68 141 80 C129 76 121 64 120 50"/><circle cx="148" cy="50" r="3.4"/><circle cx="72" cy="50" r="1.8"/><circle cx="96" cy="50" r="1.8"/><path d="M258 50 C280 50 300 50 322 50"/></g><path d="M436 60 C456 60 470 60 484 60"/><path d="M496 60 C510 60 524 60 544 60"/><circle cx="490" cy="60" r="26"/><circle cx="490" cy="60" r="19"/><path transform="rotate(0 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(30 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(60 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(90 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(120 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(150 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(180 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(210 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(240 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(270 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(300 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><path transform="rotate(330 490 60)" d="M490 41 C497 46 497 54 490 58 C483 54 483 46 490 41"/><circle cx="490" cy="60" r="4.2"/><circle cx="517.7" cy="71.5" r="1.7"/><circle cx="501.5" cy="87.7" r="1.7"/><circle cx="478.5" cy="87.7" r="1.7"/><circle cx="462.3" cy="71.5" r="1.7"/><circle cx="462.3" cy="48.5" r="1.7"/><circle cx="478.5" cy="32.3" r="1.7"/><circle cx="501.5" cy="32.3" r="1.7"/><circle cx="517.7" cy="48.5" r="1.7"/></svg></div>
-      <h2 class="rev">من أرض النيل إلى العالم</h2>
-      <div class="t rev">WARAKEET</div>
+      <a class="card rv d1" href="https://warakeet.gumroad.com/l/ramadan-journal-print" target="_blank" rel="noopener">
+        <div class="plate" aria-hidden="true">
+          <svg viewBox="0 0 300 380">
+            <rect width="300" height="380" fill="#F7EFDB"/>
+            <g fill="#EFE3C8" stroke="#16261C" stroke-width="1.8">
+              <path d="M44 66h212v250H44Z"/>
+              <path d="M44 66h212v250H44Z" transform="translate(-10 -10)" opacity=".55"/>
+              <path d="M44 66h212v250H44Z" transform="translate(-20 -20)" opacity=".3"/>
+            </g>
+            <rect x="44" y="66" width="212" height="250" fill="none" stroke="#16261C" stroke-width="2"/>
+            <g stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round">
+              <path d="M30 52h14M30 52v14M270 52h-14M270 52v14M30 330h14M30 330v-14M270 330h-14M270 330v-14"/>
+            </g>
+            <g transform="translate(150 160)">
+              <path d="M22-40a42 42 0 1 0 0 84 34 34 0 1 1 0-84Z" fill="#EFE3C8" stroke="#16261C" stroke-width="2"/>
+              <path d="M22-40a42 42 0 1 0 0 84 34 34 0 1 1 0-84Z" fill="none" stroke="#C9A24B" stroke-width="1.6"/>
+            </g>
+            <g stroke="#16261C" stroke-width="1.4" opacity=".5">
+              <path d="M74 232h152M74 250h152M74 268h110"/>
+            </g>
+            <text x="150" y="300" text-anchor="middle" font-family="PlexAr" font-size="15" font-weight="600" fill="#16261C">٢٦ صفحة · هامش قص</text>
+          </svg>
+        </div>
+        <div class="meta">
+          <div class="name">دفتر رمضان · جاهز للطبع</div>
+          <div class="price">$7.99</div>
+          <div class="note">ملف PDF للتحميل</div>
+          <div class="go">افتح صفحته <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></div>
+        </div>
+      </a>
+
+      <a class="card rv d2" href="https://warakeet.gumroad.com/l/kids-activity-book" target="_blank" rel="noopener">
+        <div class="plate" aria-hidden="true">
+          <svg viewBox="0 0 300 380">
+            <rect width="300" height="380" fill="#F7EFDB"/>
+            <rect x="18" y="18" width="264" height="344" fill="none" stroke="#16261C" stroke-width="1.4"/>
+            <rect x="26" y="26" width="248" height="328" fill="none" stroke="#C9A24B" stroke-width="1.2" opacity=".8"/>
+            <!-- parrot with crayon -->
+            <g transform="translate(150 150)" stroke="#16261C" stroke-width="2.4" fill="#EFE3C8" stroke-linejoin="round">
+              <path d="M-6 46c-26 0-44-18-44-44 0-28 20-44 46-44 24 0 42 16 42 40 0 30-18 48-44 48Z"/>
+              <path d="M-6 46c20 30 20 60 0 90-20-30-20-60 0-90Z"/>
+              <path d="M-8 4c-18-16-20-34-8-52 16 12 20 30 8 52Z"/>
+              <path d="M-46-6c-14 4-22 14-24 28 10 6 22 4 32-4" />
+            </g>
+            <circle cx="-34" cy="-24" r="6" fill="#16261C"/>
+            <circle cx="-34" cy="-24" r="12" fill="none" stroke="#C9A24B" stroke-width="1.6"/>
+            <path d="M46 120l34 34-12 12-34-34Z" fill="#C9A24B" stroke="#16261C" stroke-width="2"/>
+            <path d="M80 154l10 10-12 12-10-10Z" fill="#16261C"/>
+            <path d="M36 150c-16 18-20 38-10 60" stroke="#16261C" stroke-width="1.4" stroke-dasharray="5 6" fill="none"/>
+            <g stroke="#8A6B2A" stroke-width="1.2" opacity=".9">
+              <path d="M70 62v10M65 67h10M224 84v10M219 89h10M96 300v8M92 304h8"/>
+            </g>
+            <text x="150" y="318" text-anchor="middle" font-family="PlexAr" font-size="19" font-weight="700" fill="#16261C">كتاب النشاط</text>
+            <text x="150" y="342" text-anchor="middle" font-family="Corm" font-size="11" letter-spacing="4" fill="#8A6B2A">ACTIVITY BOOK</text>
+          </svg>
+        </div>
+        <div class="meta">
+          <div class="name">كتاب النشاط · رقمي</div>
+          <div class="price">$3.99</div>
+          <div class="note">ملف PDF للتحميل</div>
+          <div class="go">افتح صفحته <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></div>
+        </div>
+      </a>
+
+      <a class="card rv d3" href="https://warakeet.gumroad.com/l/kids-activity-book-print" target="_blank" rel="noopener">
+        <div class="plate" aria-hidden="true">
+          <svg viewBox="0 0 300 380">
+            <rect width="300" height="380" fill="#F7EFDB"/>
+            <g fill="#EFE3C8" stroke="#16261C" stroke-width="1.8">
+              <path d="M44 66h212v250H44Z"/>
+              <path d="M44 66h212v250H44Z" transform="translate(-10 -10)" opacity=".55"/>
+            </g>
+            <rect x="44" y="66" width="212" height="250" fill="none" stroke="#16261C" stroke-width="2"/>
+            <g stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round">
+              <path d="M30 52h14M30 52v14M270 52h-14M270 52v14M30 330h14M30 330v-14M270 330h-14M270 330v-14"/>
+            </g>
+            <g transform="translate(150 160)" stroke="#16261C" stroke-width="2.2" fill="#EFE3C8" stroke-linejoin="round">
+              <path d="M-4 34c-20 0-34-14-34-34 0-22 15-34 35-34 18 0 32 12 32 30 0 23-14 38-33 38Z"/>
+              <path d="M-4 34c15 24 15 46 0 70-15-24-15-46 0-70Z"/>
+              <path d="M-35-2c-11 3-17 11-18 22 8 4 17 3 25-3"/>
+            </g>
+            <circle cx="-26" cy="-18" r="5" fill="#16261C"/>
+            <circle cx="-26" cy="-18" r="10" fill="none" stroke="#C9A24B" stroke-width="1.4"/>
+            <path d="M74 250h152M74 268h152M74 286h110" stroke="#16261C" stroke-width="1.4" opacity=".5"/>
+            <text x="150" y="304" text-anchor="middle" font-family="PlexAr" font-size="15" font-weight="600" fill="#16261C">٢٤ صفحة · هامش قص</text>
+          </svg>
+        </div>
+        <div class="meta">
+          <div class="name">كتاب النشاط · جاهز للطبع</div>
+          <div class="price">$6.99</div>
+          <div class="note">ملف PDF للتحميل</div>
+          <div class="go">افتح صفحته <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></div>
+        </div>
+      </a>
+
     </div>
-  </section>
+  </div>
+</section>
+
+<!-- ============================ ACT 4 ============================ -->
+<section class="act close">
+  <div class="wrap">
+    <svg class="orn rv" viewBox="0 0 420 60" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
+      <path d="M6 30h150M264 30h150"/>
+      <circle cx="210" cy="30" r="10"/><circle cx="210" cy="30" r="3.5" fill="currentColor"/>
+      <path d="M180 30c12-14 48-14 60 0-12 14-48 14-60 0Z"/>
+    </svg>
+    <h2 class="h2 rv d1">من أرض النيل إلى العالم</h2>
+    <div class="latin rv d2">WARAKEET</div>
+    <div class="sig rv d3">ورقيت · دفاتر وملفات جاهزة للطبع</div>
+  </div>
+</section>
 
 </div>
-<div id="snd"><span class="c">♪</span> الصوت مقفول</div>
-<script src="three.min.js"></script>
-<script src="app.js" defer></script></body></html>
+<script src="v2.js" defer></script>
+</body>
+</html>
