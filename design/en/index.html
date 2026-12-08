@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="4018d439">
+<meta name="build" content="6d3adc4c">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The frame rules — Nilowave</title>
@@ -86,6 +86,7 @@
     <p class="rule-no">02</p>
     <h2>Type</h2>
     <p class="lead">Three typefaces, one job each. Cormorant Garamond for large headings and displayed numbers, Inter for English body text, IBM Plex Sans Arabic for Arabic. No fourth typeface, and no bold weight on large headings.</p>
+    <p class="scope"><b>Font weight.</b> Any font weight that is not actually loaded turns into Type 3 in a PDF printed from Chrome. 500 on a variable font does, and so does the browser's default bold on a family with no bold weight loaded. The rule: an explicit font-weight: 400 on every element that holds text, or load the real weight. Not on body alone.</p>
     <div class="spec">
       <div class="box">
         <p class="lbl">Display · Cormorant Garamond 400</p>
@@ -317,6 +318,7 @@ Before you design anything: read the frame rules at /design/en/ and follow all f
    The four colours are the rule for Nilowave surfaces: the site, pages, covers, social. The product itself, a plate, a book, a print, an image, keeps its own material and its own colour. Stone stays stone; paper stays paper. The brief governs the page that shows the product, not the product.
    Codes: #0B1220 · #C9A24B · #3F7D8C · #F3ECDC
 2. Three typefaces: Cormorant Garamond for large headings, Inter for English, IBM Plex Sans Arabic for Arabic. No fourth typeface.
+   Any font weight that is not actually loaded turns into Type 3 in a PDF printed from Chrome. 500 on a variable font does, and so does the browser's default bold on a family with no bold weight loaded. The rule: an explicit font-weight: 400 on every element that holds text, or load the real weight. Not on body alone.
 3. Grid: 1240px max, 12 columns, 24px gap, side margins 16–40px.
 4. Four states for every interactive element: default, hover, focus, disabled. The state has to read without being told.
 5. No number or claim without a source in the repo. The language count is 8, and never write "no server".
