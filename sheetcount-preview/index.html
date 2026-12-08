@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SheetCount — wall takeoff from the plan</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--ink:#0B1220;--ink2:#111a2e;--line:#dfe5ee;--mute:#5b6a80;--gold:#C9A24B;--teal:#3F7D8C;--bg:#f4f6fa;--card:#fff;--ok:#127a4b;--warn:#a86412}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:14px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);overflow:hidden}
+.app{display:grid;grid-template-columns:64px 1fr 402px;grid-template-rows:52px 1fr;height:100vh}
+header{grid-column:1/4;display:flex;align-items:center;gap:14px;padding:0 18px;background:var(--ink);color:#fff}
+header .brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.02em}
+header .brand i{width:20px;height:20px;border:2.5px solid var(--gold);display:block;position:relative}
+header .brand i:after{content:"";position:absolute;inset:4px;border-top:2.5px solid var(--gold);border-right:2.5px solid var(--gold)}
+header .sub{color:#8fa0bb;font-size:12px}
+header .sp{flex:1}
+header input#proj{background:#1a2437;border:1px solid #2b3950;color:#fff;border-radius:6px;padding:7px 10px;font:inherit;width:260px}
+header button{background:#22304a;color:#fff;border:1px solid #33445f;border-radius:6px;padding:7px 12px;font:inherit;cursor:pointer}
+header button:hover{background:#2b3c5a}
+.tools{background:var(--ink2);display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0;border-right:1px solid #1f2b42}
+.tools button{width:46px;height:44px;background:transparent;border:1px solid #2b3950;border-radius:7px;color:#a8b6cd;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:9px;letter-spacing:.04em}
+.tools button.on{background:var(--gold);border-color:var(--gold);color:#0B1220;font-weight:700}
+.tools button:hover:not(.on){background:#22304a;color:#fff}
+.tools svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tools .sep{width:30px;height:1px;background:#2b3950;margin:4px 0}
+main{position:relative;background:#e9edf4;overflow:hidden}
+#cv{display:block;width:100%;height:100%;cursor:crosshair}
+.hint{position:absolute;left:14px;bottom:14px;background:rgba(11,18,32,.88);color:#fff;padding:8px 12px;border-radius:6px;font-size:12.5px;max-width:70%;line-height:1.5}
+.hint b{color:var(--gold)}
+.zoombar{position:absolute;right:14px;bottom:14px;display:flex;gap:6px}
+.zoombar button{background:#fff;border:1px solid var(--line);border-radius:6px;width:32px;height:30px;cursor:pointer;font:inherit}
+aside{background:var(--card);border-left:1px solid var(--line);overflow-y:auto;padding:0 0 40px}
+.sec{border-bottom:1px solid var(--line);padding:14px 16px}
+.sec h2{margin:0 0 10px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.row{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:6px 0}
+.row label{color:var(--mute);font-size:12.5px}
+input[type=number],input[type=text],select{border:1px solid var(--line);border-radius:5px;padding:6px 8px;font:inherit;color:var(--ink);background:#fff;width:104px;text-align:right;font-variant-numeric:tabular-nums}
+input:focus,select:focus{outline:2px solid rgba(201,162,75,.55);border-color:var(--gold)}
+.big{font-size:15px}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.kpi div{background:#f7f9fc;border:1px solid var(--line);border-radius:7px;padding:9px 10px}
+.kpi span{display:block;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.kpi b{font-size:17px;font-variant-numeric:tabular-nums;font-weight:650}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:right;color:var(--mute);font-weight:600;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;padding:4px 3px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td{padding:5px 3px;border-bottom:1px solid #f0f3f8;font-variant-numeric:tabular-nums}
+td input{width:66px;padding:3px 5px;font-size:12px}
+td.name{font-size:12.5px}
+td.name input{width:100%;text-align:left;font-size:12.5px}
+.wallrow.sel{background:#fff8e6}
+.tot{font-size:13px}
+.tot .r{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--line)}
+.tot .r.grand{border:0;margin-top:8px;padding-top:10px;border-top:2px solid var(--ink);font-weight:700;font-size:16px}
+.quote{background:#0B1220;color:#fff;border-radius:8px;padding:12px 14px;margin-top:10px;display:flex;justify-content:space-between;align-items:baseline}
+.quote b{font-size:22px;font-variant-numeric:tabular-nums}
+button.pri{width:100%;margin-top:10px;background:var(--gold);border:0;border-radius:7px;padding:11px;font:600 14px inherit;cursor:pointer;color:#0B1220}
+button.pri:hover{filter:brightness(1.05)}
+button.sec{width:100%;margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:9px;font:inherit;cursor:pointer}
+.warnbox{background:#fff7e8;border:1px solid #f0d9ae;color:#7a5310;border-radius:6px;padding:8px 10px;font-size:12px;margin-top:8px}
+.small{font-size:11.5px;color:var(--mute)}
+#qsheet{display:none}
+.rate{border-bottom:1px solid #f0f3f8;padding:8px 0}
+.rate:last-child{border-bottom:0}
+.rate-top{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.rate-top input{flex:1 1 auto;width:auto;text-align:left;font-size:12.5px;font-weight:600;border-color:transparent;background:#f7f9fc}
+.rate-top input:focus{background:#fff;border-color:var(--gold)}
+.rate-top .c{font-variant-numeric:tabular-nums;font-weight:650;font-size:13px;white-space:nowrap}
+.rate-grid{display:grid;grid-template-columns:1fr 62px 78px;gap:8px;align-items:start;margin-top:6px}
+.rate-grid label{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);display:block}
+.rate-grid .q{font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--ink);display:block;margin-top:3px}
+.rate-grid input{width:100%;padding:4px 6px;font-size:12px;margin-top:2px}
+aside{overflow-x:hidden}
+@media print{
+  body{overflow:visible;background:#fff}
+  .app{display:none!important}
+  #qsheet{display:block;padding:0;font-size:11pt}
+  #qsheet h1{font-size:20pt;margin:0 0 2mm}
+  #qsheet table{font-size:9.5pt}
+  #qsheet th,#qsheet td{padding:1.6mm 2mm;border-bottom:.4pt solid #ccc}
+  #qsheet .qhead{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.6pt solid #0B1220;padding-bottom:3mm;margin-bottom:5mm}
+  #qsheet .qsum{margin-top:6mm;width:80mm;margin-left:auto}
+  #qsheet .qsum div{display:flex;justify-content:space-between;padding:1.4mm 0;border-bottom:.4pt solid #ddd}
+  #qsheet .qsum .g{border-top:1.2pt solid #0B1220;border-bottom:0;font-weight:700;font-size:13pt;padding-top:2mm}
+  #qsheet .foot{margin-top:8mm;font-size:8.5pt;color:#555;line-height:1.6}
+  @page{size:A4;margin:14mm}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <span class="brand"><i></i>SheetCount</span>
+    <span class="sub">Wall takeoff from the plan</span>
+    <span class="sp"></span>
+    <input id="proj" placeholder="Job name" value="Untitled job">
+    <button id="open">Upload plan</button>
+    <button id="exp">Quote PDF</button>
+    <input type="file" id="file" accept="image/*,application/pdf" hidden>
+  </header>
+
+  <div class="tools">
+    <button id="t-wall" class="on" title="Trace walls (W)"><svg viewBox="0 0 24 24"><path d="M3 20V8h9v6h9v6"/></svg>Wall</button>
+    <button id="t-cal" title="Set scale (C)"><svg viewBox="0 0 24 24"><path d="M3 15l12-12 6 6-12 12z"/><path d="M7 11l2 2M10 8l2 2M13 5l2 2"/></svg>Scale</button>
+    <button id="t-pan" title="Pan (space)"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M8 7l4-4 4 4M8 17l4 4 4-4M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>Pan</button>
+    <div class="sep"></div>
+    <button id="undo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>Undo</button>
+    <button id="fit" title="Fit to screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Fit</button>
+    <button id="clear" title="Clear walls"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Clear</button>
+  </div>
+
+  <main id="stage">
+    <canvas id="cv"></canvas>
+    <div class="hint" id="hint">Upload a plan, then <b>Scale</b>: click the two ends of a known dimension.</div>
+    <div class="zoombar"><button id="zo">−</button><button id="zi">+</button></div>
+  </main>
+
+  <aside>
+    <div class="sec">
+      <h2>Scale</h2>
+      <div class="row"><label>Known length</label><span><input id="calLen" type="number" step="0.01" value="24" min="0"> <select id="unit" style="width:64px"><option>ft</option><option>m</option></select></span></div>
+      <div class="row"><label>Calibration</label><span id="calState" class="small">not set</span></div>
+      <div class="row"><label>Wall height (default)</label><input id="defH" type="number" step="0.01" value="9" min="0"></div>
+    </div>
+
+    <div class="sec">
+      <h2>Walls</h2>
+      <table id="wt"><thead><tr><th>Wall</th><th>Length</th><th>H</th><th>Area</th><th></th></tr></thead><tbody></tbody></table>
+      <div class="kpi">
+        <div><span>Total length</span><b id="kLen">0.00</b></div>
+        <div><span>Wall area</span><b id="kArea">0.00</b></div>
+      </div>
+      <p class="small" id="wallNote">No walls traced yet.</p>
+    </div>
+
+    <div class="sec">
+      <h2>Rate book</h2>
+      <div id="rt"></div>
+      <p class="small">Quantities come from the measured walls; waste and unit prices are yours to edit.</p>
+    </div>
+
+    <div class="sec">
+      <h2>Totals</h2>
+      <div class="row"><label>Labour hours</label><input id="labH" type="number" step="0.1" value="0"></div>
+      <div class="row"><label>Hours per sq ft</label><input id="hPerSq" type="number" step="0.001" value="0.02"></div>
+      <div class="row"><label>Labour rate $/h</label><input id="labR" type="number" step="0.5" value="65"></div>
+      <div class="row"><label>Markup %</label><input id="markup" type="number" step="1" value="35"></div>
+      <div class="tot" id="totals"></div>
+      <div class="quote"><span>Quote</span><b id="quote">$0.00</b></div>
+      <button class="pri" id="exp2">Export quote PDF</button>
+      <button class="sec" id="reset">Start a new job</button>
+    </div>
+  </aside>
+</div>
+
+<div id="qsheet"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
