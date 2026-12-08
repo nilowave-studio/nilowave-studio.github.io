@@ -105,7 +105,12 @@ def check_stamps():
             continue
         stamp = m.group(1)
         if stamp not in known:
-            bad.append('%s: stamp %s is not a commit on this branch (HEAD %s)' % (rel, stamp, head))
+            hint = ''
+            if re.fullmatch(r'[0-9a-f]{10}', stamp):
+                hint = (' - a 10-hex id is a content hash from the retired '
+                        'scripts/stamp-build.py; re-stamp with scripts/stamp-build.mjs')
+            bad.append('%s: stamp %s is not a commit on this branch (HEAD %s)%s'
+                       % (rel, stamp, head, hint))
     return bad
 
 
