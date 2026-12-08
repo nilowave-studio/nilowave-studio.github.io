@@ -284,13 +284,16 @@ function niloEmblem(kind) {
       + '</section>';
     h += '<div class="hx-sec-h"><h2>' + (A ? 'أول تلات دروس' : 'First three lessons') + '</h2><a class="hx-more" href="#/courses">' + (A ? 'كل الدروس' : 'All lessons') + '</a></div>';
     h += '<div class="hx-lessons">' + c0.lessons.slice(0, 3).map(function (l) {
-      return '<a class="hx-l" href="#/course/' + c0.id + '/' + l.n + '"><img src="/assets/course/l' + l.n + '.jpg" width="1280" height="720" loading="lazy" alt="' + esc(l[L].title) + '">'
-        + '<span><small>' + (A ? 'الدرس ' : 'LESSON ') + num(l.n) + ' · ' + l.dur + '</small><b>' + esc(l[L].title) + '</b></span></a>';
+      return '<a class="hx-l" href="#/course/' + c0.id + '/' + l.n + '">'
+        + '<span class="hx-dur">' + l.dur + '</span>'
+        + '<span class="hx-lk">' + (A ? 'الدرس' : 'Lesson') + '</span>'
+        + '<span class="hx-num">' + (A ? num(l.n) : (l.n < 10 ? '0' + l.n : '' + l.n)) + '</span>'
+        + '<b>' + esc(l[L].title) + '</b></a>';
     }).join('') + '</div>';
     h += '<div class="hx-acts">'
-      + '<a class="hx-act" href="#/progress">' + (A ? 'تقدّمك في الدورة' : 'Your progress') + '<span class="hx-arw" aria-hidden="true">←</span></a>'
-      + '<a class="hx-act" href="' + c0.workbook[L] + '" target="_blank" rel="noopener">' + t('qaWorkbook') + '<span class="hx-arw" aria-hidden="true">↗</span></a>'
-      + '<a class="hx-act" href="#/more">' + (A ? 'حول التطبيق' : 'About the app') + '<span class="hx-arw" aria-hidden="true">←</span></a>'
+      + '<a class="hx-act" href="#/progress">' + (A ? 'تقدّمك في الدورة' : 'Your progress') + '<span class="hx-arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M12 19l-7-7 7-7"/></svg></span></a>'
+      + '<a class="hx-act" href="' + c0.workbook[L] + '" target="_blank" rel="noopener">' + t('qaWorkbook') + '<span class="hx-arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>'
+      + '<a class="hx-act" href="#/more">' + (A ? 'حول التطبيق' : 'About the app') + '<span class="hx-arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M12 19l-7-7 7-7"/></svg></span></a>'
       + '</div>';
     var last = (window.NILO_UPDATES || [])[0];
     h += '<a class="card cont" href="#/more"><div class="cont-t"><div class="eyebrow">' + t('qaAbout') + '</div><h3>' + t('updates') + ' · v' + V + '</h3>' + (last ? '<p class="meta">' + t('latestUpd') + ': ' + esc(last[L][0]) + '</p>' : '') + '</div><span class="pbtn">' + ic('more', 26) + '</span></a>';

@@ -31,19 +31,20 @@
 .hx-art figcaption{margin-top:14px;color:#0B1220;font:600 11px/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:.14em;text-align:center}
 [dir=rtl] .hx-art figcaption{letter-spacing:0;font-size:12px}
 
-/* lessons */
+/* lessons: cream paper cards, big number, no near-empty video stills */
 .hx-sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin:56px 0 24px}
 .hx-sec-h h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:36px;color:#F3ECDC;margin:0}
 [dir=rtl] .hx-sec-h h2{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:26px}
 .hx-more{color:var(--gold);text-decoration:none;font:600 14px/1 'IBM Plex Sans Arabic',sans-serif;border-bottom:3px solid var(--gold);padding-bottom:6px}
 .hx-lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.hx-l{display:block;text-decoration:none;color:#F3ECDC;background:#111a2e;border:3px solid #26324d}
-.hx-l img{display:block;width:100%;height:auto;border-bottom:4px solid var(--gold)}
-.hx-l span{display:block;padding:16px 18px 20px}
-.hx-l small{display:block;color:var(--gold);font:600 11px/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:.12em;margin-bottom:10px}
-[dir=rtl] .hx-l small{letter-spacing:0;font-size:12px}
-.hx-l b{display:block;font:600 18px/1.55 'IBM Plex Sans Arabic',sans-serif}
-.hx-l:hover{border-color:var(--gold)}
+.hx-l{display:block;text-decoration:none;color:#0B1220;background:#F3ECDC url(/assets/design/paper-fiber.png) center/260px repeat;border:3px solid var(--gold);padding:24px 24px 26px;position:relative}
+.hx-l .hx-dur{position:absolute;top:20px;inset-inline-end:20px;background:#0B1220;color:#F3ECDC;font:600 12px/1 'IBM Plex Sans Arabic',sans-serif;padding:7px 10px;letter-spacing:.06em}
+.hx-l .hx-lk{display:block;font:600 11px/1 'IBM Plex Sans Arabic',sans-serif;letter-spacing:.16em;color:#3F7D8C;margin-bottom:12px}
+[dir=rtl] .hx-l .hx-lk{letter-spacing:0;font-size:12px}
+.hx-l .hx-num{display:block;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:64px;line-height:.9;color:#0B1220;margin-bottom:14px}
+[dir=rtl] .hx-l .hx-num{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;font-size:50px}
+.hx-l b{display:block;font:600 19px/1.5 'IBM Plex Sans Arabic',sans-serif;color:#0B1220;padding-top:14px;border-top:3px solid rgba(11,18,32,.22)}
+.hx-l:hover{border-color:var(--teal,#3F7D8C)}
 .hx-l:focus-visible{outline:3px solid #F3ECDC;outline-offset:3px}
 
 /* three actions, three widths */
@@ -52,7 +53,8 @@
 .hx-act+.hx-act{border-inline-start:3px solid #26324d}
 .hx-act:hover{color:var(--gold)}
 .hx-act:focus-visible{outline:3px solid #F3ECDC;outline-offset:-3px}
-.hx-arw{color:var(--gold);font-size:20px}
+.hx-arw{color:var(--gold);display:block}
+.hx-arw svg{display:block;width:22px;height:22px}
 
 /* the update card keeps the app's own component, squared to the grid */
 .hx .card{border:3px solid #26324d;border-radius:0;background:#111a2e}
@@ -70,7 +72,8 @@ html[lang=en] .hx-eyebrow,html[lang=en] .hx-desc,html[lang=en] .hx-facts li,html
   .hx-facts{flex-wrap:wrap}
   .hx-facts li{flex:1 1 100%;padding:12px 0;border-inline-start:0!important;margin-inline-start:0!important;padding-inline-start:0!important}
   .hx-facts li+li{border-top:3px solid rgba(201,162,75,.3)}
-  .hx-facts b{display:inline-block;margin:0 8px 0 0;font-size:20px}
+  .hx-facts b{display:block;margin:0 0 4px;font-size:19px;line-height:1.2}
+  .hx-facts li+li{padding-top:16px}
   .hx-cta{padding:15px 22px;font-size:15px}
   .hx-sec-h{margin:40px 0 18px}
   .hx-sec-h h2{font-size:22px}
