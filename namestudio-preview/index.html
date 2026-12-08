@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Name Studio · Nilowave</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="24" cy="20" r="9" fill="#c9a24b"/>
+    <path d="M4 34c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/>
+    <path d="M4 41c5-6 9-6 14 0s9 6 14 0" stroke="#c9a24b" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+  </svg>
+  <b>Name Studio</b><span class="sub">Nilowave</span>
+  <div class="lang"><button id="lar" class="on" type="button">ع</button><button id="len" type="button">EN</button></div>
+</header>
+
+<main>
+  <section class="panel">
+    <h1 data-ar="اكتب الاسم" data-en="Type the name">اكتب الاسم</h1>
+    <p class="lede" data-ar="يظهر الاسم على الكارت كما تكتبه. نزّل ملف PDF جاهزًا للطباعة على A4." data-en="The name appears on the card exactly as you type it. Download a print-ready A4 PDF.">يظهر الاسم على الكارت كما تكتبه. نزّل ملف PDF جاهزًا للطباعة على A4.</p>
+
+    <div class="field">
+      <label for="ar" data-ar="الاسم بالعربية" data-en="Name in Arabic">الاسم بالعربية</label>
+      <input id="ar" class="ar" dir="rtl" value="محمد" maxlength="22" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="en" data-ar="الاسم بالإنجليزية" data-en="Name in English">الاسم بالإنجليزية</label>
+      <input id="en" dir="ltr" value="Mohamed" maxlength="22" autocomplete="off">
+    </div>
+
+    <label data-ar="اللون" data-en="Colour">اللون</label>
+    <div class="swatches">
+      <div class="sw on" data-v="ivory" style="background:#FFFDF8" data-ar="عاجي" data-en="Ivory" title="عاجي"></div>
+      <div class="sw" data-v="navy" style="background:#101A2F" data-ar="كحلي" data-en="Navy" title="كحلي"></div>
+      <div class="sw" data-v="cream" style="background:#F6EDD6" data-ar="كريمي" data-en="Cream" title="كريمي"></div>
+    </div>
+
+    <button id="dl">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+        stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M12 15l-4-4M12 15l4-4"/>
+        <path d="M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"/></svg>
+      <span data-ar="نزّل الـPDF" data-en="Download PDF">نزّل الـPDF</span>
+    </button>
+    <button id="copy" type="button" data-ar="انسخ رابط الاسم" data-en="Copy name link">انسخ رابط الاسم</button>
+    <p class="note" data-ar="في نافذة الطباعة اختر «حفظ كـ PDF» ومقاس A4. اطبع الورقة، ثم قصّها من المنتصف واطوِ على الخط المتقطع." data-en="In the print dialog choose Save as PDF and A4. Print the sheet, cut it in half, and fold on the dashed line.">في نافذة الطباعة اختر «حفظ كـ PDF» ومقاس A4. اطبع الورقة، ثم قصّها من المنتصف واطوِ على الخط المتقطع.</p>
+  </section>
+
+  <section class="stage">
+    <div class="card" id="card" data-v="ivory">
+      <div class="frame"></div><div class="frame2"></div>
+      <div class="mark" style="top:24mm"><svg width="16mm" height="16mm" viewBox="0 0 100 100" fill="none" stroke="var(--gold)" stroke-width="1.1" stroke-linejoin="round"><circle cx="50" cy="50" r="47"/><circle cx="50" cy="50" r="42" stroke-width="0.6" opacity=".6"/><polygon points="50.00,10.00 56.51,34.29 78.28,21.72 65.71,43.49 90.00,50.00 65.71,56.51 78.28,78.28 56.51,65.71 50.00,90.00 43.49,65.71 21.72,78.28 34.29,56.51 10.00,50.00 34.29,43.49 21.72,21.72 43.49,34.29"/><polygon points="50.00,20.00 59.19,40.81 80.00,50.00 59.19,59.19 50.00,80.00 40.81,59.19 20.00,50.00 40.81,40.81" stroke-width="0.6" opacity=".7"/><circle cx="50" cy="50" r="4.5"/></svg></div>
+      <div class="namezone">
+        <div class="nm-ar" id="p-ar">محمد</div>
+        <div class="nm-en" id="p-en">Mohamed</div>
+      </div>
+      <div class="rule"></div>
+      <div class="wish">كل عام وأنت بخير</div>
+    </div>
+    <div class="card backcard" id="back" data-v="ivory">
+      <div class="frame"></div><div class="frame2"></div>
+      <div class="mark b-rosette"><svg width="13mm" height="13mm" viewBox="0 0 100 100" fill="none" stroke="var(--gold)" stroke-width="1.1" stroke-linejoin="round"><circle cx="50" cy="50" r="47"/><circle cx="50" cy="50" r="42" stroke-width="0.6" opacity=".6"/><polygon points="50.00,10.00 56.51,34.29 78.28,21.72 65.71,43.49 90.00,50.00 65.71,56.51 78.28,78.28 56.51,65.71 50.00,90.00 43.49,65.71 21.72,78.28 34.29,56.51 10.00,50.00 34.29,43.49 21.72,21.72 43.49,34.29"/><polygon points="50.00,20.00 59.19,40.81 80.00,50.00 59.19,59.19 50.00,80.00 40.81,59.19 20.00,50.00 40.81,40.81" stroke-width="0.6" opacity=".7"/><circle cx="50" cy="50" r="4.5"/></svg></div>
+      <div class="mark b-logo"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="20" r="9" fill="#c9a24b"/><path d="M4 34c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/><path d="M4 41c5-6 9-6 14 0s9 6 14 0" stroke="#c9a24b" stroke-width="3" stroke-linecap="round" opacity=".65"/></svg></div>
+      <div class="mark b-word">NILOWAVE</div>
+      <div class="mark b-tag">من أرض النيل إلى العالم</div>
+      <div class="mark b-waves"><svg width="30mm" height="8mm" viewBox="0 0 120 32" fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round"><path d="M4 9c8-7 16-7 24 0s16 7 24 0 16-7 24 0 16 7 24 0"/><path d="M4 21c8-7 16-7 24 0s16 7 24 0 16-7 24 0 16 7 24 0" opacity=".65"/></svg></div>
+      <div class="mark b-fold">اطِو من الخط المتقطع · Fold on the dashed line</div>
+    </div>
+    <div class="foldline"></div>
+  </section>
+</main>
+<div class="paper-grain"></div>
+<script src="app.js"></script>
+</body>
+</html>
