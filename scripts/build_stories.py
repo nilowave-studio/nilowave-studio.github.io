@@ -65,12 +65,21 @@ def slice_page(im, outdir, page):
 
 
 def register(ep, dirname, pages):
+    """Add or replace one episode, keeping every other episode registered."""
     src = open(SESSION, encoding="utf-8").read()
-    block = "/*EPISODES-START*/\nconst EPISODES = %s;\n/*EPISODES-END*/" % json.dumps({
-        ep: {"dir": dirname, "pages": pages, "cols": COLS, "rows": ROWS, "w": 896, "h": 1280}
-    }, ensure_ascii=False, indent=0).replace("\n", "")
-    out = re.sub(r"/\*EPISODES-START\*/.*?/\*EPISODES-END\*/", lambda m: block, src, flags=re.S)
+    m = re.search(r"/\*EPISODES-START\*/\s*const EPISODES = (\{.*?\});\s*/\*EPISODES-END\*/", src, flags=re.S)
+    current = {}
+    if m:
+        try:
+            current = json.loads(m.group(1))
+        except Exception:
+            current = {}
+    current[ep] = {"dir": dirname, "pages": pages, "cols": COLS, "rows": ROWS, "w": 896, "h": 1280}
+    block = "/*EPISODES-START*/\nconst EPISODES = %s;\n/*EPISODES-END*/" % json.dumps(
+        current, ensure_ascii=False, sort_keys=True).replace("\n", "")
+    out = re.sub(r"/\*EPISODES-START\*/.*?/\*EPISODES-END\*/", lambda _: block, src, flags=re.S)
     open(SESSION, "w", encoding="utf-8").write(out)
+    return sorted(current)
 
 
 def main():

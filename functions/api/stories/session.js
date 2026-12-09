@@ -4,7 +4,7 @@ const FALLBACK = "a3a23626318618e5d9e36e1b8c7a565ad044307d2e673942";
 const TTL = 300;
 
 /*EPISODES-START*/
-const EPISODES = {"hatshepsut-punt": {"dir": "a9b4db497cdbc5ed","pages": 3,"cols": 4,"rows": 4,"w": 896,"h": 1280}};
+const EPISODES = {"ahhotep": {"cols": 4, "dir": "5fed26dfa262ad8a", "h": 1280, "pages": 12, "rows": 4, "w": 896}, "ahmose": {"cols": 4, "dir": "ff80f639946a0ff9", "h": 1280, "pages": 12, "rows": 4, "w": 896}, "hatshepsut": {"cols": 4, "dir": "915aaafc41f7ba51", "h": 1280, "pages": 12, "rows": 4, "w": 896}, "hatshepsut-punt": {"cols": 4, "dir": "a9b4db497cdbc5ed", "h": 1280, "pages": 3, "rows": 4, "w": 896}, "khaemwaset": {"cols": 4, "dir": "18913a19f12467ed", "h": 1280, "pages": 12, "rows": 4, "w": 896}, "sinuhe": {"cols": 4, "dir": "4d195eabb2226ced", "h": 1280, "pages": 12, "rows": 4, "w": 896}};
 /*EPISODES-END*/
 
 async function sig(dir, exp, secret) {
