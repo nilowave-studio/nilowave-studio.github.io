@@ -27,7 +27,7 @@
   }
 
   function render() {
-    if (!current || document.hidden || !document.hasFocus()) return;
+    if (!current || blank.classList.contains("on")) return;
     NwTiles.paint(canvas, current, { label: label });
   }
 
