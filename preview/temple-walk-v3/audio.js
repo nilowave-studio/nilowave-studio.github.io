@@ -9,11 +9,14 @@
     drone: 'distant-drone.mp3',
     swell: 'portal-swell.mp3'
   };
-  var LEVEL = { room: 0.45, steps: 0.5, drone: 0.55, swell: 0.85 };
+  var LEVEL = { room: 0.45, steps: 0.6, drone: 0.55, swell: 0.85 };
+  /* footsteps.mp3 is a single step (0.62 s), so it is fired per stride, not looped */
+  var STRIDE = 0.0034, MIN_GAP = 0.34, MIN_VEL = 0.012;
   var mute = /[?&]mute=1/.test(location.search);
 
   var ctx = null, nodes = {}, started = false, failed = {}, loaded = [];
   var lastP = 0, lastT = 0, swellDone = false;
+  var stepBuf = null, stepGain = null, stepPan = null, walkDist = 0, lastStep = 0, stepsPlayed = 0;
 
   function ensure() {
     if (!ctx) {
@@ -55,7 +58,12 @@
     Promise.all(names.map(function (n) { return fetchBuffer(c, n); })).then(function (bufs) {
       var map = {};
       names.forEach(function (n, i) { map[n] = bufs[i]; if (bufs[i]) loaded.push(n); });
-      ['room', 'steps', 'drone'].forEach(function (n) { if (map[n]) loop(n, map[n]); });
+      ['room', 'drone'].forEach(function (n) { if (map[n]) loop(n, map[n]); });
+      if (map.steps) {
+        stepBuf = map.steps;
+        stepGain = c.createGain(); stepGain.gain.value = LEVEL.steps;
+        stepGain.connect(c.destination);
+      }
       if (map.swell) {
         var s = c.createBufferSource(), g = c.createGain();
         s.buffer = map.swell; g.gain.value = LEVEL.swell;
@@ -74,15 +82,31 @@
     return h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
   }
 
+  function playStep() {
+    var c = ctx;
+    if (!c || !stepBuf) return;
+    var s = c.createBufferSource(), pan = c.createStereoPanner(), g = c.createGain();
+    s.buffer = stepBuf;
+    g.gain.value = 0.85 + Math.random() * 0.3;
+    pan.pan.value = (Math.random() * 2 - 1) * 0.18;
+    s.connect(g).connect(pan).connect(stepGain);
+    s.start(0);
+    stepsPlayed++;
+    api.stepsPlayed = stepsPlayed;
+  }
+
   function tick() {
     var c = ctx;
     if (!c) return;
     var p = progress(), now = c.currentTime, dt = Math.max(0.008, now - (lastT || now - 0.016));
-    /* footsteps follow how fast the reader is walking, not the scroll position */
-    if (nodes.steps) {
-      var vel = Math.abs(p - lastP) / dt;
-      var target = Math.min(LEVEL.steps, vel * 7);
-      nodes.steps.g.gain.setTargetAtTime(target, now, 0.12);
+    /* one step per stride: distance-driven, rate-limited, silent while standing still */
+    var vel = Math.abs(p - lastP) / dt;
+    if (stepBuf) {
+      walkDist += Math.abs(p - lastP);
+      if (vel > MIN_VEL && walkDist >= STRIDE && now - lastStep >= MIN_GAP) {
+        walkDist = 0; lastStep = now; playStep();
+      }
+      if (vel <= MIN_VEL) walkDist = 0;
     }
     /* the distant drone grows as the corridor opens */
     if (nodes.drone) {
@@ -104,7 +128,11 @@
     cue: function (name) {
       if (name === 'swell' && nodes.swell) { try { nodes.swell.s.start(0); } catch (e) {} }
     },
-    level: function (name, v) { if (nodes[name]) nodes[name].g.gain.setTargetAtTime(v, ctx.currentTime, 0.2); },
+    level: function (name, v) {
+      if (name === 'steps' && stepGain) { stepGain.gain.setTargetAtTime(v, ctx.currentTime, 0.2); return; }
+      if (nodes[name]) nodes[name].g.gain.setTargetAtTime(v, ctx.currentTime, 0.2);
+    },
+    step: function () { playStep(); },
     loaded: loaded, failed: failed, files: FILES
   };
   window.__walkAudio = api;
