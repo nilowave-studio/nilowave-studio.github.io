@@ -220,17 +220,23 @@
 
     var m = v / 100, diff = v - S.mean;
     var valueLabel = AR ? (def.value_ar || '') : (def.value_en || '');
-    els.meters.innerHTML = valueLabel + (valueLabel ? (AR ? ': ' : ': ') : '') + '<b>' + dec(m, 2) + (AR ? ' م' : ' m') + '</b>';
+    /* In Arabic the level is given in metres and centimetres, the way it is
+       spoken: no decimal separator to misread, and nothing rounded away. */
+    var cm = Math.round(Math.abs(m) * 100);
+    var whole = Math.floor(cm / 100), rest = cm % 100;
+    var levTxt = AR ? (int(whole) + ' م' + (rest ? ' و' + int(rest) + ' سم' : '')) : dec(m, 2) + ' m';
+    els.meters.innerHTML = valueLabel + (valueLabel ? ': ' : '') + '<b>' + levTxt + '</b>';
 
     var avg = AR ? (def.avg_ar || '') : (def.avg_en || '');
     var same = Math.abs(diff) < 0.5;
+    var dTxt = AR ? int(Math.round(Math.abs(diff))) + ' سم' : dec(Math.abs(diff) / 100, 2) + ' m';
     els.vs.textContent = same
       ? (AR ? 'على ' + avg : 'At the ' + avg)
       : (diff > 0
-        ? (AR ? 'فوق ' + avg + ' بـ ' : 'Above the ' + avg + ' by ') + dec(Math.abs(diff) / 100, 2) + (AR ? ' م' : ' m')
-        : (AR ? 'تحت ' + avg + ' بـ ' : 'Below the ' + avg + ' by ') + dec(Math.abs(diff) / 100, 2) + (AR ? ' م' : ' m'));
+        ? (AR ? 'فوق ' + avg + ' بـ ' : 'Above the ' + avg + ' by ') + dTxt
+        : (AR ? 'تحت ' + avg + ' بـ ' : 'Below the ' + avg + ' by ') + dTxt);
 
-    if (els.range) els.range.setAttribute('aria-valuetext', int(year) + ' · ' + dec(m, 2) + (AR ? ' م' : ' m'));
+    if (els.range) els.range.setAttribute('aria-valuetext', int(year) + ' · ' + levTxt);
     var p = rank(v);
     var partial = S.length < TOTAL;
     els.rank.textContent = AR
