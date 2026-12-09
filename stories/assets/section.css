@@ -80,7 +80,8 @@ a{color:inherit;text-decoration:none}
     display:flex;flex-direction:column;align-items:stretch;gap:0;
     position:absolute;top:100%;left:0;right:0;
     padding:6px clamp(16px,4vw,40px) 16px;
-    background:rgba(11,18,32,.97);border-top:1px solid var(--rule);
+    background:var(--navy);border-top:1px solid var(--rule);
+    box-shadow:0 26px 40px -26px #000;
     backdrop-filter:blur(10px);
   }
   .nav.open ul li{width:100%}
