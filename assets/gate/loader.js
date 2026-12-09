@@ -20,6 +20,14 @@
   var FADE = 220 * S;         /* the light takes the overlay away */
   var done = false;
 
+  if (S !== 1) {
+    var leaves = el.querySelectorAll('.gl-leaf');
+    for (var i = 0; i < leaves.length; i++) { leaves[i].style.transition = 'transform ' + (520 * S) + 'ms cubic-bezier(.55,.06,.28,1)'; }
+    if (seam) seam.style.transition = 'opacity ' + (450 * S) + 'ms ease,transform ' + (500 * S) + 'ms ease';
+    if (glow) glow.style.transition = 'opacity ' + (500 * S) + 'ms ease,transform ' + (520 * S) + 'ms ease';
+    el.style.transition = 'opacity ' + (300 * S) + 'ms ease';
+  }
+
   root.classList.add('gl-lock');
 
   function now() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
