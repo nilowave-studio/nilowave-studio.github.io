@@ -1,0 +1,111 @@
+/* Story reader. Pages arrive as signed tile fragments, are composited on canvas with a
+   per-session watermark, and the canvas is wiped whenever the tab loses focus. */
+(function () {
+  "use strict";
+  var EP = document.body.getAttribute("data-ep") || "";
+  var stage = document.getElementById("rd-stage");
+  var canvas = document.getElementById("rd-canvas");
+  var blank = document.getElementById("rd-blank");
+  var msg = document.getElementById("rd-msg");
+  var btnPrev = document.getElementById("rd-prev");
+  var btnNext = document.getElementById("rd-next");
+  var countEl = document.getElementById("rd-count");
+  var total = parseInt(document.body.getAttribute("data-pages") || "0", 10);
+  var page = 1, current = null, busy = false, label = "";
+
+  function say(t) {
+    if (!msg) return;
+    msg.textContent = t || "";
+    msg.classList.toggle("on", !!t);
+  }
+
+  function setCount() {
+    if (!total) { countEl.textContent = ""; return; }
+    countEl.textContent = "صفحة " + NwTiles.arNum(page) + " من " + NwTiles.arNum(total);
+    btnPrev.disabled = page <= 1;
+    btnNext.disabled = page >= total;
+  }
+
+  function render() {
+    if (!current || blank.classList.contains("on")) return;
+    NwTiles.paint(canvas, current, { label: label });
+  }
+
+  function show(n) {
+    if (busy || n < 1 || n > total) return;
+    busy = true;
+    page = n;
+    setCount();
+    say("جارٍ تحميل الصفحة…");
+    NwTiles.page(EP, page, function (done, all) {
+      if (done < all) say("جارٍ تحميل الصفحة… " + NwTiles.arNum(Math.round((done / all) * 100)) + "٪");
+    }).then(function (res) {
+      current = res.canvas;
+      label = "nilowave · " + (res.session.sid || "") + " · " + (res.session.clock || "");
+      say("");
+      render();
+      busy = false;
+      if (page < total) NwTiles.page(EP, page + 1).catch(function () {});
+    }).catch(function () {
+      say("تعذّر تحميل الصفحة. جرّب تحديث الصفحة.");
+      busy = false;
+    });
+  }
+
+  function wipe() {
+    NwTiles.clear(canvas);
+    blank.classList.add("on");
+    say("");
+  }
+  function restore() {
+    blank.classList.remove("on");
+    render();
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) wipe(); else restore();
+  });
+  window.addEventListener("blur", wipe);
+  window.addEventListener("focus", function () {
+    if (!document.hidden) restore();
+  });
+
+  btnPrev.addEventListener("click", function () { show(page - 1); });
+  btnNext.addEventListener("click", function () { show(page + 1); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") show(page + 1);
+    if (e.key === "ArrowRight") show(page - 1);
+  });
+
+  var sx = 0, sy = 0, tracking = false;
+  stage.addEventListener("touchstart", function (e) {
+    if (e.touches.length !== 1) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
+  }, { passive: true });
+  stage.addEventListener("touchend", function (e) {
+    if (!tracking) return;
+    tracking = false;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    if (dx < 0) show(page + 1); else show(page - 1);
+  }, { passive: true });
+
+  var resizeTimer = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(render, 120);
+  });
+
+  ["contextmenu", "dragstart", "selectstart"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { e.preventDefault(); }, { passive: false });
+  });
+
+  NwTiles.session(EP).then(function (s) {
+    total = s.pages || total;
+    setCount();
+    show(1);
+  }).catch(function () {
+    say("تعذّر بدء القارئ. حدّث الصفحة.");
+  });
+})();
