@@ -61,9 +61,9 @@
       wrap.appendChild(bar); document.body.appendChild(wrap);
       document.body.style.paddingBottom = '0px';
     }
+    if (!phone) { bar.classList.add('nw-slim'); reserve(bar); }
     bar.querySelector('[data-x]').onclick = function () { try { localStorage.setItem('nilowave-install-dismissed', '1'); } catch (e) {} bar.remove(); };
     var b = bar.querySelector('[data-i]'); if (b) b.onclick = installNow;
-    if (!slim) reserve(bar);
   }
   /* the banner waits: 30 seconds, or a real scroll (300px), whichever comes first.
      A first-time visitor must never meet a box on top of the content. */
