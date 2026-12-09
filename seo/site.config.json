@@ -1,7 +1,8 @@
 {
   "baseUrl": "https://nilowave.pages.dev",
   "legacyHosts": [
-    "https://nilowave.pages.dev"
+    "https://nilowave.pages.dev",
+    "https://nilowave-studio.github.io"
   ],
   "excludeFromSitemap": [
     "404.html",

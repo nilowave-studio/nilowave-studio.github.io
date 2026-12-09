@@ -130,9 +130,9 @@ var LOGO = niloMini('brief', 30);
     }).join('') + '<a class="tab' + (MOBILE_NAV.indexOf(route) < 0 ? ' active' : '') + '" href="#/more">' + icon('more') + '<span>' + t('more') + '</span></a>';
     return '<div class="layout"><aside class="side"><div class="brand">' + LOGO + '<div><b>Nilo Freelance</b><small>Nilowave</small></div></div><nav>' + side + '</nav>' +
       '<div class="side-foot"><div class="sf-label">' + esc(t('sfApps')) + '</div>' +
-        '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-finishes/" target="_blank" rel="noopener">' + icon('calc') + '<span><b>Nilo Finishes</b><small>' + esc(t('sfFinishesSub')) + '</small></span></a>' +
-        '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-courses/" target="_blank" rel="noopener">' + icon('play') + '<span><b>Nilo Courses</b><small>' + esc(t('sfCoursesSub')) + '</small></span></a>' +
-        '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-cars/" target="_blank" rel="noopener">' + icon('car') + '<span><b>Nilo Cars</b><small>' + (document.documentElement.lang === 'ar' ? 'تطبيق شامل لصاحب السيارة' : 'All-in-one car owner app') + '</small></span></a>' +
+        '<a class="sf-link" href="https://nilowave.pages.dev/nilo-finishes/" target="_blank" rel="noopener">' + icon('calc') + '<span><b>Nilo Finishes</b><small>' + esc(t('sfFinishesSub')) + '</small></span></a>' +
+        '<a class="sf-link" href="https://nilowave.pages.dev/nilo-courses/" target="_blank" rel="noopener">' + icon('play') + '<span><b>Nilo Courses</b><small>' + esc(t('sfCoursesSub')) + '</small></span></a>' +
+        '<a class="sf-link" href="https://nilowave.pages.dev/nilo-cars/" target="_blank" rel="noopener">' + icon('car') + '<span><b>Nilo Cars</b><small>' + (document.documentElement.lang === 'ar' ? 'تطبيق شامل لصاحب السيارة' : 'All-in-one car owner app') + '</small></span></a>' +
         '<div class="sf-brand">Nilowave Studio<span class="sf-tag">' + esc(t('tagline')) + '</span></div></div></aside>' +
       '<main class="main"><header class="top"><div class="brand-m">' + LOGO + '<b>Nilo Freelance</b></div><span class="grow"></span>' +
       '<a class="iconbtn" href="#/search" aria-label="' + esc(t('search')) + '">' + icon('search') + '</a>' +
@@ -145,9 +145,9 @@ var LOGO = niloMini('brief', 30);
       '<a class="dsearch" href="#/search">' + icon('search') + '<span>' + esc(t('searchAll')) + '</span></a>' +
       '<nav>' + navGrouped(route, 'd-item') + '</nav>' +
       '<div class="side-foot"><div class="sf-label">' + esc(t('sfApps')) + '</div>' +
-        '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-finishes/" target="_blank" rel="noopener">' + icon('calc') + '<span><b>Nilo Finishes</b><small>' + esc(t('sfFinishesSub')) + '</small></span></a>' +
-        '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-courses/" target="_blank" rel="noopener">' + icon('play') + '<span><b>Nilo Courses</b><small>' + esc(t('sfCoursesSub')) + '</small></span></a>' +
-        '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-cars/" target="_blank" rel="noopener">' + icon('car') + '<span><b>Nilo Cars</b><small>' + (document.documentElement.lang === 'ar' ? 'تطبيق شامل لصاحب السيارة' : 'All-in-one car owner app') + '</small></span></a>' +
+        '<a class="sf-link" href="https://nilowave.pages.dev/nilo-finishes/" target="_blank" rel="noopener">' + icon('calc') + '<span><b>Nilo Finishes</b><small>' + esc(t('sfFinishesSub')) + '</small></span></a>' +
+        '<a class="sf-link" href="https://nilowave.pages.dev/nilo-courses/" target="_blank" rel="noopener">' + icon('play') + '<span><b>Nilo Courses</b><small>' + esc(t('sfCoursesSub')) + '</small></span></a>' +
+        '<a class="sf-link" href="https://nilowave.pages.dev/nilo-cars/" target="_blank" rel="noopener">' + icon('car') + '<span><b>Nilo Cars</b><small>' + (document.documentElement.lang === 'ar' ? 'تطبيق شامل لصاحب السيارة' : 'All-in-one car owner app') + '</small></span></a>' +
         '<div class="sf-brand">Nilowave Studio<span class="sf-tag">' + esc(t('tagline')) + '</span></div></div></aside></div></div>';
   }
 
