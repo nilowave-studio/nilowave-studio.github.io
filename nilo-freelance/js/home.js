@@ -183,6 +183,11 @@ function niloEmblem(kind) {
     h += '<div class="nh-stats"><div><b>' + U.nd(D.LANGS.length) + '</b><small>' + esc(t('homeStatLangs')) + '</small></div>' +
       '<div><b>' + U.nd(D.CURRENCIES.length) + '</b><small>' + esc(t('homeStatCur')) + '</small></div>' +
       '<div><b>' + U.nd(100) + '%</b><small>' + esc(t('homeStatOff')) + '</small></div></div>';
+    h += '<nav class="nh-steps" aria-label="' + esc(t('quote')) + '، ' + esc(t('invoice')) + '، ' + esc(t('recordPayment')) + '">' +
+      '<a class="nh-step" href="#/doc/new-quote"><b>' + U.nd(1) + '</b><span>' + esc(t('quote')) + '</span></a>' +
+      '<a class="nh-step" href="#/doc/new-invoice"><b>' + U.nd(2) + '</b><span>' + esc(t('invoice')) + '</span></a>' +
+      '<a class="nh-step" href="#/money"><b>' + U.nd(3) + '</b><span>' + esc(t('recordPayment')) + '</span></a>' +
+      '</nav>';
     h += '<p class="nh-kicker nh-k2">' + esc(t('homeDaily')) + '</p>' +
       '<div class="cards">' + TOOLS.map(function (c) {
         return '<a class="card click nh-card" href="' + c[0] + '"><div class="linkcard">' + U.icon(c[1]) + '<div><h3>' + esc(t(c[2])) + '</h3><small>' + esc(t(c[3])) + '</small></div></div></a>';

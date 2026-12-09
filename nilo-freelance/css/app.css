@@ -471,3 +471,12 @@ body.has-update .tabbar a[href="#/more"]::after,body.has-update .side a[href="#/
   #install-banner{position:static;left:auto;right:auto;bottom:auto;top:auto;margin:12px 12px 0;max-width:none}
   .has-install-banner .wrap{padding-bottom:0}
 }
+
+/* steps bar: the quote to invoice to payment path, as real routes.
+   No drawn arrows: the numbers carry the order. */
+.nh-steps{display:flex;gap:8px;margin:16px 0 6px}
+.nh-step{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-decoration:none;color:var(--text);font-size:.9rem}
+.nh-step b{flex:none;width:24px;height:24px;border-radius:999px;background:rgba(201,162,75,.14);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:600}
+.nh-step span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nh-step:hover,.nh-step:focus-visible{border-color:rgba(201,162,75,.55)}
+@media (max-width:560px){.nh-steps{flex-direction:column;gap:6px}}
