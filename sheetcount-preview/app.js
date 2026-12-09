@@ -3,6 +3,7 @@
 const $=(s,r)=> (r||document).querySelector(s);
 const cv=$('#cv'), ctx=cv.getContext('2d'), stage=$('#stage');
 const KEY='sheetcount-v2';
+const PLAN_KEY='sheetcount-plan';
 const MONO='"JetBrains Mono",monospace';
 
 const DEF_RATES=[
@@ -298,10 +299,13 @@ function callout(){
 }
 
 /* ---------------- plan loading ---------------- */
-function loadImage(src,cb){
+function loadImage(src,cb,keep){
   const im=new Image();
   im.onload=function(){
     S.img=im; S.iw=im.naturalWidth; S.ih=im.naturalHeight;
+    if(keep){
+      try{ if(src.length<3500000) localStorage.setItem(PLAN_KEY,src); }catch(e){}
+    }
     S.showEmpty=false; $('#empty').hidden=true;
     fit(); render();
     if(cb) cb();
@@ -324,7 +328,7 @@ function workedExample(){
     ];
     S.sel=2; S.chain=null;
     save(); render(); fit(); hint();
-  });
+  },true);
 }
 
 /* ---------------- panel ---------------- */
@@ -514,7 +518,7 @@ $('#file').onchange=function(ev){
       S.walls=[]; S.scale=null; S.cal={a:null,b:null,px:0}; S.sel=-1; S.chain=null;
       S.job.name=f.name.replace(/\.[^.]+$/,'');
       save(); render(); setMode('cal');
-    });
+    },true);
   };
   rd.readAsDataURL(f);
 };
@@ -680,14 +684,19 @@ window.addEventListener('keydown',function(ev){
 /* ---------------- boot ---------------- */
 window.addEventListener('resize',draw);
 const had=load();
+let savedPlan=null;
+try{ savedPlan=localStorage.getItem(PLAN_KEY); }catch(e){}
 if(had){
   render(); draw();
-  if(!S.walls.length&&!S.scale){ S.showEmpty=true; $('#empty').hidden=false; }
+  if(savedPlan){ loadImage(savedPlan); }
+  else if(!S.walls.length&&!S.scale){ S.showEmpty=true; $('#empty').hidden=false; }
 }else{
   render(); draw(); workedExample();
 }
 if(location.hash==='#print'){ setTimeout(function(){ buildQuote(); },300); }
 if(location.hash==='#sample'){ workedExample(); }
+
+if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
 
 window.SC={
   state:S, totals:totals, render:render, draw:draw, fit:fit, buildQuote:buildQuote,
