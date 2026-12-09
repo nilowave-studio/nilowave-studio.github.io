@@ -1,0 +1,410 @@
+/* ============================================================================
+   paper.css — the PAPER LAYER
+   Surface, binding, paper, gutter band, contact shadow, progress rail.
+   This file knows nothing about where page content comes from. It lays out
+   sheets (.nw-sheet) and lets a page source fill them (see source-*.js).
+   Driven by custom properties set from paper.js:
+     --open    0 = closed book, 1 = open spread
+     --rx/--rz book tilt (deg)          --shift  book x offset (px)
+     --scroll  rows offset (px)         --rail   0..1
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0; height: 100%; overflow: hidden;
+  background: #0b0a09;
+  -webkit-font-smoothing: antialiased;
+}
+
+.nw-stage {
+  --bw: min(908px, 88vw);
+  --bh: calc(var(--bw) * .7071);
+  --open: 0;
+  --flip: 0;
+  --rx: 56deg;
+  --rz: -7deg;
+  --shift: 0px;
+  --scale: .84;
+  --tilt-y: 0px;
+  --par-x: 0px;
+  --par-y: 0px;
+  --scroll: 0px;
+  --rail: 0;
+  position: fixed; inset: 0; overflow: hidden;
+  background: #0b0a09;
+}
+
+/* ---------------------------------------------------------------- surface */
+.nw-surface {
+  position: absolute; inset: 0;
+  background: #17110c url("../assets/surface.jpg") center center / cover no-repeat;
+  transform: scale(1.008) translate3d(var(--par-x), var(--par-y), 0);
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+
+/* wide ambient occlusion on the table, in surface space */
+.nw-ambient {
+  position: absolute; left: 50%; top: 50%;
+  width: calc(var(--bw) * .78); height: calc(var(--bh) * .46);
+  transform: translate(-50%, -30%);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(0,0,0,.42), rgba(0,0,0,.18) 52%, transparent 78%);
+  filter: blur(34px);
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------- scene */
+.nw-scene {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  perspective: 2100px; perspective-origin: 50% 50%;
+}
+
+.nw-book {
+  position: relative;
+  width: var(--bw); height: var(--bh);
+  transform:
+    translate3d(var(--shift), var(--tilt-y), 0)
+    scale(var(--scale))
+    rotateX(var(--rx)) rotateZ(var(--rz));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* contact shadow — it belongs to the thing that is actually on the table:
+   the closed volume before the cover opens, the spread after. */
+.nw-cast {
+  position: absolute; pointer-events: none; border-radius: 1px;
+  box-shadow:
+    0 0 .6px rgba(0,0,0,.97),
+    0 1px 1.5px rgba(0,0,0,.93),
+    0 2.5px 4px rgba(0,0,0,.80),
+    0 5px 9px rgba(0,0,0,.58),
+    0 10px 18px rgba(0,0,0,.38),
+    0 18px 34px rgba(0,0,0,.22),
+    0 30px 58px rgba(0,0,0,.12);
+}
+.nw-cast-closed { top: 0; right: 0; bottom: 0; width: 50%; opacity: calc(1 - var(--open)); }
+.nw-cast-open { inset: 0; opacity: var(--open); }
+
+/* ------------------------------------------------------------ open spread */
+.nw-spread {
+  position: absolute; inset: 0;
+  transform: translateZ(0);
+  opacity: clamp(0, calc((var(--flip) - .10) * 1.75), 1);
+}
+
+.nw-viewport {
+  position: absolute;
+  left: calc(var(--bw) * .028); right: calc(var(--bw) * .028);
+  top: calc(var(--bh) * .035); bottom: calc(var(--bh) * .055);
+  overflow: hidden;
+  background: #e9dcc2;
+}
+
+.nw-rows { position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
+
+.nw-row {
+  display: flex; align-items: stretch;
+  height: var(--rowh);
+  gap: calc(var(--bw) * .012);
+}
+
+/* one sheet of paper */
+.nw-sheet {
+  position: relative; flex: 1 1 0; min-width: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 6% -8%, #f9f0dd 0%, #f1e5cd 40%, #e8d9bb 72%, #dccaa8 100%);
+  color: #2a2118;
+  font-family: Amiri, "Noto Naskh Arabic", serif;
+  font-size: calc(var(--bw) * .0174);
+  line-height: 1.98;
+}
+/* paper fibre */
+.nw-sheet::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23p)'/%3E%3C/svg%3E");
+  background-size: 150px 150px;
+  opacity: .16; mix-blend-mode: multiply;
+}
+/* soft page shading toward the gutter */
+.nw-sheet::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 14%; pointer-events: none;
+}
+.nw-row > .nw-sheet:first-child::after {
+  left: 0;
+  background: linear-gradient(to right, rgba(74,52,26,.30), rgba(74,52,26,.12) 34%, transparent 100%);
+}
+.nw-row > .nw-sheet:last-child::after {
+  right: 0;
+  background: linear-gradient(to left, rgba(74,52,26,.24), rgba(74,52,26,.09) 34%, transparent 100%);
+}
+
+/* light falling across the spread (top-left source), multiplies over the paper */
+.nw-spreadlight {
+  position: absolute; inset: 0; pointer-events: none; z-index: 5;
+  background:
+    radial-gradient(58% 74% at 12% -6%, rgba(255,240,206,.16), transparent 66%),
+    radial-gradient(90% 120% at 78% 118%, rgba(52,32,12,.30), transparent 62%),
+    linear-gradient(to bottom, rgba(30,18,6,.06) 0%, transparent 22%, transparent 74%, rgba(30,18,6,.16) 100%);
+  mix-blend-mode: multiply;
+}
+.nw-spreadlight::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(64% 80% at 14% -4%, rgba(255,236,198,.13), transparent 62%);
+  mix-blend-mode: screen;
+}
+
+/* the binding band: fixed, between the sheets */
+.nw-band {
+  position: absolute; left: 50%; top: 0; bottom: 0;
+  width: calc(var(--bw) * .032);
+  transform: translateX(-50%);
+  pointer-events: none; z-index: 6;
+  background:
+    linear-gradient(to right,
+      rgba(20,14,8,0) 0%,
+      rgba(20,14,8,.10) 20%,
+      rgba(14,10,5,.30) 40%,
+      rgba(9,6,3,.46) 49.4%,
+      rgba(9,6,3,.46) 50.6%,
+      rgba(14,10,5,.26) 60%,
+      rgba(255,240,208,.13) 63%,
+      rgba(255,240,208,.04) 72%,
+      rgba(20,14,8,0) 100%);
+  mix-blend-mode: multiply;
+}
+/* light catching the left lip of the crease */
+.nw-band::after {
+  content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
+  transform: translateX(-100%);
+  background: linear-gradient(to bottom, rgba(255,244,214,.05), rgba(255,244,214,.42) 22%, rgba(255,244,214,.30) 70%, rgba(255,244,214,.06));
+  mix-blend-mode: screen;
+}
+
+/* the top edge: the sheet passing under the binding reads as paper, not a slide */
+.nw-topedge {
+  position: absolute; left: 0; right: 0; top: 0; height: calc(var(--bh) * .045);
+  pointer-events: none; z-index: 7;
+  background:
+    linear-gradient(to bottom,
+      rgba(8,5,2,.86) 0,
+      rgba(8,5,2,.52) 1.5px,
+      rgba(30,20,10,.30) 4px,
+      rgba(40,26,14,.14) 8px,
+      rgba(255,248,228,.055) 13px,
+      rgba(255,248,228,.02) 18px,
+      transparent 100%);
+}
+.nw-topedge::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
+  background: linear-gradient(to right,
+    rgba(255,246,220,.06), rgba(255,246,220,.42) 22%,
+    rgba(255,246,220,.30) 50%, rgba(255,246,220,.44) 78%, rgba(255,246,220,.06));
+  mix-blend-mode: screen;
+}
+
+/* paper block + board under the spread */
+.nw-spread-block {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: calc(var(--bh) * .028);
+  background:
+    repeating-linear-gradient(to bottom,
+      rgba(248,238,216,.92) 0 .7px, rgba(168,146,112,.75) .7px 1.3px),
+    #d9c8a6;
+  box-shadow: inset 0 1px 0 rgba(255,250,236,.5);
+}
+.nw-spread-block::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: calc(var(--bh) * -.008);
+  height: calc(var(--bh) * .010);
+  background: linear-gradient(to bottom, #241a12, #120c08);
+}
+
+/* ------------------------------------------------------- the closed volume */
+.nw-closed {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 50%;
+  transform: translateZ(.2px);
+  transform-style: preserve-3d;
+}
+.nw-closed-block {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: calc(var(--bh) * .020);
+  background:
+    repeating-linear-gradient(to bottom,
+      rgba(214,196,166,.85) 0 .45px, rgba(118,98,72,.9) .45px .95px),
+    #b3a081;
+  box-shadow: inset 0 7px 9px rgba(0,0,0,.55), inset 0 -2px 3px rgba(0,0,0,.35);
+  filter: brightness(.62) saturate(.92);
+}
+.nw-closed-block::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: calc(var(--bh) * -.009);
+  height: calc(var(--bh) * .011);
+  background: linear-gradient(to bottom, #2a1f15, #100b07);
+}
+
+.nw-spine {
+  position: absolute; left: 0; top: 0; bottom: calc(var(--bh) * .030); z-index: 4;
+  width: calc(var(--bw) * .022);
+  opacity: calc(1 - var(--flip) * 1.8);
+  background:
+    linear-gradient(to right, #0a1119 0%, #16223a 26%, #0d1526 62%, #070d16 100%);
+  box-shadow:
+    inset -1px 0 0 rgba(201,162,75,.42),
+    inset 2px 0 3px rgba(0,0,0,.55),
+    inset -3px 0 4px rgba(0,0,0,.5);
+}
+.nw-spine::before, .nw-spine::after {
+  content: ""; position: absolute; left: 22%; right: 22%; height: 1px;
+  background: linear-gradient(to right, transparent, rgba(201,162,75,.85), transparent);
+}
+.nw-spine::before { top: 9%; }
+.nw-spine::after { bottom: 9%; }
+
+/* the cover that actually opens */
+.nw-cover {
+  position: absolute; inset: 0 0 calc(var(--bh) * .020) 0;
+  transform-origin: left center;
+  transform:
+    translateZ(calc((1 - var(--flip)) * 6px))
+    rotateY(calc(var(--flip) * -90deg));
+  opacity: clamp(0, calc((1 - var(--flip)) * 22), 1);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.nw-cover-face, .nw-cover-inner {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+.nw-cover-face {
+  background: #0b1220 url("../assets/cover.jpg") center/cover no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(201,162,75,.22);
+}
+/* board thickness on the cover's outer edge */
+.nw-cover-face::after {
+  content: ""; position: absolute; inset: 0;
+  box-shadow: inset 0 0 40px rgba(0,0,0,.45), inset 0 0 0 1px rgba(0,0,0,.3);
+}
+.nw-cover-inner {
+  transform: rotateY(180deg);
+  background:
+    radial-gradient(74% 58% at 16% 6%, rgba(58,78,116,.55), transparent 62%),
+    linear-gradient(146deg, #1d2a44 0%, #131d31 44%, #0b1322 74%, #070d18 100%);
+  box-shadow: inset 0 0 0 1px rgba(201,162,75,.20), inset 0 0 70px rgba(0,0,0,.55);
+}
+/* the endpaper's gold frame + seal */
+.nw-cover-inner::before {
+  content: ""; position: absolute; inset: 7% 8%;
+  border: 1px solid rgba(201,162,75,.30);
+  box-shadow: inset 0 0 0 3px rgba(201,162,75,.05), inset 0 0 0 4px rgba(201,162,75,.16);
+}
+.nw-cover-inner::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 34px; height: 34px;
+  margin: -17px 0 0 -17px; border-radius: 50%;
+  border: 1px solid rgba(201,162,75,.42);
+  background: radial-gradient(circle at 40% 34%, rgba(233,205,147,.30), transparent 62%);
+  box-shadow: 0 0 24px rgba(201,162,75,.16);
+}
+
+/* shadow the opening cover throws across the spread */
+.nw-flipshade {
+  position: absolute; inset: 0; pointer-events: none; z-index: 9;
+  background: linear-gradient(to left, rgba(4,3,2,.55), rgba(4,3,2,.12) 34%, transparent 62%);
+  opacity: calc(var(--openshade) * .9);
+}
+
+
+/* the bookmark ribbon, hanging off the closed volume's tail */
+.nw-ribbon {
+  position: absolute; z-index: 3; pointer-events: none;
+  width: 17px;
+  height: 58px;
+  left: 56%; top: calc(100% - 3px);
+  transform-origin: 50% 0;
+  transform: rotate(10deg);
+  opacity: var(--rib-on, 1);
+  filter: drop-shadow(0 3px 4px rgba(0,0,0,.6));
+}
+.nw-ribbon span {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(150,104,32,.92) 0%, #e6c078 26%, #f4dca4 46%, #cfa257 68%, #8d5f1e 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 50% 100%, 0 88%);
+  box-shadow: inset 0 1px 0 rgba(255,244,214,.55), inset 0 -8px 12px rgba(90,58,14,.35);
+}
+.nw-ribbon span::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 22%;
+  background: linear-gradient(to bottom, rgba(0,0,0,.42), transparent);
+}
+
+/* --------------------------------------------------------------- the hud */
+.nw-hud { position: absolute; inset: 0; pointer-events: none; z-index: 20; }
+
+.nw-mark {
+  position: absolute; left: 5.3%; top: 5.2%;
+  color: #d8b96f; opacity: .95;
+}
+.nw-mark .ar {
+  display: block; font-family: Amiri, serif; font-weight: 700;
+  font-size: 38px; letter-spacing: .01em; line-height: 1.1;
+  color: #e0c47f; text-shadow: 0 1px 14px rgba(201,162,75,.28);
+}
+.nw-mark .en {
+  display: block; margin-top: 7px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 8.5px; letter-spacing: .30em; text-transform: uppercase;
+  color: rgba(214,186,120,.62);
+}
+
+.nw-status {
+  position: absolute; left: 5.3%; bottom: 12%;
+  width: 210px; text-align: left;
+}
+.nw-status-label {
+  font-family: Amiri, serif; font-size: 13px; color: rgba(214,192,148,.55);
+  margin-bottom: 9px; letter-spacing: .02em;
+}
+.nw-rail {
+  position: relative; height: 1px; background: rgba(214,186,120,.20);
+  overflow: hidden;
+}
+.nw-caption {
+  margin-top: 12px;
+  font-family: Amiri, serif; font-size: 11px; letter-spacing: .16em;
+  color: rgba(206,180,124,.42);
+  opacity: var(--cap-on, 0); transition: opacity .6s ease;
+}
+.nw-rail-fill {
+  position: absolute; top: 0; bottom: 0; left: 0;
+  width: calc(var(--rail) * 100%);
+  background: linear-gradient(to right, rgba(201,162,75,.55), #e6cd93);
+  box-shadow: 0 0 8px rgba(230,205,147,.55);
+}
+
+/* ------------------------------------------------------------------ mobile */
+@media (max-width: 819px) {
+  .nw-stage {
+    /* the sheet runs to the edge of a phone: 12px of surface on each side */
+    --bw: min(calc(100vw - 24px), calc(min(88vh, 600px) * .7042));
+    --bh: calc(var(--bw) / .7042);
+  }
+  .nw-band { width: calc(var(--bw) * .07); }
+  .nw-row > .nw-sheet:last-child:not(:first-child) { display: none; }
+  .nw-stage { --shift: 0px !important; }
+  .nw-row > .nw-sheet:first-child::after {
+    left: auto; right: 0;
+    background: linear-gradient(to left, rgba(74,52,26,.34), rgba(74,52,26,.13) 40%, transparent 100%);
+  }
+  .nw-band { left: 100%; }
+  .nw-sheet { font-size: calc(var(--bw) * .040); line-height: 2.02; }
+  .nw-closed { width: 100%; }
+  .nw-mark .ar { font-size: 22px; }
+  .nw-status { width: 34vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nw-book, .nw-cover { transition: none !important; }
+}

@@ -1,0 +1,159 @@
+/* ============================================================================
+   content.css — DEMO CONTENT layer only.
+   How the prototype's own Arabic pages are set. On the live site the tiles
+   canvas fills the same .nw-sheet, and none of this file is used.
+   ========================================================================== */
+
+.nw-sheet .pg {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  direction: rtl;
+  padding: 0;
+}
+
+/* full-bleed illustration band at the top of a page */
+.pg-art {
+  position: relative;
+  flex: 0 0 48%;
+  background-position: center 22%;
+  background-size: cover;
+  filter: saturate(.94) contrast(.97) brightness(.99);
+}
+.pg-art::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(to top, rgba(244,233,210,.55) 0%, rgba(244,233,210,.10) 7%, transparent 18%),
+    radial-gradient(120% 90% at 20% 0%, rgba(255,240,210,.10), transparent 60%);
+}
+.pg-art::before {
+  content: ""; position: absolute; inset: 0; z-index: 2;
+  box-shadow: inset 0 -1px 0 rgba(120,96,60,.28), inset 0 1px 0 rgba(255,248,228,.25);
+}
+
+.pg-text {
+  flex: 1 1 auto;
+  padding: 3.6% 8.5% 0;
+  min-height: 0;
+}
+
+.pg-head {
+  margin: 0 0 .55em;
+  font-family: Amiri, serif; font-weight: 700;
+  font-size: 1.28em; line-height: 1.5;
+  color: #5b431d;
+  letter-spacing: .005em;
+}
+.pg-head::after {
+  content: ""; display: block; width: 42px; height: 1px; margin-top: .5em;
+  background: linear-gradient(to left, rgba(160,124,58,.75), rgba(160,124,58,0));
+}
+
+.pg-body {
+  margin: 0;
+  font-size: 1em; line-height: 1.98;
+  color: #33271a;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: none;
+}
+.pg-body p { margin: 0 0 .42em; }
+.pg-body p:last-child { margin-bottom: 0; }
+
+.pg-folio {
+  position: absolute; bottom: 2.4%; left: 0; right: 0;
+  text-align: center;
+  font-family: Amiri, serif; font-size: .72em;
+  color: rgba(92,72,42,.52);
+  letter-spacing: .06em;
+}
+
+/* ---- title page -------------------------------------------------------- */
+.pg-title {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 0 12%;
+}
+.pg-title .kicker {
+  font-family: Amiri, serif; font-size: .82em;
+  color: rgba(122,94,48,.85); letter-spacing: .16em;
+  margin-bottom: 1.5em;
+}
+.pg-title h1 {
+  margin: 0; font-family: Amiri, serif; font-weight: 700;
+  font-size: 2.55em; line-height: 1.24; color: #2f2416;
+  text-shadow: 0 1px 0 rgba(255,250,235,.7);
+}
+.pg-title h1 span { display: block; font-size: .78em; color: #6b4f22; margin-top: .18em; }
+.pg-title .rule {
+  width: 54%; height: 1px; margin: 1.6em 0 1.3em;
+  background: linear-gradient(to right, transparent, rgba(160,124,58,.85), transparent);
+}
+.pg-title .ep { font-family: Amiri, serif; font-size: .92em; color: rgba(84,64,36,.9); }
+.pg-title .seal {
+  margin-top: 2.2em; width: 26px; height: 26px; border-radius: 50%;
+  border: 1px solid rgba(160,124,58,.55);
+  display: grid; place-items: center;
+  color: rgba(160,124,58,.9); font-size: .62em;
+}
+
+/* ---- frontispiece ------------------------------------------------------ */
+.pg-front .pg-art { flex: 0 0 64%; }
+.pg-front .pg-quote {
+  flex: 1 1 auto; display: flex; align-items: center; justify-content: center;
+  padding: 6% 12% 10%;
+  font-family: Amiri, serif; font-size: .96em; line-height: 1.95;
+  color: #4a3a25; text-align: center;
+}
+.pg-front .pg-quote em { font-style: normal; color: #6b4f22; }
+
+/* ---- closing page ------------------------------------------------------ */
+.pg-end .pg-text { display: flex; flex-direction: column; justify-content: center; padding: 0 12% 8%; text-align: center; }
+.pg-end .pg-head::after { margin-left: auto; margin-right: auto; }
+.pg-end .pg-body { text-align: center; }
+.pg-end .endnote {
+  margin-top: 1.5em; font-family: Amiri, serif; font-size: .74em;
+  letter-spacing: .12em; color: rgba(122,96,52,.62);
+}
+.pg-end .orn {
+  margin: 1.6em auto 0; color: rgba(160,124,58,.8); font-size: 1.1em; letter-spacing: .4em;
+}
+
+/* ---- colophon (back endpaper) ------------------------------------------ */
+.pg-colophon {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 0 16%;
+  color: #4a3a25;
+}
+.pg-colophon .cmark { color: rgba(160,124,58,.75); font-size: 1.05em; margin-bottom: 1.5em; }
+.pg-colophon .crule {
+  width: 38%; height: 1px; margin: .2em 0;
+  background: linear-gradient(to right, transparent, rgba(160,124,58,.55), transparent);
+}
+.pg-colophon .cline {
+  font-family: Amiri, serif; font-weight: 700; font-size: 1.12em;
+  color: #5b431d; margin-top: 1.1em;
+}
+.pg-colophon .csub { font-family: Amiri, serif; font-size: .84em; color: rgba(74,58,37,.86); margin: .5em 0 1.2em; }
+.pg-colophon .cbrand {
+  font-family: "Helvetica Neue", Arial, sans-serif; font-size: .58em;
+  letter-spacing: .34em; color: rgba(122,96,52,.65); margin-top: 1.4em;
+}
+
+/* ---- half-title (inside cover / first sheet) ---------------------------- */
+.pg-halftitle {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; color: #5b431d;
+}
+.pg-halftitle .hmark { color: rgba(160,124,58,.7); font-size: 1em; margin-bottom: 1.1em; }
+.pg-halftitle .hrule {
+  width: 84px; height: 1px; margin-bottom: 1.1em;
+  background: linear-gradient(to right, transparent, rgba(160,124,58,.6), transparent);
+}
+.pg-halftitle .hser {
+  font-family: Amiri, serif; font-weight: 700; font-size: 1.02em;
+  letter-spacing: .04em; color: rgba(91,67,29,.92);
+}
