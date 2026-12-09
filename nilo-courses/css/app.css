@@ -355,3 +355,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   #install-banner{position:static;left:auto;right:auto;bottom:auto;top:auto;margin:12px 12px 0;max-width:none}
   .has-install-banner .wrap{padding-bottom:0}
 }
+
+/* v1.5.21 ink reveal: the hero title is written by a nib, then the tag dries in.
+   Right to left, because the page is Arabic. Reduced motion gets the plain title. */
+html.ink-run .nh-hero .nh-title{
+  -webkit-mask-image:radial-gradient(120% 150% at 100% 50%,#000 0 30%,rgba(0,0,0,.62) 44%,transparent 60%);
+  mask-image:radial-gradient(120% 150% at 100% 50%,#000 0 30%,rgba(0,0,0,.62) 44%,transparent 60%);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:100% 50%;mask-position:100% 50%;
+  -webkit-mask-size:0% 100%;mask-size:0% 100%;
+  animation:inkWrite 1.35s cubic-bezier(.32,0,.22,1) .12s forwards;
+}
+html.ink-run .nh-hero .nh-tag{opacity:0;animation:inkDry .6s ease 1.15s forwards}
+@keyframes inkWrite{from{-webkit-mask-size:0% 100%;mask-size:0% 100%}to{-webkit-mask-size:260% 100%;mask-size:260% 100%}}
+@keyframes inkDry{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  html.ink-run .nh-hero .nh-title{-webkit-mask-image:none;mask-image:none;animation:none}
+  html.ink-run .nh-hero .nh-tag{opacity:1;animation:none}
+}
