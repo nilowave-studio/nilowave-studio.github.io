@@ -41,7 +41,6 @@
     els.rank = root.querySelector('.nt-rank');
     els.range = root.querySelector('.nt-range');
     els.plot = root.querySelector('.nt-canvas');
-    els.axis = root.querySelector('.nt-axis');
     els.gauge = root.querySelector('.nt-gauge');
     els.legend = root.querySelector('.nt-legend');
     els.handle = document.createElement('div');
@@ -88,7 +87,7 @@
     els.range.value = (keep >= Y0 && keep <= Y1) ? keep : Y1;
     els.range.setAttribute('aria-label', (AR ? 'السنة، من ' : 'Year, ') + int(Y0) + (AR ? ' إلى ' : ' to ') + int(Y1));
 
-    drawStrip();
+    drawSpark();
     drawLegend(def);
     update(+els.range.value);
     if (!els.range.dataset.wired) {
@@ -104,51 +103,44 @@
     var dot = S.length < TOTAL ? ' lg-dot' : '';
     els.legend.innerHTML =
       '<span class="lg"><i class="' + dot + '"></i>' + (AR ? (def.label_ar || key) : (def.label_en || key)) + '</span>' +
-      '<span class="lg"><i class="lg-mean"></i>' + (AR ? (meanAr || '') : (mean || '')) + '</span>' +
-      '<span class="lg"><i class="lg-ramp"></i>' + (AR ? 'أدنى ← أعلى' : 'lower to higher') + '</span>';
+      '<span class="lg"><i class="lg-mean"></i>' + (AR ? (meanAr || '') : (mean || '')) + '</span>';
   }
 
-  function xOfYear(y) { return (y - Y0) / (Y1 - Y0 || 1); }
+  function xOfYear(y) { var t = (y - Y0) / (Y1 - Y0 || 1); return AR ? (1 - t) : t; }
   function yOf(v) { return 1 - (v - S.min) / (S.max - S.min || 1); }
 
-  var STRIP = { H: 236, pad: 10, base: 232 };
+  function drawSpark() {
+    var W = 1000, H = 150, pad = 8;
+    function px(y) { return (xOfYear(y) * W).toFixed(1); }
+    function py(v) { return (pad + yOf(v) * (H - 2 * pad)).toFixed(1); }
 
-  function mix(a, b, t) {
-    function r(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
-    var A = r(a), B = r(b);
-    return 'rgb(' + Math.round(A[0] + (B[0] - A[0]) * t) + ',' + Math.round(A[1] + (B[1] - A[1]) * t) + ',' + Math.round(A[2] + (B[2] - A[2]) * t) + ')';
-  }
-
-  /* One bar per year, oldest at the left: the strip is the timeline and the control.
-     A series with missing years simply has no bar where the year is unverified. */
-  function drawStrip() {
-    var W = 1000, H = STRIP.H, pad = STRIP.pad, base = STRIP.base;
-    var bw = Math.max(0.6, (W / TOTAL) * 0.66);
-    var out = '';
-    S.forEach(function (p) {
-      var x = xOfYear(p[0]) * W;
-      var y = pad + yOf(p[1]) * (base - pad);
-      var t = (p[1] - S.min) / (S.max - S.min || 1);
-      out += '<rect class="nt-bar" x="' + (x - bw / 2).toFixed(2) + '" y="' + y.toFixed(2) +
-             '" width="' + bw.toFixed(2) + '" height="' + (base - y).toFixed(2) +
-             '" fill="' + mix('#3F7D8C', '#C9A24B', Math.pow(t, 1.1)) + '"/>';
-    });
-    var marks = [700, 800, 900, 1000, 1100, 1200].filter(function (y) { return y > Y0 && y < Y1; });
-    marks.forEach(function (y) {
-      var x = xOfYear(y) * W;
-      out += '<path class="nt-cent" d="M' + x.toFixed(1) + ' ' + pad + 'V' + base + '"/>';
-    });
-    var my = pad + yOf(S.mean) * (base - pad);
-    out += '<path class="nt-mean" d="M0 ' + my.toFixed(1) + 'H' + W + '"/>';
-    els.plot.innerHTML = '<svg class="nt-spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true" focusable="false">' + out + '</svg>';
-
-    if (els.axis) {
-      var labels = [Y0].concat(marks).concat([Y1]);
-      els.axis.innerHTML = labels.map(function (y, i) {
-        var cls = i === 0 ? 'first' : (i === labels.length - 1 ? 'last' : '');
-        return '<span class="' + cls + '" style="left:' + (xOfYear(y) * 100).toFixed(2) + '%">' + int(y) + '</span>';
-      }).join('');
+    /* contiguous runs, so a series with missing years is never joined across a gap */
+    var runs = [], cur = [S[0]];
+    for (var i = 1; i < S.length; i++) {
+      if (S[i][0] - S[i - 1][0] > 1) { runs.push(cur); cur = [S[i]]; } else cur.push(S[i]);
     }
+    runs.push(cur);
+
+    var out = '', gappy = S.length < TOTAL;
+    if (!gappy) {
+      var line = 'M' + S.map(function (p) { return px(p[0]) + ' ' + py(p[1]); }).join('L');
+      out += '<path class="nt-area" d="' + line + 'L' + px(Y1) + ' ' + H + 'L' + px(Y0) + ' ' + H + 'Z"/>';
+      out += '<path class="nt-line" d="' + line + '"/>';
+    } else {
+      /* a series with missing years is never joined across a gap: one stroke per
+         run of consecutive years, and a dot for every measured year */
+      S.forEach(function (p) { out += '<circle class="nt-dot" cx="' + px(p[0]) + '" cy="' + py(p[1]) + '" r="1.7"/>'; });
+    }
+    var my = py(S.mean);
+    out += '<path class="nt-mean" d="M0 ' + my + 'H' + W + '"/>';
+
+    var ticks = [0, 0.25, 0.5, 0.75, 1].map(function (t) {
+      return '<span>' + int(Math.round(Y0 + t * (Y1 - Y0))) + '</span>';
+    }).join('');
+
+    els.plot.innerHTML =
+      '<svg class="nt-spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true" focusable="false">' + out + '</svg>' +
+      '<div class="nt-ticks">' + ticks + '</div>';
   }
 
   function drawGauge() {
@@ -195,11 +187,7 @@
     var def = D.series[key];
     var v = S.byYear[year];
     els.year.textContent = int(year);
-    if (els.handle) {
-      els.handle.style.left = (2 + xOfYear(year) * 96).toFixed(3) + '%';
-      var hy = (v == null) ? 0.5 : (STRIP.pad + yOf(v) * (STRIP.base - STRIP.pad)) / STRIP.H;
-      els.handle.style.setProperty('--nt-y', (hy * 100).toFixed(1) + '%');
-    }
+    if (els.handle) els.handle.style.left = (2 + xOfYear(year) * 96).toFixed(3) + '%';
 
     if (v == null) {
       els.meters.textContent = AR ? (def.note_ar || 'القيمة مش متحققة في السنة دي') : (def.note_en || 'Not verified for this year');

@@ -813,19 +813,6 @@ html[lang="ar"] .nt-year{font-family:'IBM Plex Sans Arabic',sans-serif;font-size
 .nt-vs{margin:.28rem 0 0;font-size:.9rem;color:#93a1b8}
 .nt-rank{margin:.18rem 0 0;font-size:.9rem;color:#93a1b8}
 .nt-plot{position:relative;height:150px;margin:1.6rem 0 0}
-.nt-strip{position:relative;height:236px;margin:1.5rem 0 0}
-.nt-strip .nt-canvas{position:absolute;inset:0}
-.nt-bar{shape-rendering:crispEdges}
-.nt-cent{stroke:rgba(147,161,184,.26);stroke-width:1;stroke-dasharray:2 5;vector-effect:non-scaling-stroke}
-.nt-axis{position:relative;height:1.15rem;margin:.55rem 0 0;font-size:.66rem;color:#93a1b8;letter-spacing:.04em}
-.nt-axis span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
-.nt-axis span.first{transform:none}
-.nt-axis span.last{transform:translateX(-100%)}
-.nt-handle:after{top:var(--nt-y,50%)}
-.nt-legend i.lg-ramp{width:44px;height:8px;border:0;border-radius:2px;background:linear-gradient(90deg,#3F7D8C,#C9A24B)}
-[data-theme="light"] .nt-axis{color:#5f5747}
-[data-theme="light"] .nt-cent{stroke:rgba(95,87,71,.35)}
-[data-theme="light"] .nt-legend i.lg-ramp{background:linear-gradient(90deg,#3F7D8C,#8a6a28)}
 .nt-canvas{position:absolute;inset:0}
 .nt-spark{position:absolute;inset:0;width:100%;height:100%}
 .nt-line{fill:none;stroke:#C9A24B;stroke-width:1.3;vector-effect:non-scaling-stroke;opacity:.9}
@@ -835,7 +822,7 @@ html[lang="ar"] .nt-year{font-family:'IBM Plex Sans Arabic',sans-serif;font-size
 .nt-ticks{position:absolute;left:0;right:0;bottom:-1.6rem;display:flex;justify-content:space-between;padding:0 8px;font-size:.66rem;color:#93a1b8;letter-spacing:.04em}
 .nt-ticks span{flex:0 0 auto}.nt-ticks span:first-child{text-align:left}.nt-ticks span:last-child{text-align:right}
 .nt-range{position:absolute;inset:0;width:100%;height:100%;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:ew-resize;touch-action:pan-y}
-html[lang="ar"] .nt-range{direction:ltr}
+html[lang="ar"] .nt-range{direction:rtl}
 .nt-range:focus{outline:none}
 .nt-range:focus-visible{outline:2px solid #C9A24B;outline-offset:6px;border-radius:8px}
 .nt-range::-webkit-slider-runnable-track{height:100%;background:transparent;border:0}
@@ -871,7 +858,7 @@ html[lang="ar"] .nt-range{direction:ltr}
  .nt-gauge svg{width:44px;height:140px}
  .nt-year{font-size:2.2rem}
  html[lang="ar"] .nt-year{font-size:1.65rem}
- .nt-strip{height:176px}
+ .nt-plot{height:128px}
  .nt-range::-webkit-slider-thumb{height:128px}
  .nt-range::-moz-range-thumb{height:128px}
  .nt-meters{font-size:.94rem}
@@ -899,7 +886,7 @@ html[dir="rtl"] .nt-photo{margin:1.2rem auto 1.4rem 0}
 <figcaption>قطاع في مقياس النيل بجزيرة الروضة، وعمود القياس قائم في وسطه. <i>وصف مصر</i>، ١٨٠٩. ملك عام.</figcaption>
 </figure>
 <p class="nt-drag">اسحب على الشريط لترى منسوب كل سنة، من ٦٢٢ إلى ١٢٨٤.</p>
-<p>ستمائة وثلاث وستون سنة من أدنى منسوب بلغه النيل في كل عام، محفوظة سنة بسنة. اسحب على الشريط، أو ركّز عليه واستخدم أسهم لوحة المفاتيح، واعرف موقع سنة واحدة بين السنين كلها.</p>
+<p>ستمائة وثلاث وستون سنة من أدنى منسوب بلغه النيل في كل عام، محفوظة سنة بسنة. اسحب الخط، أو ركّز عليه واستخدم أسهم لوحة المفاتيح، واعرف موقع سنة واحدة بين السنين كلها.</p>
 <p class="nt-lead">هذه القيم أدنى منسوب سنوي، وليست ذروة الفيضان.</p>
 <div class="nt-wrap" id="nt-root">
   <div class="nt-body">
@@ -911,11 +898,10 @@ html[dir="rtl"] .nt-photo{margin:1.2rem auto 1.4rem 0}
       <p class="nt-rank"></p>
     </div>
   </div>
-  <div class="nt-strip">
+  <div class="nt-plot">
     <div class="nt-canvas"></div>
     <input class="nt-range" type="range" aria-label="السنة، من ٦٢٢ إلى ١٢٨٤">
   </div>
-  <div class="nt-axis" aria-hidden="true"></div>
   <div class="nt-legend">
     <span class="lg"><i></i>أدنى منسوب سنوي</span>
     <span class="lg"><i class="lg-mean"></i>متوسط ٦٦٣ سنة</span>
@@ -1010,7 +996,7 @@ html[lang="ar"] footer .f-dt,html[lang="ar"] footer .f-cop{font-family:'IBM Plex
 <!-- End Cloudflare Web Analytics -->
 <script src="/assets/theme/theme.js?v=1" defer></script>
 <script src="/assets/js/events.js" defer></script>
-<script src="/assets/js/pages/tools-nilometer.js?v=4" defer></script>
+<script src="/assets/js/pages/tools-nilometer.js?v=3" defer></script>
 <script src="/assets/js/footer-pylon.js?v=2" defer></script>
 <script src="/assets/js/footer-nilometer.js?v=5" defer></script>
 <script>/* The tool is the page: no splash screen to sit through. */
