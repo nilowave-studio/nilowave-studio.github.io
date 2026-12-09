@@ -55,8 +55,10 @@
     setTimeout(function () {
       paint(1);
       el.classList.add('is-open');
+      window.__gateOpenAt = Math.round(now() - t0);
       setTimeout(function () {
         el.classList.add('is-gone');
+        window.__gateGoneAt = Math.round(now() - t0);
         root.classList.remove('gl-lock');
         setTimeout(function () {
           if (el.parentNode) el.parentNode.removeChild(el);
