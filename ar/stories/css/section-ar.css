@@ -1,0 +1,250 @@
+/* Nilowave — قصص مصرية، النسخة العربية.
+   قسم السكرول لـ /ar/stories/. RTL، كحلي وذهبي، نفس بنية النسخة الإنجليزية
+   (ar/stories/css/section-en.css في /stories) مع فروق الطباعة العربية.
+   ملاحظات RTL: الاتجاه بيتحكم فيه dir="rtl" على <html>، والجريد بيقلب نفسه
+   لوحده، فمفيش أي transform:scaleX أو عكس يدوي في الملف ده. */
+
+@font-face{font-family:Cairo;font-style:normal;font-weight:400;font-display:swap;
+  src:url(/stories/fonts/cairo-arabic-400-normal.woff2) format("woff2");
+  unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+2010-2011;}
+@font-face{font-family:Cairo;font-style:normal;font-weight:400;font-display:swap;
+  src:url(/stories/fonts/cairo-latin-400-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+2000-206F,U+20A0-20BF,U+2122;}
+@font-face{font-family:Cairo;font-style:normal;font-weight:600;font-display:swap;
+  src:url(/stories/fonts/cairo-arabic-600-normal.woff2) format("woff2");
+  unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+2010-2011;}
+@font-face{font-family:Cairo;font-style:normal;font-weight:600;font-display:swap;
+  src:url(/stories/fonts/cairo-latin-600-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+2000-206F,U+20A0-20BF,U+2122;}
+@font-face{font-family:Cairo;font-style:normal;font-weight:700;font-display:swap;
+  src:url(/stories/fonts/cairo-arabic-700-normal.woff2) format("woff2");
+  unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F,U+2010-2011;}
+@font-face{font-family:Cairo;font-style:normal;font-weight:700;font-display:swap;
+  src:url(/stories/fonts/cairo-latin-700-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+2000-206F,U+20A0-20BF,U+2122;}
+
+:root{
+  --navy:#0b1220;
+  --navy-2:#0e1727;
+  --navy-3:#131e33;
+  --gold:#c9a24b;
+  --gold-light:#e4c87a;
+  --champ:#ead9ae;
+  --ivory:#fff8e2;
+  --text:#e9eef7;
+  --dim:#93a1b8;
+  --muted:rgba(234,217,174,.66);
+  --rule:rgba(201,162,75,.26);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{
+  margin:0;
+  background:var(--navy);
+  color:var(--ivory);
+  font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* ---------- fixed atmosphere ---------- */
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aurora .glow{
+  position:absolute;width:120vmax;height:120vmax;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle at 50% 50%, rgba(201,162,75,.16) 0%, rgba(201,162,75,.06) 32%, rgba(11,18,32,0) 62%);
+  will-change:transform,opacity;
+}
+.aurora .glow.b{background:radial-gradient(circle at 50% 50%, rgba(228,200,122,.10) 0%, rgba(11,18,32,0) 58%)}
+.waves{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5}
+.waves svg{width:100%;height:100%}
+.waves path{fill:none;stroke:var(--gold);stroke-width:1;opacity:.18}
+.grain{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
+  background-image:radial-gradient(rgba(255,255,255,.7) .5px, transparent .5px);
+  background-size:3px 3px;
+}
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:16px clamp(16px,4vw,40px);
+  background:linear-gradient(to bottom,rgba(11,18,32,.92),rgba(11,18,32,.55) 70%,rgba(11,18,32,0));
+  backdrop-filter:blur(8px);
+}
+.nav .brand{font-weight:700;font-size:12px;letter-spacing:.24em;color:var(--champ);white-space:nowrap;direction:ltr}
+.nav nav{display:flex;align-items:center;gap:clamp(12px,2vw,26px);font-size:13px;color:var(--dim)}
+.nav nav a{transition:color .2s;white-space:nowrap}
+.nav nav a:hover,.nav nav a[aria-current]{color:var(--gold)}
+@media (max-width:420px){
+  .nav{padding:14px 16px;gap:10px}
+  .nav .brand{font-size:11px;letter-spacing:.18em}
+  .nav nav{font-size:12px;gap:12px}
+}
+
+/* ---------- hero ---------- */
+main{position:relative;z-index:2}
+.hero{
+  min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  padding:120px clamp(18px,6vw,64px) 90px;position:relative;
+}
+.hero .kicker{
+  display:flex;align-items:center;gap:12px;
+  color:var(--gold);font-size:13px;letter-spacing:.02em;margin:0 0 26px;
+}
+.hero .kicker::after{content:"";height:1px;flex:0 0 64px;background:var(--rule)}
+.hero h1{
+  margin:0;font-weight:700;line-height:1.18;
+  font-size:clamp(46px,11vw,124px);
+  padding-inline-end:.05em; /* تنفّس بصري للحرف العربي عند حد الهامش */
+}
+.hero h1 .line{display:block;overflow:visible}
+.hero h1 .line > span{display:block}
+.hero h1 .gold{
+  color:transparent;background:linear-gradient(100deg,var(--gold-light),var(--gold) 45%,#8c6c26 100%);
+  -webkit-background-clip:text;background-clip:text;
+}
+.hero .sub{
+  margin:26px 0 0;max-width:46ch;font-size:clamp(14px,2.2vw,17px);line-height:2.05;color:var(--dim);
+}
+.hero .meta{
+  margin-top:34px;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:12.5px;color:var(--champ);
+}
+.hero .meta span{display:inline-flex;align-items:center;gap:8px}
+.hero .meta span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.scroll-hint{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  color:var(--gold);font-size:11.5px;
+}
+.scroll-hint .bar{width:1px;height:52px;background:linear-gradient(to bottom,var(--gold),transparent);animation:drop 2.4s ease-in-out infinite}
+@keyframes drop{0%,100%{opacity:.25;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+@media (max-width:640px){
+  .hero .kicker{font-size:12px;gap:10px}
+  .hero .kicker::after{display:none}
+}
+
+/* ---------- story sequence ---------- */
+.sequence{position:relative}
+.story{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+.story .stage{
+  width:100%;max-width:var(--max);margin:0 auto;
+  max-height:100svh;
+  padding:clamp(64px,8vh,104px) clamp(18px,5vw,48px);
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,64px);align-items:center;
+}
+/* القسم المقلوب: الغلاف شمال والنص يمين. order بيمشي مع اتجاه الجريد في RTL */
+.story--alt .stage{grid-template-columns:.95fr 1.05fr}
+.story--alt .copy{order:2}
+.story--alt .art{order:1}
+.story .copy{position:relative}
+.story .num{
+  font-size:clamp(34px,4.4vw,52px);font-weight:700;line-height:1.05;
+  color:rgba(201,162,75,.74);
+  margin-bottom:8px;
+}
+.story h2{
+  margin:0;font-size:clamp(27px,4.6vw,50px);font-weight:700;line-height:1.35;color:#fff;
+  text-wrap:balance;
+}
+.story .en{
+  margin:12px 0 0;font-size:clamp(11px,1.6vw,13px);letter-spacing:.26em;color:var(--gold);
+  direction:ltr;text-align:right;text-transform:uppercase;line-height:1.7;
+}
+.story p.desc{
+  margin:18px 0 0;font-size:clamp(14px,1.9vw,16.5px);line-height:2.05;color:var(--dim);max-width:48ch;
+}
+.story .facts{
+  display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;font-size:12.5px;color:var(--champ);
+}
+.story .facts i{
+  font-style:normal;border:1px solid var(--rule);border-radius:999px;padding:6px 13px;
+  background:rgba(255,248,226,.03);
+}
+.story .read{
+  display:inline-flex;align-items:center;gap:10px;margin-top:26px;
+  font-size:14.5px;font-weight:700;color:var(--gold-light);
+  border-bottom:1px solid var(--rule);padding-bottom:6px;transition:gap .25s,color .25s;
+}
+.story .read:hover{gap:16px;color:var(--ivory)}
+/* السهم في RTL بيشاور شمال، وده اتجاه التقدّم الطبيعي — مفيش أي عكس */
+.story .read .arrow{display:inline-block;font-size:15px;line-height:1}
+
+.story .art{position:relative;perspective:1400px}
+.story .art .plate{
+  position:relative;border-radius:6px;overflow:hidden;
+  max-height:min(64svh,640px);
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.85), 0 0 0 1px rgba(201,162,75,.22);
+  will-change:transform;
+}
+.story .art .plate img{width:100%;height:100%;max-height:min(64svh,640px);object-fit:cover;object-position:center 22%}
+.story .art .plate::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(11,18,32,.72),rgba(11,18,32,0) 46%);
+}
+.story .art .chip{
+  position:relative;display:inline-block;margin-top:14px;
+  background:var(--navy-2);border:1px solid var(--rule);border-radius:4px;
+  padding:10px 16px;font-size:12px;color:var(--gold);
+  box-shadow:0 18px 40px -24px #000;
+}
+@media (max-width:900px){
+  /* المحتوى على الموبايل أطول من الشاشة: السكشن يكبر بدل ما يقص الكلام،
+     والغلاف يظهر كامل بنسبته بدل ما يتقص من تحت */
+  .story{overflow:visible}
+  .story .stage{max-height:none;grid-template-columns:1fr;gap:30px;padding-top:92px;padding-bottom:92px}
+  .story--alt .stage{grid-template-columns:1fr}
+  .story--alt .copy,.story--alt .art{order:0}
+  .story .art{order:-1}
+  .story--alt .art{order:-1}
+  .story .num{font-size:clamp(38px,11vw,56px)}
+  .story .art .plate{max-height:none;aspect-ratio:827/1170}
+  .story .art .plate img{max-height:none;height:100%;object-fit:cover;object-position:center}
+}
+
+/* ---------- قادم في المكتبة ---------- */
+.library{
+  position:relative;z-index:2;
+  max-width:var(--max);margin:0 auto;padding:clamp(56px,8vw,96px) clamp(18px,5vw,48px) 0;
+}
+.library h2{margin:0 0 18px;font-size:clamp(20px,3.4vw,26px);font-weight:700;color:#fff}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{
+  display:flex;align-items:center;gap:10px;
+  background:var(--navy-2);border:1px solid var(--rule);border-radius:999px;
+  padding:9px 16px;font-size:13.5px;color:#fff;
+}
+.chips em{font-style:normal;font-size:11.5px;color:var(--dim);border:1px solid var(--rule);border-radius:999px;padding:2px 10px}
+
+/* ---------- closing ---------- */
+.closing{
+  position:relative;z-index:2;padding:clamp(64px,10vw,130px) clamp(18px,6vw,64px) 40px;
+  text-align:center;
+}
+.closing h2{margin:0 auto;max-width:24ch;font-size:clamp(23px,4.2vw,42px);line-height:1.5;font-weight:700;color:#fff}
+.closing p{margin:22px auto 0;max-width:54ch;color:var(--dim);line-height:2.05;font-size:15px}
+
+footer.site{
+  position:relative;z-index:2;margin-top:clamp(40px,7vw,90px);
+  border-top:1px solid var(--rule);padding:44px clamp(18px,6vw,64px);
+  display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;
+  font-size:13px;color:var(--dim);
+}
+footer.site .brandline{display:flex;flex-direction:column;gap:6px}
+footer.site .brandline strong{color:var(--ivory);font-size:15px;font-weight:600}
+footer.site .links{display:flex;flex-wrap:wrap;gap:18px}
+footer.site a:hover{color:var(--gold-light)}
+footer.site .pylon{width:100%;display:flex;justify-content:center;margin-top:8px;opacity:.7}
+footer.site .pylon svg{width:120px;height:auto}
+
+/* reveal base — hidden only when JS is on */
+html.js [data-reveal]{opacity:0;transform:translateY(28px)}
+@media (prefers-reduced-motion:reduce){
+  html.js [data-reveal]{opacity:1;transform:none}
+  .scroll-hint .bar{animation:none}
+}
