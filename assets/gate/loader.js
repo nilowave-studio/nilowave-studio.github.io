@@ -29,7 +29,16 @@
 
   function paint(p) {
     var v = Math.max(0.04, Math.min(1, p));
-    if (seam) { seam.style.opacity = String(0.35 + 0.65 * v); seam.style.transform = 'translateX(-50%) scaleY(' + (0.55 + 0.45 * v) + ')'; }
+    if (seam) {
+      /* the crack stays a thin line: 3px -> 12px, never wider. Light grows in
+         brightness and in how far it bleeds onto the stone, not in width. */
+      var w = 3 + 9 * v;
+      seam.style.width = w.toFixed(1) + 'px';
+      seam.style.marginLeft = (-w / 2).toFixed(1) + 'px';
+      seam.style.opacity = String(0.35 + 0.65 * v);
+      seam.style.transform = 'scaleY(' + (0.55 + 0.45 * v) + ')';
+      seam.style.filter = 'blur(.4px) drop-shadow(0 0 ' + Math.round(15 + 45 * v) + 'px rgba(255,214,140,' + (0.45 + 0.45 * v).toFixed(2) + '))';
+    }
     if (glow) { glow.style.opacity = String(0.10 + 0.55 * v); glow.style.transform = 'translate(-50%,-50%) scale(' + (0.35 + 0.5 * v) + ')'; }
   }
 

@@ -1336,10 +1336,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   background:radial-gradient(closest-side,rgba(255,244,214,.96),rgba(255,222,158,.55) 26%,rgba(201,162,75,.18) 54%,rgba(11,18,32,0) 76%);
   opacity:.08;transition:opacity calc(.5s * var(--gl-k)) ease,transform calc(.52s * var(--gl-k)) ease;pointer-events:none;z-index:0}
 #gate-load .gl-leaf{z-index:2}
-#gate-load .gl-seam{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;transform:translateX(-50%) scaleY(.5);transform-origin:center;z-index:3;
+#gate-load .gl-seam{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;transform:scaleY(.5);transform-origin:center;z-index:3;
   background:linear-gradient(180deg,rgba(255,240,200,0) 0%,rgba(255,236,186,.95) 20%,#fff8e6 50%,rgba(255,236,186,.95) 80%,rgba(255,240,200,0) 100%);
   filter:blur(.4px) drop-shadow(0 0 16px rgba(255,214,140,.9));opacity:.35;transition:opacity calc(.16s * var(--gl-k)) ease-out,transform calc(.5s * var(--gl-k)) ease}
-#gate-load.is-open .gl-seam{opacity:0;transform:translateX(-50%) scaleY(1) scaleX(30)}
+#gate-load.is-open .gl-seam{opacity:0;transform:scaleY(1)}
 #gate-load.is-open .gl-glow{opacity:.92;transform:translate(-50%,-50%) scale(1.5)}
 #gate-load.is-gone{opacity:0;pointer-events:none}
 html.gl-slow #gate-load{--gl-k:4}
