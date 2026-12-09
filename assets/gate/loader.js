@@ -12,10 +12,12 @@
   var seam = el.querySelector('.gl-seam');
   var glow = el.querySelector('.gl-glow');
   var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
-  var CLOSED_MAX = 800;   /* longest we hold the leaves shut */
-  var CLOSED_MIN = 320;   /* shortest, so the gate is seen */
-  var OPEN = 520;         /* the leaves swing */
-  var FADE = 300;         /* the light takes the overlay away */
+  /* recording aid: window.__gateScale slows every step for a screen recording */
+  var S = (typeof window.__gateScale === 'number' && window.__gateScale > 0) ? window.__gateScale : 1;
+  var CLOSED_MAX = 620 * S;   /* longest we hold the leaves shut */
+  var CLOSED_MIN = 240 * S;   /* shortest, so the gate is seen */
+  var OPEN = 430 * S;         /* the leaves swing */
+  var FADE = 220 * S;         /* the light takes the overlay away */
   var done = false;
 
   root.classList.add('gl-lock');
