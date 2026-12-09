@@ -35,11 +35,11 @@ Arabic Presentation Templates — three PowerPoint decks designed right to left 
 
 ---
 
-## 2. Video Creator Set
+## 2. Video Creator Set (English)
 
 **Name:** Video Creator Set — Production Skills Library + Editor Asset Pack
 
-**Price:** $19 (separate: $24 · save $5)
+**Price:** $18 (separate: $24 · save $6)
 
 **Short line:**
 A working standard for the edit, plus the LUTs, sounds and transitions to finish it. Two products in one bundle.
@@ -54,7 +54,7 @@ Video Production Skills Library — 111 skills in 13 groups, each tagged core, p
 
 Video Editor Asset Pack — 12 colour LUTs (.cube), 30 synthesized sound effects (WAV, 48 kHz stereo) and 6 alpha transitions. The LUTs are named for what they do: Nile Gold, Delta Teal, Clean Bright, Soft Film, Moody Blue, Warm Sunset, Vivid Pop, Faded Matte, Cool Day, Desert Dust, Night Drive, Mono Silver.
 
-**Price:** bought separately the two cost $24. The bundle is $19, a saving of $5.
+**Price:** bought separately the two cost $24. The bundle is $18, a saving of $6.
 
 **Know the limits:** the library is written guidance, not footage. The LUTs are .cube files for editors that read them. The sounds are utility effects, not a music library, and they are cleared for your own edits only. Nothing here licenses music for broadcast.
 
@@ -63,6 +63,39 @@ Video Editor Asset Pack — 12 colour LUTs (.cube), 30 synthesized sound effects
 **Cover:** `assets/covers/video-creator-set.jpg` (600×600)
 
 **Arabic name for the listing:** حزمة صانع الفيديو — مكتبة المهارات وحزمة الأدوات
+
+---
+
+## 2b. باقة صانع المحتوى — عربي (Arabic edition of the same bundle)
+
+**Name:** باقة صانع المحتوى — عربي
+
+**Store link:** `nilowave.gumroad.com/l/video-creator-set-ar`
+
+**Price:** $15 (separate: $18 · save $3)
+
+**Site page:** `/ar/products/video-creator-set/`
+
+**Short line:**
+مكتبة مهارات إنتاج الفيديو بالعربي، ومعها حزمة الأدوات: LUT وأصوات وانتقالات تُكمل الشغل. منتجان في باقة واحدة.
+
+**Description:**
+
+نص الباقة: المكتبة بالعربي، والأدوات زي ما هي.
+
+**What is inside**
+
+مكتبة مهارات إنتاج الفيديو (عربي) — ١١١ مهارة في ١٣ مجموعة، كل واحدة موسومة أساسية أو احترافية أو سينمائية، ومعها خط إنتاج من ١٢ خطوة من البريف إلى النشر.
+
+حزمة أدوات المونتاج — ١٢ LUT بصيغة .cube، و٣٠ مؤثرًا صوتيًا (WAV، ٤٨ كيلوهرتز ستيريو) و٦ انتقالات بقناة ألفا.
+
+**Price:** شراء المنتجين منفصلين بـ$18. والباقة بـ$15، توفير $3.
+
+**Know the limits:** المكتبة إرشاد مكتوب وليست مادة مصوّرة. ملفات LUT بصيغة .cube تعمل في البرامج التي تقرأها. والأصوات مؤثرات خدمية وليست مكتبة موسيقى، وهي مرخّصة لمونتاجك أنت فقط.
+
+**Cover:** `assets/covers/video-creator-set-ar.jpg` (600×600)
+
+**Note:** the English edition of this bundle is a separate listing (section 2, $18).
 
 ---
 
