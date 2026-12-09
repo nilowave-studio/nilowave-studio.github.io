@@ -1,0 +1,39 @@
+/* Nilowave motion demo: navy, gold, cream. Logical properties only, so RTL is the default, not a patch. */
+:root{--navy:#0B1220;--navy2:#111A2E;--gold:#C9A24B;--cream:#EAE6DA;--mute:#9AA3B5;--line:#243049}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--navy);color:var(--cream)}
+body{font-family:Inter,system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:600;margin:0}
+a{color:inherit}
+.wrap{max-width:1080px;margin-inline:auto;padding-inline:24px}
+.m-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:20px}
+.m-brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Cormorant Garamond",serif;font-size:1.3rem}
+.m-langs{display:flex;gap:8px;font-size:.85rem}
+.m-langs a{border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;color:var(--mute)}
+.m-langs a[aria-current="true"]{border-color:var(--gold);color:var(--gold)}
+.m-hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;gap:18px;padding-block:80px 40px}
+.m-kicker{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0}
+.m-title{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.08;margin:0;max-width:20ch}
+.m-title .m-w{display:inline-block;white-space:nowrap}
+.m-title .m-w:last-of-type{color:var(--gold)}
+.m-sub{color:var(--mute);font-size:1.05rem;max-width:52ch;margin:0}
+.m-chips{display:flex;flex-wrap:wrap;gap:8px;margin-block-start:6px}
+.m-chips span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.8rem;color:var(--mute)}
+.m-cue{margin-block-start:26px;display:flex;align-items:center;gap:10px;color:var(--mute);font-size:.85rem}
+.m-cue i{display:block;inline-size:1px;block-size:34px;background:linear-gradient(var(--gold),transparent)}
+.m-sticky{position:relative;padding-block:40px 0}
+.m-pin{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:26px;overflow:hidden}
+.m-h2{font-size:clamp(1.6rem,3.4vw,2.5rem);max-width:24ch}
+.m-track{display:flex;gap:18px;will-change:transform}
+.m-card{flex:none;inline-size:min(74vw,320px);background:var(--navy2);border:1px solid var(--line);border-radius:18px;padding:22px;min-block-size:210px;display:flex;flex-direction:column;gap:10px}
+.m-card b{font-family:"Cormorant Garamond",serif;font-size:1.5rem;font-weight:600}
+.m-card p{margin:0;color:var(--mute);font-size:.92rem}
+.m-card span{color:var(--gold);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.m-count{display:flex;align-items:baseline;gap:10px;color:var(--mute)}
+.m-count b{font-family:"Cormorant Garamond",serif;font-size:3rem;color:var(--gold);line-height:1}
+.m-count small{font-size:.9rem}
+.m-reveal{padding-block:120px}
+.m-words{font-family:"Cormorant Garamond",serif;font-size:clamp(1.7rem,4vw,3rem);line-height:1.4;max-width:26ch;margin:0}
+.m-words .m-w{display:inline-block;white-space:nowrap}
+.m-end{padding-block:80px 60px;color:var(--mute);font-size:.9rem;border-block-start:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.m-track{transform:none!important}}
