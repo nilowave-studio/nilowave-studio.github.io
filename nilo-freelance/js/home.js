@@ -192,6 +192,13 @@ function niloEmblem(kind) {
       '<div class="cards">' + TOOLS.map(function (c) {
         return '<a class="card click nh-card" href="' + c[0] + '"><div class="linkcard">' + U.icon(c[1]) + '<div><h3>' + esc(t(c[2])) + '</h3><small>' + esc(t(c[3])) + '</small></div></div></a>';
       }).join('') + '</div>';
+    h += '<section class="nh-priv"><h2>' + esc(t('homePrivTitle')) + '</h2>' +
+      '<p>' + esc(t('homePrivBody')) + '</p>' +
+      '<a class="nh-priv-l" href="/privacy/">' + esc(t('homePrivLink')) + '</a></section>';
+    h += '<section class="nh-install"><h2>' + esc(t('homeInstallTitle')) + '</h2><ol>' +
+      '<li><b>' + U.nd(1) + '</b><span>' + esc(t('homeInstall1')) + '</span></li>' +
+      '<li><b>' + U.nd(2) + '</b><span>' + esc(t('homeInstall2')) + '</span></li>' +
+      '<li><b>' + U.nd(3) + '</b><span>' + esc(t('homeInstall3')) + '</span></li></ol></section>';
     h += '<footer class="nh-end"><div class="nh-end-brand">' + MARK + '<b>Nilowave Studio</b></div>' +
       '<p class="nh-end-tag">' + esc(t('homeKicker')) + '</p>' +
       '<p class="nh-end-txt">' + esc(t('homeEnd')) + '</p>' +

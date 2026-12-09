@@ -480,3 +480,13 @@ body.has-update .tabbar a[href="#/more"]::after,body.has-update .side a[href="#/
 .nh-step span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nh-step:hover,.nh-step:focus-visible{border-color:rgba(201,162,75,.55)}
 @media (max-width:560px){.nh-steps{flex-direction:column;gap:6px}}
+
+/* privacy block and install steps on the home screen */
+.nh-priv,.nh-install{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;margin:14px 0}
+.nh-priv h2,.nh-install h2{margin:0 0 8px;font-size:1.05rem;color:var(--text)}
+.nh-priv p{margin:0 0 10px;color:var(--mute);font-size:.92rem;line-height:1.7}
+.nh-priv-l{color:var(--gold);font-size:.88rem;text-decoration:none}
+.nh-priv-l:hover{text-decoration:underline}
+.nh-install ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.nh-install li{display:flex;align-items:flex-start;gap:10px;font-size:.92rem;color:var(--mute);line-height:1.6}
+.nh-install li b{flex:none;width:24px;height:24px;border-radius:999px;background:rgba(201,162,75,.14);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:600}

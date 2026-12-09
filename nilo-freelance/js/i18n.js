@@ -78,7 +78,14 @@
     duplicate: ['نسخ', 'Duplicate'], print: ['طباعة', 'Print'], back: ['رجوع', 'Back'], view: ['عرض', 'View'],
     invoiceTitle: ['فاتورة', 'INVOICE'], quoteTitle: ['عرض سعر', 'QUOTATION'], reportTitle: ['تقرير شهري', 'Monthly report'],
     balance: ['الرصيد المستحق', 'Outstanding'], billedTotal: ['إجمالي الفواتير', 'Total invoiced'], hrs: ['س', 'h'],
-    linkedInvoice: ['مرتبط بفاتورة', 'Linked invoice'], fromInvoice: ['من فاتورة', 'From invoice']
+    linkedInvoice: ['مرتبط بفاتورة', 'Linked invoice'], fromInvoice: ['من فاتورة', 'From invoice'],
+    homePrivTitle: ['بياناتك على جهازك', 'Your data stays on your device'],
+    homePrivBody: ['من غير حساب ومن غير سيرفر. كل عميل وفاتورة وساعة بتتسجل على جهازك، وتصدّرها كلها متى شئت.', 'No account and no server. Every client, invoice and hour is stored on your device, and you export the lot whenever you want.'],
+    homePrivLink: ['سياسة الخصوصية', 'Privacy policy'],
+    homeInstallTitle: ['ثبّته في تلات خطوات', 'Install it in three steps'],
+    homeInstall1: ['افتح التطبيق من متصفح جهازك.', 'Open the app in your device browser.'],
+    homeInstall2: ['من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية».', 'From the browser menu, choose "Add to Home screen".'],
+    homeInstall3: ['يفتح بعدها زي أي تطبيق، ويشتغل بدون إنترنت.', 'It then opens like any app and works without a connection.']
   };
   /* Extra dictionaries (v2 keys for every language, plus fr/es/de/tr/hi/ur for the older keys). */
   var X = {};
