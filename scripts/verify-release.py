@@ -202,11 +202,58 @@ def check_nav_css():
     return bad, 'checked %d page types' % len(PROBE_PAGES)
 
 
+
+APP_DIRS = ('nilo-finishes', 'nilo-freelance')
+APP_SKIP = {'.git', 'node_modules'}
+
+
+def check_apps():
+    """The two app folders are builds of their own repos. Two things must hold or
+    the build stops here: no retired host anywhere in them (the apps are published
+    at nilowave.pages.dev, and a share link or canonical naming the github.io
+    mirror sends people to the mirror), and every path an app's sw.js precaches
+    exists on disk (caches.addAll rejects on one missing file, so the worker never
+    installs and updates stop arriving)."""
+    bad = []
+    for app in APP_DIRS:
+        if not os.path.isdir(app):
+            continue
+        for root, dirs, files in os.walk(app):
+            dirs[:] = [d for d in dirs if d not in APP_SKIP]
+            for name in files:
+                path = os.path.join(root, name)
+                if os.path.splitext(name)[1].lower() in ('.mp4', '.pdf', '.woff2', '.woff', '.ttf',
+                                                         '.png', '.jpg', '.jpeg', '.webp', '.ico', '.gif', '.zip'):
+                    continue
+                try:
+                    text = open(path, encoding='utf-8', errors='ignore').read()
+                except OSError:
+                    continue
+                if 'nilowave-studio.github.io' in text:
+                    bad.append('%s: retired host nilowave-studio.github.io' % path)
+        sw = os.path.join(app, 'sw.js')
+        if not os.path.isfile(sw):
+            bad.append('%s: no sw.js' % app)
+            continue
+        src = open(sw, encoding='utf-8').read()
+        m = re.search(r"const FILES = \[(.*?)\];", src, re.S)
+        if not m:
+            bad.append('%s: sw.js has no FILES list' % app)
+            continue
+        for listed in re.findall(r"'([^']+)'", m.group(1)):
+            if listed == './':
+                continue
+            if not os.path.exists(os.path.join(app, listed)):
+                bad.append('%s: sw.js precaches %s, not on disk' % (app, listed))
+    return bad
+
+
 def main():
     failed = False
     for label, fn in (('asset references', check_refs), ('build stamps', check_stamps),
                       ('og:title on pages with a header', check_og_title),
-                      ('nav.css version', check_nav_version)):
+                      ('nav.css version', check_nav_version),
+                      ('app builds', check_apps)):
         bad = fn()
         if bad:
             failed = True

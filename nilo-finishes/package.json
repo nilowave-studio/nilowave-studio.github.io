@@ -1,0 +1,7 @@
+{
+ "name": "nilo-finishes",
+ "private": true,
+ "scripts": {
+  "build": "node scripts/preflight.mjs"
+ }
+}

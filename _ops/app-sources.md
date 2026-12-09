@@ -61,3 +61,19 @@ has updated.
 
 `scripts/bump-cache.mjs` moves a `-rN` build revision on each cache name. A publish that
 does not change the cache name is invisible to a tab that is already open.
+
+## The gates that keep this from drifting back
+
+Both app repos carry `scripts/preflight.mjs`, which exits non-zero when the retired
+github.io host appears in any shipped file or when their `sw.js` lists a path that is
+not on disk. It runs as `npm run build`, on every push through `.githooks/pre-push`
+(`git config core.hooksPath .githooks`), and in `.github/workflows/preflight.yml` in
+the freelance repo (the finishes repo needs a token with the `workflow` scope before
+its workflow file can be added).
+
+This repo repeats the same two checks as `check_apps()` in `scripts/verify-release.py`,
+so a copy that reintroduces either problem fails the release check before the push.
+
+`scripts/bump-cache.mjs` reads the cache name from `git show HEAD:<file>` and only
+increments when the working copy matches what is already published, so a publish
+always lands with a cache name that differs from the live one.

@@ -301,7 +301,7 @@ function initPlan2D() {
     win.document.write('<html dir="rtl"><head><meta charset="utf-8"><title>' + esc(p2.name) + '</title>' +
       '<style>body{font-family:Cairo,sans-serif;background:#fff;color:#111;padding:24px}h1{font-size:20px}img{max-width:100%;border:1px solid #ccc;border-radius:8px}small{color:#666}</style></head>' +
       '<body><h1>' + esc(p2.name) + ' - Nilo Finishes</h1><img src="' + img + '">' +
-      '<p><small>' + new Date().toLocaleDateString('ar-EG') + ' · الخلية = ' + p2Fmt(p2.cellM * 100) + ' سم · nilowave-studio.github.io/nilo-finishes</small></p>' +
+      '<p><small>' + new Date().toLocaleDateString('ar-EG') + ' · الخلية = ' + p2Fmt(p2.cellM * 100) + ' سم · nilowave.pages.dev/nilo-finishes</small></p>' +
       '<script>window.onload=function(){window.print()}<' + '/script></body></html>');
     win.document.close();
   }
