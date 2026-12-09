@@ -118,3 +118,9 @@ body{background:var(--navy);color:var(--text);font-family:Cairo,system-ui,-apple
 /* a card whose edition is not ready yet: same look, no link */
 .sw-card-inner{display:block;height:100%;text-decoration:none;color:inherit}
 .sw-cta--soon{color:var(--dim);border-bottom:0;cursor:default}
+
+/* English edition: one finished page image per step, no side panel */
+.rd-stage--img{display:block;padding:10px 8px}
+.rd-stage--img img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;width:auto;height:auto;
+  display:block;box-shadow:0 14px 44px rgba(0,0,0,.5)}
+@media(min-width:760px){.rd-stage--img{padding:16px}}
