@@ -44,6 +44,9 @@ function viewHome() {
     '<div class="nh-actions"><a class="nh-btn nh-gold" href="#/library">تصفح المكتبة</a><a class="nh-btn nh-ghost" href="#/projects">ابدأ مشروعك</a></div>' +
     '<a class="dsearch nh-search" href="#/search">' + icon('search') + '<span>ابحث عن خامة أو أداة أو مشروع</span></a>' + WAVES + '</section>' +
     '<div class="nh-stats"><div><b>' + ITEMS.length + '</b><small>خامة بأسعار موثقة</small></div><div><b>' + CATS.length + '</b><small>قسم تشطيب</small></div><div><b>' + NAV2.length + '</b><small>أداة وحاسبة</small></div></div>' +
+    '<p class="nh-kicker nh-k2">مراحل التشطيب بالترتيب</p>' +
+    '<ol class="nf-stages">' + DEFAULT_STAGES.map((n, i) => '<li><b>' + (i + 1) + '</b><span>' + esc(n) + '</span></li>').join('') + '</ol>' +
+    '<p class="nf-stages-note">سبع مراحل قياسية. تفتحها جوه أي مشروع وتسجّل مكتملة واحدة واحدة، والجدول الزمني يحسب المدة المتوقعة لكل مرحلة. <a href="#/projects">افتح مشاريعك</a></p>' +
     '<p class="nh-kicker nh-k2">الأقسام</p><div class="nh-cats">' + cats + '</div>' +
     '<p class="nh-kicker nh-k2">أدوات تستخدمها كل يوم</p>' +
     '<div class="cards">' + tools.map(n => '<a class="card click nh-card" href="#/' + n.route + '"><div class="linkcard">' + icon(n.icon) + '<div><h3>' + n.label + '</h3><small>' + n.desc + '</small></div></div></a>').join('') + '</div>' +

@@ -390,3 +390,12 @@ input[type=file]::file-selector-button{background:var(--card);color:var(--gold,#
 /* v1.17.1: keep page actions clear of the fixed install banner */
 body.ib-on .content{padding-bottom:170px}
 body.has-update .content{padding-bottom:70px}
+
+/* standard finishing stages, in order */
+.nf-stages{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.nf-stages li{display:flex;align-items:center;gap:8px;background:var(--panel,#131c2b);border:1px solid var(--line,#243044);border-radius:999px;padding:6px 12px 6px 10px;font-size:.86rem;color:var(--text,#e8eef7)}
+.nf-stages li b{flex:none;width:20px;height:20px;border-radius:999px;background:rgba(201,162,75,.16);color:#c9a24b;display:flex;align-items:center;justify-content:center;font-size:.74rem;font-weight:600}
+.nf-stages-note{margin:0 0 14px;color:var(--mute,#93a1b5);font-size:.82rem;line-height:1.7}
+.nf-stages-note a{color:#c9a24b;text-decoration:none}
+.nf-stages-note a:hover{text-decoration:underline}
+@media (max-width:560px){.nf-stages{gap:6px}.nf-stages li{font-size:.8rem;padding:5px 10px 5px 8px}.nf-stages li b{width:18px;height:18px;font-size:.7rem}}
