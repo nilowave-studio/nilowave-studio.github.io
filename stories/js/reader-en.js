@@ -45,7 +45,7 @@
       ? "Egyptian Stories"
       : page === lastStep()
         ? "Appendix"
-        : "English text · the page above is the Arabic edition";
+        : "English text for this page";
     body.textContent = "";
 
     if (page === 1) {
