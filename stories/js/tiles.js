@@ -76,22 +76,16 @@
     return job;
   }
 
-  function watermark(ctx, x, y, w, h, label) {
+  function watermark(ctx, x, y, w, h) {
+    /* one quiet mark in the corner: the page itself is the product, not the stamp */
     ctx.save();
-    ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
-    ctx.globalAlpha = 0.085;
+    ctx.globalAlpha = 0.12;
     ctx.fillStyle = "#ffffff";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.font = "600 " + Math.max(10, Math.round(w / 46)) + 'px Cairo, system-ui, sans-serif';
-    ctx.translate(x + w / 2, y + h / 2);
-    ctx.rotate(-Math.PI / 7);
-    var stepX = Math.max(120, w / 2.6), stepY = Math.max(70, h / 9);
-    for (var i = -8; i <= 8; i++) {
-      for (var j = -12; j <= 12; j++) {
-        ctx.fillText(label, i * stepX + (j % 2 ? stepX / 2 : 0), j * stepY);
-      }
-    }
+    ctx.textAlign = "right";
+    ctx.textBaseline = "bottom";
+    ctx.font = "600 " + Math.max(9, Math.round(w / 78)) + 'px Inter, system-ui, sans-serif';
+    if (ctx.letterSpacing !== undefined) ctx.letterSpacing = "1px";
+    ctx.fillText("NILOWAVE", x + w - Math.round(w * 0.022), y + h - Math.round(h * 0.016));
     ctx.restore();
   }
 

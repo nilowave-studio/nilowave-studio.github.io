@@ -274,6 +274,14 @@
   .desc h4{font-family:'Inter',sans-serif;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:1.6rem 0 .8rem}
   .desc ul{margin:.4rem 0 1rem;padding-inline-start:1.2rem;color:var(--mist)}
   .desc li{margin-bottom:.45rem}
+  .desc[hidden]{display:none}
+  .desc-tabs{display:flex;gap:6px;margin:0 0 14px;border-bottom:1px solid rgba(201,162,75,.25);padding-bottom:10px}
+  .desc-tab{background:none;border:1px solid transparent;color:var(--mist);font:inherit;font-size:.85rem;padding:6px 14px;border-radius:999px;cursor:pointer;transition:color .15s,border-color .15s,background .15s}
+  .desc-tab[aria-selected="true"]{color:var(--gold);border-color:rgba(201,162,75,.55);background:rgba(201,162,75,.08)}
+  .desc-tab:hover{color:var(--white)}
+  .desc-tab[lang="ar"]{font-family:'IBM Plex Sans Arabic','Cairo',sans-serif;font-size:.9rem}
+  .desc[lang="ar"]{font-family:'IBM Plex Sans Arabic','Cairo',sans-serif;line-height:1.85}
+  .desc[lang="ar"] h4{font-family:'IBM Plex Sans Arabic','Cairo',sans-serif;letter-spacing:0}
   .guarantee{margin-top:2rem;color:var(--nile);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
   @media (max-width:820px){
     .pgrid{grid-template-columns:1fr;gap:1.8rem}
@@ -348,7 +356,7 @@
     <a data-k="products" href="/catalog/">Products</a>
     <a data-k="tools" href="/tools/">Free tools</a>
     <a data-k="courses" href="/course/">Courses</a>
-    <a data-k="stories" href="/stories/">قصص مصرية</a>
+    <a data-k="stories" href="/stories/">Egyptian Stories</a>
     <a data-k="updates" href="/updates/">Updates</a>
     <a data-k="founder" href="/#founder">Founder</a>
     <a class="lang" href="/ar/" hreflang="ar">عربي</a>
@@ -371,7 +379,10 @@
       <span class="pprice">$9</span>
       <a class="btn btn-gold buybtn" href="https://nilowave.gumroad.com/l/cycff" target="_blank" rel="noopener noreferrer">Buy on Gumroad</a>
       <p class="alsoon">Also on <a href="https://payhip.com/Nilowave" target="_blank" rel="noopener noreferrer">Payhip</a> and <a href="https://ko-fi.com/nilowave" target="_blank" rel="noopener noreferrer">Ko-fi</a> (store home).</p>
-      <div class="desc" dir="auto"><p>Plan the money, the guests and the tables in one file.</p>
+      <div class="desc-tabs-wrap">
+      <div class="desc-tabs" role="tablist" aria-label="Description language"><button class="desc-tab" role="tab" type="button" data-pane="en" aria-selected="true" id="dtab-en" aria-controls="dpane-en">English</button><button class="desc-tab" role="tab" type="button" data-pane="ar" aria-selected="false" tabindex="-1" id="dtab-ar" aria-controls="dpane-ar" lang="ar" dir="rtl">العربية</button></div>
+      <div class="desc" dir="auto" data-pane="en" id="dpane-en" role="tabpanel" aria-labelledby="dtab-en">
+<p>Plan the money, the guests and the tables in one file.</p>
 <p><br></p>
 <h4>What is inside</h4>
 <ul><li>Dashboard: budget left, committed, paid and still to pay. Guests invited, confirmed, declined and waiting. Overdue payments. Checklist progress.</li><li>Budget: 11 categories with 38 lines ready (venue, food, dress and suit, photo and video, music, decor, invitations, rings and gifts, legal, transport, honeymoon, buffer). Estimate first, then enter the real price and what you paid.</li><li>Guests: 200 rows with party size, RSVP, table number, meal, gift and thank-you.</li><li>Seating: 30 tables. Seats used and free, and a warning when a table is over.</li><li>Payments: vendor, total, paid and due date. Status updates on its own: Paid, Due or Overdue.</li><li>Checklist: a timeline from 12 months out to after the wedding.</li><li>How-to guide (PDF) in English and Arabic.</li></ul>
@@ -383,12 +394,15 @@
 <p>Good to know</p>
 <ul><li>Excel file (.xlsx), made for Microsoft Excel. Not tested in Google Sheets, so we do not promise it works there.</li><li>Any currency: type amounts in the currency you pay in.</li><li>Gold cells calculate by themselves. Cream cells are yours to fill.</li><li>Sample numbers in the images are for illustration only. The files you download are blank.</li><li>A planning tool: amounts, dates and vendor terms are yours to enter and check.</li><li>Personal licence, no resale. Digital product, no refunds. Sold by Nilowave.</li></ul>
 <p><br></p>
-<p>الوصف بالعربي</p>
+      </div>
+      <div class="desc" dir="rtl" lang="ar" data-pane="ar" id="dpane-ar" role="tabpanel" aria-labelledby="dtab-ar" hidden>
 <p>خططوا للفلوس والمعازيم والترابيزات في ملف واحد.</p>
 <ul><li>لوحة متابعة: المتاح من الميزانية والمدفوع والمتبقي، والمعازيم المؤكدين والمعتذرين، والدفعات المتأخرة.</li><li>ميزانية: 11 بند رئيسي و38 تفصيلة جاهزة.</li><li>معازيم: 200 صف بعدد الأشخاص والرد ورقم الترابيزة.</li><li>ترابيزات: 30 ترابيزة بالمقاعد المستخدمة والفاضية وتنبيه لو الترابيزة زادت.</li><li>دفعات: الحالة بتتحدث لوحدها (مدفوع، مستحق، متأخر).</li><li>قائمة مهام من 12 شهر قبل الفرح لحد بعده.</li><li>دليل استخدام PDF بالعربي والإنجليزي.</li></ul>
 <p>النسخة العربية / الإنجليزية: صفحات من اليمين لليسار، وكل عنوان بالعربي والإنجليزي، والعملة EGP.</p>
 <p>ملف إكسل (.xlsx) متعمل لبرنامج مايكروسوفت إكسل. ما اتجربش على جوجل شيتس، فمش بنوعد إنه يشتغل هناك.</p>
-<p>الأرقام في الصور للتوضيح فقط. الملفات اللي هتنزلوها فاضية.</p></div>
+<p>الأرقام في الصور للتوضيح فقط. الملفات اللي هتنزلوها فاضية.</p>
+      </div>
+      </div>
       <p class="guarantee">Instant download · PDF guide included · Yours forever</p>
     </div>
   </div>
@@ -463,5 +477,6 @@ html[lang="ar"] footer .f-dt,html[lang="ar"] footer .f-cop{font-family:'IBM Plex
 <script src="/assets/js/footer-pylon.js?v=2" defer></script>
 <script src="/assets/js/footer-nilometer.js?v=5" defer></script>
 <script src="/assets/js/pattern.js?v=5" defer></script>
+<script src="/assets/js/desc-tabs.js?v=1" defer></script>
 </body>
 </html>
