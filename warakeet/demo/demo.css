@@ -1,0 +1,43 @@
+/* Warakeet motion demo: paper, ink, gold. Typography and thin rules only, no drawn shapes. */
+@font-face{font-family:'PlexAr';src:url('/assets/fonts/ibmplexsansarabic-400-arabic.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'PlexAr';src:url('/assets/fonts/ibmplexsansarabic-500-arabic.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'PlexAr';src:url('/assets/fonts/ibmplexsansarabic-600-arabic.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'PlexAr';src:url('/assets/fonts/ibmplexsansarabic-700-arabic.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Corm';src:url('/assets/fonts/cormorantgaramond-400-latin.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Corm';src:url('/assets/fonts/cormorantgaramond-600-latin.woff2') format('woff2');font-weight:600;font-display:swap}
+:root{--paper:#EFE3C8;--paper-2:#E6D7B4;--ink:#16261C;--ink-soft:#3B4B3D;--gold:#C9A24B;--gold-2:#8A6B2A;--gold-3:#E6C87F}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font-family:'PlexAr',system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wk{max-width:1120px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+.wk-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px;border-block-end:1px solid rgba(22,38,28,.16)}
+.wk-brand{font-weight:600;font-size:1.15rem;letter-spacing:.02em;text-decoration:none;color:var(--ink)}
+.wk-brand span{font-family:'Corm';font-size:.62rem;letter-spacing:.34em;color:var(--gold-2);margin-inline-start:8px}
+.wk-back{font-size:.8rem;color:var(--ink-soft);text-decoration:none;border-block-end:1px solid rgba(138,107,42,.45);padding-block-end:2px}
+
+.wk-hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;gap:20px;padding-block:64px}
+.wk-kick{font-family:'Corm';font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-2)}
+.wk-h1{font-weight:600;font-size:clamp(2.2rem,5.4vw,4.1rem);line-height:1.18;max-width:22ch}
+.wk-h1 .m-w{display:inline-block;white-space:nowrap}
+.wk-h1 .m-w:last-of-type{color:var(--gold-2)}
+.wk-sub{color:var(--ink-soft);font-size:1.02rem;max-width:46ch;font-weight:400}
+.wk-rule{block-size:1px;background:linear-gradient(to left,rgba(138,107,42,.65),rgba(138,107,42,0));margin-block:8px 4px}
+.wk-meta{display:flex;gap:26px;flex-wrap:wrap;font-size:.8rem;color:var(--ink-soft)}
+.wk-meta b{font-weight:600;color:var(--ink)}
+
+.wk-sticky{position:relative}
+.wk-pin{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:30px;overflow:hidden;padding-block:40px}
+.wk-h2{font-weight:600;font-size:clamp(1.5rem,3.2vw,2.3rem);max-width:24ch}
+.wk-track{display:flex;gap:26px;will-change:transform}
+.wk-card{flex:none;inline-size:min(70vw,270px)}
+.wk-card img{inline-size:100%;block-size:auto;border:1px solid rgba(22,38,28,.14);box-shadow:0 18px 40px rgba(22,38,28,.16);background:var(--paper-2)}
+.wk-cap{display:flex;justify-content:space-between;gap:10px;margin-block-start:12px;font-size:.8rem;color:var(--ink-soft);border-block-start:1px solid rgba(22,38,28,.14);padding-block-start:8px}
+.wk-cap i{font-family:'Corm';font-style:normal;color:var(--gold-2);letter-spacing:.14em}
+.wk-count{display:flex;align-items:baseline;gap:12px;color:var(--ink-soft);font-size:.86rem}
+.wk-count b{font-family:'Corm';font-size:3.1rem;color:var(--gold-2);line-height:1}
+
+.wk-reveal{padding-block:110px}
+.wk-words{font-weight:500;font-size:clamp(1.5rem,3.4vw,2.5rem);line-height:1.5;max-width:24ch}
+.wk-words .m-w{display:inline-block;white-space:nowrap}
+.wk-end{border-block-start:1px solid rgba(22,38,28,.16);padding-block:34px 48px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--ink-soft)}
+@media (prefers-reduced-motion:reduce){.wk-track{transform:none!important}}
