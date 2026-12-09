@@ -57,6 +57,7 @@
 
   function open() {
     if (done) return;
+    if (window.__gateHold) return;   /* verification: freeze the gate closed */
     done = true;
     var dt = now() - t0;
     var wait = Math.max(0, CLOSED_MIN - dt);
