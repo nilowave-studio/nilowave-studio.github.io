@@ -4,6 +4,13 @@
   'use strict';
   var RM = false;
   try { RM = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  /* The gate is set here. Nothing else on the page ever added .fx-ok, so every
+     gauge drew its final state and the tilt never ran. A device that allows motion
+     gets it; ?fx=off opts out, ?fx=force opts in anywhere for checking. */
+  var FXP = (location.search.match(/[?&]fx=([a-z]+)/) || [])[1] || '';
+  var SAVE = false;
+  try { SAVE = !!(navigator.connection && navigator.connection.saveData); } catch (e) {}
+  if (!RM && !SAVE && FXP !== 'off') document.documentElement.classList.add('fx-ok');
   var OK = document.documentElement.classList.contains('fx-ok');
 
   /* ---------- shared svg gradient defs ---------- */
