@@ -9,11 +9,16 @@
   var AR = (document.documentElement.lang || 'en').indexOf('ar') === 0;
   var DATA_URL = '/assets/data/nile-minima.json';
 
-  function arNum(s) { return String(s).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); }); }
-  /* results stay in Latin digits on both languages; labels alone are Arabic */
-  function dec(n, d) { return n.toFixed(d); }
-  function int(n) { return String(Math.round(n)); }
-  function pct(n) { return String(n) + (AR ? '٪' : '%'); }
+  /* The Arabic page carries Arabic-Indic digits in its own prose, so every number
+     this widget prints goes through here. Nothing is left in Latin digits. */
+  function arNum(s) {
+    return String(s).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); })
+                    .replace(/\./g, '٫');
+  }
+  function dec(n, d) { var s = n.toFixed(d); return AR ? arNum(s) : s; }
+  function int(n) { var s = String(Math.round(n)); return AR ? arNum(s) : s; }
+  /* In Arabic the percent sign leads the number: ٪٢٥, not ٢٥٪ */
+  function pct(n) { return AR ? '٪' + arNum(n) : String(n) + '%'; }
 
   var D = null, keys = [], key = 'minima', S = null, Y0 = 0, Y1 = 0, TOTAL = 0;
   var els = {};
