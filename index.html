@@ -411,7 +411,7 @@ html[data-theme=light] .nw-bead{box-shadow:0 2px 6px rgba(60,40,0,.35),0 0 0 3px
 .nw-pull:focus-visible{outline:2px solid #c9a24b;outline-offset:2px}
 html[data-theme=light] .nw-pull:focus-visible{outline-color:#8a6a1f}
 html.nw-anim body,html.nw-anim body *{transition:background-color .35s ease,color .35s ease,border-color .35s ease,fill .35s ease,stroke .35s ease!important}
-@media(max-width:640px){.nw-cord{--cord-end:2px;width:30px}.nw-thread{top:var(--cord-top,0px);height:calc(var(--cord-len,56px) + var(--pull,0px))}.nw-pull{width:30px;left:0}.nw-bead{width:14px;height:14px;margin-left:-7px}}
+@media(max-width:640px){.nw-cord{--cord-end:2px;width:18px}.nw-thread{top:var(--cord-top,0px);height:calc(var(--cord-len,56px) + var(--pull,0px))}.nw-pull{width:30px;left:0}.nw-bead{width:14px;height:14px;margin-left:-7px}}
 @media print{.nw-cord{display:none}}
 
 /* light: keep the brand gold for big display words and solid buttons, small text uses the darker gold */
@@ -1318,9 +1318,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   transition:transform .52s cubic-bezier(.55,.06,.28,1);backface-visibility:hidden;will-change:transform}
 #gate-load .gl-l{left:0;background-image:url(/assets/gate/leaf-l.jpg);transform-origin:left center;transform:translateZ(40px) rotateY(0deg)}
 #gate-load .gl-r{right:0;background-image:url(/assets/gate/leaf-r.jpg);transform-origin:right center;transform:translateZ(40px) rotateY(0deg)}
-#gate-load .gl-l::before,#gate-load .gl-r::before{content:"";position:absolute;top:0;bottom:0;width:30px}
-#gate-load .gl-l::before{right:0;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(120,102,74,.35) 38%,rgba(255,238,198,.42) 82%,rgba(255,246,220,.85) 100%);box-shadow:inset -1px 0 0 rgba(201,162,75,.9)}
-#gate-load .gl-r::before{left:0;background:linear-gradient(270deg,rgba(0,0,0,.55),rgba(120,102,74,.35) 38%,rgba(255,238,198,.42) 82%,rgba(255,246,220,.85) 100%);box-shadow:inset 1px 0 0 rgba(201,162,75,.9)}
+#gate-load .gl-l::before,#gate-load .gl-r::before{content:"";position:absolute;top:0;bottom:0;width:18px}
+#gate-load .gl-l::before{right:0;background:linear-gradient(90deg,rgba(0,0,0,.68),rgba(96,82,60,.28) 42%,rgba(226,206,168,.18) 80%,rgba(255,242,210,.5) 100%);box-shadow:inset -1px 0 0 rgba(201,162,75,.9)}
+#gate-load .gl-r::before{left:0;background:linear-gradient(270deg,rgba(0,0,0,.68),rgba(96,82,60,.28) 42%,rgba(226,206,168,.18) 80%,rgba(255,242,210,.5) 100%);box-shadow:inset 1px 0 0 rgba(201,162,75,.9)}
 #gate-load .gl-thread{position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(180deg,rgba(201,162,75,0),#e8cf92 18%,#fff3cf 50%,#e8cf92 82%,rgba(201,162,75,0));opacity:.55;box-shadow:0 0 10px rgba(232,207,146,.55)}
 #gate-load .gl-thread.gl-tl{left:calc(50% - 4px)}
 #gate-load .gl-thread.gl-tr{left:calc(50% + 2px)}
