@@ -194,7 +194,7 @@ function niloEmblem(kind) {
       }).join('') + '</div>';
     h += '<section class="nh-priv"><h2>' + esc(t('homePrivTitle')) + '</h2>' +
       '<p>' + esc(t('homePrivBody')) + '</p>' +
-      '<a class="nh-priv-l" href="/privacy/">' + esc(t('homePrivLink')) + '</a></section>';
+      '<a class="nh-priv-l" href="' + ((document.documentElement.lang || '').indexOf('ar') === 0 ? '/ar/privacy/' : '/privacy/') + '">' + esc(t('homePrivLink')) + '</a></section>';
     h += '<section class="nh-install"><h2>' + esc(t('homeInstallTitle')) + '</h2><ol>' +
       '<li><b>' + U.nd(1) + '</b><span>' + esc(t('homeInstall1')) + '</span></li>' +
       '<li><b>' + U.nd(2) + '</b><span>' + esc(t('homeInstall2')) + '</span></li>' +
