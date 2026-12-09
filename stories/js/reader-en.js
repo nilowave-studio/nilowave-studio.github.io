@@ -1,5 +1,5 @@
 /* English story reader: the English edition is a set of finished pages, one image per
-   page, so the reader only turns pages. 12 pages: 11 of story and one of sources. */
+   page, so the reader only turns pages. 13 pages: a cover, 11 of story and one of sources. */
 (function () {
   "use strict";
   var EP = document.body.getAttribute("data-ep") || "";
@@ -8,7 +8,7 @@
   var btnNext = document.getElementById("rd-next");
   var countEl = document.getElementById("rd-count");
   var msg = document.getElementById("rd-msg");
-  var TOTAL = 12;
+  var TOTAL = 13;
   var page = 1;
   var touchX = null;
 
