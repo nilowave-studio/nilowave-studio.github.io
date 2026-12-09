@@ -11,10 +11,12 @@
 
   /* The Arabic page carries Arabic-Indic digits in its own prose, so every number
      this widget prints goes through here. Nothing is left in Latin digits. The
-     decimal separator stays a full stop: the Arabic one (٫) is invisible at
-     readout size in this face, which turned 10.97 into 1097. */
+     decimal separator is a comma: the Arabic one (٫) is invisible at readout
+     size in this face and a full stop reads as a speck, so 10.97 came out as 1097.
+     A comma sits on the baseline and cannot be missed. */
   function arNum(s) {
-    return String(s).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); });
+    return String(s).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); })
+                    .replace(/\./g, ',');
   }
   function dec(n, d) { var s = n.toFixed(d); return AR ? arNum(s) : s; }
   function int(n) { var s = String(Math.round(n)); return AR ? arNum(s) : s; }
