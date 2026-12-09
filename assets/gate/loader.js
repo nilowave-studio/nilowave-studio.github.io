@@ -45,7 +45,7 @@
   var prog = 0;
   /* verification hooks: hold the loading state and paint an exact progress */
   window.__gatePaint = paint;
-  window.__gateHold = false;
+  if (typeof window.__gateHold !== 'boolean') window.__gateHold = false;
 
   (function tick() {
     if (done || window.__gateHold) return;
