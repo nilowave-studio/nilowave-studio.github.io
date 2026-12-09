@@ -2,7 +2,7 @@
   "finishes": {
     "from": "/tmp/app-nilo-finishes",
     "repo_rev": "9070acb",
-    "cache": "finishes-v17841002082b",
+    "cache": "finishes-v7c59f1550734",
     "files": 83,
     "host_rewrites": 6,
     "dest": "nilo-finishes"
