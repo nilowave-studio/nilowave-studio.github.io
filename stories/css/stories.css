@@ -87,3 +87,27 @@ body{background:var(--navy);color:var(--text);font-family:Cairo,system-ui,-apple
 
 .rd-alt{margin:0;padding:8px 14px;font-size:12px;text-align:center;background:rgba(201,162,75,.06);border-bottom:1px solid var(--line)}
 .rd-alt a{color:var(--champ);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:1px}
+
+/* ---- English reader: Arabic page on the canvas, English text for that page beneath ---- */
+.rd-main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.rd-main.no-page .rd-stage{display:none}
+.rd-enp{flex:0 0 auto;max-height:46vh;overflow-y:auto;overscroll-behavior:contain;padding:12px 16px 18px;
+  border-top:1px solid var(--line);background:var(--navy-2);-webkit-overflow-scrolling:touch}
+.rd-enp-k{margin:0 0 8px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.rd-enp-txt{margin:0;font-size:15px;line-height:1.7;color:var(--champ)}
+.rd-enp-cover{margin:0 0 4px;font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;line-height:1.2;color:#fff}
+.rd-enp-ep{margin:0 0 10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.rd-enp-note{margin:10px 0 0;font-size:12.5px;line-height:1.6;color:var(--dim)}
+.rd-enp ol{margin:12px 0 0;padding-inline-start:20px;font-size:13px;line-height:1.6;color:var(--dim)}
+.rd-enp li{margin-bottom:9px}
+.rd-main.no-page .rd-enp{max-height:none;flex:1 1 auto;border-top:0;padding-top:20px}
+@media(min-width:900px){
+  .rd-main{flex-direction:row}
+  .rd-main .rd-stage{flex:1 1 58%}
+  .rd-enp{flex:0 0 42%;max-height:none;border-top:0;border-left:1px solid var(--line);padding:26px 30px 40px}
+  .rd-enp-txt{font-size:16px;line-height:1.8}
+  .rd-enp-cover{font-size:30px}
+}
+
+.rd-ep{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+@media(max-width:700px){.rd-ep{display:none}}
