@@ -114,3 +114,7 @@ body{background:var(--navy);color:var(--text);font-family:Cairo,system-ui,-apple
 
 .rd-ep{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
 @media(max-width:700px){.rd-ep{display:none}}
+
+/* a card whose edition is not ready yet: same look, no link */
+.sw-card-inner{display:block;height:100%;text-decoration:none;color:inherit}
+.sw-cta--soon{color:var(--dim);border-bottom:0;cursor:default}
