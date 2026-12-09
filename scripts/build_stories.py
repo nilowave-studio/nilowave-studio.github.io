@@ -14,16 +14,41 @@ COLS, ROWS, QUALITY = 4, 4, 72
 
 
 def pages_from_pdf(pdf, tmp):
+    """Prefer the page images already embedded in the PDF: no re-encode, no rescale."""
+    try:
+        subprocess.run(["pdfimages", "-j", pdf, os.path.join(tmp, "im")],
+                       check=True, capture_output=True)
+        cand = [c for c in sorted(glob.glob(os.path.join(tmp, "im-*.jpg")))
+                if Image.open(c).size[0] >= 640]
+        if len(cand) >= 1:
+            return cand
+    except Exception:
+        pass
     subprocess.run(["pdftoppm", "-jpeg", "-r", "150", "-jpegopt", "quality=95", pdf,
                     os.path.join(tmp, "pg")], check=True)
     return sorted(glob.glob(os.path.join(tmp, "pg-*.jpg")))
 
 
+TARGET = (896, 1280)
+
+
 def normalise(path):
+    """Land every page on the same canvas without distorting the artwork."""
     im = Image.open(path).convert("RGB")
-    if im.size != (896, 1280):
-        im = im.resize((896, 1280), Image.LANCZOS)
-    return im
+    if im.size == TARGET:
+        return im
+    tw, th = TARGET
+    scale = tw / im.width
+    w, h = tw, max(1, round(im.height * scale))
+    im = im.resize((w, h), Image.LANCZOS)
+    if h == th:
+        return im
+    out = Image.new("RGB", TARGET, (11, 18, 32))
+    if h > th:
+        out.paste(im.crop((0, (h - th) // 2, w, (h - th) // 2 + th)), (0, 0))
+    else:
+        out.paste(im, (0, (th - h) // 2))
+    return out
 
 
 def slice_page(im, outdir, page):
