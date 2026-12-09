@@ -10,14 +10,14 @@ AR_T = 'ar/products/games-of-the-pharaohs/index.html'
 
 EN = {}
 EN['title'] = 'The Eid Pack: 36 Print-Ready A4 Pages — Nilowave'
-EN['desc'] = 'A complete Eid paper pack you print at home: greeting cards, paper lanterns, banners, star garlands, gift tags and inner messages. 36 A4 pages, navy and gold.'
+EN['desc'] = 'A complete Eid paper pack you print at home: greeting cards, paper lanterns, banners, star garlands, gift tags and inner messages. 36 A4 pages, navy, gold and cream.'
 EN['h1'] = 'The Eid Pack: 36 Print-Ready A4 Pages'
-EN['pline'] = 'A complete Eid paper pack you print at home, navy and gold from the cover to the last page.'
+EN['pline'] = 'A complete Eid paper pack you print at home, navy, gold and cream from the cover to the last page.'
 EN['pinfo'] = '''    <div class="pinfo">
       <p class="kicker">Print</p>
       <h1 class="ptitle">The Eid Pack: 36 Print-Ready A4 Pages</h1>
       <div class="nv-pat" data-nv-pattern="The Eid Pack" aria-hidden="true"></div>
-      <p class="pline">A complete Eid paper pack you print at home, navy and gold from the cover to the last page.</p>
+      <p class="pline">A complete Eid paper pack you print at home, navy, gold and cream from the cover to the last page.</p>
       <span class="pprice">$8</span>
       <a class="btn btn-gold buybtn" href="https://nilowave.gumroad.com/l/eid-pack" target="_blank" rel="noopener noreferrer">Buy on Gumroad</a>
       <p class="alsoon">More from Nilowave on <a href="https://payhip.com/Nilowave" target="_blank" rel="noopener noreferrer">Payhip</a> and <a href="https://ko-fi.com/nilowave" target="_blank" rel="noopener noreferrer">Ko-fi</a> (store home).</p>
@@ -41,12 +41,12 @@ EN['pinfo'] = '''    <div class="pinfo">
 AR = {}
 AR['title'] = 'هدية العيد: ٣٦ صفحة A4 جاهزة للطباعة — نايلو ويف'
 AR['h1'] = 'هدية العيد: ٣٦ صفحة A4 جاهزة للطباعة'
-AR['desc'] = 'حزمة العيد الورقية كاملة تطبعها في البيت: كروت معايدة، فوانيس ورقية، بانرات، شرائط نجوم، بطاقات هدايا ورسائل داخلية. ٣٦ صفحة A4، كحلي وذهبي.'
+AR['desc'] = 'حزمة العيد الورقية كاملة تطبعها في البيت: كروت معايدة، فوانيس ورقية، بانرات، شرائط نجوم، بطاقات هدايا ورسائل داخلية. ٣٦ صفحة A4، كحلي وذهبي وكريمي.'
 AR['pinfo'] = '''    <div class="pinfo">
       <p class="kicker">طباعة</p>
       <h1 class="ptitle">هدية العيد: ٣٦ صفحة A4 جاهزة للطباعة</h1>
       <div class="nv-pat" data-nv-pattern="The Eid Pack" aria-hidden="true"></div>
-      <p class="pline">حزمة عيد ورقية كاملة تطبعها في البيت، كحلي وذهبي من الغلاف لآخر صفحة.</p>
+      <p class="pline">حزمة عيد ورقية كاملة تطبعها في البيت، كحلي وذهبي وكريمي من الغلاف لآخر صفحة.</p>
       <span class="pprice">$8</span>
       <a class="btn btn-gold buybtn" href="https://nilowave.gumroad.com/l/eid-pack" target="_blank" rel="noopener noreferrer">اشترِ من Gumroad</a>
       <p class="alsoon">المزيد من نايلو ويف على <a href="https://payhip.com/Nilowave" target="_blank" rel="noopener noreferrer">Payhip</a> و<a href="https://ko-fi.com/nilowave" target="_blank" rel="noopener noreferrer">Ko-fi</a> (صفحة المتجر).</p>
@@ -79,6 +79,15 @@ def fix(path, is_ar):
     s = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="%s">' % d['title'], s, count=1)
     s = s.replace('products/games-of-the-pharaohs', 'products/' + SLUG)
     s = s.replace('/assets/covers/games-of-the-pharaohs.jpg', '/assets/covers/%s.jpg' % SLUG)
+    # hero image 1280x720, share image 1200x630; the JSON-LD image stays on the 600x600 cover
+    s = s.replace('<meta property="og:image" content="https://nilowave.pages.dev/assets/covers/%s.jpg">' % SLUG,
+                  '<meta property="og:image" content="https://nilowave.pages.dev/assets/covers/%s-1200x630.png">\n'
+                  '<meta property="og:image:width" content="1200">\n'
+                  '<meta property="og:image:height" content="630">' % SLUG, 1)
+    s = re.sub(r'(<img class="pimg1" src="/assets/covers/' + SLUG + r'\.jpg" alt="[^"]*" )width="600" height="600"',
+               r'\1width="1280" height="720"', s, count=1)
+    s = s.replace('<img class="pimg1" src="/assets/covers/' + SLUG + '.jpg"',
+                  '<img class="pimg1" src="/assets/covers/' + SLUG + '-1280x720.png"', 1)
     s = s.replace('https://nilowave.gumroad.com/l/pharaohs-games', GUM)
     s = s.replace('Games of the Pharaohs: Four Ancient Egyptian Games to Print', d['h1'])
     s = s.replace('Four games the Egyptians played, rebuilt for a kitchen table. Print, cut and play in about ten minutes.', d['desc'])
