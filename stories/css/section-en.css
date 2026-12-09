@@ -175,14 +175,17 @@ main{position:relative;z-index:2}
   box-shadow:0 18px 40px -24px #000;
 }
 @media (max-width:900px){
-  .story .stage{grid-template-columns:1fr;gap:30px;padding-top:92px;padding-bottom:92px}
+  /* the stage is taller than one screen on a phone: let the section grow instead of clipping the copy */
+  .story{overflow:visible}
+  .story .stage{max-height:none;grid-template-columns:1fr;gap:30px;padding-top:92px;padding-bottom:92px}
   .story--alt .stage{grid-template-columns:1fr}
   .story .art{order:-1}
   .story--alt .copy,.story--alt .art{order:0}
   .story--alt .art{order:-1}
   .story .num{font-size:clamp(38px,11vw,56px)}
-  .story .art .plate{max-height:46svh}
-  .story .art .plate img{max-height:46svh}
+  /* full cover, no crop: the cover art carries its own title, so don't cut it on a phone */
+  .story .art .plate{max-height:none;aspect-ratio:827/1170}
+  .story .art .plate img{max-height:none;height:100%;object-fit:cover;object-position:center}
 }
 
 /* ---------- coming to the library ---------- */
