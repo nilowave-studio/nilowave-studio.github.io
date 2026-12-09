@@ -47,7 +47,7 @@
     els.handle = document.createElement('div');
     els.handle.className = 'nt-handle';
     els.handle.setAttribute('aria-hidden', 'true');
-    root.querySelector('.nt-plot').appendChild(els.handle);
+    root.querySelector('.nt-strip').appendChild(els.handle);
     if (keys.length > 1) buildSwitch();
     drawGauge();
     setSeries(key);
