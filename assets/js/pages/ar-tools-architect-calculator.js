@@ -22,7 +22,13 @@
       var keys=await keysFor(norm(inp&&inp.value));
       var r=await fetch('/api/architect-unlock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({keys:keys,lang:'ar'})});
       var d={};try{d=await r.json()}catch(err){}
-      if(r.status===429){m.textContent='محاولات كتير من الاتصال ده. استنى عشر دقايق وجرّب تاني.';return}
+      if(r.status===429){
+        var wait=Math.max(1,Math.ceil(((d&&d.retry_after_seconds)||60)/60));
+        m.textContent=wait>60
+          ? 'محاولات غلط كتير من الشبكة دي النهاردة. جرّب تاني بكرة.'
+          : 'محاولات غلط كتير من الاتصال ده. جرّب تاني بعد '+wait+(wait===1?' دقيقة':' دقايق')+'.';
+        return;
+      }
       if(!r.ok||!d.ok||!d.app){m.textContent='الكود مش شغال. اتأكد منه وجرّب تاني.';return}
       Array.prototype.forEach.call(document.querySelectorAll('.nw-box'),function(el){el.remove()});
       document.documentElement.classList.add('nw-app-open');

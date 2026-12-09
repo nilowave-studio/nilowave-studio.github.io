@@ -22,7 +22,13 @@
       var keys=await keysFor(norm(inp&&inp.value));
       var r=await fetch('/api/architect-unlock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({keys:keys,lang:'en'})});
       var d={};try{d=await r.json()}catch(err){}
-      if(r.status===429){m.textContent='Too many tries from this connection. Wait ten minutes and try again.';return}
+      if(r.status===429){
+        var wait=Math.max(1,Math.ceil(((d&&d.retry_after_seconds)||60)/60));
+        m.textContent=wait>60
+          ? 'Too many wrong codes from this network today. Try again tomorrow.'
+          : 'Too many wrong codes from this connection. Try again in '+wait+(wait===1?' minute':' minutes')+'.';
+        return;
+      }
       if(!r.ok||!d.ok||!d.app){m.textContent='That code did not work. Check it and try again.';return}
       Array.prototype.forEach.call(document.querySelectorAll('.nw-box'),function(el){el.remove()});
       document.documentElement.classList.add('nw-app-open');
