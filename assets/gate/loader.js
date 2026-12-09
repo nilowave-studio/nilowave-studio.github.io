@@ -1,0 +1,64 @@
+/* Nilowave gate loader: the gate itself is the loader.
+   Two stone leaves stand closed over the page, a thin line of light between them
+   grows while the page loads, then the leaves swing open and the light pours over
+   the content. Never longer than 1.5s. With prefers-reduced-motion it never shows. */
+(function () {
+  var el = document.getElementById('gate-load');
+  if (!el) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { el.parentNode.removeChild(el); return; }
+
+  var root = document.documentElement;
+  var seam = el.querySelector('.gl-seam');
+  var glow = el.querySelector('.gl-glow');
+  var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+  var CLOSED_MAX = 800;   /* longest we hold the leaves shut */
+  var CLOSED_MIN = 320;   /* shortest, so the gate is seen */
+  var OPEN = 520;         /* the leaves swing */
+  var FADE = 300;         /* the light takes the overlay away */
+  var done = false;
+
+  root.classList.add('gl-lock');
+
+  function now() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
+
+  function paint(p) {
+    var v = Math.max(0.04, Math.min(1, p));
+    if (seam) { seam.style.opacity = String(0.35 + 0.65 * v); seam.style.transform = 'translateX(-50%) scaleY(' + (0.55 + 0.45 * v) + ')'; }
+    if (glow) { glow.style.opacity = String(0.10 + 0.55 * v); glow.style.transform = 'translate(-50%,-50%) scale(' + (0.35 + 0.5 * v) + ')'; }
+  }
+
+  var prog = 0;
+  (function tick() {
+    if (done) return;
+    prog = Math.min(0.92, prog + 0.045);
+    paint(prog);
+    var dt = now() - t0;
+    if (dt < CLOSED_MAX) setTimeout(tick, 45);
+  })();
+
+  function open() {
+    if (done) return;
+    done = true;
+    var dt = now() - t0;
+    var wait = Math.max(0, CLOSED_MIN - dt);
+    setTimeout(function () {
+      paint(1);
+      el.classList.add('is-open');
+      setTimeout(function () {
+        el.classList.add('is-gone');
+        root.classList.remove('gl-lock');
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+          root.classList.add('gl-done');
+          window.__gateMs = Math.round(now() - t0);
+        }, FADE);
+      }, OPEN);
+    }, wait);
+  }
+
+  if (document.readyState === 'complete') { setTimeout(open, 60); }
+  else { window.addEventListener('load', function () { setTimeout(open, 60); }, { once: true }); }
+  /* if a slow image holds the load event, the gate still opens on time */
+  setTimeout(open, CLOSED_MAX + 120);
+})();

@@ -1311,6 +1311,36 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <style>@media(max-width:640px){.hero{margin-left:-30px;padding-left:calc(2vw + 30px);padding-right:calc(2vw + 30px)}.hero .sky{width:100%;max-width:min(560px,88vw)}.hero .waves{width:100%;max-width:min(720px,90vw)}}</style>
 </head>
 <body>
+<style>
+#gate-load{position:fixed;inset:0;z-index:2147483000;background:#0b1220;perspective:1500px;overflow:hidden;transition:opacity .3s ease}
+#gate-load .gl-leaf{position:absolute;top:-2px;bottom:-2px;width:50.7%;background-color:#1a1611;background-image:
+  radial-gradient(120% 90% at 50% 30%,#3a3327 0%,#221d17 55%,#14100c 100%),
+  linear-gradient(180deg,#241f18,#100d0a);
+  box-shadow:inset 0 0 120px rgba(0,0,0,.9),inset 0 0 2px rgba(201,162,75,.45);
+  transition:transform .52s cubic-bezier(.55,.06,.28,1);backface-visibility:hidden;will-change:transform}
+#gate-load .gl-leaf::after{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(180deg,rgba(255,255,255,.022) 0 2px,rgba(0,0,0,0) 2px 7px),
+  repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 3px,rgba(255,255,255,.014) 3px 11px);opacity:.9}
+#gate-load .gl-l{left:0;transform-origin:left center;border-right:1px solid rgba(201,162,75,.18)}
+#gate-load .gl-r{right:0;transform-origin:right center;border-left:1px solid rgba(201,162,75,.18)}
+#gate-load.is-open .gl-l{transform:rotateY(-86deg)}
+#gate-load.is-open .gl-r{transform:rotateY(86deg)}
+#gate-load .gl-glow{position:absolute;left:50%;top:50%;width:130vmax;height:130vmax;transform:translate(-50%,-50%) scale(.35);
+  background:radial-gradient(closest-side,rgba(255,240,205,.98),rgba(255,216,145,.6) 30%,rgba(201,162,75,.22) 56%,rgba(11,18,32,0) 78%);
+  opacity:.1;transition:opacity .5s ease,transform .52s ease;pointer-events:none}
+#gate-load .gl-seam{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;transform:translateX(-50%) scaleY(.55);transform-origin:center;
+  background:linear-gradient(180deg,rgba(255,240,200,0) 0%,rgba(255,236,186,.95) 22%,#fff8e6 50%,rgba(255,236,186,.95) 78%,rgba(255,240,200,0) 100%);
+  filter:blur(.4px) drop-shadow(0 0 14px rgba(255,214,140,.85));opacity:.4;transition:opacity .45s ease,transform .5s ease}
+#gate-load.is-open .gl-seam{opacity:0;transform:translateX(-50%) scaleY(1) scaleX(26)}
+#gate-load.is-open .gl-glow{opacity:.9;transform:translate(-50%,-50%) scale(1.6)}
+#gate-load.is-gone{opacity:0;pointer-events:none}
+html.gl-lock,html.gl-lock body{overflow:hidden!important}
+@media (prefers-reduced-motion:reduce){#gate-load{display:none}}
+</style>
+<div id="gate-load" aria-hidden="true"><div class="gl-glow"></div><div class="gl-leaf gl-l"></div><div class="gl-leaf gl-r"></div><div class="gl-seam"></div></div>
+<noscript><style>#gate-load{display:none}</style></noscript>
+<script src="/assets/gate/loader.js"></script>
+
 <a class="skip" href="#main">Skip to content</a>
 <div id="nilo-boot" aria-hidden="true"><div class="ns-in">
 <svg class="ns-mark" viewBox="0 0 140 112" role="presentation"><circle class="ns-sun" cx="70" cy="52" r="21" fill="#C9A24B"/><path class="ns-wave ns-wave1" d="M8 84c12-14 22-14 34 0s22 14 34 0 22-14 34 0 22 14 22 0" fill="none" stroke="#3F7D8C" stroke-width="3" stroke-linecap="round"/><path class="ns-wave ns-wave2" d="M8 98c12-14 22-14 34 0s22 14 34 0 22-14 34 0 22 14 22 0" fill="none" stroke="#C9A24B" stroke-width="3" stroke-linecap="round" opacity=".65"/></svg>
