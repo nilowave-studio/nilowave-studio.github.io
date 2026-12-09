@@ -26,14 +26,14 @@ body{min-height:100vh;overflow-x:hidden}
   font-family:Inter,system-ui,sans-serif;font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;
   padding:1rem 2.6rem;cursor:pointer;transition:background .3s,border-color .3s}
 .entry-go:hover{background:rgba(201,162,75,.14);border-color:#C9A24B}
-#gate-open{position:fixed;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .9s ease;background:radial-gradient(ellipse 62% 54% at 50% 50%,rgba(8,6,4,.62) 0%,rgba(6,5,9,.86) 62%,rgba(5,4,8,.94) 100%)}
+#gate-open{position:fixed;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .9s ease;background:radial-gradient(ellipse 66% 58% at 50% 50%,rgba(6,5,8,.82) 0%,rgba(5,4,8,.93) 58%,rgba(5,4,8,.97) 100%)}
 #gate-open.on{opacity:1;pointer-events:auto}
-#gate-open .go-in{max-width:min(30rem,86vw);text-align:center;padding:2rem 1.4rem}
-#gate-open .go-k{font-size:.6rem;letter-spacing:.46em;text-transform:uppercase;color:#C9A24B;margin-bottom:1rem}
-#gate-open h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(1.9rem,4.6vw,3.2rem);line-height:1.1;color:#F3ECDC;margin:0 0 .9rem}
-#gate-open p{color:rgba(243,236,220,.86);font-size:.98rem;line-height:1.7;margin:0 auto 1.7rem;max-width:26ch}
-#gate-open a{display:inline-block;border:1px solid rgba(201,162,75,.7);color:#F3ECDC;text-decoration:none;font-size:.78rem;letter-spacing:.24em;padding:.95rem 2.2rem;transition:background .3s,border-color .3s}
-#gate-open a:hover{background:rgba(201,162,75,.16);border-color:#C9A24B}
+#gate-open .go-in{max-width:min(30rem,86vw);text-align:center;padding:2.4rem 1.9rem 2.2rem;border:1px solid rgba(201,162,75,.34);border-radius:2px;background:linear-gradient(180deg,rgba(11,9,13,.94),rgba(8,7,11,.97));box-shadow:0 24px 70px rgba(0,0,0,.65)}
+#gate-open .go-k{font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;color:#EAD9AE;margin:0 0 1.15rem;opacity:.95}
+#gate-open h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(1.9rem,4.6vw,3.2rem);line-height:1.12;color:#F6EFDF;margin:0 0 1rem}
+#gate-open p{color:#EAD9AE;font-size:1.02rem;line-height:1.8;margin:0 auto 1.9rem;max-width:27ch}
+#gate-open a{display:inline-block;border:1px solid rgba(201,162,75,.8);color:#F6EFDF;text-decoration:none;font-size:.8rem;letter-spacing:.22em;padding:1rem 2.4rem;transition:background .3s,border-color .3s}
+#gate-open a:hover{background:rgba(201,162,75,.2);border-color:#E0B75E}
 body.locked{overflow:hidden}
 </style></head><body class="locked">
 <canvas id="gl"></canvas>
@@ -59,6 +59,6 @@ body.locked{overflow:hidden}
 <script src="three.min.js"></script>
 <script src="entry.js" defer></script>
 <script src="audio.js?v=3" defer></script>
-<script src="door.js?v=1" defer></script>
+<script src="door.js?v=2" defer></script>
 <script src="walk.js"></script>
 </body></html>
