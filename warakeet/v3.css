@@ -6,7 +6,7 @@
 html,body{margin:0;padding:0}
 body.v3{background:var(--paper);color:var(--ink);font-family:'PlexAr','Segoe UI',system-ui,sans-serif}
 
-body.no3d .v3-static{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.v3-static{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
 section{position:relative;z-index:2}
 /* hero: text on one side, art on the other - never on top of each other */
 .v3-hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2vw;padding:10vh 6vw}
