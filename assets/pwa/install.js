@@ -46,13 +46,15 @@
     /* and the interactive tools: a fixed banner would sit over the thing you came to use */
     if (document.body && document.body.hasAttribute('data-no-install')) return;
     try { if (localStorage.getItem('nilowave-install-dismissed') === '1') return; } catch (e) {}
-    var slim = matchMedia('(max-width: 640px)').matches;
+    var phone = matchMedia('(max-width: 640px)').matches;
+    /* one slim bar on every width: a card floating over the page hides the thing you came for */
+    var slim = true;
     bar = box(slim
       ? '<span class="nw-txt"><b>' + T.t + '</b></span><span class="nw-row"><button class="nw-g" data-x type="button" aria-label="' + T.x + '">×</button>' + (hint ? '' : '<button class="nw-b" data-i type="button">' + T.i + '</button>') + '</span>'
       : '<b>' + T.t + '</b><div style="opacity:.85">' + (hint ? T.ios[0] + ' ' + T.ios[1] : T.d) + '</div><div class="nw-row"><button class="nw-g" data-x type="button">' + T.x + '</button>' + (hint ? '' : '<button class="nw-b" data-i type="button">' + T.i + '</button>') + '</div>');
-    if (slim) {
-      /* the bar belongs at the end of the page, in the flow, so it never covers a line
-         of copy. A wrapper carries the room the floating menu pill needs underneath. */
+    if (phone) {
+      /* on phones the bar belongs at the end of the page, in the flow, so it never covers
+         a line of copy. A wrapper carries the room the floating menu pill needs underneath. */
       bar.classList.add('nw-slim'); bar.classList.add('nw-inline');
       var wrap = document.createElement('div'); wrap.className = 'nw-inline-wrap';
       wrap.style.paddingBottom = 'calc(92px + env(safe-area-inset-bottom,0px))';
@@ -67,7 +69,11 @@
      A first-time visitor must never meet a box on top of the content. */
   var armed = false, fired = false;
   function fire(hint) { if (fired) return; fired = true; banner(hint); }
-  function onScroll() { if ((window.scrollY || document.documentElement.scrollTop || 0) > 300) fire(armedHint); }
+  function onScroll() {
+    /* deeper than a screen: the gate and the map are read before anything asks for an install */
+    var deep = Math.max(300, Math.round(window.innerHeight * 1.15));
+    if ((window.scrollY || document.documentElement.scrollTop || 0) > deep) fire(armedHint);
+  }
   var armedHint = false;
   function arm(hint) {
     if (armed) return; armed = true; armedHint = !!hint;
