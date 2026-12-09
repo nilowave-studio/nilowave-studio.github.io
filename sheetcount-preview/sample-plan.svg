@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+  <rect width="1600" height="1200" fill="#F7F4ED"/>
+  <g stroke="#D9D2C2" stroke-width="1" opacity=".55">
+    <path d="M0 60h1600M0 120h1600M0 180h1600M0 240h1600M0 300h1600M0 360h1600M0 420h1600M0 480h1600M0 540h1600M0 600h1600M0 660h1600M0 720h1600M0 780h1600M0 840h1600M0 900h1600M0 960h1600M0 1020h1600M0 1080h1600M0 1140h1600"/>
+    <path d="M60 0v1200M120 0v1200M180 0v1200M240 0v1200M300 0v1200M360 0v1200M420 0v1200M480 0v1200M540 0v1200M600 0v1200M660 0v1200M720 0v1200M780 0v1200M840 0v1200M900 0v1200M960 0v1200M1020 0v1200M1080 0v1200M1140 0v1200M1200 0v1200M1260 0v1200M1320 0v1200M1380 0v1200M1440 0v1200M1500 0v1200M1560 0v1200"/>
+  </g>
+
+  <!-- outer walls -->
+  <rect x="224" y="216" width="1152" height="768" fill="none" stroke="#22201D" stroke-width="14"/>
+  <!-- partition with door gap -->
+  <path d="M800 216v484M800 800v184" stroke="#22201D" stroke-width="12"/>
+  <path d="M800 700a100 100 0 0 1 100 100" fill="none" stroke="#22201D" stroke-width="3"/>
+  <path d="M800 700v100" stroke="#22201D" stroke-width="3" stroke-dasharray="8 6"/>
+
+  <!-- interior fixtures -->
+  <rect x="256" y="250" width="200" height="70" fill="none" stroke="#3A3630" stroke-width="3"/>
+  <rect x="256" y="250" width="200" height="70" fill="none" stroke="#3A3630" stroke-width="1" transform="translate(0 0)"/>
+  <path d="M256 285h200" stroke="#3A3630" stroke-width="1"/>
+  <rect x="256" y="900" width="300" height="56" fill="none" stroke="#3A3630" stroke-width="3"/>
+  <rect x="1180" y="250" width="160" height="300" fill="none" stroke="#3A3630" stroke-width="3"/>
+  <path d="M1180 300h160M1180 350h160M1180 400h160M1180 450h160M1180 500h160" stroke="#3A3630" stroke-width="1"/>
+  <rect x="840" y="860" width="220" height="90" fill="none" stroke="#3A3630" stroke-width="3"/>
+
+  <!-- room labels -->
+  <text x="512" y="612" font-family="Helvetica, Arial, sans-serif" font-size="34" letter-spacing="9" fill="#3B3630" text-anchor="middle">OFFICE</text>
+  <text x="1090" y="612" font-family="Helvetica, Arial, sans-serif" font-size="34" letter-spacing="9" fill="#3B3630" text-anchor="middle">SHOP</text>
+
+  <!-- top dimension -->
+  <g stroke="#4A453D" stroke-width="1.6">
+    <path d="M224 150v22M1376 150v22M224 161h1152"/>
+    <path d="M224 161l14-6v12zM1376 161l-14-6v12z" fill="#4A453D"/>
+  </g>
+  <text x="800" y="138" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#3B3630" text-anchor="middle">24'-0"</text>
+
+  <!-- left dimension -->
+  <g stroke="#4A453D" stroke-width="1.6">
+    <path d="M150 216h22M150 984h22M161 216v768"/>
+    <path d="M161 216l-6 14h12zM161 984l-6-14h12z" fill="#4A453D"/>
+  </g>
+  <text x="126" y="600" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#3B3630" text-anchor="middle" transform="rotate(-90 126 600)">16'-0"</text>
+
+  <!-- north arrow + title -->
+  <g transform="translate(1480 300)" stroke="#3B3630" fill="none" stroke-width="2">
+    <circle r="26"/><path d="M0 -18V18M-8 6L0 -18l8 24"/>
+  </g>
+  <text x="1480" y="360" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#3B3630" text-anchor="middle">N</text>
+
+  <g font-family="Helvetica, Arial, sans-serif" fill="#3B3630">
+    <text x="224" y="1074" font-size="24" letter-spacing="3">RIVERSIDE RETAIL — UNIT 4</text>
+    <text x="224" y="1104" font-size="17" fill="#6B645A">LEVEL 1 PLAN · WALLS TO BE BOARDED AND FINISHED</text>
+    <text x="1376" y="1074" font-size="17" fill="#6B645A" text-anchor="end">SCALE 1/4" = 1'-0"</text>
+    <text x="1376" y="1104" font-size="17" fill="#6B645A" text-anchor="end">SHEET A-101 · REV C</text>
+  </g>
+</svg>
