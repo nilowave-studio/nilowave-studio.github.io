@@ -54,6 +54,10 @@
     var wait = Math.max(0, CLOSED_MIN - dt);
     setTimeout(function () {
       paint(1);
+      /* the progress paint writes inline opacity/transform, which would beat the
+         .is-open rules forever: drop them so the seam can fade and the glow can bloom */
+      if (seam) { seam.style.opacity = ''; seam.style.transform = ''; }
+      if (glow) { glow.style.opacity = ''; glow.style.transform = ''; }
       el.classList.add('is-open');
       window.__gateOpenAt = Math.round(now() - t0);
       setTimeout(function () {
