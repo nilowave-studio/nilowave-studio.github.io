@@ -57,7 +57,7 @@
       e.textContent = data.episode;
       var n = document.createElement("p");
       n.className = "rd-enp-note";
-      n.textContent = "The cover above is the Arabic edition. Turn the page and the English text runs under each page.";
+      n.textContent = "The cover shown is the Arabic edition. Turn the page and the English text for that page appears here.";
       body.appendChild(h);
       body.appendChild(e);
       body.appendChild(n);
