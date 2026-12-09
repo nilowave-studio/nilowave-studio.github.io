@@ -427,3 +427,12 @@ body.has-update .content{padding-bottom:70px}
 
 /* trim the app-level bottom reserve so the footer sits just above the install banner */
 body.ib-on .content{padding-bottom:84px!important}
+
+/* PREVIEW — material shimmer: a gold sheen crosses a library card like paint catching the light. */
+.mcard{position:relative;overflow:hidden}
+.mcard::after{content:'';position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:0;transform:translateX(-130%);
+ background:linear-gradient(100deg,transparent 40%,rgba(201,162,75,.10) 46%,rgba(240,214,150,.42) 50%,rgba(201,162,75,.10) 54%,transparent 60%)}
+@media (prefers-reduced-motion: no-preference){
+ html.fx-on .mcard:hover::after,html.fx-on .mcard:focus-visible::after,html.fx-on .mcard:active::after,html.fx-on .mcard.fx-tap::after{
+  opacity:1;transform:translateX(130%);transition:transform .9s cubic-bezier(.22,.61,.36,1),opacity .18s ease-out}
+}

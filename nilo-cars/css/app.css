@@ -410,3 +410,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   #install-banner{position:static;left:auto;right:auto;bottom:auto;top:auto;margin:12px 12px 0;max-width:none}
   .has-install-banner .wrap{padding-bottom:0}
 }
+
+/* PREVIEW — headlight sweep on library + dashboard cards. Light only: a beam passing over the
+   surface. Gated by .fx-ok on <html>, and off when the reader asks for reduced motion. */
+.card.libc,.card.cont{position:relative;overflow:hidden}
+.card.libc::after,.card.cont::after{content:"";position:absolute;top:-45%;bottom:-45%;left:-70%;right:-70%;pointer-events:none;opacity:0;
+ background:linear-gradient(105deg,transparent 42%,rgba(226,190,105,.07) 45%,rgba(243,203,109,.38) 48%,rgba(226,190,105,.07) 50%,rgba(243,203,109,.38) 52%,rgba(226,190,105,.07) 55%,transparent 58%);
+ transform:translateX(-115%) skewX(-10deg)}
+@media (prefers-reduced-motion: no-preference){
+ .fx-ok .card.libc:hover::after,.fx-ok .card.libc:focus-within::after,.fx-ok .card.libc:active::after,
+ .fx-ok .card.cont:hover::after,.fx-ok .card.cont:focus-within::after,.fx-ok .card.cont:active::after{
+  opacity:1;transform:translateX(115%) skewX(-10deg);
+  transition:transform .85s cubic-bezier(.25,.6,.25,1),opacity .15s ease-out}
+}

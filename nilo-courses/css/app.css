@@ -405,3 +405,10 @@ html.ink-run .tiles::after{
   html.ink-run .tiles::after{display:none}
   html.ink-run .ink-nib{display:none}
 }
+
+/* PREVIEW — lesson page-turn reveal: the page arrives like a turning sheet with a gold edge. */
+@keyframes pgWipeLtr{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes pgWipeRtl{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+#app.pg-in{animation:pgWipeLtr .55s cubic-bezier(.3,.7,.2,1) both}
+html[dir="rtl"] #app.pg-in{animation-name:pgWipeRtl}
+@media (prefers-reduced-motion:reduce){#app.pg-in{animation:none}}
