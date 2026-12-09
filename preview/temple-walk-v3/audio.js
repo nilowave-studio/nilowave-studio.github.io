@@ -2,7 +2,7 @@
    without touching code. Nothing here draws or synthesises: it only plays the files
    in audio/. Missing files are skipped quietly, so the walk works before they arrive. */
 (function () {
-  var BASE = 'audio/';
+  var BASE = 'audio/', V = 3; /* bump V with every master swap so the browser cannot serve the old bytes */
   var FILES = {
     room: 'room-tone.mp3',
     steps: 'footsteps.mp3',
@@ -29,8 +29,8 @@
   }
 
   function fetchBuffer(c, name) {
-    var url = BASE + FILES[name];
-    return fetch(url, { cache: 'force-cache' }).then(function (r) {
+    var url = BASE + FILES[name] + '?v=' + V;
+    return fetch(url, { cache: 'default' }).then(function (r) {
       if (!r.ok) { failed[name] = r.status; return null; }
       return r.arrayBuffer();
     }).then(function (ab) {
