@@ -28,7 +28,7 @@ document.getElementById('s-type').addEventListener('change', function(){
   document.getElementById('s-yield-fields').style.display = t==='yield' ? 'block' : 'none';
 });
 
-function fmt(n){ return n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}); }
+function fmt(n){ return n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.charAt(+d)}).replace(/\./g,'٫'); }
 function money(n){ return '<span class="num">' + fmt(n) + '</span> جنيه'; }
 function show(id, html){ var el=document.getElementById(id); el.innerHTML=html; el.classList.add('show'); }
 function val(id){ var v=parseFloat(document.getElementById(id).value); return isNaN(v)?0:v; }
