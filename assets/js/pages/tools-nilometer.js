@@ -10,10 +10,11 @@
   var DATA_URL = '/assets/data/nile-minima.json';
 
   /* The Arabic page carries Arabic-Indic digits in its own prose, so every number
-     this widget prints goes through here. Nothing is left in Latin digits. */
+     this widget prints goes through here. Nothing is left in Latin digits. The
+     decimal separator stays a full stop: the Arabic one (٫) is invisible at
+     readout size in this face, which turned 10.97 into 1097. */
   function arNum(s) {
-    return String(s).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); })
-                    .replace(/\./g, '٫');
+    return String(s).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); });
   }
   function dec(n, d) { var s = n.toFixed(d); return AR ? arNum(s) : s; }
   function int(n) { var s = String(Math.round(n)); return AR ? arNum(s) : s; }
