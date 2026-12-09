@@ -3,11 +3,19 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.25.12';
+  var VERSION = '1.25.25';
 
   /* What's new: per-version Arabic changelog shown in the Updates card. */
   var UPDATES_LOG = [
-    { v: '1.25.11', d: '2026-12-04', items: ['دليل الاستخدام داخل التطبيق: فيديو قصير بلا صوت مع أربع خطوات مكتوبة، من المكتبة إلى التكلفة الفعلية'] },
+    { v: '1.25.25', d: '2026-12-09', items: ['فتح بند من لينك فيه مسافة بقى يشتغل (كان بيرجّع للمكتبة)، والبحث عن البنود بقى بيتجاهل المسافات وحالة الحروف'] },
+    { v: '1.25.24', d: '2026-12-07', items: ['مؤشر الأسعار صار يوضح أنه نسبي (بداية التتبع = 100) مع تاريخ آخر مراجعة', 'بانر التثبيت في الرئيسية يظهر بعد تمرير صف الأرقام بدل ما يغطيه'] },
+    { v: '1.25.23', d: '2026-12-07', items: ['مراجعة أسعار الأسبوع: ارتفع الأسمنت (حلوان 4030 والعسكري 3850 ج للطن) وباقي الأسعار ثابتة، ومؤشر الأسعار صار 100.1'] },
+    { v: '1.25.17', d: '2026-12-05', items: ['لون تحديد النص بقى ذهبي بهوية نيلو بدل الأزرق الافتراضي في كل التطبيقات'] },
+    { v: '1.25.16', d: '2026-12-05', items: ['صفحة مشاريعي: زر «مشروع جديد» بيفتح خانة اسم داخل الصفحة بدل نافذة المتصفح (كانت مش بتفتح على الآيفون المثبّت)، وصف أزرار صفحة المشروع بيلفّ على سطرين بدل ما يخرج بره الشاشة'] },
+    { v: '1.25.15', d: '2026-12-05', items: ['«أضف إلى المشروع»: كتابة اسم المشروع الجديد بقت داخل الصفحة بدل نافذة المتصفح، فالإضافة بتشتغل على الآيفون والموبايل'] },
+    { v: '1.25.14', d: '2026-12-05', items: ['صفحة جديدة «كيفية الاستخدام» في تبويب المزيد: فيديو قصير بلا صوت وأربع خطوات'] },
+    { v: '1.25.13', d: '2026-12-05', items: ['الهوية البصرية مطابقة لموقع نيلو الآن: الخط العربي Noto Sans Arabic واللاتيني Inter وCormorant Garamond للعناوين، وألوان اللوحات والنصوص والحدود الذهبية بنفس قيم الموقع بالضبط'] },
+    { v: '1.25.11', d: '2026-12-04', items: ['سطر واضح في صفحة عن التطبيق: كل ما تحفظه يبقى على جهازك، وزر «احذف بياناتي» يمسح كل ما حفظته في التطبيق'] },
     { v: '1.25.9', d: '2026-12-04', items: ['شاشة تحميل جديدة: أسطوانة دهان ترسم خطّ الذهب تحت اسم التطبيق وهو يفتح'] },
     { v: '1.25.8', d: '2026-12-04', items: ['ضربات فرشاة طلاء مبلل تتبع إصبعك أو المؤشر بألوان الذهب والكحلي وألوان خامات التشطيب، ثم تجف وتتلاشى وحدها'] },
     { v: '1.25.5', d: '2026-12-04', items: ['تذييل جديد في نهاية الصفحات: موجة النيل والشمس بهوية نيلو للتشطيبات'] },
@@ -160,10 +168,27 @@
 
   function hideInstallBanner() { var b = document.getElementById('install-banner'); if (b) b.remove(); document.body.classList.remove('ib-on'); }
 
+  /* Home screen: hold the banner back until the user scrolls past the stats row (.nh-stats), then keep it until dismissed or installed. */
+  var statsPassed = false;
+  function releaseBanner(b) { statsPassed = true; b.classList.remove('ib-wait'); document.body.classList.add('ib-on'); }
+  function gateBanner(b) {
+    var row = document.querySelector('.nh-stats');
+    if (statsPassed || !row || !('IntersectionObserver' in window)) { releaseBanner(b); return; }
+    b.classList.add('ib-wait');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting && e.boundingClientRect.top < 0) { io.disconnect(); releaseBanner(b); }
+      });
+    });
+    io.observe(row);
+    window.addEventListener('hashchange', function onHash() {
+      if (!document.getElementById('install-banner')) { window.removeEventListener('hashchange', onHash); io.disconnect(); return; }
+      if (!document.querySelector('.nh-stats')) { window.removeEventListener('hashchange', onHash); io.disconnect(); releaseBanner(b); }
+    });
+  }
+
   function showInstallBanner() {
     if (isInstalled() || isDismissed()) return false;
-    /* keep the how-to page clear: the banner would sit over the video controls */
-    if (location.hash.replace(/^#\/?/, '').indexOf('howto') === 0) return false;
     if (document.getElementById('install-banner')) return true;
     var b = document.createElement('div');
     b.id = 'install-banner'; b.className = 'install-banner'; b.setAttribute('role', 'dialog');
@@ -172,7 +197,7 @@
       '<button type="button" class="btn primary small" id="ib-now">تثبيت</button>' +
       '<button type="button" class="ib-x" id="ib-x" aria-label="إغلاق">×</button>';
     document.body.appendChild(b);
-    document.body.classList.add('ib-on');
+    gateBanner(b);
     document.getElementById('ib-x').addEventListener('click', function () {
       try { localStorage.setItem(DISMISS_KEY, '1'); } catch (e) {}
       hideInstallBanner();
@@ -221,6 +246,7 @@
       if (el.dataset.anim) return; el.dataset.anim = '1';
       var text = el.textContent, finals = [], orig = [];
       if (/\d{4}-\d{1,2}-\d{1,2}/.test(text)) { el.dataset.anim = '1'; return; } /* dates are not counters */
+      if (/[\u0600-\u06FF]/.test(text)) return; /* Arabic-month dates such as '3 ديسمبر 2026' are not counters */
       text.replace(/[\d,]+(\.\d+)?/g, function (m) { orig.push(m); finals.push(parseFloat(m.replace(/,/g, ''))); });
       if (!finals.length) return;
       var start = null, dur = 850;

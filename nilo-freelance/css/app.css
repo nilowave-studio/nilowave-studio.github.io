@@ -24,7 +24,7 @@ small{color:var(--mute)}
 .layout{display:flex;min-height:100vh}
 .side{display:none;width:240px;flex:none;background:var(--panel);border-inline-end:1px solid var(--line);padding:18px 14px;position:sticky;top:0;height:100vh;flex-direction:column}
 .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px}
-.brand b{display:block;font-size:17px;color:var(--text)}.brand small{display:block;margin-top:-4px}
+.brand b{display:block;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.4rem;letter-spacing:.04em;color:var(--text)}.brand small{display:block;margin-top:-4px}
 .nav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:var(--mute);font-weight:600;margin-bottom:2px}
 .nav-item.active,.nav-item:hover{background:var(--panel2);color:var(--gold)}
 .side-foot{margin-top:auto;padding:14px 10px 12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--mute)}
@@ -36,9 +36,9 @@ a.sf-link b{display:block;font-size:13px;line-height:1.35}
 a.sf-link small{display:block;font-size:11px;color:var(--mute)}
 .sf-brand{margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);text-align:center;font-size:11.5px;line-height:1.8}
 .sf-tag{display:block;color:var(--gold2);font-style:italic}
-.main{flex:1;min-width:0;padding-bottom:84px}
+.main{flex:1;min-width:0;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 .top{display:flex;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}
-.brand-m{display:flex;align-items:center;gap:8px}.brand-m b{font-size:16px}
+.brand-m{display:flex;align-items:center;gap:8px}.brand-m b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.4rem;letter-spacing:.04em}
 .content{padding:18px 16px;max-width:1000px;margin:0 auto}
 .tabbar{position:fixed;inset-inline:0;bottom:0;display:flex;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:10}
 .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;color:var(--mute);font-size:11.5px;font-weight:600}
@@ -289,8 +289,10 @@ body:has(.upd-banner) #app{padding-top:46px}
 .install-banner .ib-text small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
 .install-banner .btn{flex:none}
 .install-banner .ib-x{flex:none;background:none;border:0;color:var(--mute);font-size:20px;line-height:1;padding:6px;cursor:pointer}
+/* v9.9.11: while the install banner is up, reserve its height so it never covers content */
+body.has-install .main{padding-bottom:calc(164px + env(safe-area-inset-bottom,0px))}
 .ib-steps{margin:0;padding-inline-start:20px;display:grid;gap:8px}
-@media(min-width:900px){.install-banner{left:auto;right:20px;bottom:20px;width:400px}}
+@media(min-width:900px){.install-banner{left:auto;right:20px;bottom:20px;width:400px}body.has-install .main{padding-bottom:30px}}
 .dev-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;line-height:1.5;padding:1px 8px;border-radius:999px;border:1px solid rgba(201,162,75,.45);color:var(--gold2);vertical-align:middle;margin-inline-start:8px;white-space:nowrap}
 @media(max-width:480px){.top .dev-badge{font-size:9px;padding:0 6px;margin-inline-start:6px;letter-spacing:.03em}
 .top .brand-m{flex-wrap:nowrap;min-width:0}
@@ -447,27 +449,50 @@ body.has-update .tabbar a[href="#/more"]::after,body.has-update .side a[href="#/
 .afoot .af-by{margin:0;font-size:.72rem}
 .afoot .af-by a{color:var(--gold,#c9a24b);text-decoration:none}
 
-/* v9.8.7 — coin-spark when a task is finished: a few gold flecks drift up and fade */
-.nilo-fx-layer{position:fixed;inset:0;pointer-events:none;z-index:9999}
-.nilo-fx-p{position:absolute;border-radius:50%;will-change:transform,opacity;
-  background:radial-gradient(circle at 35% 30%,#F3DCA6,#C9A24B 62%,rgba(201,162,75,0) 74%);
-  box-shadow:0 0 6px rgba(201,162,75,.5);
-  animation:nilo-fx-rise var(--d,800ms) cubic-bezier(.2,.7,.3,1) forwards}
-@keyframes nilo-fx-rise{
-  0%{transform:translate3d(0,0,0) scale(.55);opacity:0}
-  14%{opacity:1}
-  100%{transform:translate3d(var(--dx,0),var(--dy,-50px),0) scale(1);opacity:0}
-}
-@media (prefers-reduced-motion:reduce){.nilo-fx-layer{display:none}}
+/* Nilo boot overlay (preview) */
+#nilo-boot{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#0B1220;transition:opacity .32s ease}
+#nilo-boot.is-gone{opacity:0;pointer-events:none}
+.nb-in{display:flex;flex-direction:column;align-items:center;gap:13px}
+.nb-mark{width:92px;height:92px;display:block}
+.nb-ring-bg{fill:none;stroke:rgba(201,162,75,.16);stroke-width:3}
+.nb-ring{fill:none;stroke:#C9A24B;stroke-width:3;stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327;animation:nbRing 1.15s cubic-bezier(.4,0,.2,1) forwards}
+.nb-brief{opacity:0;animation:nbFade .5s .3s ease forwards}
+.nb-word{font-family:"Cormorant Garamond",Georgia,serif;color:#F3E6C8;font-size:22px;letter-spacing:.04em;opacity:0;animation:nbFade .5s .12s ease forwards;font-variant-numeric:lining-nums}
+.nb-tag{font-family:Inter,system-ui,sans-serif;color:#C9A24B;font-size:11px;letter-spacing:.08em;opacity:0;animation:nbFade .5s .68s ease forwards}
+@keyframes nbRing{to{stroke-dashoffset:0}}
+@keyframes nbFade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.nb-ring{animation:none;stroke-dashoffset:0}.nb-brief,.nb-word,.nb-tag{animation:none;opacity:1}#nilo-boot{transition:none}}
 
-/* ---------- how to: silent walkthrough video + steps ---------- */
-.nl-vid{position:relative;max-width:400px;margin:0 auto;border:1px solid rgba(201,162,75,.45);border-radius:16px;overflow:hidden;background:#0b1220;box-shadow:0 14px 34px rgba(0,0,0,.35)}
-.nl-vid video{display:block;width:100%;height:auto;aspect-ratio:540/1168;object-fit:contain;background:#0b1220}
-.nl-steps{margin:0;padding-inline-start:22px;display:grid;gap:10px;line-height:1.7}
-.nl-steps li::marker{color:#c9a24b;font-weight:700}
+/* gold coin trail canvas */
+#nilo-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+@media print{#nilo-fx{display:none}}
 
-/* Phones: the install hint sits at the end of the page instead of hovering over the copy */
-@media(max-width:900px){
-  #install-banner{position:static;left:auto;right:auto;bottom:auto;top:auto;margin:12px 12px 0;max-width:none}
-  .has-install-banner .wrap{padding-bottom:0}
-}
+.af-legal{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:.78rem;line-height:1.6}
+.af-legal a{color:#93a1b8;text-decoration:none;border-bottom:1px solid rgba(201,162,75,.35);padding-bottom:1px}
+.af-legal a:hover,.af-legal a:focus-visible{color:#C9A24B;border-color:#C9A24B}
+
+/* Selection colour: keep the browser default blue off the navy/gold identity */
+::selection{background:rgba(201,162,75,.38);color:#0B1220}
+::-moz-selection{background:rgba(201,162,75,.38);color:#0B1220}
+
+/* How-to page */
+.ht-vid{position:relative;max-width:400px;margin:0 auto;border:1px solid rgba(201,162,75,.45);border-radius:16px;overflow:hidden;background:#0B1220;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.ht-vid video{display:block;width:100%;height:auto;aspect-ratio:540/1168;object-fit:contain;background:#0B1220}
+.ht-steps{margin:0;padding-inline-start:22px;display:grid;gap:10px;line-height:1.65}
+.ht-steps li::marker{color:#c9a24b;font-weight:700}
+
+/* shared Nilowave footer rows */
+.af-social{display:flex;gap:10px;justify-content:center;margin:14px 0 4px}
+.af-social a{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#c9a24b;border:1px solid rgba(201,162,75,.35);background:rgba(201,162,75,.06);text-decoration:none;transition:border-color .2s,color .2s}
+.af-social a:hover{border-color:#c9a24b;color:#e8d5a3}
+.af-stores{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 6px}
+.af-stores a{font-size:.8rem;letter-spacing:.06em;padding:.5rem 1rem;border-radius:2rem;border:1px solid rgba(147,161,184,.35);color:#f4f1e8;text-decoration:none;transition:border-color .2s,color .2s}
+.af-stores a:hover{border-color:#c9a24b;color:#c9a24b}
+.af-copy{margin:12px 0 2px;color:#f4f1e8;font-size:.86rem;text-align:center}
+.af-operator{margin:0 0 6px;color:#93a1b8;font-size:.78rem;text-align:center;line-height:1.6}
+.af-operator a{color:#c9a24b;text-decoration:none}
+.af-policy{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.af-policy a{color:#93a1b8;font-size:.78rem;text-decoration:none}
+.af-policy a:hover{color:#c9a24b}
+.af-social a:focus-visible,.af-stores a:focus-visible,.af-policy a:focus-visible{outline:2px solid #C9A24B;outline-offset:3px}
+.afoot{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}

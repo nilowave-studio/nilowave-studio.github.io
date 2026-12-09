@@ -78,7 +78,9 @@
   };
   return '<svg class="mini-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="' + size + '" height="' + size + '" style="width:' + size + 'px;height:' + size + 'px;min-width:' + size + 'px;display:block" aria-hidden="true">' + g[kind] + '<path d="M5 54c6-5 12-5 18 0s12 5 18 0 12-5 18 0" ' + S + N + ' opacity=".9"/></svg>';
 }
-var LOGO = niloMini('brief', 30);
+
+var NILO_MARK = function (s) { return '<svg class="mini-logo" viewBox="0 0 48 48" width="' + s + '" height="' + s + '" aria-hidden="true"><circle cx="24" cy="20" r="9" fill="#c9a24b"/><path d="M4 34c5-6 9-6 14 0s9 6 14 0 9-6 12 0" fill="none" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/><path d="M4 41c5-6 9-6 14 0s9 6 14 0 9-6 12 0" fill="none" stroke="#c9a24b" stroke-width="3" stroke-linecap="round" opacity=".65"/></svg>'; };
+var LOGO = NILO_MARK(30);
 
   /* ---------- Layout ---------- */
   var NAV = [
@@ -97,7 +99,7 @@ var LOGO = niloMini('brief', 30);
     ['grpMoney', ['money', 'subs', 'savings', 'raise', 'reports']],
     ['clients', ['clients', 'projects', 'leads', 'briefs', 'dormant', 'sources']],
     ['more', ['tools', 'team', 'portfolio', 'samples', 'lessons', 'vacation']],
-    ['', ['settings', 'about', 'howto']]
+    ['', ['howto', 'settings', 'about']]
   ];
   function navGrouped(route, cls) {
     return NAV_GROUPS.map(function (g) {
@@ -114,12 +116,32 @@ var LOGO = niloMini('brief', 30);
     document.documentElement.dir = isRtl(s.lang) ? 'rtl' : 'ltr';
     document.documentElement.setAttribute('data-lang', s.lang);
     document.documentElement.setAttribute('data-theme', s.theme === 'light' ? 'light' : 'dark');
-    try { var _tm = document.querySelector('meta[name="title-' + s.lang + '"]'); document.title = _tm ? _tm.getAttribute('content') : 'Nilo Freelance'; } catch (e) {}
+    document.title = 'Nilo Freelance';
   }
 
+  function niloFooterRows(ar) {
+    var T = function (a, e) { return ar ? a : e; };
+    var ico = {
+      ig: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>',
+      tt: '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M16.5 3h-2.7v11.2a2.6 2.6 0 1 1-2.2-2.6V9a5.2 5.2 0 1 0 4.9 5.2V8.6a6 6 0 0 0 3.5 1.1V7.1a3.4 3.4 0 0 1-3.5-3.4z"/></svg>',
+      yt: '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M21.6 7.6a2.5 2.5 0 0 0-1.8-1.8C18.2 5.4 12 5.4 12 5.4s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.6 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.4 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.4zM10 15.1V8.9l5.2 3.1z"/></svg>',
+      pin: '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12.2 2C7 2 4.3 5.4 4.3 8.8c0 1.7 1 3.8 2.5 4.4.3.1.4 0 .5-.2l.3-1.2c0-.1 0-.2-.1-.3a3.6 3.6 0 0 1-.8-2.3c0-2.3 1.7-4.4 4.7-4.4 2.6 0 4.4 1.7 4.4 4.1 0 2.8-1.4 4.9-3.3 4.9-1 0-1.8-.9-1.6-1.9l.5-2.1c.2-.7.2-1.3 0-1.7-.2-.4-.6-.7-1.1-.7-.9 0-1.7 1-1.7 2.2 0 .8.3 1.4.3 1.4l-1.1 4.8c-.2 1-.1 2.3 0 3.2h.1c.1 0 1.3-1.6 1.7-2.6l.6-2.1c.4.7 1.4 1.2 2.5 1.2 3 0 5-2.7 5-6.3C18.8 4.5 16.2 2 12.2 2z"/></svg>'
+    };
+    var soc = [['ig', 'https://www.instagram.com/nilowave.studio/', 'Instagram'], ['tt', 'https://www.tiktok.com/@nilowave.studio', 'TikTok'], ['yt', 'https://www.youtube.com/@Nilowave', 'YouTube'], ['pin', 'https://www.pinterest.com/nilowave/', 'Pinterest']]
+      .map(function (s) { return '<a href="' + s[1] + '" target="_blank" rel="noopener" aria-label="Nilowave on ' + s[2] + '" title="' + s[2] + '">' + ico[s[0]] + '</a>'; }).join('');
+    var stores = [['https://nilowave.gumroad.com/', 'Gumroad'], ['https://payhip.com/Nilowave', 'Payhip'], ['https://ko-fi.com/nilowave', 'Ko-fi']]
+      .map(function (s) { return '<a href="' + s[0] + '" target="_blank" rel="noopener">' + s[1] + '</a>'; }).join('');
+    var legal = [['https://nilowave.pages.dev/privacy/', T('الخصوصية', 'Privacy')], ['https://nilowave.pages.dev/terms/', T('الشروط', 'Terms')], ['https://nilowave.pages.dev/refunds/', T('الاسترداد', 'Refunds')], ['https://nilowave.pages.dev/cookies/', T('الكوكيز', 'Cookies')]]
+      .map(function (s) { return '<a href="' + s[0] + '" target="_blank" rel="noopener">' + s[1] + '</a>'; }).join('');
+    return '<div class="af-social" aria-label="Nilowave on social media">' + soc + '</div>'
+      + '<div class="af-stores" aria-label="Nilowave stores">' + stores + '</div>'
+      + '<p class="af-copy">' + T('© 2026 نايلو ويف · استوديو منتجات رقمية', '© 2026 Nilowave · A digital products studio') + '</p>'
+      + '<p class="af-operator">' + T('نايلو ويف استوديو مستقل يديره محمد عبد الرحيم، القاهرة، مصر', 'Nilowave is an independent studio operated by Mohamed AbdelRaheem, Cairo, Egypt') + ' · <a href="mailto:nilowave.studio@outlook.com">nilowave.studio@outlook.com</a></p>'
+      + '<nav class="af-policy" aria-label="' + T('قانوني', 'Legal') + '">' + legal + '</nav>';
+  }
   function footHtml() {
     var ar = document.documentElement.lang === 'ar';
-    return '<footer class="afoot"><div class="af-art" aria-hidden="true"><svg viewBox="0 0 1440 160" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="af-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e8c876" stop-opacity=".8"/><stop offset=".45" stop-color="#c9a24b" stop-opacity=".3"/><stop offset="1" stop-color="#c9a24b" stop-opacity="0"/></radialGradient></defs><circle cx="720" cy="96" r="70" fill="url(#af-glow)"/><circle cx="720" cy="96" r="24" fill="#c9a24b"/><path d="M0 104C180 78 300 128 480 106S780 80 960 104S1260 130 1440 100V160H0Z" fill="#3f7d8c" opacity=".26"/><path d="M0 122C160 100 320 140 500 122S820 98 1000 120S1300 142 1440 118V160H0Z" fill="#3f7d8c" opacity=".45"/><path d="M0 138C200 118 360 152 560 138S900 116 1100 136S1340 152 1440 134V160H0Z" fill="#c9a24b" opacity=".32"/><path d="M0 150C220 134 420 162 640 152S1000 132 1200 150S1380 160 1440 148V160H0Z" fill="var(--af-base,#0b1220)"/></svg></div><div class="af-body"><span class="af-brand">' + niloMini('brief', 26) + '<b>Nilo Freelance</b></span><p class="af-tag">' + esc(t('tagline')) + '</p><p class="af-by">' + (ar ? 'من' : 'by') + ' <a href="https://nilowave.pages.dev/" target="_blank" rel="noopener">Nilowave Studio</a> · v' + (NiloData.VERSION || '') + '</p></div></footer>';
+    return '<footer class="afoot"><div class="af-art" aria-hidden="true"><svg viewBox="0 0 1440 160" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="af-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e8c876" stop-opacity=".8"/><stop offset=".45" stop-color="#c9a24b" stop-opacity=".3"/><stop offset="1" stop-color="#c9a24b" stop-opacity="0"/></radialGradient></defs><circle cx="720" cy="96" r="70" fill="url(#af-glow)"/><circle cx="720" cy="96" r="24" fill="#c9a24b"/><path d="M0 104C180 78 300 128 480 106S780 80 960 104S1260 130 1440 100V160H0Z" fill="#3f7d8c" opacity=".26"/><path d="M0 122C160 100 320 140 500 122S820 98 1000 120S1300 142 1440 118V160H0Z" fill="#3f7d8c" opacity=".45"/><path d="M0 138C200 118 360 152 560 138S900 116 1100 136S1340 152 1440 134V160H0Z" fill="#c9a24b" opacity=".32"/><path d="M0 150C220 134 420 162 640 152S1000 132 1200 150S1380 160 1440 148V160H0Z" fill="var(--af-base,#0b1220)"/></svg></div><div class="af-body"><span class="af-brand">' + niloMini('brief', 26) + '<b>Nilo Freelance</b></span><p class="af-tag">' + esc(t('tagline')) + '</p><p class="af-by">' + (ar ? 'من' : 'by') + ' <a href="https://nilowave.pages.dev/" target="_blank" rel="noopener">Nilowave Studio</a> · v' + (NiloData.VERSION || '') + '</p></div>' + niloFooterRows(document.documentElement.lang === 'ar') + '</footer>';
   }
   function shell(route, inner) {
     var searchLink = '<a class="nav-item' + (route === 'search' ? ' active' : '') + '" href="#/search">' + icon('search') + '<span>' + t('search') + '</span></a>';
@@ -130,9 +152,11 @@ var LOGO = niloMini('brief', 30);
     }).join('') + '<a class="tab' + (MOBILE_NAV.indexOf(route) < 0 ? ' active' : '') + '" href="#/more">' + icon('more') + '<span>' + t('more') + '</span></a>';
     return '<div class="layout"><aside class="side"><div class="brand">' + LOGO + '<div><b>Nilo Freelance</b><small>Nilowave</small></div></div><nav>' + side + '</nav>' +
       '<div class="side-foot"><div class="sf-label">' + esc(t('sfApps')) + '</div>' +
-        '<a class="sf-link" href="https://nilowave.pages.dev/nilo-finishes/" target="_blank" rel="noopener">' + icon('calc') + '<span><b>Nilo Finishes</b><small>' + esc(t('sfFinishesSub')) + '</small></span></a>' +
-        '<a class="sf-link" href="https://nilowave.pages.dev/nilo-courses/" target="_blank" rel="noopener">' + icon('play') + '<span><b>Nilo Courses</b><small>' + esc(t('sfCoursesSub')) + '</small></span></a>' +
-        '<a class="sf-link" href="https://nilowave.pages.dev/nilo-cars/" target="_blank" rel="noopener">' + icon('car') + '<span><b>Nilo Cars</b><small>' + (document.documentElement.lang === 'ar' ? 'تطبيق شامل لصاحب السيارة' : 'All-in-one car owner app') + '</small></span></a>' +
+        '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-finishes/" target="_blank" rel="noopener">' + icon('calc') + '<span><b>Nilo Finishes</b><small>' + esc(t('sfFinishesSub')) + '</small></span></a>' +
+        '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-courses/" target="_blank" rel="noopener">' + icon('play') + '<span><b>Nilo Courses</b><small>' + esc(t('sfCoursesSub')) + '</small></span></a>' +
+        '<a class="sf-link" href="https://nilowave.pages.dev/tools/hieroglyph-name" target="_blank" rel="noopener">' + icon('sun') + '<span><b>' + (document.documentElement.lang === 'ar' ? 'اكتب اسمك بالهيروغليفي' : 'Write your name in hieroglyphs') + '</b><small>' + (document.documentElement.lang === 'ar' ? 'أداة مجانية' : 'Free tool') + '</small></span></a>' +
+        '<a class="sf-link" href="https://nilowave.pages.dev/ar/tools/egypt-map/" target="_blank" rel="noopener">' + icon('sun') + '<span><b>' + (document.documentElement.lang === 'ar' ? 'مصر عبر العصور' : 'Egypt Through the Ages') + '</b><small>' + (document.documentElement.lang === 'ar' ? 'خريطة تفاعلية مجانية' : 'Free interactive map') + '</small></span></a>' +
+        '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-cars/" target="_blank" rel="noopener">' + icon('car') + '<span><b>Nilo Cars</b><small>' + (document.documentElement.lang === 'ar' ? 'تطبيق شامل لصاحب السيارة' : 'All-in-one car owner app') + '</small></span></a>' +
         '<div class="sf-brand">Nilowave Studio<span class="sf-tag">' + esc(t('tagline')) + '</span></div></div></aside>' +
       '<main class="main"><header class="top"><div class="brand-m">' + LOGO + '<b>Nilo Freelance</b></div><span class="grow"></span>' +
       '<a class="iconbtn" href="#/search" aria-label="' + esc(t('search')) + '">' + icon('search') + '</a>' +
@@ -145,9 +169,11 @@ var LOGO = niloMini('brief', 30);
       '<a class="dsearch" href="#/search">' + icon('search') + '<span>' + esc(t('searchAll')) + '</span></a>' +
       '<nav>' + navGrouped(route, 'd-item') + '</nav>' +
       '<div class="side-foot"><div class="sf-label">' + esc(t('sfApps')) + '</div>' +
-        '<a class="sf-link" href="https://nilowave.pages.dev/nilo-finishes/" target="_blank" rel="noopener">' + icon('calc') + '<span><b>Nilo Finishes</b><small>' + esc(t('sfFinishesSub')) + '</small></span></a>' +
-        '<a class="sf-link" href="https://nilowave.pages.dev/nilo-courses/" target="_blank" rel="noopener">' + icon('play') + '<span><b>Nilo Courses</b><small>' + esc(t('sfCoursesSub')) + '</small></span></a>' +
-        '<a class="sf-link" href="https://nilowave.pages.dev/nilo-cars/" target="_blank" rel="noopener">' + icon('car') + '<span><b>Nilo Cars</b><small>' + (document.documentElement.lang === 'ar' ? 'تطبيق شامل لصاحب السيارة' : 'All-in-one car owner app') + '</small></span></a>' +
+        '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-finishes/" target="_blank" rel="noopener">' + icon('calc') + '<span><b>Nilo Finishes</b><small>' + esc(t('sfFinishesSub')) + '</small></span></a>' +
+        '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-courses/" target="_blank" rel="noopener">' + icon('play') + '<span><b>Nilo Courses</b><small>' + esc(t('sfCoursesSub')) + '</small></span></a>' +
+        '<a class="sf-link" href="https://nilowave.pages.dev/tools/hieroglyph-name" target="_blank" rel="noopener">' + icon('sun') + '<span><b>' + (document.documentElement.lang === 'ar' ? 'اكتب اسمك بالهيروغليفي' : 'Write your name in hieroglyphs') + '</b><small>' + (document.documentElement.lang === 'ar' ? 'أداة مجانية' : 'Free tool') + '</small></span></a>' +
+        '<a class="sf-link" href="https://nilowave.pages.dev/ar/tools/egypt-map/" target="_blank" rel="noopener">' + icon('sun') + '<span><b>' + (document.documentElement.lang === 'ar' ? 'مصر عبر العصور' : 'Egypt Through the Ages') + '</b><small>' + (document.documentElement.lang === 'ar' ? 'خريطة تفاعلية مجانية' : 'Free interactive map') + '</small></span></a>' +
+        '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-cars/" target="_blank" rel="noopener">' + icon('car') + '<span><b>Nilo Cars</b><small>' + (document.documentElement.lang === 'ar' ? 'تطبيق شامل لصاحب السيارة' : 'All-in-one car owner app') + '</small></span></a>' +
         '<div class="sf-brand">Nilowave Studio<span class="sf-tag">' + esc(t('tagline')) + '</span></div></div></aside></div></div>';
   }
 
@@ -662,6 +688,18 @@ var LOGO = niloMini('brief', 30);
     return printShell(html, '#/reports');
   };
 
+  /* How-to page: one short silent demo per language + four written steps */
+  views.howto = function () {
+    var code = L() === 'ar' ? 'ar' : 'en';
+    var steps = [t('howtoS1'), t('howtoS2'), t('howtoS3'), t('howtoS4')].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    var h = '<div class="page-h"><h1>' + esc(t('howto')) + '</h1></div>' +
+      '<div class="card"><div class="ht-vid"><video id="ht-v" controls playsinline preload="none" poster="media/howto-' + code + '.jpg">' +
+      '<source src="media/howto-' + code + '.mp4" type="video/mp4">' + esc(t('vidNoSupport')) + '</video></div>' +
+      '<p class="muted">' + esc(t('howtoSub')) + '</p></div>' +
+      '<div class="card"><h3>' + esc(t('howtoStepsH')) + '</h3><ol class="ht-steps">' + steps + '</ol></div>';
+    return shell('howto', h);
+  };
+
   /* More + Settings */
   views.more = function () {
     var h = '<h1>' + t('more') + '</h1><div class="cards">' + NAV.map(function (n) { return n[0]; }).filter(function (k) { return MOBILE_NAV.indexOf(k) < 0; }).map(function (k) {
@@ -804,9 +842,12 @@ var LOGO = niloMini('brief', 30);
   });
 
   function importFile(file, kind) {
+  var _bad = window.NiloUI.checkFile(file, 'csv');
+  if (_bad) { toast(t(_bad === 'big' ? 'fileTooBig' : 'fileType')); return; }
     var rd = new FileReader();
     rd.onload = function () {
       var rows = C.parseCSV(rd.result), n = 0;
+      if (C.parseCSV.truncated) toast(t('tooManyRows'));
       if (kind === 'clients') {
         C.importClients(rows).forEach(function (c) { if (!c.currency) c.currency = st().settings.baseCurrency; S.upsert('clients', c); n++; });
       } else {
@@ -818,6 +859,8 @@ var LOGO = niloMini('brief', 30);
   }
 
   function readLogo(file) {
+  var _bad = window.NiloUI.checkFile(file, 'image');
+  if (_bad) { toast(t(_bad === 'big' ? 'fileTooBig' : 'fileType')); return; }
     var img = new Image(), url = URL.createObjectURL(file);
     img.onload = function () {
       var max = 400, r = Math.min(1, max / Math.max(img.width, img.height));
@@ -833,6 +876,8 @@ var LOGO = niloMini('brief', 30);
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
   function restoreFile(file) {
+  var _bad = window.NiloUI.checkFile(file, 'json');
+  if (_bad) { toast(t(_bad === 'big' ? 'fileTooBig' : 'fileType')); return; }
     var rd = new FileReader();
     rd.onload = function () {
       try {

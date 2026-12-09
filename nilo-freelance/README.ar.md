@@ -8,9 +8,9 @@
 العملاء والمشاريع والمهام، عروض الأسعار والفواتير بصيغة PDF، تتبع الوقت، الدخل والمصروفات، الضرائب، العقود وموقع أعمال. بالعربية والإنجليزية والفرنسية والإسبانية والألمانية والتركية والهندية والأردية.
 بدون خادم. بدون حساب. بياناتك تبقى على جهازك.
 
-*من أرض النيل إلى العالم* · من [Nilowave Studio](https://nilowave.pages.dev/)
+*من أرض النيل إلى العالم* · من [Nilowave Studio](https://nilowave-studio.github.io/)
 
-[**افتح التطبيق**](https://nilowave.pages.dev/nilo-freelance/) · [English](README.md) · [فيديو شرح](docs/nilo-freelance-demo-ar.mp4) · [دليل الاستخدام (PDF)](docs/Nilo-Freelance-Guide-AR.pdf)
+[**افتح التطبيق**](https://nilowave-studio.github.io/nilo-freelance/) · [English](README.md) · [فيديو شرح](docs/nilo-freelance-demo-ar.mp4) · [دليل الاستخدام (PDF)](docs/Nilo-Freelance-Guide-AR.pdf)
 
 </div>
 
@@ -80,7 +80,7 @@
 
 ## طريقة الاستخدام
 
-**الطريقة الأولى: الرابط (الأسهل).** افتح <https://nilowave.pages.dev/nilo-freelance/> وثبّته: في كروم أو إيدج اختر *Install app*، وفي سفاري على الآيفون اختر *مشاركة ثم إضافة إلى الشاشة الرئيسية*. بعد أول تحميل يشتغل بدون إنترنت.
+**الطريقة الأولى: الرابط (الأسهل).** افتح <https://nilowave-studio.github.io/nilo-freelance/> وثبّته: في كروم أو إيدج اختر *Install app*، وفي سفاري على الآيفون اختر *مشاركة ثم إضافة إلى الشاشة الرئيسية*. بعد أول تحميل يشتغل بدون إنترنت.
 
 **الطريقة الثانية: تحميل.** نزّل `nilo-freelance-v1.0.0.zip` من [Releases](https://github.com/nilowave-studio/nilo-freelance/releases)، فك الضغط، وافتح `index.html` في أي متصفح حديث. بدون تثبيت وبدون خادم.
 
@@ -122,10 +122,12 @@ npm i puppeteer-core && node test/e2e.js
 
 ## المساهمة
 
-المشاكل وطلبات الدمج مرحب بها، خصوصاً تصحيحات الترجمة والعملات الجديدة وأفكار القوالب. حافظ على التطبيق بدون مكتبات وبدون إنترنت.
+المشاكل مرحب بها: تصحيحات الترجمة والعملات الجديدة وأفكار القوالب. من فضلك لا ترسل طلبات دمج؛ الرخصة لا تسمح بتداول نسخ معدّلة، لكن كل ملاحظة تُقرأ.
 
 ## الترخيص
 
-MIT. خط Cairo بترخيص SIL Open Font License 1.1 (راجع `fonts/OFL-Cairo.txt`).
+مرخّص برخصة نايلو ويف ستوديو 1.0: الاستخدام مجاني، ولا يُسمح بالتعديل أو إعادة التوزيع دون إذن كتابي. راجع [LICENSE](LICENSE).
+
+خط Cairo بترخيص SIL Open Font License 1.1 (راجع `fonts/OFL-Cairo.txt`).
 
 </div>

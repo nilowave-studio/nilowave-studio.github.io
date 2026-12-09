@@ -51,30 +51,24 @@ function viewHome() {
     '');
 }
 
-/* ---------- how to: short silent walkthrough video + written steps ---------- */
-function viewHowto() {
-  const steps = [
-    'افتح «المكتبة» وابحث عن الخامة أو البند اللي محتاجه، ولكل بند سعر بالجنيه بتاريخ مراجعته ومصدره.',
-    'افتح البند وحدّد المساحة أو الكمية، والحاسبة تعرض لك التكلفة التقديرية للمواد والمصنعية.',
-    'أضف البند إلى مشروع، والمشروع يجمع المراحل ويحسب الحد الأدنى والحد الأعلى.',
-    'بعد التنفيذ سجّل التكلفة الفعلية لكل بند، والتطبيق يعرض الفرق بين التقديري والفعلي ويصدّر المشروع إلى PDF أو Excel.'
-  ];
-  return shell(
-    '<div class="page-h"><a class="btn ghost small" href="#/more">' + icon('back', 'ic tiny') + ' المزيد</a></div>' +
-    '<h1>دليل الاستخدام</h1>' +
-    '<div class="card"><div class="nf-vid"><video id="nf-v" controls playsinline preload="none" poster="media/howto-ar.jpg" width="540" height="1168">' +
-    '<source src="media/howto-ar.mp4" type="video/mp4">متصفحك لا يستطيع تشغيل الفيديو.</video></div>' +
-    '<small class="note">فيديو قصير بلا صوت: من المكتبة إلى المشروع والتكلفة الفعلية. أقل من نصف دقيقة.</small></div>' +
-    '<div class="card"><div class="card-h"><h3>أربع خطوات</h3></div><ol class="nf-steps">' +
-    steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol></div>',
-    'more');
+function viewMore() {
+  const items = NAV.filter(n => MOBILE_NAV.indexOf(n.route) < 0).concat([{ route: 'howto', icon: 'lib', label: 'كيفية الاستخدام' }, { route: 'compare', icon: 'compare', label: 'مقارنة الخامات' }, { route: 'search', icon: 'search', label: 'بحث' }]);
+  return shell('<div class="page-h"><h1>المزيد</h1></div><div class="cards">' + items.map(n =>
+    '<a class="card click" href="#/' + n.route + '"><div class="linkcard">' + icon(n.icon) + '<div><h3>' + n.label + '</h3></div></div></a>').join('') + '</div>', 'more');
 }
 
-function viewMore() {
-  const items = NAV.filter(n => MOBILE_NAV.indexOf(n.route) < 0).concat([{ route: 'compare', icon: 'compare', label: 'مقارنة الخامات' }, { route: 'search', icon: 'search', label: 'بحث' }]);
-  return shell('<div class="page-h"><h1>المزيد</h1></div><div class="cards">' + items.map(n =>
-    '<a class="card click" href="#/' + n.route + '"><div class="linkcard">' + icon(n.icon) + '<div><h3>' + n.label + '</h3></div></div></a>').join('') +
-    '<a class="card click" href="#/howto"><div class="linkcard">' + icon('info') + '<div><h3>دليل الاستخدام</h3><small>فيديو قصير وخطوات مكتوبة</small></div></div></a>' + '</div>', 'more');
+/* ---------- how to use ---------- */
+function viewHowto() {
+  return shell('<div class="page-h"><h1>كيفية الاستخدام</h1></div>' +
+    '<div class="card"><div class="ht-vid"><video id="ht-v" controls playsinline preload="none" poster="media/howto-ar.jpg">' +
+    '<source src="media/howto-ar.mp4" type="video/mp4">متصفحك لا يستطيع تشغيل الفيديو.</video></div>' +
+    '<p class="muted">فيديو قصير بلا صوت: من المكتبة إلى إضافة بند في مشروع وحساب التكلفة. أقل من نصف دقيقة.</p></div>' +
+    '<div class="card"><h3>أربع خطوات</h3><ol class="ht-steps">' +
+    '<li>افتح «المكتبة» واختر الخامة. كل خامة فيها نطاق سعر وماركات ومقاسات الوحدة.</li>' +
+    '<li>ابدأ مشروعًا جديدًا وأضف البنود: الكمية والمقاس والسعر، والتطبيق يحسب الإجمالي.</li>' +
+    '<li>استخدم الحاسبات للدهانات والسيراميك والخرسانة والألوميتال قبل ما تشتري.</li>' +
+    '<li>كل ما تحفظه يبقى على جهازك، وتقدر تصدّر المشروع CSV أو PDF للعميل.</li>' +
+    '</ol></div>', 'more');
 }
 
 /* ---------- global search ---------- */

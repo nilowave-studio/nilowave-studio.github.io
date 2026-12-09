@@ -456,9 +456,10 @@ const SOCIALS = [
   { k: 'kofi', n: 'Ko-fi', s: 'دعم Nilowave', u: 'https://ko-fi.com/nilowave' }
 ];
 const NILO_SURFACES = [
-  { n: 'Nilo Freelance', d: 'تطبيق مجاني للفريلانسر يعمل على جهازك.', u: 'https://nilowave.pages.dev/nilo-freelance/', ic: 'folder' },
-  { n: 'Nilo Courses', d: 'دورات مجانية بتقدم محفوظ على جهازك.', u: 'https://nilowave.pages.dev/nilo-courses/', ic: 'lib' },
-  { n: 'Nilo Cars', d: 'تطبيق شامل لصاحب السيارة: صيانة ووقود ومستندات.', u: 'https://nilowave.pages.dev/nilo-cars/', ic: 'car' },
+  { n: 'Nilo Freelance', d: 'تطبيق مجاني للفريلانسر يعمل على جهازك.', u: 'https://nilowave-studio.github.io/nilo-freelance/', ic: 'folder' },
+  { n: 'Nilo Courses', d: 'دورات مجانية بتقدم محفوظ على جهازك.', u: 'https://nilowave-studio.github.io/nilo-courses/', ic: 'lib' },
+  { n: 'Nilo Cars', d: 'تطبيق شامل لصاحب السيارة: صيانة ووقود ومستندات.', u: 'https://nilowave-studio.github.io/nilo-cars/', ic: 'car' },
+  { n: 'مصر عبر العصور', d: 'خريطة تفاعلية مجانية لمصر القديمة.', u: 'https://nilowave.pages.dev/tools/egypt-map/?lang=ar', ic: 'link' },
   { n: 'موقع Nilowave Studio', d: 'الاستوديو وكل أدواته المجانية.', u: 'https://nilowave.pages.dev/', ic: 'link' },
   { n: 'متجر Nilowave على Gumroad', d: 'قوالب ومنتجات رقمية.', u: 'https://nilowave.gumroad.com/', ic: 'lib' }
 ];
@@ -480,7 +481,7 @@ function viewAbout() {
     acc('about-founder', 'المؤسس', '<div class="card founder"><p class="kicker">المؤسس</p>' + '<p class="founder-name">محمد عبد الرحيم</p>' + '<p class="founder-bio">أنا مؤسس نايلو ويف، استوديو رقمي مستقل يطوّر أدوات عملية وكورسات منظّمة للمستقلين. يقوم منهجي على تعريف واضح لكل مشروع، وسجل واحد منظّم لسياق كل عميل، ومراجعة منهجية لكل عمل قبل تسليمه. تقدّم كورساتي هذا المنهج كما يجري في جلسات عمل حقيقية، بما فيها الحالات التي يحتاج فيها الناتج إلى تصحيح. وكل مواد نايلو ويف تسعى لأن تكون دقيقة وصريحة إزاء قدرات الأدوات التي تعلّمها وحدودها.</p>' + '<div class="founder-advisor"><p class="a-name">محمد رأفت</p><p class="a-role">مستشار ومختبِر للمسائل القانونية والمالية</p><p class="a-desc">يقدّم الاستشارة ويختبر المحتوى القانوني والمالي في حاسبات وأدوات نايلو ويف.</p></div>' + '</div>', false) +
     acc('about-theme', 'المظهر', '<p class="muted" style="margin-top:0">الداكن بهوية نايلو ويف هو الافتراضي. اختر ما يريح عينك.</p><select id="theme-sel" class="sel">' + THEMES.map(t => '<option value="' + t.id + '">' + t.name + '</option>').join('') + '</select>', false) +
     acc('about-lang', 'اللغة', '<p class="muted" style="margin-top:0">English translates the app frame: navigation, tools list, home and common buttons. Detailed tool content and prices stay in Arabic.<br>الإنجليزية تترجم إطار التطبيق: التنقل وقائمة الأدوات والرئيسية والأزرار الشائعة، ويبقى المحتوى التفصيلي والأسعار بالعربية.</p><select id="lang-sel" class="sel"><option value="ar">العربية</option><option value="en">English</option></select>', false) +
-    acc('about-data', 'بياناتك وإخلاء المسؤولية', '<p class="muted" style="margin-top:0">كل البيانات تُحفظ على جهازك فقط. لا تسجيل ولا خوادم.</p><small>' + esc(DISCLAIMER) + '</small>', false) +
+    acc('about-data', 'بياناتك وإخلاء المسؤولية', '<p class="muted" style="margin-top:0">كل البيانات تُحفظ على جهازك فقط. لا تسجيل ولا خوادم. ويمكنك حذف كل ما حفظته الآن.</p><div class="row"><button type="button" class="btn ghost" id="nf-del-data">احذف بياناتي</button></div><small>' + esc(DISCLAIMER) + '</small>', false) +
     (window.NiloShell ? NiloShell.updatesCard() : ''), 'about');
 }
 
@@ -545,7 +546,7 @@ document.addEventListener('click', e => {
   else if (act === 'favdel') { store.favs = store.favs.filter(x => x !== id); save(); route(); }
   else if (act === 'favclear') { if (confirm('إفراغ قائمة المفضلة؟')) { store.favs = []; save(); route(); } }
   else if (act === 'favshare') shareLink('#/shared/' + store.favs.map(encodeURIComponent).join(','), 'قائمة خامات من Nilo Finishes');
-  else if (act === 'favimport') { (n.dataset.ids || '').split(',').forEach(x => { if (itemOf(x) && store.favs.indexOf(x) < 0) store.favs.push(x); }); save(); location.hash = '#/favs'; toast('أُضيفت إلى مفضلتك'); }
+  else if (act === 'favimport') { (n.dataset.ids || '').split(',').forEach(x => { const it = itemOf(x); if (it && store.favs.indexOf(it.id) < 0) store.favs.push(it.id); }); save(); location.hash = '#/favs'; toast('أُضيفت إلى مفضلتك'); }
   else if (act === 'share') { const i = itemOf(id); shareLink('#/item/' + id, i ? i.name : 'Nilo Finishes'); }
   else if (act === 'watch') { const i = itemOf(id); if (store.watch[id]) delete store.watch[id]; else if (i) store.watch[id] = { min: i.min, max: i.max, date: i.date }; save(); refreshExtras(id); toast(store.watch[id] ? 'تمت المتابعة' : 'أُوقفت المتابعة'); }
   else if (act === 'wadd') { const i = itemOf($('#al-item').value); if (i) { store.watch[i.id] = { min: i.min, max: i.max, date: i.date }; save(); route(); toast('تمت المتابعة'); } }
@@ -573,3 +574,16 @@ document.addEventListener('click', e => {
   else if (act === 'logodel') { ctInit().logo = ''; save(); route(); }
   else if (act === 'qdel') { store.quotes = store.quotes.filter(q => q.no !== id); save(); route(); }
 });
+
+function initAboutData() {
+  const b = document.getElementById('nf-del-data'); if (!b) return;
+  b.addEventListener('click', function () {
+    if (!confirm('سيُحذف كل ما حفظته في هذا التطبيق من هذا الجهاز. هل تريد المتابعة؟')) return;
+    try {
+      Object.keys(localStorage).forEach(function (k) {
+        if (/^nilo-finishes/.test(k) || (k.indexOf('nf-') === 0 && k !== 'nf-lang' && k !== 'nf-theme')) localStorage.removeItem(k);
+      });
+    } catch (e) {}
+    location.reload();
+  });
+}

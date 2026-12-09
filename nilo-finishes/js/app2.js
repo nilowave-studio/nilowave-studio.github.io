@@ -291,17 +291,17 @@ function viewIndex() {
     if (!items.length) return '';
     const mid = items.reduce((a, i) => a + (i.min + i.max) / 2, 0) / items.length;
     const latest = items.map(i => i.date).sort().pop();
-    return '<tr><td>' + esc(c.name) + '</td><td class="num">' + fmt(mid) + '</td><td class="num">100.0</td><td><small>' + esc(latest) + '</small></td></tr>';
+    return '<tr><td>' + esc(c.name) + '</td><td class="num">' + fmt(mid) + '</td><td class="num">' + ((PRICE_INDEX.cats && PRICE_INDEX.cats[c.id]) || 100).toFixed(1) + '</td><td><small>' + esc(latest) + '</small></td></tr>';
   }).join('');
   return shell(
     '<div class="page-h"><a class="btn ghost small" href="#/tools">' + icon('back', 'ic tiny') + ' الأدوات</a><h1>مؤشر أسعار التشطيب</h1></div>' +
-    '<div class="stats"><div class="stat warn"><small>المؤشر العام</small><b>100.0</b><em>خط الأساس</em></div>' +
+    '<div class="stats"><div class="stat warn"><small>المؤشر العام</small><b>' + PRICE_INDEX.general.toFixed(1) + '</b><em>مراجعة ' + PRICE_INDEX.asOf + '</em></div>' +
     '<div class="stat"><small>تاريخ خط الأساس</small><b style="font-size:15px">' + PRICE_INDEX.baseDate + '</b><em>إطلاق الأداة</em></div>' +
     '<div class="stat"><small>الأقسام المغطاة</small><b>' + CATS.length + '</b><em>' + ITEMS.length + ' خامة</em></div>' +
-    '<div class="stat"><small>التغير منذ الإطلاق</small><b>0.0%</b><em>أول قراءة</em></div></div>' +
+    '<div class="stat"><small>التغير منذ الإطلاق</small><b dir="ltr">' + (PRICE_INDEX.general - 100 >= 0 ? '+' : '') + (PRICE_INDEX.general - 100).toFixed(1) + '%</b><em>منذ الإطلاق</em></div></div>' +
     '<div class="card"><div class="card-h"><h3>المؤشر حسب القسم</h3></div>' +
     '<div class="table-wrap" style="border:0"><table class="tbl"><thead><tr><th>القسم</th><th class="num">متوسط السعر (ج)</th><th class="num">المؤشر</th><th>آخر مراجعة</th></tr></thead><tbody>' + perCat + '</tbody></table></div></div>' +
-    '<div class="card"><small>' + esc(PRICE_INDEX.note) + '</small></div>', 'tools');
+    '<div class="card"><small><b>المؤشر نسبي: بداية التتبع = 100 (وليس سعرًا).</b> آخر مراجعة: ' + esc(PRICE_INDEX.asOf) + '.<br>' + esc(PRICE_INDEX.note) + '</small></div>', 'tools');
 }
 
 /* ---------- home record ---------- */
@@ -350,6 +350,9 @@ function viewHomeRecord() {
 }
 
 /* ---------- room-by-room wizard ---------- */
+const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function arDateLabel(d) { return d.getDate() + ' ' + AR_MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
+
 const ROOM_TYPES = [
   { id: 'reception', name: 'ريسبشن', l: 5, w: 6, h: 3, points: 16, ceiling: true },
   { id: 'bedroom', name: 'غرفة نوم', l: 4, w: 4, h: 3, points: 10, ceiling: false },
@@ -399,7 +402,7 @@ function runWizard() {
     points += r.points;
     if (r.ceiling && withCeil) {} // counted below
   });
-  const p = { id: uid(), name: 'شقة بالمعالج - ' + new Date().toISOString().slice(0, 10), created: new Date().toISOString().slice(0, 10), items: [] };
+  const p = { id: uid(), name: 'شقة بالمعالج - ' + arDateLabel(new Date()), created: new Date().toISOString().slice(0, 10), items: [] };
   const push = (i, qty, label) => p.items.push({
     key: uid(), itemId: i.id, name: i.name, unit: i.unit, phase: i.phase,
     qty: +qty.toFixed(2), qtyLabel: label, min: i.min, max: i.max,

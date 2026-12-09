@@ -14,7 +14,21 @@
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
     var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); return Promise.resolve();
   }
+  U.FILE_LIMITS = { image: 8 * 1024 * 1024, csv: 4 * 1024 * 1024, json: 16 * 1024 * 1024, csvRows: 20000 };
+  U.checkFile = function (file, kind) {
+    if (!file) return 'type';
+    var name = String(file.name || '').toLowerCase(), type = String(file.type || '').toLowerCase();
+    if (/\.svgz?$/.test(name) || type === 'image/svg+xml') return 'type';
+    if (kind === 'image' && !/^image\/(png|jpe?g|webp)$/.test(type)) return 'type';
+    if (kind === 'csv' && type && !/^(text\/csv|application\/csv|text\/plain|application\/vnd\.ms-excel|text\/tab-separated-values)$/.test(type)) return 'type';
+    if (kind === 'json' && type && !/^(application\/json|text\/plain|application\/octet-stream)$/.test(type)) return 'type';
+    var limit = U.FILE_LIMITS[kind] || 0;
+    if (limit && file.size > limit) return 'big';
+    return '';
+  };
   U.compressImage = function (file, cb) {
+  var _bad = U.checkFile(file, 'image');
+  if (_bad) { U.toast(t(_bad === 'big' ? 'fileTooBig' : 'fileType')); return; }
     var img = new Image(), url = URL.createObjectURL(file);
     img.onload = function () {
       var max = 1000, r = Math.min(1, max / Math.max(img.width, img.height)), cv = document.createElement('canvas');
@@ -203,10 +217,10 @@
     return f(t('title'), inp('title', x.title)) + f(t('project'), sel('projectId', projOpts(true), x.projectId)) +
       '<div class="three">' + f(t('deadline'), inp('due', x.due, 'date')) + f(t('priority'), sel('priority', [['low', t('pr_low')], ['med', t('pr_med')], ['high', t('pr_high')]], x.priority)) + f(t('status'), sel('status', COLS.map(function (c) { return [c, t('col_' + c)]; }), x.status)) + '</div>' + f(t('notes'), '<textarea name="notes" rows="2">' + esc(x.notes || '') + '</textarea>');
   }
-  function saveTask(ex) { return function (d) { if (!d.title.trim()) return t('titleRequired'); S.upsert('tasks', Object.assign({}, ex || {}, { title: d.title.trim(), projectId: d.projectId, due: d.due, priority: d.priority, status: d.status, notes: d.notes })); if (d.status === 'done' && (!ex || ex.status !== 'done') && window.NiloFX) NiloFX.at(window.innerWidth / 2, window.innerHeight / 2); U.render(); }; }
+  function saveTask(ex) { return function (d) { if (!d.title.trim()) return t('titleRequired'); S.upsert('tasks', Object.assign({}, ex || {}, { title: d.title.trim(), projectId: d.projectId, due: d.due, priority: d.priority, status: d.status, notes: d.notes })); U.render(); }; }
   acts['new-task'] = function () { U.modal(t('newTask'), taskForm(), saveTask()); };
   acts['edit-task'] = function (el, id) { var x = S.find('tasks', id); U.modal(t('edit'), taskForm(x), saveTask(x), { onDelete: function () { S.remove('tasks', id); U.render(); } }); };
-  acts['task-move'] = function (el, id) { var x = S.find('tasks', id), i = COLS.indexOf(x.status) + Number(el.dataset.dir); if (i >= 0 && i < 3) { var was = x.status, rc = (el.closest('[data-tid]') || el).getBoundingClientRect(); x.status = COLS[i]; S.save(); U.render(); if (COLS[i] === 'done' && was !== 'done' && window.NiloFX) NiloFX.at(rc.left + rc.width / 2, rc.top + rc.height / 2); } };
+  acts['task-move'] = function (el, id) { var x = S.find('tasks', id), i = COLS.indexOf(x.status) + Number(el.dataset.dir); if (i >= 0 && i < 3) { x.status = COLS[i]; S.save(); U.render(); } };
   document.addEventListener('change', function (e) { if (e.target.dataset && e.target.dataset.taskfilter !== undefined) { ui.taskProject = e.target.value; U.render(); } });
   var dragId = null;
   document.addEventListener('dragstart', function (e) { var c = e.target.closest && e.target.closest('[data-tid]'); if (c) { dragId = c.dataset.tid; try { e.dataTransfer.setData('text/plain', dragId); } catch (x) {} } });
@@ -215,7 +229,7 @@
     var col = e.target.closest && e.target.closest('[data-col]'); if (!col || !dragId) return;
     e.preventDefault();
     var task = S.find('tasks', dragId), lead = S.find('leads', dragId), c = col.dataset.col;
-    if (task && COLS.indexOf(c) >= 0) { var wasT = task.status; task.status = c; if (c === 'done' && wasT !== 'done' && window.NiloFX) NiloFX.at(e.clientX, e.clientY); } else if (lead && LEAD_STAGES.indexOf(c) >= 0) lead.stage = c; else { dragId = null; return; }
+    if (task && COLS.indexOf(c) >= 0) task.status = c; else if (lead && LEAD_STAGES.indexOf(c) >= 0) lead.stage = c; else { dragId = null; return; }
     S.save(); U.render(); dragId = null;
   });
 
