@@ -26,7 +26,7 @@
         confirm.classList.remove('done');
         setBlob(calcGoo, '.b2', 'translate(-50%,-50%) scale(.2)', 0);
         setBlob(calcGoo, '.b1', 'translate(-50%,-50%) scale(1)', 0);
-        total.textContent = '٥٤٠٠ ج.م';
+        total.textContent = '5,400 ج.م';
         return;
       }
       confirm.classList.add('done');
@@ -39,7 +39,7 @@
         var to = 5400, t0 = performance.now(), dur = 900;
         (function step(now) {
           var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-          total.textContent = Math.round(to * e).toLocaleString('ar-EG') + ' ج.م';
+          total.textContent = Math.round(to * e).toLocaleString('en-US') + ' ج.م';
           if (k < 1) requestAnimationFrame(step); else counting = false;
         })(t0);
       }
