@@ -109,9 +109,9 @@ function navGrouped(active, cls) {
 }
 function sideFoot() {
   return '<div class="side-foot"><div class="sf-label">تطبيقات Nilo</div>' +
-    '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-freelance/" target="_blank" rel="noopener">' + icon('calc') + '<span><b>Nilo Freelance</b><small>فواتير وأدوات المستقل</small></span></a>' +
-    '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-courses/" target="_blank" rel="noopener">' + icon('lib') + '<span><b>Nilo Courses</b><small>دورات مجانية بالعربية</small></span></a>' +
-    '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-cars/" target="_blank" rel="noopener">' + icon('car') + '<span><b>Nilo Cars</b><small>تطبيق شامل لصاحب السيارة</small></span></a>' +
+    '<a class="sf-link" href="/nilo-freelance/" target="_blank" rel="noopener">' + icon('calc') + '<span><b>Nilo Freelance</b><small>فواتير وأدوات المستقل</small></span></a>' +
+    '<a class="sf-link" href="/nilo-courses/" target="_blank" rel="noopener">' + icon('lib') + '<span><b>Nilo Courses</b><small>دورات مجانية بالعربية</small></span></a>' +
+    '<a class="sf-link" href="/nilo-cars/" target="_blank" rel="noopener">' + icon('car') + '<span><b>Nilo Cars</b><small>تطبيق شامل لصاحب السيارة</small></span></a>' +
     '<div class="sf-brand">Nilowave Studio<span class="sf-tag">من أرض النيل إلى العالم</span></div></div>';
 }
 function footHtml() {
