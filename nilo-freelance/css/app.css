@@ -496,3 +496,8 @@ body.has-update .tabbar a[href="#/more"]::after,body.has-update .side a[href="#/
 .af-policy a:hover{color:#c9a24b}
 .af-social a:focus-visible,.af-stores a:focus-visible,.af-policy a:focus-visible{outline:2px solid #C9A24B;outline-offset:3px}
 .afoot{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+
+/* PREVIEW — gold sparks: a light scatter of gold dust where a card is tapped, like a tool
+   catching a lamp. Particles only, nothing drawn. Off for reduced motion, fewer on phones. */
+.fx-spark-layer{position:fixed;inset:0;pointer-events:none;z-index:90}
+.fx-spark{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff6dc 0%,#eccd85 34%,rgba(201,162,75,.6) 62%,rgba(201,162,75,0) 74%);box-shadow:0 0 8px rgba(226,190,105,.5);will-change:transform,opacity}
