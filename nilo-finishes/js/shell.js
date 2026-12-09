@@ -127,7 +127,10 @@
     reg.addEventListener('updatefound', function () {
       var w = reg.installing; if (!w) return;
       w.addEventListener('statechange', function () {
-        if (w.state === 'installed' && navigator.serviceWorker.controller) showUpdateBanner();
+        if (w.state === 'installed' && navigator.serviceWorker.controller) {
+          showUpdateBanner();
+          if (!refreshing) { refreshing = true; try { w.postMessage('SKIP_WAITING'); } catch (e) {} }
+        }
       });
     });
   }
@@ -141,7 +144,7 @@
     navigator.serviceWorker.addEventListener('controllerchange', function () { if (refreshing) location.reload(); });
     setInterval(function () {
       navigator.serviceWorker.getRegistration().then(function (reg) { if (reg) reg.update().catch(function () {}); }).catch(function () {});
-    }, 30 * 60 * 1000);
+    }, 60 * 1000);
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) navigator.serviceWorker.getRegistration().then(function (reg) { if (reg) reg.update().catch(function () {}); }).catch(function () {});
     });
