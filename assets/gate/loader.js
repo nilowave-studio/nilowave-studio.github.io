@@ -43,8 +43,12 @@
   }
 
   var prog = 0;
+  /* verification hooks: hold the loading state and paint an exact progress */
+  window.__gatePaint = paint;
+  window.__gateHold = false;
+
   (function tick() {
-    if (done) return;
+    if (done || window.__gateHold) return;
     prog = Math.min(0.92, prog + 0.045);
     paint(prog);
     var dt = now() - t0;
