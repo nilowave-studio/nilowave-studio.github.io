@@ -1,5 +1,5 @@
 /* Nilo Freelance FX: a soft gold coin-spark when something gets finished.
-   Runs only where it is safe: motion allowed, a device that can hold it, not on a low battery.
+   Runs wherever motion is allowed (not on a low battery).
    ?fx=force runs it anywhere (for checking), ?fx=off turns it off. */
 (function () {
   'use strict';
@@ -8,12 +8,9 @@
     var q = (location.search.match(/[?&]fx=([a-z]+)/) || [])[1] || '';
     var rm = false;
     try { rm = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-    var hc = navigator.hardwareConcurrency || 4;
-    var dm = navigator.deviceMemory || 4;
     if (q === 'force') fx = { on: true, why: 'force' };
     else if (q === 'off') fx = { on: false, why: 'off' };
     else if (rm) fx = { on: false, why: 'reduced-motion' };
-    else if (hc < 4 || dm < 4) fx = { on: false, why: 'weak-device' };
     else fx = { on: true, why: 'ok' };
   } catch (e) { fx = { on: false, why: 'error' }; }
   window.NiloFX = fx;

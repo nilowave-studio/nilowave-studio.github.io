@@ -356,20 +356,52 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .has-install-banner .wrap{padding-bottom:0}
 }
 
-/* v1.5.21 ink reveal: the hero title is written by a nib, then the tag dries in.
-   Right to left, because the page is Arabic. Reduced motion gets the plain title. */
+/* v1.5.23 ink reveal: the page comes up, a nib writes the hero title right to left,
+   the tag dries in, then the ink pools under the tile cards. Reduced motion: plain. */
+html.ink-run .nh-hero{animation:inkPage .7s ease both}
+@keyframes inkPage{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 html.ink-run .nh-hero .nh-title{
-  -webkit-mask-image:radial-gradient(120% 150% at 100% 50%,#000 0 30%,rgba(0,0,0,.62) 44%,transparent 60%);
-  mask-image:radial-gradient(120% 150% at 100% 50%,#000 0 30%,rgba(0,0,0,.62) 44%,transparent 60%);
+  -webkit-mask-image:linear-gradient(270deg,#000 0 30%,rgba(0,0,0,.55) 46%,rgba(0,0,0,0) 64%);
+  mask-image:linear-gradient(270deg,#000 0 30%,rgba(0,0,0,.55) 46%,rgba(0,0,0,0) 64%);
   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
   -webkit-mask-position:100% 50%;mask-position:100% 50%;
   -webkit-mask-size:0% 100%;mask-size:0% 100%;
-  animation:inkWrite 1.35s cubic-bezier(.32,0,.22,1) .12s forwards;
+  animation:inkWrite 1.9s cubic-bezier(.3,0,.2,1) .25s forwards;
 }
-html.ink-run .nh-hero .nh-tag{opacity:0;animation:inkDry .6s ease 1.15s forwards}
-@keyframes inkWrite{from{-webkit-mask-size:0% 100%;mask-size:0% 100%}to{-webkit-mask-size:260% 100%;mask-size:260% 100%}}
-@keyframes inkDry{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+html[dir="ltr"].ink-run .nh-hero .nh-title{
+  -webkit-mask-image:linear-gradient(90deg,#000 0 30%,rgba(0,0,0,.55) 46%,rgba(0,0,0,0) 64%);
+  mask-image:linear-gradient(90deg,#000 0 30%,rgba(0,0,0,.55) 46%,rgba(0,0,0,0) 64%);
+  -webkit-mask-position:0 50%;mask-position:0 50%;
+}
+@keyframes inkWrite{from{-webkit-mask-size:0% 100%;mask-size:0% 100%}to{-webkit-mask-size:300% 100%;mask-size:300% 100%}}
+html.ink-run .nh-hero .nh-tag{opacity:0;animation:inkDry .7s ease 1.5s forwards}
+@keyframes inkDry{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+/* the nib: a soft gold edge that travels across the title as it is written */
+html.ink-run .ink-nib{
+  position:absolute;top:0;height:100%;width:22px;right:0;pointer-events:none;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(201,162,75,.5),rgba(201,162,75,.14) 60%,transparent 100%);
+  filter:blur(4px);opacity:0;animation:inkNib 1.9s cubic-bezier(.3,0,.2,1) .25s forwards;
+}
+html[dir="ltr"].ink-run .ink-nib{right:auto;left:0}
+@keyframes inkNib{
+  0%{opacity:0;transform:translateX(0)}
+  8%{opacity:.95}
+  85%{opacity:.75}
+  100%{opacity:0;transform:translateX(var(--nibrun,-260px))}
+}
+/* ink pooling under the tile cards */
+html.ink-run .tiles{position:relative}
+html.ink-run .tiles::after{
+  content:"";position:absolute;left:6%;right:6%;bottom:-16px;height:22px;pointer-events:none;
+  background:radial-gradient(50% 100% at 50% 0,rgba(201,162,75,.55),rgba(201,162,75,.2) 42%,rgba(201,162,75,0) 74%);
+  filter:blur(5px);transform-origin:top center;transform:scaleY(.05);opacity:0;
+  animation:inkPool 1.1s cubic-bezier(.22,.7,.2,1) 1.55s forwards;
+}
+@keyframes inkPool{0%{opacity:0;transform:scaleY(.05)}30%{opacity:.95}100%{opacity:.7;transform:scaleY(1)}}
 @media (prefers-reduced-motion:reduce){
-  html.ink-run .nh-hero .nh-title{-webkit-mask-image:none;mask-image:none;animation:none}
-  html.ink-run .nh-hero .nh-tag{opacity:1;animation:none}
+  html.ink-run .nh-hero,html.ink-run .nh-hero .nh-title,html.ink-run .nh-hero .nh-tag,html.ink-run .tiles::after{animation:none}
+  html.ink-run .nh-hero .nh-title{-webkit-mask-image:none;mask-image:none}
+  html.ink-run .nh-hero .nh-tag{opacity:1}
+  html.ink-run .tiles::after{display:none}
+  html.ink-run .ink-nib{display:none}
 }
