@@ -183,27 +183,16 @@ function niloEmblem(kind) {
     h += '<div class="nh-stats"><div><b>' + U.nd(D.LANGS.length) + '</b><small>' + esc(t('homeStatLangs')) + '</small></div>' +
       '<div><b>' + U.nd(D.CURRENCIES.length) + '</b><small>' + esc(t('homeStatCur')) + '</small></div>' +
       '<div><b>' + U.nd(100) + '%</b><small>' + esc(t('homeStatOff')) + '</small></div></div>';
-    h += '<nav class="nh-steps" aria-label="' + esc(t('quote')) + '، ' + esc(t('invoice')) + '، ' + esc(t('recordPayment')) + '">' +
-      '<a class="nh-step" href="#/doc/new-quote"><b>' + U.nd(1) + '</b><span>' + esc(t('quote')) + '</span></a>' +
-      '<a class="nh-step" href="#/doc/new-invoice"><b>' + U.nd(2) + '</b><span>' + esc(t('invoice')) + '</span></a>' +
-      '<a class="nh-step" href="#/money"><b>' + U.nd(3) + '</b><span>' + esc(t('recordPayment')) + '</span></a>' +
-      '</nav>';
     h += '<p class="nh-kicker nh-k2">' + esc(t('homeDaily')) + '</p>' +
       '<div class="cards">' + TOOLS.map(function (c) {
         return '<a class="card click nh-card" href="' + c[0] + '"><div class="linkcard">' + U.icon(c[1]) + '<div><h3>' + esc(t(c[2])) + '</h3><small>' + esc(t(c[3])) + '</small></div></div></a>';
       }).join('') + '</div>';
-    h += '<section class="nh-priv"><h2>' + esc(t('homePrivTitle')) + '</h2>' +
-      '<p>' + esc(t('homePrivBody')) + '</p>' +
-      '<a class="nh-priv-l" href="' + ((document.documentElement.lang || '').indexOf('ar') === 0 ? '/ar/privacy/' : '/privacy/') + '">' + esc(t('homePrivLink')) + '</a></section>';
-    h += '<section class="nh-install"><h2>' + esc(t('homeInstallTitle')) + '</h2><ol>' +
-      '<li><b>' + U.nd(1) + '</b><span>' + esc(t('homeInstall1')) + '</span></li>' +
-      '<li><b>' + U.nd(2) + '</b><span>' + esc(t('homeInstall2')) + '</span></li>' +
-      '<li><b>' + U.nd(3) + '</b><span>' + esc(t('homeInstall3')) + '</span></li></ol></section>';
     h += '<footer class="nh-end"><div class="nh-end-brand">' + MARK + '<b>Nilowave Studio</b></div>' +
       '<p class="nh-end-tag">' + esc(t('homeKicker')) + '</p>' +
       '<p class="nh-end-txt">' + esc(t('homeEnd')) + '</p>' +
       '<div class="nh-links">' +
       '<a class="nh-link" href="https://nilowave.pages.dev" target="_blank" rel="noopener">' + U.icon('globe') + '<span><b>' + esc(t('homeVisit')) + '</b><small>nilowave.pages.dev</small></span><i class="nh-arr" aria-hidden="true">\u2197</i></a>' +
+      '<a class="nh-link" href="https://nilowave.pages.dev/tools/egypt-map/" target="_blank" rel="noopener">' + U.icon('sun') + '<span><b>' + (document.documentElement.lang === 'ar' ? 'مصر عبر العصور' : 'Egypt Through the Ages') + '</b><small>' + (document.documentElement.lang === 'ar' ? 'خريطة تفاعلية مجانية' : 'Free interactive map') + '</small></span><i class="nh-arr" aria-hidden="true">\u2197</i></a>' +
       '<a class="nh-link" href="#/about">' + U.icon('info') + '<span><b>' + esc(t('homeAbout')) + '</b><small>Nilo Freelance ' + esc(D.VERSION) + '</small></span><i class="nh-arr" aria-hidden="true">\u203A</i></a>' +
       '</div></footer>';
     return U.shell('home', h);

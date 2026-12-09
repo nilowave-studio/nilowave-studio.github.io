@@ -1,0 +1,18 @@
+{
+  "finishes": {
+    "from": "/tmp/app-nilo-finishes",
+    "repo_rev": "9f239a9",
+    "cache": "finishes-va0a4b18eecf1",
+    "files": 83,
+    "host_rewrites": 6,
+    "dest": "nilo-finishes"
+  },
+  "freelance": {
+    "from": "/tmp/app-nilo-freelance",
+    "repo_rev": "f69f69a",
+    "cache": "freelance-v824856103e79",
+    "files": 96,
+    "host_rewrites": 7,
+    "dest": "nilo-freelance"
+  }
+}

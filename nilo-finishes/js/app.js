@@ -109,13 +109,34 @@ function navGrouped(active, cls) {
 }
 function sideFoot() {
   return '<div class="side-foot"><div class="sf-label">تطبيقات Nilo</div>' +
-    '<a class="sf-link" href="/nilo-freelance/" target="_blank" rel="noopener">' + icon('calc') + '<span><b>Nilo Freelance</b><small>فواتير وأدوات المستقل</small></span></a>' +
-    '<a class="sf-link" href="/nilo-courses/" target="_blank" rel="noopener">' + icon('lib') + '<span><b>Nilo Courses</b><small>دورات مجانية بالعربية</small></span></a>' +
-    '<a class="sf-link" href="/nilo-cars/" target="_blank" rel="noopener">' + icon('car') + '<span><b>Nilo Cars</b><small>تطبيق شامل لصاحب السيارة</small></span></a>' +
+    '<a class="sf-link" href="https://nilowave.pages.dev/nilo-freelance/" target="_blank" rel="noopener">' + icon('calc') + '<span><b>Nilo Freelance</b><small>فواتير وأدوات المستقل</small></span></a>' +
+    '<a class="sf-link" href="https://nilowave.pages.dev/nilo-courses/" target="_blank" rel="noopener">' + icon('lib') + '<span><b>Nilo Courses</b><small>دورات مجانية بالعربية</small></span></a>' +
+    '<a class="sf-link" href="https://nilowave.pages.dev/tools/hieroglyph-name" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="9" r="3.6"/><path d="M12 2.2v2.4M12 13.4v2.4M5.2 9h2.4M16.4 9h2.4" opacity=".5"/><path d="M3 19c1.5-1.7 3-1.7 4.5 0s3 1.7 4.5 0 3-1.7 4.5 0 3 1.7 4.5 0"/></svg>' + '<span><b>اكتب اسمك بالهيروغليفي</b><small>أداة مجانية</small></span></a>' +
+    '<a class="sf-link" href="https://nilowave.pages.dev/nilo-cars/" target="_blank" rel="noopener">' + icon('car') + '<span><b>Nilo Cars</b><small>تطبيق شامل لصاحب السيارة</small></span></a>' +
     '<div class="sf-brand">Nilowave Studio<span class="sf-tag">من أرض النيل إلى العالم</span></div></div>';
 }
-function footHtml() {
-  return '<footer class="afoot"><div class="af-art" aria-hidden="true"><svg viewBox="0 0 1440 160" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="af-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e8c876" stop-opacity=".8"/><stop offset=".45" stop-color="#c9a24b" stop-opacity=".3"/><stop offset="1" stop-color="#c9a24b" stop-opacity="0"/></radialGradient></defs><circle cx="720" cy="96" r="70" fill="url(#af-glow)"/><circle cx="720" cy="96" r="24" fill="#c9a24b"/><path d="M0 104C180 78 300 128 480 106S780 80 960 104S1260 130 1440 100V160H0Z" fill="#3f7d8c" opacity=".26"/><path d="M0 122C160 100 320 140 500 122S820 98 1000 120S1300 142 1440 118V160H0Z" fill="#3f7d8c" opacity=".45"/><path d="M0 138C200 118 360 152 560 138S900 116 1100 136S1340 152 1440 134V160H0Z" fill="#c9a24b" opacity=".32"/><path d="M0 150C220 134 420 162 640 152S1000 132 1200 150S1380 160 1440 148V160H0Z" fill="var(--af-base,#0b1220)"/></svg></div><div class="af-body"><span class="af-brand">' + niloMini('house', 26) + '<b>Nilo Finishes</b><small>نيلو للتشطيبات</small></span><p class="af-tag">من أرض النيل إلى العالم</p><p class="af-by">من <a href="https://nilowave.pages.dev/" target="_blank" rel="noopener">Nilowave Studio</a> · v' + (window.NF_VERSION || '') + '</p></div></footer>';
+function niloFooterRows(ar) {
+    var T = function (a, e) { return ar ? a : e; };
+    var ico = {
+      ig: '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>',
+      tt: '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M16.5 3h-2.7v11.2a2.6 2.6 0 1 1-2.2-2.6V9a5.2 5.2 0 1 0 4.9 5.2V8.6a6 6 0 0 0 3.5 1.1V7.1a3.4 3.4 0 0 1-3.5-3.4z"/></svg>',
+      yt: '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M21.6 7.6a2.5 2.5 0 0 0-1.8-1.8C18.2 5.4 12 5.4 12 5.4s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.6 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.4 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.4zM10 15.1V8.9l5.2 3.1z"/></svg>',
+      pin: '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12.2 2C7 2 4.3 5.4 4.3 8.8c0 1.7 1 3.8 2.5 4.4.3.1.4 0 .5-.2l.3-1.2c0-.1 0-.2-.1-.3a3.6 3.6 0 0 1-.8-2.3c0-2.3 1.7-4.4 4.7-4.4 2.6 0 4.4 1.7 4.4 4.1 0 2.8-1.4 4.9-3.3 4.9-1 0-1.8-.9-1.6-1.9l.5-2.1c.2-.7.2-1.3 0-1.7-.2-.4-.6-.7-1.1-.7-.9 0-1.7 1-1.7 2.2 0 .8.3 1.4.3 1.4l-1.1 4.8c-.2 1-.1 2.3 0 3.2h.1c.1 0 1.3-1.6 1.7-2.6l.6-2.1c.4.7 1.4 1.2 2.5 1.2 3 0 5-2.7 5-6.3C18.8 4.5 16.2 2 12.2 2z"/></svg>'
+    };
+    var soc = [['ig', 'https://www.instagram.com/nilowave.studio/', 'Instagram'], ['tt', 'https://www.tiktok.com/@nilowave.studio', 'TikTok'], ['yt', 'https://www.youtube.com/@Nilowave', 'YouTube'], ['pin', 'https://www.pinterest.com/nilowave/', 'Pinterest']]
+      .map(function (s) { return '<a href="' + s[1] + '" target="_blank" rel="noopener" aria-label="Nilowave on ' + s[2] + '" title="' + s[2] + '">' + ico[s[0]] + '</a>'; }).join('');
+    var stores = [['https://nilowave.gumroad.com/', 'Gumroad'], ['https://payhip.com/Nilowave', 'Payhip'], ['https://ko-fi.com/nilowave', 'Ko-fi']]
+      .map(function (s) { return '<a href="' + s[0] + '" target="_blank" rel="noopener">' + s[1] + '</a>'; }).join('');
+    var legal = [['https://nilowave.pages.dev/privacy/', T('الخصوصية', 'Privacy')], ['https://nilowave.pages.dev/terms/', T('الشروط', 'Terms')], ['https://nilowave.pages.dev/refunds/', T('الاسترداد', 'Refunds')], ['https://nilowave.pages.dev/cookies/', T('الكوكيز', 'Cookies')]]
+      .map(function (s) { return '<a href="' + s[0] + '" target="_blank" rel="noopener">' + s[1] + '</a>'; }).join('');
+    return '<div class="af-social" aria-label="Nilowave on social media">' + soc + '</div>'
+      + '<div class="af-stores" aria-label="Nilowave stores">' + stores + '</div>'
+      + '<p class="af-copy">' + T('© 2026 نايلو ويف · استوديو منتجات رقمية', '© 2026 Nilowave · A digital products studio') + '</p>'
+      + '<p class="af-operator">' + T('نايلو ويف استوديو مستقل يديره محمد عبد الرحيم، القاهرة، مصر', 'Nilowave is an independent studio operated by Mohamed AbdelRaheem, Cairo, Egypt') + ' · <a href="mailto:nilowave.studio@outlook.com">nilowave.studio@outlook.com</a></p>'
+      + '<nav class="af-policy" aria-label="' + T('قانوني', 'Legal') + '">' + legal + '</nav>';
+  }
+  function footHtml() {
+  return '<footer class="afoot"><div class="af-art" aria-hidden="true"><svg viewBox="0 0 1440 160" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="af-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e8c876" stop-opacity=".8"/><stop offset=".45" stop-color="#c9a24b" stop-opacity=".3"/><stop offset="1" stop-color="#c9a24b" stop-opacity="0"/></radialGradient></defs><circle cx="720" cy="96" r="70" fill="url(#af-glow)"/><circle cx="720" cy="96" r="24" fill="#c9a24b"/><path d="M0 104C180 78 300 128 480 106S780 80 960 104S1260 130 1440 100V160H0Z" fill="#3f7d8c" opacity=".26"/><path d="M0 122C160 100 320 140 500 122S820 98 1000 120S1300 142 1440 118V160H0Z" fill="#3f7d8c" opacity=".45"/><path d="M0 138C200 118 360 152 560 138S900 116 1100 136S1340 152 1440 134V160H0Z" fill="#c9a24b" opacity=".32"/><path d="M0 150C220 134 420 162 640 152S1000 132 1200 150S1380 160 1440 148V160H0Z" fill="var(--af-base,#0b1220)"/></svg></div><div class="af-body"><span class="af-brand">' + niloMini('house', 26) + '<b>Nilo Finishes</b><small>نيلو للتشطيبات</small></span><p class="af-tag">من أرض النيل إلى العالم</p><p class="af-by">من <a href="https://nilowave.pages.dev/" target="_blank" rel="noopener">Nilowave Studio</a> · v' + (window.NF_VERSION || '') + '</p></div>' + niloFooterRows(true) + '</footer>';
 }
 function shell(content, active) {
   const searchLink = '<a class="nav-item' + (active === 'search' ? ' active' : '') + '" href="#/search">' + icon('search') + '<span>بحث</span></a>';
@@ -312,14 +333,18 @@ function runCalc(i) {
     store.projects.map(p => '<option value="' + p.id + '">' + esc(p.name) + '</option>').join('') +
     '<option value="__new">+ مشروع جديد</option></select>' +
     '<button type="button" class="btn primary" id="c-add">' + icon('plus', 'ic tiny') + ' أضف إلى المشروع</button></div>' +
+    '<label class="fld" id="c-newwrap" style="display:none;margin-top:8px"><span>اسم المشروع الجديد</span>' +
+    '<input id="c-newname" type="text" placeholder="شقتي" value="شقتي" autocomplete="off"></label>' +
     '<small class="note">يُحفظ البند بأسعار اليوم الاسترشادية، ويمكنك تعديل الكمية والمصنعية داخل المشروع.</small></div>';
+  const projSel = $('#c-proj'), newWrap = $('#c-newwrap');
+  if (projSel && newWrap) projSel.onchange = () => { newWrap.style.display = projSel.value === '__new' ? '' : 'none'; };
   $('#c-add').onclick = () => {
-    let pid = $('#c-proj').value;
+    let pid = projSel.value;
     if (pid === '__new') {
-      const name = prompt('اسم المشروع الجديد:', 'شقتي');
-      if (!name) return;
+      const ni = $('#c-newname');
+      const name = ((ni && ni.value) || '').trim() || 'مشروعي';
       pid = uid();
-      store.projects.push({ id: pid, name, created: new Date().toISOString().slice(0, 10), items: [] });
+      store.projects.push({ id: pid, name: name, created: new Date().toISOString().slice(0, 10), items: [] });
     }
     if (!pid) { toast('اختر مشروعًا أولًا'); return; }
     const p = store.projects.find(x => x.id === pid);
@@ -378,7 +403,11 @@ function viewProjects() {
   const chips = '<div class="tf-chips">' + [['all', 'الكل (' + store.projects.length + ')'], ['active', 'نشط'], ['done', 'مكتمل'], ['archived', 'مؤرشف']].map(f =>
     '<button type="button" class="tf-chip' + (projFilter === f[0] ? ' on' : '') + '" data-pf="' + f[0] + '">' + f[1] + '</button>').join('') + '</div>';
   return shell(
-    '<div class="page-h"><h1>مشاريعي</h1><div class="row"><a class="btn ghost" href="#/compare">' + icon('compare', 'ic tiny') + ' قارن</a><button type="button" class="btn primary" id="p-new">' + icon('plus', 'ic tiny') + ' مشروع جديد</button></div></div>' +
+    '<div class="page-h"><h1>مشاريعي</h1><div class="row wrap"><a class="btn ghost" href="#/compare">' + icon('compare', 'ic tiny') + ' قارن</a><button type="button" class="btn primary" id="p-new">' + icon('plus', 'ic tiny') + ' مشروع جديد</button></div></div>' +
+    '<div class="card" id="p-newform" style="display:none"><label class="fld"><span>اسم المشروع الجديد</span>' +
+    '<input id="p-newname" type="text" placeholder="شقتي" value="شقتي" autocomplete="off"></label>' +
+    '<div class="row wrap" style="margin-top:10px"><button type="button" class="btn primary" id="p-create">' + icon('plus', 'ic tiny') + ' أنشئ المشروع</button>' +
+    '<button type="button" class="btn ghost" id="p-cancel">إلغاء</button></div></div>' +
     '<p class="muted">كل مشروع هو ميزانية تشطيب مستقلة بعميلها وحالتها وموقعها. من صفحة المشروع تدخل «إدارة الموقع» للمراحل والدفعات والعمال.</p>' +
     dash + chips + list, 'projects');
 }
@@ -405,7 +434,7 @@ function viewProject(id) {
   const t = projectTotals(p);
   return shell(
     '<div class="page-h"><a class="btn ghost small" href="#/projects">' + icon('back', 'ic tiny') + ' مشاريعي</a>' +
-    '<div class="row">' +
+    '<div class="row wrap">' +
     '<button type="button" class="btn ghost small" id="p-pdf">' + icon('pdf', 'ic tiny') + ' PDF</button>' +
     '<a class="btn ghost small" href="#/purchase/' + p.id + '">' + icon('lib', 'ic tiny') + ' المشتريات</a>' +
     '<a class="btn ghost small" href="#/projshare/' + p.id + '">' + icon('share', 'ic tiny') + ' مشاركة</a>' +
@@ -516,7 +545,7 @@ function route() {
   else if (h.startsWith('project/')) app.innerHTML = viewProject(h.slice(8));
   else if (h === 'projects') app.innerHTML = viewProjects();
   else if (h === 'compare') app.innerHTML = viewCompare();
-  else if (h === 'about') app.innerHTML = viewAbout();
+  else if (h === 'about') { app.innerHTML = viewAbout(); initAboutData(); }
   else if (h === 'howto') app.innerHTML = viewHowto();
   else if (typeof route2 === 'function' && route2(h)) {} // handled in app2.js
   else app.innerHTML = viewLibrary();
@@ -524,8 +553,6 @@ function route() {
   bind();
   if (typeof bind2 === 'function') bind2();
   window.scrollTo(0, 0);
-  var ib = document.getElementById('install-banner');
-  if (ib) ib.style.display = (h.indexOf('howto') === 0) ? 'none' : '';
 }
 function bind() {
   const q = $('#q');
@@ -533,13 +560,22 @@ function bind() {
   const sort = $('#sort');
   if (sort) { sort.value = libState.sort; sort.onchange = () => { libState.sort = sort.value; refreshLibrary(); }; }
   document.querySelectorAll('.tf-chip').forEach(ch => ch.onclick = () => { libState.cat = ch.dataset.cat; refreshLibrary(); });
-  const pn = $('#p-new');
-  if (pn) pn.onclick = () => {
-    const name = prompt('اسم المشروع الجديد:', 'شقتي');
-    if (!name) return;
-    const p = { id: uid(), name, created: new Date().toISOString().slice(0, 10), items: [] };
+  const pn = $('#p-new'), pnf = $('#p-newform');
+  if (pn && pnf) pn.onclick = () => {
+    pnf.style.display = '';
+    const inp = $('#p-newname');
+    if (inp) { inp.focus(); inp.select(); }
+    pnf.scrollIntoView({ block: 'center' });
+  };
+  const pcreate = $('#p-create');
+  if (pcreate) pcreate.onclick = () => {
+    const inp = $('#p-newname');
+    const name = ((inp && inp.value) || '').trim() || 'مشروعي';
+    const p = { id: uid(), name: name, created: new Date().toISOString().slice(0, 10), items: [] };
     store.projects.push(p); save(); location.hash = '#/project/' + p.id;
   };
+  const pcancel = $('#p-cancel');
+  if (pcancel && pnf) pcancel.onclick = () => { pnf.style.display = 'none'; };
   document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
     const h = location.hash.replace(/^#\/?/, '').slice(8);
     const p = store.projects.find(x => x.id === h);
