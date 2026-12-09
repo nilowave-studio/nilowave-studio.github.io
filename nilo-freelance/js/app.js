@@ -114,7 +114,7 @@ var LOGO = niloMini('brief', 30);
     document.documentElement.dir = isRtl(s.lang) ? 'rtl' : 'ltr';
     document.documentElement.setAttribute('data-lang', s.lang);
     document.documentElement.setAttribute('data-theme', s.theme === 'light' ? 'light' : 'dark');
-    document.title = 'Nilo Freelance';
+    try { var _tm = document.querySelector('meta[name="title-' + s.lang + '"]'); document.title = _tm ? _tm.getAttribute('content') : 'Nilo Freelance'; } catch (e) {}
   }
 
   function footHtml() {
