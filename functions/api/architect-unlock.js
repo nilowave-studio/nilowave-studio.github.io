@@ -41,18 +41,39 @@ async function keyThatOpens(candidates) {
   return null;
 }
 
+
+/* Shared attempt counter in D1 (table rl: k TEXT PRIMARY KEY, n INTEGER, exp INTEGER). Fixed window per IP.
+   Returns the attempt number including this one, or null when D1 is not bound or fails. */
+async function sharedHit(env, ip) {
+  if (!env || !env.RL_DB) return null;
+  try {
+    const now = Math.floor(Date.now() / 1000);
+    const start = now - (now % WINDOW);
+    const row = await env.RL_DB.prepare('INSERT INTO rl (k, n, exp) VALUES (?1, 1, ?2) ON CONFLICT(k) DO UPDATE SET n = n + 1 RETURNING n')
+      .bind(ip + ':' + start, start + WINDOW + 60).first();
+    if (Math.random() < 0.02) await env.RL_DB.prepare('DELETE FROM rl WHERE exp < ?1').bind(now).run();
+    return row && typeof row.n === 'number' ? row.n : null;
+  } catch (e) { return null; }
+}
+
 export async function onRequestPost({ request, env }) {
   if (!originOk(request.headers.get('Origin'))) return json({ ok: false, error: 'origin' }, 403);
   if (!secretOf(env)) return json({ ok: false, error: 'config' }, 503);
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-  const cache = caches.default;
-  const key = new Request(new URL('/__architect_rl/' + encodeURIComponent(ip), request.url).toString());
-
-  let used = 0;
-  const seen = await cache.match(key);
-  if (seen) used = parseInt(await seen.text(), 10) || 0;
-  if (used >= LIMIT) return json({ ok: false, error: 'rate' }, 429);
-  await cache.put(key, new Response(String(used + 1), { headers: { 'Cache-Control': 'max-age=' + WINDOW } }));
+  /* Attempts are counted in D1 when the RL_DB binding exists, so the limit holds across Cloudflare data centres.
+     Without the binding (or if D1 errors) it falls back to the per-data-centre cache counter below. */
+  const shared = await sharedHit(env, ip);
+  if (shared !== null) {
+    if (shared > LIMIT) return json({ ok: false, error: 'rate' }, 429);
+  } else {
+    const cache = caches.default;
+    const key = new Request(new URL('/__architect_rl/' + encodeURIComponent(ip), request.url).toString());
+    let used = 0;
+    const seen = await cache.match(key);
+    if (seen) used = parseInt(await seen.text(), 10) || 0;
+    if (used >= LIMIT) return json({ ok: false, error: 'rate' }, 429);
+    await cache.put(key, new Response(String(used + 1), { headers: { 'Cache-Control': 'max-age=' + WINDOW } }));
+  }
 
   let body = {};
   try { body = await request.json(); } catch (e) { return json({ ok: false, error: 'bad' }, 400); }

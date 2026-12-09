@@ -11,6 +11,8 @@ const SECRET_ENV = 'ARCH_SECRET';
    nowhere in this repo. No variable, no tokens: the gate fails closed instead of falling back. */
 const secretOf = env => (env && env[SECRET_ENV]) || null;
 const b = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+/* constant-time string comparison */
+const sameString = (a, b) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
 const hex = buf => [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, '0')).join('');
 
 async function hmac(secret, data) {
@@ -41,7 +43,7 @@ export async function onRequestGet({ request, env }) {
   let payload;
   try { payload = atob(t.slice(0, dot)); } catch (e) { return new Response('Not found', { status: 404 }); }
   const sig = t.slice(dot + 1);
-  if ((await hmac(secretOf(env), payload)) !== sig) return new Response('Not found', { status: 404 });
+  if (!sameString(await hmac(secretOf(env), payload), sig)) return new Response('Not found', { status: 404 });
   const [key, exp] = payload.split('|');
   if (!key || !exp || Number(exp) < Math.floor(Date.now() / 1000)) return new Response('Expired', { status: 410 });
   try {
