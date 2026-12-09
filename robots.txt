@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /404.html
 Disallow: /offline.html
+Disallow: /stories/p/
 
 Sitemap: https://nilowave.pages.dev/sitemap.xml
