@@ -39,8 +39,9 @@
     return i;
   }
 
-  function prefetch(man, idx) {
-    var next = man.pages[idx];
+  /* i is an array index into man.pages */
+  function prefetch(man, i) {
+    var next = man.pages[i];
     if (!next || next.__got) return;
     next.__got = true;
     var i = new Image();
@@ -50,9 +51,16 @@
 
   function source(ep, man) {
     return {
+      /* the paper layer numbers sheets like a bound book: sheet 0 is the
+         inside-cover leaf, then sheet n carries page n. So the manifest's
+         first entry is page 1, not sheet 0. */
       fill: function (sheet, idx) {
-        var pg = man.pages[idx];
-        if (!pg) return Promise.reject(new Error("no page " + (idx + 1)));
+        if (idx === 0) {                       /* inside-cover leaf: bare endpaper */
+          sheet.innerHTML = "";
+          return Promise.resolve();
+        }
+        var pg = man.pages[idx - 1];
+        if (!pg) { sheet.innerHTML = ""; return Promise.resolve(); }   /* past the last page */
 
         var thumb = pg.lqip ? img(pg.lqip, true) : null;
         sheet.innerHTML = "";
@@ -70,7 +78,7 @@
               setTimeout(function () { if (thumb.parentNode) thumb.parentNode.removeChild(thumb); }, 400);
             }
           }
-          prefetch(man, idx + 1);
+          prefetch(man, idx);
         };
         real.onerror = function () {
           if (thumb && thumb.parentNode) thumb.parentNode.removeChild(thumb);
