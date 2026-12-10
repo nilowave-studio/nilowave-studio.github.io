@@ -1119,11 +1119,10 @@ function niloMini(kind, size) {
       'The app works out the next service date and distance, and your cost per kilometre, from your own records.',
       'Open Tools for checklists, calculators and reports. Everything stays on your device.'
     ];
-    var h = '<h1 class="pg">' + L('دليل الاستخدام', 'How to use') + '</h1>';
-    h += '<section class="card"><div class="ht-vid"><video id="ht-v" controls playsinline preload="none" poster="media/howto-' + code + '.jpg" width="540" height="1168">' +
-      '<source src="media/howto-' + code + '.mp4" type="video/mp4">' +
-      L('متصفحك لا يستطيع تشغيل الفيديو.', 'Your browser cannot play this video.') + '</video></div>' +
-      '<p class="meta">' + L('فيديو قصير بلا صوت: من إضافة السيارة إلى التقرير. مدة أقل من نصف دقيقة.', 'A short silent video: from adding your car to the report. Under half a minute.') + '</p></section>';
+    var h = '<h1 class="pg ht-pg">' + L('دليل الاستخدام', 'How to use') + '</h1>';
+    h += '<section class="card ht-card"><div class="ht-vid ht-soon"><img src="media/howto-' + code + '.jpg" width="540" height="880" alt="' + L('شاشة نايلو كارز', 'Nilo Cars home screen') + '">' +
+      '<span class="ht-badge">' + L('قريب', 'Coming soon') + '</span></div>' +
+      '<p class="ht-cap">' + L('فيديو الشرح قيد التسجيل وهينزل هنا قريب. لحد ساعتها، أربع خطوات تحت بتغطي التطبيق كله.', 'The walkthrough video is being recorded and will land here soon. Until then, the four steps below cover the whole app.') + '</p></section>';
     h += '<section class="card"><h2>' + L('أربع خطوات', 'Four steps') + '</h2><ol class="ht-steps">' +
       steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></section>';
     return shell(h, 'more');
