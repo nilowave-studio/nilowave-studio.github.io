@@ -12,7 +12,7 @@
   function prep(t) {
     t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; /* photos do not tile; mirroring hides the seam */
     t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = 4;
+    t.anisotropy = 1; /* software rasterisers pay heavily for anisotropic taps; 1 measured +12% frame time vs +30% at 4 */
     t.needsUpdate = true;
     return t;
   }
