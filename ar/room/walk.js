@@ -186,11 +186,9 @@ glow.position.set(0,3.4,-7);scene.add(glow);
 
 
 scene.add(new THREE.HemisphereLight(0x3a4356,0x14100c,1.6));
-var upFill=new THREE.DirectionalLight(0xffd2a0,0.55);
-upFill.position.set(0,-1,0);upFill.target.position.set(0,10,-20);upFill.castShadow=false;
-scene.add(upFill);scene.add(upFill.target);
-var lamp=new THREE.PointLight(0xffb877,7,24,2);
-lamp.position.set(-2.4,4.4,4.2);scene.add(lamp);
+/* one high light so the ceiling is not a black void */
+var ceiling=new THREE.PointLight(0xffd9b0,26,18,2);ceiling.position.set(0,5.2,-22);ceiling.castShadow=false;scene.add(ceiling);
+
 var pilMat=new THREE.MeshStandardMaterial({map:aVest,color:0x9c8258,roughness:0.9,metalness:0});
 [7.6,4.6].forEach(function(pz){
   [-1,1].forEach(function(s){
@@ -203,16 +201,16 @@ var pilMat=new THREE.MeshStandardMaterial({map:aVest,color:0x9c8258,roughness:0.
 function wash(x,z,i){
   var l=new THREE.PointLight(0xffc287,i,20,2);l.castShadow=false;l.position.set(x,3.6,z);scene.add(l);return l;
 }
-wash(0,4.6,12);wash(-3.3,1.4,7);wash(3.3,1.4,7);
+wash(0,4.6,14);
 /* the corridor goes dark past the entrance; these sit on the centre line so one
    light reaches both walls and the carving stays readable while you walk */
 wash(0,-14,7);wash(0,-28,6.2);wash(0,-42,5.5);
 /* low warm torches: stone reads from light raking up from the floor, not from above */
 function torch(x,z,i){var l=new THREE.PointLight(0xffb877,i,16,2);l.castShadow=false;l.position.set(x,0.55,z);scene.add(l);return l;}
-torch(-1.9,-12,16);torch(1.9,-26,16);torch(-1.9,-40,14);
+torch(-1.9,-12,20);torch(1.9,-26,20);torch(-1.9,-40,18);
 /* grazers: low lights hugging the side walls so the relief casts its own shadows */
 function graze(x,z,i){var l=new THREE.PointLight(0xffc79a,i,11,2);l.castShadow=false;l.position.set(x,1.1,z);scene.add(l);return l;}
-graze(-3.9,-18,10);graze(3.9,-24,10);graze(-3.9,-34,10);graze(3.9,-40,10);
+graze(-3.9,-18,14);graze(3.9,-24,14);graze(-3.9,-34,14);graze(3.9,-40,14);
 
 
 var sun=new THREE.SpotLight(0xffdcae,150,90,0.62,0.92,1.5);
