@@ -38,7 +38,7 @@
        in the stretches between the wall washes without flattening it */
     m.emissiveMap = t;
     m.emissive = new THREE.Color(0x4a3520);
-    m.emissiveIntensity = 0.40;
+    m.emissiveIntensity = 0.10;
     m.userData.tile = size;
     return m;
   }

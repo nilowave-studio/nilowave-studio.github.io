@@ -183,11 +183,12 @@ blk(0.16,DH+1.0,1.35,(DW/2+0.05),(DH+1.0)/2,0,cornMat);
 
 var glow=new THREE.PointLight(0xffd9a0,90,60,2);
 glow.position.set(0,3.4,-7);scene.add(glow);
-var glow2=new THREE.PointLight(0xffc178,40,40,2);
-glow2.position.set(0,1.2,-2.2);scene.add(glow2);
-var rim=new THREE.SpotLight(0xffd2a0,25,50,0.6,0.9,1.6);
-rim.position.set(0,4.6,-9);rim.target.position.set(0,1.6,6);scene.add(rim);scene.add(rim.target);
+
+
 scene.add(new THREE.HemisphereLight(0x3a4356,0x14100c,1.6));
+var upFill=new THREE.DirectionalLight(0xffd2a0,0.55);
+upFill.position.set(0,-1,0);upFill.target.position.set(0,10,-20);upFill.castShadow=false;
+scene.add(upFill);scene.add(upFill.target);
 var lamp=new THREE.PointLight(0xffb877,7,24,2);
 lamp.position.set(-2.4,4.4,4.2);scene.add(lamp);
 var pilMat=new THREE.MeshStandardMaterial({map:aVest,color:0x9c8258,roughness:0.9,metalness:0});
@@ -200,23 +201,23 @@ var pilMat=new THREE.MeshStandardMaterial({map:aVest,color:0x9c8258,roughness:0.
   });
 });
 function wash(x,z,i){
-  var l=new THREE.PointLight(0xffc287,i,20,2);l.position.set(x,3.6,z);scene.add(l);return l;
+  var l=new THREE.PointLight(0xffc287,i,20,2);l.castShadow=false;l.position.set(x,3.6,z);scene.add(l);return l;
 }
-wash(-3.15,5.2,10);wash(3.15,5.2,10);wash(-3.3,1.4,6);wash(3.3,1.4,6);
+wash(0,4.6,12);wash(-3.3,1.4,7);wash(3.3,1.4,7);
 /* the corridor goes dark past the entrance; these sit on the centre line so one
    light reaches both walls and the carving stays readable while you walk */
-wash(0,-14,6);wash(0,-28,5.4);wash(0,-42,4.8);
+wash(0,-14,7);wash(0,-28,6.2);wash(0,-42,5.5);
 /* low warm torches: stone reads from light raking up from the floor, not from above */
-function torch(x,z,i){var l=new THREE.PointLight(0xffb877,i,16,2);l.position.set(x,0.55,z);scene.add(l);return l;}
-torch(-1.9,-12,14);torch(1.9,-26,14);torch(-1.9,-40,12);
+function torch(x,z,i){var l=new THREE.PointLight(0xffb877,i,16,2);l.castShadow=false;l.position.set(x,0.55,z);scene.add(l);return l;}
+torch(-1.9,-12,16);torch(1.9,-26,16);torch(-1.9,-40,14);
 /* grazers: low lights hugging the side walls so the relief casts its own shadows */
-function graze(x,z,i){var l=new THREE.PointLight(0xffc79a,i,11,2);l.position.set(x,1.1,z);scene.add(l);return l;}
-graze(-3.9,-18,9);graze(3.9,-24,9);graze(-3.9,-34,8);graze(3.9,-40,8);
-var fill=new THREE.PointLight(0xffcf96,14,80,2);fill.position.set(0,2.6,-15);scene.add(fill);
-var deep=new THREE.PointLight(0xffb877,40,140,2);deep.position.set(0,3.0,-46);scene.add(deep);
+function graze(x,z,i){var l=new THREE.PointLight(0xffc79a,i,11,2);l.castShadow=false;l.position.set(x,1.1,z);scene.add(l);return l;}
+graze(-3.9,-18,10);graze(3.9,-24,10);graze(-3.9,-34,10);graze(3.9,-40,10);
+
+
 var sun=new THREE.SpotLight(0xffdcae,150,90,0.62,0.92,1.5);
 sun.position.set(-3.6,9.4,-13);sun.target.position.set(1.6,0,-21);
-sun.castShadow=true;sun.shadow.mapSize.width=2048;sun.shadow.mapSize.height=2048;
+sun.castShadow=true;sun.shadow.mapSize.width=1024;sun.shadow.mapSize.height=1024;
 sun.shadow.camera.near=1;sun.shadow.camera.far=70;sun.shadow.bias=-0.0035;sun.shadow.normalBias=0.045;
 scene.add(sun);scene.add(sun.target);
 
@@ -380,8 +381,9 @@ jambFar.position.set(-(portalW/2+0.1),portalH/2,-49.7);scene.add(jambFar);
 var jambFar2=jambFar.clone();jambFar2.position.x=portalW/2+0.1;scene.add(jambFar2);
 
 
-var ptr=new THREE.PointLight(0xffc98a,9,7,2);
-ptr.position.set(0,1.1,3);scene.add(ptr);
+
+var ptr=new THREE.PointLight(0xffc98a,6,7,2);
+ptr.position.set(0,1.1,3);ptr.castShadow=false;scene.add(ptr);
 var mouse={x:0,y:0};
 window.addEventListener('pointermove',function(e){
   mouse.x=(e.clientX/window.innerWidth)*2-1;
