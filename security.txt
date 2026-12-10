@@ -1,0 +1,4 @@
+Contact: mailto:nilowave.studio@outlook.com
+Expires: 2027-12-10T00:00:00.000Z
+Preferred-Languages: en, ar
+Canonical: https://nilowave.pages.dev/.well-known/security.txt
