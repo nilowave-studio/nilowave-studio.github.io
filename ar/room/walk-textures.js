@@ -38,7 +38,7 @@
        in the stretches between the wall washes without flattening it */
     m.emissiveMap = t;
     m.emissive = new THREE.Color(0x4a3520);
-    m.emissiveIntensity = 0.42;
+    m.emissiveIntensity = 0.34;
     m.userData.tile = size;
     return m;
   }
@@ -53,9 +53,9 @@
       mat = swap(m, slabs, 3.0, 0xc9b391, false);
       mat.map.repeat.set(Math.max(1, d[0] / 3.0), Math.max(1, d[1] / 3.0));
     } else if (m === M.flute || m === M.col) {
-      mat = swap(m, column, 3.0, 0xcdb591, false);
+      mat = swap(m, column, 3.0, 0xbfa985, false);
       mat.map.repeat.set(3, 4); /* three bands around the shaft, four up it, so the carving is not smeared */
-      mat.emissiveIntensity = 0.3;
+      mat.emissiveIntensity = 0.12;
     } else if (m === M.wall) {
       d = metres(o, 10);
       /* side walls and the back wall get the carved relief; the ceiling keeps its stone */
