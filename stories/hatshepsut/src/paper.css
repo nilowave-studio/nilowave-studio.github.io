@@ -346,6 +346,19 @@ html, body {
   color: rgba(214,186,120,.62);
 }
 
+
+/* the leaf has a back: cream paper, not a transparent pane */
+.nw-flipback {
+  position: absolute; inset: 0; z-index: 9; pointer-events: none; opacity: 0;
+  background: linear-gradient(105deg, #efe3c8, #e6d7b6 60%, #dcc9a3);
+  box-shadow: inset 18px 0 30px -18px rgba(0,0,0,.35);
+}
+.nw-flipglow {
+  position: absolute; inset: 0; z-index: 10; pointer-events: none; opacity: 0;
+  background: linear-gradient(to left, rgba(255,250,235,.22), rgba(255,250,235,0) 58%);
+  mix-blend-mode: screen;
+}
+
 /* the frame is the volume's own silhouette: it sits inside .nw-closed, so it
    takes the book's box and its 1.27deg tilt without measuring anything */
 .nw-status-frame {
