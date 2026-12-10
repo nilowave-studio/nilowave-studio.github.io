@@ -70,12 +70,13 @@
       var mvL = (a && haveR === wantL) ? a : null;
       if (mvR && mvR.parentNode) mvR.parentNode.removeChild(mvR);
       if (mvL && mvL.parentNode) mvL.parentNode.removeChild(mvL);
-      if (wantR && pageOf(right) !== wantR) paintNow(right, wantR, man);
-      else if (!wantR) right.innerHTML = "";
-      if (wantL && pageOf(left) !== wantL) paintNow(left, wantL, man);
-      else if (!wantL) left.innerHTML = "";
-      if (mvR) right.appendChild(mvR);
-      if (mvL) left.appendChild(mvL);
+      /* the sheet being emptied must never get the moved image back */
+      if (!wantR) right.innerHTML = "";
+      else if (mvR) { right.innerHTML = ""; right.appendChild(mvR); }
+      else if (pageOf(right) !== wantR) paintNow(right, wantR, man);
+      if (!wantL) left.innerHTML = "";
+      else if (mvL) { left.innerHTML = ""; left.appendChild(mvL); }
+      else if (pageOf(left) !== wantL) paintNow(left, wantL, man);
     }
   }
 
