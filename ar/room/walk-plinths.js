@@ -6,13 +6,17 @@
   if (!tw || !tw.scene) return;
   var scene = tw.scene;
 
+  var AR = document.documentElement.lang === "ar";
+  var PLATE_FONT = AR ? "600 50px 'IBM Plex Sans Arabic', 'Noto Naskh Arabic', Georgia, serif"
+                      : "600 50px Georgia, 'Times New Roman', serif";
+
   var PRODUCTS = [
-    { img: "/assets/covers/nile-motifs-600.webp",                   name: "Nile Motifs" },
-    { img: "/assets/covers/games-of-the-pharaohs-600.webp",         name: "Games of the Pharaohs" },
-    { img: "/assets/covers/architect-toolkit-for-claude-600.webp",  name: "Architect Toolkit for Claude" },
-    { img: "/assets/covers/nilowave-architect-calculator-600.webp", name: "Architect Calculator" },
-    { img: "/assets/covers/freelancer-starter-pack-600.webp",       name: "Freelancer Starter Pack" },
-    { img: "/assets/covers/etsy-seller-profit-tracker-600.webp",    name: "Etsy Seller Profit Tracker" }
+    { img: "/assets/covers/nile-motifs-600.webp",                   en: "Nile Motifs",                 ar: "زخارف النيل" },
+    { img: "/assets/covers/games-of-the-pharaohs-600.webp",         en: "Games of the Pharaohs",       ar: "ألعاب الفراعنة" },
+    { img: "/assets/covers/architect-toolkit-for-claude-600.webp",  en: "Architect Toolkit for Claude", ar: "عدة المعماري لـ Claude" },
+    { img: "/assets/covers/nilowave-architect-calculator-600.webp", en: "Architect Calculator",        ar: "حاسبة المعماري" },
+    { img: "/assets/covers/freelancer-starter-pack-600.webp",       en: "Freelancer Starter Pack",     ar: "حزمة بداية الفريلانسر" },
+    { img: "/assets/covers/etsy-seller-profit-tracker-600.webp",    en: "Etsy Seller Profit Tracker",  ar: "متتبع أرباح بائع Etsy" }
   ];
 
   var stoneMat = new THREE.MeshStandardMaterial({ color: 0x6e5c42, roughness: 0.95, metalness: 0 });
@@ -27,9 +31,9 @@
     g.fillStyle = gr; g.fillRect(0, 0, 512, 96);
     g.strokeStyle = "rgba(246,226,186,.45)"; g.lineWidth = 3; g.strokeRect(5, 5, 502, 86);
     g.fillStyle = "#f6e6c6";
-    g.font = "600 50px Georgia, 'Times New Roman', serif";
+    g.font = PLATE_FONT;
     g.textAlign = "center"; g.textBaseline = "middle";
-    var t = name, max = 484;
+    var t = name, max = 476;
     while (g.measureText(t).width > max && t.length > 6) t = t.slice(0, -2);
     if (t !== name) t = t.replace(/[\s,]+$/, "") + "…";
     g.fillText(t, 256, 50);
@@ -38,6 +42,7 @@
     return tex;
   }
 
+  function build() {
   var loader = new THREE.TextureLoader();
   var loader2 = new THREE.TextureLoader();
   var Z0 = -9.5, STEP = 7; /* midway between the column rows (columns at z = -6 - 7i) */
@@ -79,10 +84,15 @@
 
     /* the name, on a copper plate on the plinth face */
     var plate = new THREE.Mesh(new THREE.PlaneGeometry(1.14, 0.28),
-      new THREE.MeshBasicMaterial({ map: plateTexture(p.name), toneMapped: false }));
+      new THREE.MeshBasicMaterial({ map: plateTexture(AR ? p.ar : p.en), toneMapped: false }));
     plate.position.set(0, 0.72, 0.605);
     group.add(plate);
 
     scene.add(group);
   });
+  window.__pl = { lang: AR ? "ar" : "en", count: PRODUCTS.length,
+    names: PRODUCTS.map(function (p) { return AR ? p.ar : p.en; }) };
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+  else build();
 })();
