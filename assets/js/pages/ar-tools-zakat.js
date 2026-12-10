@@ -30,7 +30,7 @@ document.getElementById('s-type').addEventListener('change', function(){
 
 function fmt(n){ return n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.charAt(+d)}).replace(/\./g,'٫'); }
 function money(n){ return '<span class="num">' + fmt(n) + '</span> جنيه'; }
-function pct(x){ return fmt(x) + '٪'; }
+function pct(x){ var t=fmt(x); if(t.indexOf('٫')>-1) t=t.replace(/٠+$/,'').replace(/٫$/,''); return t + '٪'; }
 function show(id, html){ var el=document.getElementById(id); el.innerHTML=html; el.classList.add('show'); }
 function val(id){ var v=parseFloat(document.getElementById(id).value); return isNaN(v)?0:v; }
 
@@ -59,7 +59,7 @@ function calcMoney(){
   } else {
     var z = total * rate;
     html = '<p>الوعاء الزكوي: ' + money(total) + ' (النصاب: ' + money(n) + ')</p>';
-    html += '<p>الزكاة المستحقة (' + pct(rate*100) + '٪): <span class="big">' + money(z) + '</span></p>';
+    html += '<p>الزكاة المستحقة (' + pct(rate*100) + '): <span class="big">' + money(z) + '</span></p>';
   }
   show('m-result', html);
 }
@@ -106,7 +106,7 @@ function calcTrade(){
   if (w < n){
     html = '<p>وعاء التجارة (' + money(w) + ') أقل من النصاب (' + money(n) + ') — <span class="big">لا زكاة</span>.</p>';
   } else {
-    html = '<p>وعاء التجارة: ' + money(w) + '</p><p>الزكاة (' + pct(rate*100) + '٪): <span class="big">' + money(w*rate) + '</span></p>';
+    html = '<p>وعاء التجارة: ' + money(w) + '</p><p>الزكاة (' + pct(rate*100) + '): <span class="big">' + money(w*rate) + '</span></p>';
   }
   show('t-result', html);
 }
@@ -185,7 +185,7 @@ function calcCrops(){
   }
   var rate = water === 'free' ? 0.10 : 0.05;
   var zkg = kg * rate;
-  html = '<p>النسبة: ' + pct(rate*100) + '٪ (' + (water==='free' ? 'سقي بلا كلفة' : 'سقي بكلفة') + ')</p>';
+  html = '<p>النسبة: ' + pct(rate*100) + ' (' + (water==='free' ? 'سقي بلا كلفة' : 'سقي بكلفة') + ')</p>';
   html += '<p>الزكاة عينًا: <span class="big"><span class="num">' + fmt(zkg) + '</span> كجم</span></p>';
   if (price > 0) html += '<p>أو قيمتها نقدًا: <span class="big">' + money(zkg*price) + '</span></p>';
   html += '<p class="note">تُخرج يوم الحصاد، ويجوز إخراج القيمة (رأي الإمام أبي حنيفة) كما في صدر الفتوى.</p>';
