@@ -63,10 +63,11 @@ input:focus,select:focus{outline:none;border-color:var(--gold)}
 .result .zk-line{margin:0 0 4px}
 .result .zk-sub{margin:0 0 12px}
 .result .zk-amount{margin:2px 0 0;font-size:1.25em;font-weight:700;color:var(--gold)}
-.result .zk-val{white-space:nowrap}
-.result .num{white-space:nowrap}
+.result .zk-val{white-space:normal}
+.result .num{white-space:nowrap}.result .zk-long{font-size:.82em}
 @media (max-width:420px){
   .result{padding:14px}
+@media(max-width:420px){.result .zk-val{font-size:.94em}.result .zk-amount{font-size:1.05em}}
   .result .zk-amount{font-size:1.15em}
 }
 
@@ -476,7 +477,7 @@ html[lang="ar"] .f-dt,html[lang="ar"] .f-cop{font-family:'IBM Plex Sans Arabic',
   </div>
 </footer>
 
-<script src="/assets/js/pages/ar-tools-zakat.js"></script>
+<script src="/assets/js/pages/ar-tools-zakat.js?v=2"></script>
 <script src="/assets/nav/nav.js?v=14" defer></script>
 <script src="/assets/pwa/install.js?v=11" defer></script>
 <!-- Cloudflare Web Analytics -->

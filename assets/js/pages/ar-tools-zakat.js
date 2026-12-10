@@ -29,7 +29,8 @@ document.getElementById('s-type').addEventListener('change', function(){
 });
 
 function fmt(n){ return n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.charAt(+d)}).replace(/,/g,'٬').replace(/\./g,'٫'); }
-function money(n){ return '<span class="zk-val"><span class="num">' + fmt(n) + '</span>&#160;جنيه</span>'; }
+function fmtL(n){ return Number(n).toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}); }
+function money(n){ var s = fmtL(n), c = 'num' + (s.length > 14 ? ' zk-long' : ''); return '<span class="zk-val"><span class="' + c + '" dir="ltr">' + s + '</span> جنيه</span>'; }
 function pct(x){ var t=fmt(x); if(t.indexOf('٫')>-1) t=t.replace(/٠+$/,'').replace(/٫$/,''); return t + '٪'; }
 function show(id, html){ var el=document.getElementById(id); el.innerHTML=html; el.classList.add('show'); }
 function ar2en(raw){ return String(raw||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)}).replace(/[٬,\s]/g,'').replace(/[٫]/g,'.'); }
@@ -41,7 +42,7 @@ function nisabEGP(){
 }
 function updateNisab(){
   var n = nisabEGP();
-  document.getElementById('nisab-now').textContent = n ? fmt(n) + ' جنيه' : 'أدخل السعر أولاً';
+  document.getElementById('nisab-now').innerHTML = n ? '<span class="num" dir="ltr">' + fmtL(n) + '</span> جنيه' : 'أدخل السعر أولاً';
 }
 function needPrice(id){
   if (!nisabEGP()){ show(id,'<p class="warn">أدخل سعر جرام الذهب عيار 21 في الأعلى أولاً ليُحسب النصاب.</p>'); return true; }
@@ -200,7 +201,7 @@ function calcFitr(){
   var per = val('f-per');
   if (count <= 0){ show('f-result','<p class="warn">أدخل عدد الأفراد.</p>'); return; }
   if (per < 35){ show('f-result','<p class="warn">الحد الأدنى المعلن من دار الإفتاء لعام 1447هـ هو 35 جنيهًا عن الفرد.</p>'); return; }
-  var html = '<p>زكاة الفطر عن ' + count + ' أفراد × <span class="num">' + fmt(per) + '</span> جنيه:</p>';
+  var html = '<p>زكاة الفطر عن ' + count + ' أفراد × <span class="num" dir="ltr">' + fmtL(per) + '</span> جنيه:</p>';
   html += '<p><span class="big">' + money(count*per) + '</span></p>';
   html += '<p class="note">تُخرج قبل صلاة العيد، والزيادة عن الحد الأدنى مستحبة.</p>';
   show('f-result', html);
