@@ -25,7 +25,10 @@
     var f = t - i;
     var a = centers[i];
     var b = centers[Math.min(stops, i + 1)];
-    var x = a + (b - a) * (reduce ? Math.round(f) : ease(f)) - window.innerWidth / 2;
+    /* on a phone the camera sits left of centre so the next plinth shows at the edge;
+       on a wide screen the row already shows it, so the stop stays centred */
+    var cam = window.innerWidth < 820 ? 0.38 : 0.5;
+    var x = a + (b - a) * (reduce ? Math.round(f) : ease(f)) - window.innerWidth * cam;
 
     track.style.transform = "translate3d(" + (-x).toFixed(2) + "px,0,0)";
     room.style.transform = "translate3d(" + (-x * 0.18).toFixed(2) + "px,0,0) scale(1.06)";
