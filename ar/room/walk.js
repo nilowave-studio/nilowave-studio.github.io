@@ -206,8 +206,8 @@ wash(0,4.6,14);
    light reaches both walls and the carving stays readable while you walk */
 wash(0,-14,7);wash(0,-28,6.2);wash(0,-42,5.5);
 /* low warm torches: stone reads from light raking up from the floor, not from above */
-function torch(x,z,i){var l=new THREE.PointLight(0xffb877,i,16,2);l.castShadow=false;l.position.set(x,0.55,z);scene.add(l);return l;}
-torch(-1.9,-12,20);torch(1.9,-26,20);torch(-1.9,-40,18);
+function torch(x,z,i){var l=new THREE.PointLight(0xffb877,i,18,2);l.castShadow=false;l.position.set(x,0.55,z);scene.add(l);return l;}
+torch(-1.9,-12,24);torch(1.9,-26,24);torch(-1.9,-40,22);
 /* grazers: low lights hugging the side walls so the relief casts its own shadows */
 function graze(x,z,i){var l=new THREE.PointLight(0xffc79a,i,11,2);l.castShadow=false;l.position.set(x,1.1,z);scene.add(l);return l;}
 graze(-3.9,-18,14);graze(3.9,-24,14);graze(-3.9,-34,14);graze(3.9,-40,14);
@@ -382,6 +382,8 @@ var jambFar2=jambFar.clone();jambFar2.position.x=portalW/2+0.1;scene.add(jambFar
 
 var ptr=new THREE.PointLight(0xffc98a,6,7,2);
 ptr.position.set(0,1.1,3);ptr.castShadow=false;scene.add(ptr);
+/* small screens: the entry frame is the first impression, lift the exposure there only */
+if(window.innerWidth<640){scene.traverse(function(o){if(o.isPointLight||o.isSpotLight)o.intensity*=1.3;});}
 var mouse={x:0,y:0};
 window.addEventListener('pointermove',function(e){
   mouse.x=(e.clientX/window.innerWidth)*2-1;

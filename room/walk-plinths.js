@@ -19,7 +19,7 @@
     { img: "/assets/covers/etsy-seller-profit-tracker-600.webp",    en: "Etsy Seller Profit Tracker",  ar: "متتبع أرباح بائع Etsy" }
   ];
 
-  var stoneMat = new THREE.MeshStandardMaterial({ color: 0x6e5c42, roughness: 0.95, metalness: 0 });
+  var stoneMat = new THREE.MeshStandardMaterial({ color: 0x7a5a35, roughness: 0.95, metalness: 0 });
   var darkMat  = new THREE.MeshStandardMaterial({ color: 0x2a221a, roughness: 0.85, metalness: 0 });
 
   function plateTexture(name) {
