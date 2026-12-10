@@ -45,6 +45,11 @@
 
   function onScroll() { if (!raf) raf = requestAnimationFrame(frame); }
 
+  var door = document.getElementById("door");
+  var MAPS = { ar: "/ar/tools/egypt-map/", en: "/tools/egypt-map/en/" };
+  function doorHref(lang) { if (door) door.setAttribute("href", MAPS[lang] || MAPS.en); }
+  doorHref(document.body.getAttribute("data-lang") || "en");
+
   document.querySelectorAll(".lang button").forEach(function (b) {
     b.addEventListener("click", function () {
       var lang = b.getAttribute("data-set");
@@ -54,6 +59,7 @@
       document.querySelectorAll(".lang button").forEach(function (o) {
         o.setAttribute("aria-pressed", String(o === b));
       });
+      doorHref(lang);
       measure(); frame();
     });
   });

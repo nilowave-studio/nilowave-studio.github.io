@@ -124,3 +124,20 @@ body{background:var(--navy);color:var(--text);font-family:Cairo,system-ui,-apple
 .rd-stage--img img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;width:auto;height:auto;
   display:block;box-shadow:0 14px 44px rgba(0,0,0,.5)}
 @media(min-width:760px){.rd-stage--img{padding:16px}}
+/* append to /stories/css/stories.css */
+.rd-stage { perspective: 1400px; }
+.fe-flip {
+  position: absolute; z-index: 8; pointer-events: none;
+  transform-origin: left center; backface-visibility: hidden; will-change: transform;
+}
+.fe-flip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.fe-flipback {
+  position: absolute; inset: 0; opacity: 0;
+  background: linear-gradient(105deg, #efe3c8, #e6d7b6 60%, #dcc9a3);
+  box-shadow: inset 18px 0 30px -18px rgba(0,0,0,.35);
+}
+.fe-flipglow {
+  position: absolute; inset: 0; opacity: 0;
+  background: linear-gradient(to left, rgba(255,250,235,.22), rgba(255,250,235,0) 58%);
+  mix-blend-mode: screen;
+}

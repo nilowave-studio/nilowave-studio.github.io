@@ -35,9 +35,17 @@
     return m ? parseInt(m[1], 10) : 0;
   }
 
+  /* Empty a sheet without touching anything else living in it: flip.js puts its
+     back face and its shadow in the same box, and wiping the sheet would delete
+     them mid-turn (and throw on the next frame). */
+  function clearImages(sheet) {
+    var im = sheet.querySelectorAll("img");
+    for (var i = 0; i < im.length; i++) if (im[i].parentNode) im[i].parentNode.removeChild(im[i]);
+  }
+
   /* paint a page into a sheet with no placeholder beat (the page is already up) */
   function paintNow(sheet, page, man) {
-    sheet.innerHTML = "";
+    clearImages(sheet);
     var pg = page ? man.pages[page - 1] : null;
     if (!pg) return;
     var real = img(man.base + pg.file, false);
@@ -71,11 +79,11 @@
       if (mvR && mvR.parentNode) mvR.parentNode.removeChild(mvR);
       if (mvL && mvL.parentNode) mvL.parentNode.removeChild(mvL);
       /* the sheet being emptied must never get the moved image back */
-      if (!wantR) right.innerHTML = "";
-      else if (mvR) { right.innerHTML = ""; right.appendChild(mvR); }
+      if (!wantR) clearImages(right);
+      else if (mvR) { clearImages(right); right.appendChild(mvR); }
       else if (pageOf(right) !== wantR) paintNow(right, wantR, man);
-      if (!wantL) left.innerHTML = "";
-      else if (mvL) { left.innerHTML = ""; left.appendChild(mvL); }
+      if (!wantL) clearImages(left);
+      else if (mvL) { clearImages(left); left.appendChild(mvL); }
       else if (pageOf(left) !== wantL) paintNow(left, wantL, man);
     }
   }
@@ -148,14 +156,14 @@
          first entry is page 1, not sheet 0. */
       fill: function (sheet, idx) {
         if (idx === 0) {                       /* inside-cover leaf: bare endpaper */
-          sheet.innerHTML = "";
+          clearImages(sheet);
           return Promise.resolve();
         }
         var pg = man.pages[idx - 1];
-        if (!pg) { sheet.innerHTML = ""; return Promise.resolve(); }   /* past the last page */
+        if (!pg) { clearImages(sheet); return Promise.resolve(); }   /* past the last page */
 
         var thumb = pg.lqip ? img(pg.lqip, true) : null;
-        sheet.innerHTML = "";
+        clearImages(sheet);
         if (thumb) sheet.appendChild(thumb);
 
         var real = img(man.base + pg.file, false);
