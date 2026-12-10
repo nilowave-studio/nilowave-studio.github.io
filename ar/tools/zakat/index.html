@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="3db7abca">
+<meta name="build" content="c54c565c">
 <script>try{if(localStorage.getItem("nw-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <script src="/assets/js/events.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -140,7 +140,7 @@ footer a{color:var(--nile);text-decoration:none}
 
   <div class="nisab-card">
     <label>سعر جرام الذهب عيار ٢١ اليوم (جنيه) — يُستخدم لحساب النصاب في كل الحاسبات:</label>
-    <input type="number" id="gold-price" min="0" step="any" placeholder="مثال: 4900" data-input="updateNisab">
+    <input type="text" inputmode="decimal" id="gold-price" min="0" step="any" placeholder="مثال: 4900" data-input="updateNisab">
     <p class="note" style="margin-top:8px">النصاب الشرعي = قيمة <strong>٨٥ جرامًا من الذهب عيار ٢١</strong> (فتوى دار الإفتاء). النصاب الحالي: <span class="val" id="nisab-now">أدخل السعر أولاً</span></p>
   </div>
 
@@ -163,17 +163,17 @@ footer a{color:var(--nile);text-decoration:none}
     <div class="row">
       <div>
         <label>إجمالي النقود والمدخرات (جنيه)</label>
-        <input type="number" id="m-cash" min="0" step="any" placeholder="نقد + حسابات بنكية + محافظ">
+        <input type="text" inputmode="decimal" id="m-cash" min="0" step="any" placeholder="نقد + حسابات بنكية + محافظ">
       </div>
       <div>
         <label>ديون لك عند الغير مرجوة الأداء (جنيه — اختياري)</label>
-        <input type="number" id="m-lent" min="0" step="any" placeholder="تُضم إلى مالك وتُزكَّى معه">
+        <input type="text" inputmode="decimal" id="m-lent" min="0" step="any" placeholder="تُضم إلى مالك وتُزكَّى معه">
       </div>
     </div>
     <div class="row">
       <div>
         <label>ديون عليك حالة الأداء (جنيه — اختياري)</label>
-        <input type="number" id="m-debt" min="0" step="any" placeholder="تُخصم عند جمهور غير الشافعية">
+        <input type="text" inputmode="decimal" id="m-debt" min="0" step="any" placeholder="تُخصم عند جمهور غير الشافعية">
       </div>
       <div>
         <label>نوع الحول</label>
@@ -195,7 +195,7 @@ footer a{color:var(--nile);text-decoration:none}
     <div class="row">
       <div>
         <label>وزن الذهب (جرام)</label>
-        <input type="number" id="mt-gold-g" min="0" step="any" placeholder="0">
+        <input type="text" inputmode="decimal" id="mt-gold-g" min="0" step="any" placeholder="0">
       </div>
       <div>
         <label>عيار الذهب</label>
@@ -210,11 +210,11 @@ footer a{color:var(--nile);text-decoration:none}
     <div class="row">
       <div>
         <label>سعر جرام الذهب بهذا العيار (جنيه)</label>
-        <input type="number" id="mt-gold-p" min="0" step="any" placeholder="سعر اليوم">
+        <input type="text" inputmode="decimal" id="mt-gold-p" min="0" step="any" placeholder="سعر اليوم">
       </div>
       <div>
         <label>قيمة الفضة التي تملكها بالسوق (جنيه — اختياري)</label>
-        <input type="number" id="mt-silver" min="0" step="any" placeholder="0">
+        <input type="text" inputmode="decimal" id="mt-silver" min="0" step="any" placeholder="0">
       </div>
     </div>
     <div class="row">
@@ -235,17 +235,17 @@ footer a{color:var(--nile);text-decoration:none}
     <div class="row">
       <div>
         <label>قيمة البضاعة بسعر السوق اليوم (جنيه)</label>
-        <input type="number" id="t-goods" min="0" step="any" placeholder="مخزون + بضاعة معروضة">
+        <input type="text" inputmode="decimal" id="t-goods" min="0" step="any" placeholder="مخزون + بضاعة معروضة">
       </div>
       <div>
         <label>النقدية والأرباح المحتفظ بها للتجارة (جنيه)</label>
-        <input type="number" id="t-cash" min="0" step="any" placeholder="نقد في الخزنة وحسابات">
+        <input type="text" inputmode="decimal" id="t-cash" min="0" step="any" placeholder="نقد في الخزنة وحسابات">
       </div>
     </div>
     <div class="row">
       <div>
         <label>ديون وأجور مستحقة على النشاط (جنيه — اختياري)</label>
-        <input type="number" id="t-debt" min="0" step="any" placeholder="موردون، أجور عمال">
+        <input type="text" inputmode="decimal" id="t-debt" min="0" step="any" placeholder="موردون، أجور عمال">
       </div>
       <div>
         <label>نوع الحول</label>
@@ -277,11 +277,11 @@ footer a{color:var(--nile);text-decoration:none}
       <div class="row">
         <div>
           <label>القيمة السوقية للأسهم اليوم (جنيه)</label>
-          <input type="number" id="s-value" min="0" step="any">
+          <input type="text" inputmode="decimal" id="s-value" min="0" step="any">
         </div>
         <div>
           <label>الأرباح المحققة غير المزكاة (جنيه — اختياري)</label>
-          <input type="number" id="s-profit" min="0" step="any" placeholder="0">
+          <input type="text" inputmode="decimal" id="s-profit" min="0" step="any" placeholder="0">
         </div>
       </div>
     </div>
@@ -289,7 +289,7 @@ footer a{color:var(--nile);text-decoration:none}
       <div class="row">
         <div>
           <label>العائد/التوزيعات المقبوضة هذا العام (جنيه)</label>
-          <input type="number" id="s-yield" min="0" step="any">
+          <input type="text" inputmode="decimal" id="s-yield" min="0" step="any">
         </div>
       </div>
     </div>
@@ -304,11 +304,11 @@ footer a{color:var(--nile);text-decoration:none}
     <div class="row">
       <div>
         <label>عدد البقر/الجاموس (سائمة للتربية)</label>
-        <input type="number" id="l-cows" min="0" step="1" placeholder="0">
+        <input type="text" inputmode="decimal" id="l-cows" min="0" step="1" placeholder="0">
       </div>
       <div>
         <label>عدد الغنم والماعز (سائمة)</label>
-        <input type="number" id="l-sheep" min="0" step="1" placeholder="0">
+        <input type="text" inputmode="decimal" id="l-sheep" min="0" step="1" placeholder="0">
       </div>
     </div>
     <button class="calc-btn" data-click="calcLivestock">احسب زكاة الأنعام</button>
@@ -323,11 +323,11 @@ footer a{color:var(--nile);text-decoration:none}
     <div class="row">
       <div>
         <label>كمية المحصول (كجم)</label>
-        <input type="number" id="c-kg" min="0" step="any" placeholder="مثال: 2000">
+        <input type="text" inputmode="decimal" id="c-kg" min="0" step="any" placeholder="مثال: 2000">
       </div>
       <div>
         <label>سعر الكيلو (جنيه) — لحساب القيمة</label>
-        <input type="number" id="c-price" min="0" step="any" placeholder="مثال: 12">
+        <input type="text" inputmode="decimal" id="c-price" min="0" step="any" placeholder="مثال: 12">
       </div>
     </div>
     <div class="row">
@@ -358,11 +358,11 @@ footer a{color:var(--nile);text-decoration:none}
     <div class="row">
       <div>
         <label>عدد أفراد الأسرة الذين تجب عنهم (بمن فيهم أنت)</label>
-        <input type="number" id="f-count" min="1" step="1" placeholder="مثال: 4">
+        <input type="text" inputmode="decimal" id="f-count" min="1" step="1" placeholder="مثال: 4">
       </div>
       <div>
         <label>المبلغ عن الفرد (جنيه)</label>
-        <input type="number" id="f-per" min="35" step="any" value="35">
+        <input type="text" inputmode="decimal" id="f-per" min="35" step="any" value="35">
       </div>
     </div>
     <button class="calc-btn" data-click="calcFitr">احسب الإجمالي</button>
@@ -377,11 +377,11 @@ footer a{color:var(--nile);text-decoration:none}
     <div class="row">
       <div>
         <label>ديون لك عند موسر مقرّ بها (جنيه)</label>
-        <input type="number" id="d-good" min="0" step="any" placeholder="0">
+        <input type="text" inputmode="decimal" id="d-good" min="0" step="any" placeholder="0">
       </div>
       <div>
         <label>ديون لك غير مرجوة قبضتها هذا العام (جنيه)</label>
-        <input type="number" id="d-bad" min="0" step="any" placeholder="0">
+        <input type="text" inputmode="decimal" id="d-bad" min="0" step="any" placeholder="0">
       </div>
     </div>
     <button class="calc-btn" data-click="calcDebt">احسب الزكاة</button>

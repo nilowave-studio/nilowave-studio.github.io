@@ -28,11 +28,12 @@ document.getElementById('s-type').addEventListener('change', function(){
   document.getElementById('s-yield-fields').style.display = t==='yield' ? 'block' : 'none';
 });
 
-function fmt(n){ return n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.charAt(+d)}).replace(/\./g,'٫'); }
+function fmt(n){ return n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.charAt(+d)}).replace(/,/g,'٬').replace(/\./g,'٫'); }
 function money(n){ return '<span class="zk-val"><span class="num">' + fmt(n) + '</span>&#160;جنيه</span>'; }
 function pct(x){ var t=fmt(x); if(t.indexOf('٫')>-1) t=t.replace(/٠+$/,'').replace(/٫$/,''); return t + '٪'; }
 function show(id, html){ var el=document.getElementById(id); el.innerHTML=html; el.classList.add('show'); }
-function val(id){ var v=parseFloat(document.getElementById(id).value); return isNaN(v)?0:v; }
+function ar2en(raw){ return String(raw||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)}).replace(/[٬,\s]/g,'').replace(/[٫]/g,'.'); }
+function val(id){ var v=parseFloat(ar2en(document.getElementById(id).value)); return isNaN(v)?0:v; }
 
 function nisabEGP(){
   var p = val('gold-price');
@@ -68,7 +69,7 @@ function calcMoney(){
 
 function calcMetals(){
   var grams = val('mt-gold-g');
-  var karat = parseFloat(document.getElementById('mt-karat').value);
+  var karat = parseFloat(ar2en(document.getElementById('mt-karat').value));
   var goldP = val('mt-gold-p');
   var silver = val('mt-silver');
   var hawl = document.getElementById('mt-hawl').value;
