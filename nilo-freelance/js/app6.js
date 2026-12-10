@@ -226,7 +226,7 @@
       '<h3 class="f-name">Mohamed AbdelRaheem</h3>' +
       '<p class="muted">' + esc(t('founderBio')) + '</p>' +
       '<div class="kicker">' + esc(t('contact')) + '</div><div class="row wrap">' +
-      brandLink('whatsapp', 'WhatsApp', 'https://wa.me/201123463717') +
+      brandLink('whatsapp', 'WhatsApp', 'https://wa.me/201098905760') +
       brandLink('instagram', 'Instagram', 'https://www.instagram.com/raheem_universe/') +
       brandLink('linkedin', 'LinkedIn', 'https://www.linkedin.com/in/mohamed-abdel-raheem-6b4094292/') + '</div>' +
       '<div class="advisor"><b>' + esc(t('advisorName')) + '</b><span class="a-role">' + esc(t('advisorRole')) + '</span>' +
