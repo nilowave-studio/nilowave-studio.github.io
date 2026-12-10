@@ -187,7 +187,7 @@ var glow2=new THREE.PointLight(0xffc178,40,40,2);
 glow2.position.set(0,1.2,-2.2);scene.add(glow2);
 var rim=new THREE.SpotLight(0xffd2a0,25,50,0.6,0.9,1.6);
 rim.position.set(0,4.6,-9);rim.target.position.set(0,1.6,6);scene.add(rim);scene.add(rim.target);
-scene.add(new THREE.HemisphereLight(0x2b3548,0x0a0c12,0.85));
+scene.add(new THREE.HemisphereLight(0x3a4356,0x14100c,1.6));
 var lamp=new THREE.PointLight(0xffb877,7,24,2);
 lamp.position.set(-2.4,4.4,4.2);scene.add(lamp);
 var pilMat=new THREE.MeshStandardMaterial({map:aVest,color:0x9c8258,roughness:0.9,metalness:0});
@@ -205,7 +205,13 @@ function wash(x,z,i){
 wash(-3.15,5.2,10);wash(3.15,5.2,10);wash(-3.3,1.4,6);wash(3.3,1.4,6);
 /* the corridor goes dark past the entrance; these sit on the centre line so one
    light reaches both walls and the carving stays readable while you walk */
-wash(0,-14,3);wash(0,-28,2.7);wash(0,-42,2.4);
+wash(0,-14,6);wash(0,-28,5.4);wash(0,-42,4.8);
+/* low warm torches: stone reads from light raking up from the floor, not from above */
+function torch(x,z,i){var l=new THREE.PointLight(0xffb877,i,16,2);l.position.set(x,0.55,z);scene.add(l);return l;}
+torch(-1.9,-12,14);torch(1.9,-26,14);torch(-1.9,-40,12);
+/* grazers: low lights hugging the side walls so the relief casts its own shadows */
+function graze(x,z,i){var l=new THREE.PointLight(0xffc79a,i,11,2);l.position.set(x,1.1,z);scene.add(l);return l;}
+graze(-3.9,-18,9);graze(3.9,-24,9);graze(-3.9,-34,8);graze(3.9,-40,8);
 var fill=new THREE.PointLight(0xffcf96,14,80,2);fill.position.set(0,2.6,-15);scene.add(fill);
 var deep=new THREE.PointLight(0xffb877,40,140,2);deep.position.set(0,3.0,-46);scene.add(deep);
 var sun=new THREE.SpotLight(0xffdcae,150,90,0.62,0.92,1.5);
@@ -353,14 +359,22 @@ var portalW=3.0,portalH=5.4;
 blk((W-portalW)/2,H,0.7,-(portalW/2+(W-portalW)/4),H/2,-50,vestMat);
 blk((W-portalW)/2,H,0.7,(portalW/2+(W-portalW)/4),H/2,-50,vestMat);
 blk(portalW,H-portalH,0.7,0,portalH+(H-portalH)/2,-50,vestMat);
+/* light behind the door: it only shows through the gap around the leaf and the jamb edges */
 var portalLight=new THREE.Mesh(new THREE.PlaneGeometry(portalW,portalH),
-  new THREE.MeshBasicMaterial({color:0xe6b072,fog:false}));
+  new THREE.MeshBasicMaterial({color:0xffca8c,fog:false}));
 portalLight.position.set(0,portalH/2,-51.1);scene.add(portalLight);
+var doorTex=new THREE.TextureLoader().load('tex/door-stone-512.webp');
+doorTex.colorSpace=THREE.SRGBColorSpace;doorTex.wrapS=doorTex.wrapT=THREE.RepeatWrapping;doorTex.repeat.set(1.6,2.6);
+var doorLeaf=new THREE.Mesh(new THREE.PlaneGeometry(portalW-0.12,portalH-0.12),
+  new THREE.MeshStandardMaterial({map:doorTex,color:0x9a7a52,roughness:0.85,metalness:0}));
+doorLeaf.position.set(0,(portalH-0.12)/2,-50.86);scene.add(doorLeaf);
+/* a thin warm kicker so the carving on the leaf is not a flat silhouette */
+var doorKick=new THREE.PointLight(0xffc98a,3,6,2);doorKick.position.set(0,1.2,-47.6);scene.add(doorKick);
 var portalSoft=new THREE.Mesh(new THREE.PlaneGeometry(11,10),
   new THREE.MeshBasicMaterial({map:glowTex,color:0xffc98a,transparent:true,opacity:0.2,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
 portalSoft.position.set(0,3.4,-50.4);scene.add(portalSoft);
-var portalPt=new THREE.PointLight(0xffcf96,420,60,2);
-portalPt.position.set(0,2.6,-49);scene.add(portalPt);
+var portalPt=new THREE.PointLight(0xffcf96,60,60,2);
+portalPt.position.set(0,2.6,-47);scene.add(portalPt);
 var jambFar=new THREE.Mesh(new THREE.BoxGeometry(0.3,portalH+0.5,0.9),jambMat);
 jambFar.position.set(-(portalW/2+0.1),portalH/2,-49.7);scene.add(jambFar);
 var jambFar2=jambFar.clone();jambFar2.position.x=portalW/2+0.1;scene.add(jambFar2);
