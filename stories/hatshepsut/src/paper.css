@@ -35,6 +35,12 @@ html, body {
   background: #0b0a09;
 }
 
+@media (min-width: 820px) {
+  /* the stage is shorter now (the story strip sits under it), so the book sizes to it */
+  .nw-stage { --bw: min(820px, 80vw); }
+  .nw-scene { padding-bottom: calc(var(--bh) * .118); } /* the ribbon hangs under the book */
+}
+
 /* ---------------------------------------------------------------- surface */
 .nw-surface {
   position: absolute; inset: 0;
@@ -323,7 +329,8 @@ html, body {
 /* --------------------------------------------------------------- the hud */
 .nw-hud { position: absolute; inset: 0; pointer-events: none; z-index: 20; }
 
-.nw-mark {
+.nw-mark { display: none; } /* the page header already carries the series name */
+.nw-mark-x {
   position: absolute; left: 5.3%; top: 5.2%;
   color: #d8b96f; opacity: .95;
 }
@@ -358,8 +365,10 @@ html, body {
 
 /* ------------------------------------------------------------------ mobile */
 @media (max-width: 819px) {
+  /* the ribbon hangs under the book: on a phone it is shorter so it clears the stage */
+  .nw-ribbon { height: 30px; width: 13px; }
   .nw-stage {
-    --bw: min(77vw, calc(min(72vh, 600px) * .7042));
+    --bw: min(82vw, calc(min(72vh, 600px) * .7042));
     --bh: calc(var(--bw) / .7042);
   }
   .nw-band { width: calc(var(--bw) * .07); }
@@ -372,7 +381,7 @@ html, body {
   .nw-band { left: 100%; }
   .nw-sheet { font-size: calc(var(--bw) * .040); line-height: 2.02; }
   .nw-closed { width: 100%; }
-  .nw-mark .ar { font-size: 22px; }
+  .nw-mark { display: none; }
   .nw-status { width: 34vw; }
 }
 
