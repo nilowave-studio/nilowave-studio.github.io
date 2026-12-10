@@ -66,7 +66,7 @@ function viewHowto() {
     var lbl = (mm < 10 ? '0' : '') + mm + ':' + (sec < 10 ? '0' : '') + sec;
     return '<li><button class="ht-ch" type="button" data-t="' + times[i] + '"><span class="ht-t">' + lbl + '</span><span>' + x + '</span></button></li>';
   }).join('');
-  return shell('<div class="page-h"><h1>كيفية الاستخدام</h1></div>' +
+  return shell('<div class="page-h"><h1 class="pg ht-pg">كيفية الاستخدام</h1></div>' +
     '<div class="card ht-card"><div class="ht-vid"><video id="ht-v" controls playsinline preload="none" poster="media/howto-ar.jpg" width="540" height="1168">' +
     '<source src="media/howto-ar.mp4" type="video/mp4">متصفحك لا يستطيع تشغيل الفيديو.</video>' +
     '</div>' +

@@ -445,3 +445,4 @@ body.ib-on .content{padding-bottom:84px!important}
 .ht-steps{margin:0;padding-inline-start:22px;display:grid;gap:10px;line-height:1.65}
 .ht-steps li::marker{color:#c9a24b;font-weight:700}
 @media (max-width:420px){.ht-ch{font-size:.9rem;padding:8px 10px}.ht-cap{font-size:.8rem}}
+h1.pg.ht-pg{margin-top:26px;margin-bottom:10px;padding-right:26px}
