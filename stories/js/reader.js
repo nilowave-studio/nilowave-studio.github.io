@@ -24,6 +24,13 @@
     countEl.textContent = "صفحة " + NwTiles.arNum(page) + " من " + NwTiles.arNum(total);
     btnPrev.disabled = page <= 1;
     btnNext.disabled = page >= total;
+    /* Point the canvas at the text of the page on screen, so a screen reader reads
+       that page and not page one. Pages without a text block fall back to the
+       whole story, and a story with no text at all drops the reference. */
+    var sr = document.getElementById("nw-p" + page) ? "nw-p" + page
+           : (document.getElementById("nw-sr-only") ? "nw-sr-only" : "");
+    if (sr) canvas.setAttribute("aria-describedby", sr);
+    else canvas.removeAttribute("aria-describedby");
   }
 
   function render() {
