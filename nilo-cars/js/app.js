@@ -1,4 +1,4 @@
-/* Nilo Cars v0.9.0 by Nilowave Studio. MIT. No accounts, no tracking: everything lives in this browser only. */
+/* Nilo Cars v0.9.0 by Nilowave Studio. Nilowave Studio Licence 1.0. No accounts, no tracking: everything lives in this browser only. */
 (function () {
   'use strict';
 var NILO_MARK = function (s) { return '<svg class="mini-logo" viewBox="0 0 48 48" width="' + s + '" height="' + s + '" aria-hidden="true"><circle cx="24" cy="20" r="9" fill="#c9a24b"/><path d="M4 34c5-6 9-6 14 0s9 6 14 0 9-6 12 0" fill="none" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/><path d="M4 41c5-6 9-6 14 0s9 6 14 0 9-6 12 0" fill="none" stroke="#c9a24b" stroke-width="3" stroke-linecap="round" opacity=".65"/></svg>'; };
@@ -553,7 +553,7 @@ function niloMini(kind, size) {
     h += '<section class="card"><h2>' + L('تطبيقات Nilowave', 'Nilowave apps') + '</h2>' + lkRows(true) + '</section>';
     h += '<section class="card"><h2>' + L('تابعنا', 'Follow us') + '</h2><div class="soc-row">' + SOCIALS.map(function (x) { return '<a class="socchip" href="' + x[1] + '" target="_blank" rel="noopener">' + socIc(x[2], 16) + '<span>' + x[0] + '</span></a>'; }).join('') + '</div></section>';
     h += '<section class="card"><h2>' + L('بياناتك', 'Your data') + '</h2><p class="meta">' + L('كل ما تحفظه يبقى على هذا الجهاز وحده، ولا يذهب إلى أي مكان. ويمكنك حذفه كله الآن.', 'Everything you save stays on this device only and goes nowhere else. You can delete all of it now.') + '</p><div class="row"><button class="btn ghost" data-act="del-data" type="button">' + L('احذف بياناتي', 'Delete my data') + '</button></div><div class="af-legal">' + legalLinks() + '</div></section>';
-    h += '<section class="card"><h2>' + L('الإصدار', 'Version') + '</h2><p class="meta">v' + V + ' · ' + L('رخصة MIT', 'MIT licence') + '</p><a class="lk" href="mailto:nilowave.studio@outlook.com"><span class="tile-ic">' + ic('mail', 20) + '</span><b>' + L('للملاحظات: ', 'Feedback: ') + 'nilowave.studio@outlook.com</b><span class="lk-go" aria-hidden="true">›</span></a></section>';
+    h += '<section class="card"><h2>' + L('الإصدار', 'Version') + '</h2><p class="meta">v' + V + ' · ' + L('رخصة نايلو ويف', 'Nilowave Licence') + '</p><a class="lk" href="mailto:nilowave.studio@outlook.com"><span class="tile-ic">' + ic('mail', 20) + '</span><b>' + L('للملاحظات: ', 'Feedback: ') + 'nilowave.studio@outlook.com</b><span class="lk-go" aria-hidden="true">›</span></a></section>';
     return shell(h, 'more');
   }
 
