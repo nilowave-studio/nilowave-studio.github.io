@@ -31,7 +31,7 @@ document.getElementById('s-type').addEventListener('change', function(){
 function fmt(n){ return n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.charAt(+d)}).replace(/,/g,'٬').replace(/\./g,'٫'); }
 function fmtL(n){ return Number(n).toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}); }
 function money(n){ var s = fmtL(n), c = 'num' + (s.length > 14 ? ' zk-long' : ''); return '<span class="zk-val"><span class="' + c + '" dir="ltr">' + s + '</span> جنيه</span>'; }
-function pct(x){ var t=fmt(x); if(t.indexOf('٫')>-1) t=t.replace(/٠+$/,'').replace(/٫$/,''); return t + '٪'; }
+function pct(x){ var n = Math.round(x*1000)/1000; return '\u2066' + String(n).replace(/\.0+$/,'') + '%\u2069'; }
 function show(id, html){ var el=document.getElementById(id); el.innerHTML=html; el.classList.add('show'); }
 function ar2en(raw){ return String(raw||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)}).replace(/[٬,\s]/g,'').replace(/[٫]/g,'.'); }
 function val(id){ var v=parseFloat(ar2en(document.getElementById(id).value)); return isNaN(v)?0:v; }
@@ -89,11 +89,11 @@ function calcMetals(){
   var n = nisabEGP();
   if (silver > 0 && n && totalValue >= n) parts.push('القيمة الإجمالية بالغة للنصاب النقدي');
   if (grams > 0 && pure >= nisabPure){
-    html += '<p>زكاة الذهب (٢٫٥٪ من ' + money(goldValue) + '): <span class="big">' + money(goldValue*0.025) + '</span></p>';
-    if (silver > 0) html += '<p>زكاة الفضة (٢٫٥٪ من ' + money(silver) + '): <span class="big">' + money(silver*0.025) + '</span></p>';
+    html += '<p>زكاة الذهب (2.5% من ' + money(goldValue) + '): <span class="big">' + money(goldValue*0.025) + '</span></p>';
+    if (silver > 0) html += '<p>زكاة الفضة (2.5% من ' + money(silver) + '): <span class="big">' + money(silver*0.025) + '</span></p>';
   } else if (silver > 0 && n && totalValue >= n){
     html += '<p>قيمة معدنيك (' + money(totalValue) + ') بالغة للنصاب النقدي (' + money(n) + ').</p>';
-    html += '<p>الزكاة (٢٫٥٪): <span class="big">' + money(totalValue*0.025) + '</span></p>';
+    html += '<p>الزكاة (2.5%): <span class="big">' + money(totalValue*0.025) + '</span></p>';
   } else {
     html = '<p>لم يبلغ ما تملكه النصاب (نصاب الذهب الخالص <span class="num">' + fmt(nisabPure) + '</span> جم' + (n ? '، والنصاب النقدي ' + money(n) : '') + ') — <span class="big">لا زكاة مستحقة</span>.</p>';
   }
@@ -126,12 +126,12 @@ function calcStocks(){
     if (w < n){
       html = '<p>القيمة (' + money(w) + ') أقل من النصاب (' + money(n) + ') — <span class="big">لا زكاة في الأصل</span>، وتُزكَّى الأرباح المقبوضة مع نقودك.</p>';
     } else {
-      html = '<p>أسهم تجارية بغرض البيع: تُزكَّى زكاة عروض تجارة.</p><p>الزكاة (٢٫٥٪ من ' + money(w) + '): <span class="big">' + money(w*0.025) + '</span></p>';
+      html = '<p>أسهم تجارية بغرض البيع: تُزكَّى زكاة عروض تجارة.</p><p>الزكاة (2.5% من ' + money(w) + '): <span class="big">' + money(w*0.025) + '</span></p>';
     }
   } else {
     var y = val('s-yield');
     if (y <= 0){ show('s-result','<p class="warn">أدخل العائد المقبوض.</p>'); return; }
-    html = '<p>أسهم للاحتفاظ والعائد: لا زكاة في أصل الأسهم.</p><p>زكاة العائد (١٠٪ من ' + money(y) + '): <span class="big">' + money(y*0.10) + '</span></p>';
+    html = '<p>أسهم للاحتفاظ والعائد: لا زكاة في أصل الأسهم.</p><p>زكاة العائد (10% من ' + money(y) + '): <span class="big">' + money(y*0.10) + '</span></p>';
     html += '<p class="note">تُخرج كلما قبضت العائد، حسب فتوى دار الإفتاء.</p>';
   }
   show('s-result', html);
@@ -213,10 +213,10 @@ function calcDebt(){
   if (good <= 0 && bad <= 0){ show('d-result','<p class="warn">أدخل مبلغ دين واحد على الأقل.</p>'); return; }
   var html = '';
   if (good > 0){
-    html += '<p>الدين المرجو أداؤه: يُزكَّى مع مالك كل حول. زكاته هذا العام (٢٫٥٪): <span class="big">' + money(good*0.025) + '</span></p>';
+    html += '<p>الدين المرجو أداؤه: يُزكَّى مع مالك كل حول. زكاته هذا العام (2.5%): <span class="big">' + money(good*0.025) + '</span></p>';
   }
   if (bad > 0){
-    html += '<p>الدين غير المرجو الذي قبضته: يُزكَّى عن سنة واحدة عند القبض (٢٫٥٪): <span class="big">' + money(bad*0.025) + '</span></p>';
+    html += '<p>الدين غير المرجو الذي قبضته: يُزكَّى عن سنة واحدة عند القبض (2.5%): <span class="big">' + money(bad*0.025) + '</span></p>';
   }
   show('d-result', html);
 }
