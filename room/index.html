@@ -1,14 +1,17 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="302d83ee1">
+<meta name="build" content="ead80a280">
 <script src="/assets/js/host-redirect.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>غرفة نيلوويف — Nilowave</title>
 <meta name="description" content="غرفة واحدة، كل منتج واقف على بلينث وعليه بلاطة نحاس. امشي في الغرفة.">
 <meta name="theme-color" content="#0B1220">
 <link rel="canonical" href="https://nilowave.pages.dev/room/">
+<link rel="alternate" hreflang="en" href="https://nilowave.pages.dev/room/">
+<link rel="alternate" hreflang="ar" href="https://nilowave.pages.dev/ar/room/">
+<link rel="alternate" hreflang="x-default" href="https://nilowave.pages.dev/room/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nilowave">
 <meta property="og:title" content="غرفة نيلوويف — The Nilowave Room">
@@ -75,6 +78,7 @@ body{height:calc(100vh + var(--stops,6) * 82vh)}
 }
 .ex__plinth{
   position:relative; width:100%; aspect-ratio:928 / 1238;
+  container-type:size; /* the plate sizes its own type, not the viewport's */
   background:url(plinth-cut.webp) center / contain no-repeat;
   filter:drop-shadow(0 34px 46px rgba(0,0,0,.8));
   transition:filter .35s ease;
@@ -83,18 +87,19 @@ body{height:calc(100vh + var(--stops,6) * 82vh)}
 .ex__plate{
   position:absolute; left:35.2%; top:21.6%; width:46.4%; height:25.4%;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
-  gap:.24em; padding:7% 8%; text-align:center; direction:rtl;
+  gap:.18em; padding:max(6%, 4px) 7%; text-align:center; direction:rtl;
+  overflow:hidden;
   text-wrap:balance;
   pointer-events:none;
 }
 .ex__name{
-  margin:0; font-size:clamp(14px, 1.5vw, 24px); font-weight:600; line-height:1.15;
+  margin:0; font-size:min(5.4cqw, 24px); font-weight:600; line-height:1.15;
   color:#F8EED6;
   text-shadow:0 1px 1.5px rgba(0,0,0,.8);
   letter-spacing:.01em;
 }
 .ex__line{
-  margin:0; font-size:clamp(10.5px, .8vw, 13px); line-height:1.42; font-weight:600;
+  margin:0; font-size:min(3.45cqw, 13px); line-height:1.35; font-weight:600;
   color:#F1E3C6; opacity:1;
   text-shadow:0 1px 1.5px rgba(0,0,0,.85);
 }
@@ -163,9 +168,7 @@ body[data-lang="en"] .entry{direction:ltr}
   /* the next plinth shows at the right edge: the walk reads from the scene, not from an arrow */
   .track{gap:2vw; padding:16.5vh 14vw 0}
   .ex{width:min(72vw, 380px)}
-  .ex__plate{padding:6% 6%}
-  .ex__name{font-size:16px; line-height:1.1}
-  .ex__line{font-size:11px; line-height:1.35}
+  .ex__plate{padding:max(6%, 4px) 7%}
   .ex__go{font-size:13px; margin-top:.2vh}
   .hud{padding:12px 14px}
 }
@@ -176,7 +179,7 @@ body[data-lang="en"] .entry{direction:ltr}
 }
 </style>
 </head>
-<body data-lang="ar" style="--stops:6">
+<body data-lang="en" style="--stops:6">
 
 <div id="stage">
   <div class="room" id="room"></div>
@@ -254,8 +257,8 @@ body[data-lang="en"] .entry{direction:ltr}
 <div class="hud">
   <span class="hud__mark">Nilowave</span>
   <div class="lang" role="group" aria-label="Language">
-    <button type="button" data-set="ar" aria-pressed="true">ع</button>
-    <button type="button" data-set="en" aria-pressed="false">EN</button>
+    <button type="button" data-set="ar" aria-pressed="false">ع</button>
+    <button type="button" data-set="en" aria-pressed="true">EN</button>
   </div>
 </div>
 
