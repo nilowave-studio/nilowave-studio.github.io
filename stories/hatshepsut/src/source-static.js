@@ -13,6 +13,94 @@
 
   var manifests = {};
 
+  /* ---------------------------------------------------------------------------
+     THE SPREAD DIRECTION - one word.
+     "rtl" (default): the smaller page number sits on the RIGHT, the way an
+     Arabic book is read. The spread (2,3) shows 2 on the right, 3 on its left.
+     "ltr": the paper layer's own pairing (even page left, odd page right).
+     Flip it back with one attribute on <html>, no other edit:
+         <html data-spread-dir="ltr">
+     Only the desktop spread layout is re-pointed; the phone layout is a plain
+     1..N list and is never touched. No geometry changes and no change to how a
+     page is painted: this only says which page each sheet shows.
+     --------------------------------------------------------------------------- */
+  var SPREAD_DIR = (document.documentElement.getAttribute("data-spread-dir") || "rtl").toLowerCase();
+  var PHONE = "(max-width: 819px)";        /* the paper layer's own breakpoint */
+
+  /* which page a sheet is currently showing, from its image file name */
+  function pageOf(sheet) {
+    var im = sheet.querySelector("img");
+    if (!im) return 0;
+    var m = /(\d+)\.webp(?:$|\?)/.exec(im.getAttribute("src") || "");
+    return m ? parseInt(m[1], 10) : 0;
+  }
+
+  /* paint a page into a sheet with no placeholder beat (the page is already up) */
+  function paintNow(sheet, page, man) {
+    sheet.innerHTML = "";
+    var pg = page ? man.pages[page - 1] : null;
+    if (!pg) return;
+    var real = img(man.base + pg.file, false);
+    real.style.opacity = "1";
+    sheet.appendChild(real);
+    prefetch(man, page);
+  }
+
+  /* Desktop, RTL: the layer pairs (odd | even) across a spread. Re-point every
+     spread after the cover at (even | odd) so the smaller number is on the
+     right. Images are MOVED between the two sheets, never re-fetched, so the
+     swap cannot flash. Row 0 keeps endpaper | cover. */
+  function syncSpreads(paper, man) {
+    if (!paper || !paper.rowsEl || !man) return;
+    if (SPREAD_DIR !== "rtl") return;
+    if (paper.perRow !== 2) return;                     /* phone list: leave it alone */
+    if (window.matchMedia(PHONE).matches) return;
+    var rows = paper.rowsEl.children, N = man.pages.length;
+    for (var r = 1; r < rows.length; r++) {
+      var pair = rows[r].children;
+      if (!pair || pair.length < 2) continue;
+      var right = pair[0], left = pair[1];
+      var wantR = 2 * r, wantL = 2 * r + 1;
+      if (wantR > N) wantR = 0;
+      if (wantL > N) wantL = 0;
+      var haveR = pageOf(right), haveL = pageOf(left);
+      if (haveR === wantR && haveL === wantL) continue;
+      var a = right.querySelector("img"), b = left.querySelector("img");
+      var mvR = (b && haveL === wantR) ? b : null;      /* left sheet holds the right page */
+      var mvL = (a && haveR === wantL) ? a : null;
+      if (mvR && mvR.parentNode) mvR.parentNode.removeChild(mvR);
+      if (mvL && mvL.parentNode) mvL.parentNode.removeChild(mvL);
+      if (wantR && pageOf(right) !== wantR) paintNow(right, wantR, man);
+      else if (!wantR) right.innerHTML = "";
+      if (wantL && pageOf(left) !== wantL) paintNow(left, wantL, man);
+      else if (!wantL) left.innerHTML = "";
+      if (mvR) right.appendChild(mvR);
+      if (mvL) left.appendChild(mvL);
+    }
+  }
+
+  var hooked = false, tries = 0;
+  function hookMount(man) {
+    if (hooked || !window.NwPaper || !window.NwPaper.mount) return hooked;
+    hooked = true;
+    var orig = window.NwPaper.mount;
+    window.NwPaper.mount = function (opts) {
+      return orig.call(window.NwPaper, opts).then(function (paper) {
+        syncSpreads(paper, man);
+        [250, 800, 1600].forEach(function (d) {
+          setTimeout(function () { syncSpreads(window.__paper, man); }, d);
+        });
+        return paper;
+      });
+    };
+    var t;
+    window.addEventListener("resize", function () {
+      clearTimeout(t);
+      t = setTimeout(function () { syncSpreads(window.__paper, man); }, 250);
+    });
+    return true;
+  }
+
   function load(ep) {
     if (manifests[ep]) return manifests[ep];
     manifests[ep] = fetch("/stories/p/" + ep + "/manifest.json", { cache: "force-cache" })
@@ -50,6 +138,9 @@
   }
 
   function source(ep, man) {
+    if (!hookMount(man)) {                     /* NwPaper may still be loading */
+      var iv = setInterval(function () { if (hookMount(man) || ++tries > 40) clearInterval(iv); }, 50);
+    }
     return {
       /* the paper layer numbers sheets like a bound book: sheet 0 is the
          inside-cover leaf, then sheet n carries page n. So the manifest's
