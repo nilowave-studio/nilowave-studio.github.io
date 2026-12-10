@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="build" content="188cd4a9">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The frame rules — Nilowave</title>
+<meta name="description" content="One reference for design at Nilowave: colours, type, grid and the frame rules, each with a correct and a wrong example.">
+<meta property="og:title" content="The frame rules — Nilowave">
+<meta property="og:description" content="Colours, type, grid and the frame rules, each with a correct and a wrong example.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ar" href="/design/">
+<link rel="alternate" hreflang="en" href="/design/en/">
+<link rel="preload" href="/assets/fonts/cormorantgaramond-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/design/design.css">
+</head>
+<body class="en-page">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="20" r="9" fill="#c9a24b"/><path d="M4 34c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/><path d="M4 41c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#c9a24b" stroke-width="3" stroke-linecap="round" opacity=".65"/></svg>
+      Nilowave
+    </a>
+    <div style="display:flex;gap:16px;align-items:center">
+      <a class="tag" href="/design/" hreflang="ar" lang="ar">العربية</a>
+      <span class="tag">Internal reference · v1</span>
+    </div>
+  </div>
+</header>
+
+<div class="hero wrap">
+  <p class="tag">The frame rules</p>
+  <h1>What passes, shown, not described.</h1>
+  <p>Every rule below carries a correct and a wrong example side by side, both built with the same CSS the site is built with. Any design work delivered to the studio is measured against this page before it goes to Mohamed.</p>
+  <div class="meta">
+    <span>Updated 10 December 2026</span>
+    <span>Scope: site, apps, artwork</span>
+    <span>Owner: Nilowave Studio</span>
+  </div>
+</div>
+
+<nav class="toc" aria-label="Index">
+  <div class="wrap">
+    <a href="#colors">Colours</a>
+    <a href="#type">Type</a>
+    <a href="#grid">Grid</a>
+    <a href="#frames">Frame rules</a>
+    <a href="#steps">Steps strip</a>
+    <a href="#freelance">Freelance blocks</a>
+    <a href="#brief">The brief</a>
+  </div>
+</nav>
+
+<main>
+
+<section id="colors">
+  <div class="wrap">
+    <p class="rule-no">01</p>
+    <h2>Colours</h2>
+    <p class="lead">Four colours, and that is it. Navy is the background everywhere, gold carries the mark and the detail, teal is the second layer, cream is the text. Anything else has to derive from these, and a new colour needs approval.</p>
+    <p class="scope"><b>Scope.</b> The four colours are the rule for Nilowave surfaces: the site, pages, covers, social. The product itself, a plate, a book, a print, an image, keeps its own material and its own colour. Stone stays stone; paper stays paper. The brief governs the page that shows the product, not the product.</p>
+    <div class="swatches">
+      <div class="sw"><i style="background:#0B1220"></i><div><b>Navy</b><span class="mono">#0B1220</span><span>Background of every page and frame</span></div></div>
+      <div class="sw"><i style="background:#C9A24B"></i><div><b>Gold</b><span class="mono">#C9A24B</span><span>Mark, numbers, borders, the main line in artwork</span></div></div>
+      <div class="sw"><i style="background:#3F7D8C"></i><div><b>Teal</b><span class="mono">#3F7D8C</span><span>Second layer: water, depth, secondary state</span></div></div>
+      <div class="sw"><i style="background:#F3ECDC"></i><div><b>Cream</b><span class="mono">#F3ECDC</span><span>Body text on navy, and paper in artwork</span></div></div>
+      <div class="sw"><i style="background:#03070f"></i><div><b>Ink</b><span class="mono">#03070F</span><span>Deepest tone, for depth inside a frame, never for text</span></div></div>
+    </div>
+    <h3>Where each one goes</h3>
+    <table>
+      <tr><th>Use</th><th>Colour</th><th>Alpha</th></tr>
+      <tr><td>Primary text</td><td class="n">Cream</td><td class="n">100%</td></tr>
+      <tr><td>Secondary text</td><td class="n">Cream</td><td class="n">62%</td></tr>
+      <tr><td>Borders and dividers</td><td class="n">Gold</td><td class="n">18%</td></tr>
+      <tr><td>Small label / scene number</td><td class="n">Gold</td><td class="n">55–65%</td></tr>
+      <tr><td>Inner frame background</td><td class="n">Navy-2 #101A2B</td><td class="n">100%</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="type">
+  <div class="wrap">
+    <p class="rule-no">02</p>
+    <h2>Type</h2>
+    <p class="lead">Three typefaces, one job each. Cormorant Garamond for large headings and displayed numbers, Inter for English body text, IBM Plex Sans Arabic for Arabic. No fourth typeface, and no bold weight on large headings.</p>
+    <p class="scope"><b>Font weight.</b> Any font weight that is not actually loaded turns into Type 3 in a PDF printed from Chrome. 500 on a variable font does, and so does the browser's default bold on a family with no bold weight loaded. The rule: an explicit font-weight: 400 on every element that holds text, or load the real weight. Not on body alone.</p>
+    <div class="spec">
+      <div class="box">
+        <p class="lbl">Display · Cormorant Garamond 400</p>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,46px);line-height:1.15;margin:0;color:#F3ECDC">From the land of the Nile<br>to the world</p>
+      </div>
+      <div class="box">
+        <p class="lbl">Body · Inter 400</p>
+        <p style="font-family:'Inter',sans-serif;font-size:clamp(16px,1.6vw,20px);line-height:1.7;margin:0;color:#F3ECDC">Quotes, invoices and reports, on the device, in 12 languages.</p>
+      </div>
+    </div>
+    <h3>The scale</h3>
+    <table>
+      <tr><th>Role</th><th>Typeface</th><th>Size</th><th>Line height</th><th>Tracking</th></tr>
+      <tr><td>Page title</td><td>Cormorant 400</td><td class="n">clamp(34, 5.2vw, 64)</td><td class="n">1.1</td><td class="n">0</td></tr>
+      <tr><td>Section title</td><td>Cormorant 400</td><td class="n">clamp(26, 3.2vw, 40)</td><td class="n">1.2</td><td class="n">0</td></tr>
+      <tr><td>Large Arabic line</td><td>Plex Arabic 500</td><td class="n">clamp(24, 3vw, 38)</td><td class="n">1.6</td><td class="n">0</td></tr>
+      <tr><td>Body</td><td>Inter 400</td><td class="n">16</td><td class="n">1.75</td><td class="n">0</td></tr>
+      <tr><td>Small label</td><td>Inter 500</td><td class="n">11–12</td><td class="n">1.4</td><td class="n">.16em</td></tr>
+      <tr><td>Code and figures</td><td>mono</td><td class="n">13</td><td class="n">1.6</td><td class="n">.02em</td></tr>
+    </table>
+    <h3>Numerals</h3>
+    <p class="lead">Latin digits in prices and technical dates, Arabic-Indic digits for counts and years inside Arabic prose. Never mix the two in one line.</p>
+  </div>
+</section>
+
+<section id="grid">
+  <div class="wrap">
+    <p class="rule-no">03</p>
+    <h2>Grid</h2>
+    <p class="lead">Content maxes out at 1240px across 12 columns, 24px between columns, side margins of clamp(16px, 4vw, 40px). On a phone the grid becomes 6 columns and the content becomes one column.</p>
+    <div class="gridmap" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <table style="margin-top:18px">
+      <tr><th>Item</th><th>Value</th></tr>
+      <tr><td>Max content width</td><td class="n">1240px</td></tr>
+      <tr><td>Columns</td><td class="n">12 (6 on phone)</td></tr>
+      <tr><td>Column gap</td><td class="n">24px</td></tr>
+      <tr><td>Side margins</td><td class="n">clamp(16px, 4vw, 40px)</td></tr>
+      <tr><td>Section padding</td><td class="n">clamp(44px, 7vh, 80px)</td></tr>
+      <tr><td>Max text measure</td><td class="n">70ch</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="frames">
+  <div class="wrap">
+    <p class="rule-no">04</p>
+    <h2>The frame rules</h2>
+    <p class="lead">These are what stop flat work. Each rule shows both sides: the shape that gets rejected and the shape that passes. Every drawing or frame delivered has to clear all five.</p>
+
+    <h3>1. Empty space</h3>
+    <p class="lead">No empty area larger than 20% of the frame without an element. The main element takes 55–65% of the frame width. A small drawing centred in a large frame is the first reason work comes back.</p>
+    <div class="ex">
+      <figure class="ex-ok">
+        <div class="frame">
+          <div class="demo63">
+            <div class="art">
+              <svg viewBox="0 0 1200 700" aria-hidden="true">
+                <path d="M40 300 C 260 140 420 460 620 300 S 960 140 1160 320" fill="none" stroke="#C9A24B" stroke-width="26" stroke-linecap="round"/>
+                <path d="M40 300 C 260 140 420 460 620 300 S 960 140 1160 320 L1160 700 L40 700 Z" fill="#3F7D8C" opacity=".35"/>
+              </svg>
+            </div>
+            <div class="txt"><small>01 · The mark</small>The Nile never wrote a word. It drew a mark.</div>
+          </div>
+        </div>
+        <figcaption><span class="verdict">Pass</span>The drawing fills 63% of the frame width, and the space left over holds text.</figcaption>
+      </figure>
+      <figure class="ex-bad">
+        <div class="frame"><div class="demo-tiny"><i></i></div></div>
+        <figcaption><span class="verdict">Fail</span>A small icon centred in an empty frame, under 10% of the width.</figcaption>
+      </figure>
+    </div>
+
+    <h3>2. Layers</h3>
+    <p class="lead">Every frame has three layers: background, middle, front. Each layer carries a different line weight or saturation. A frame of one flat colour is not a frame.</p>
+    <div class="ex">
+      <figure class="ex-ok">
+        <div class="frame">
+          <div class="layers">
+            <div class="bg"></div>
+            <div class="mid"></div>
+            <div class="front">
+              <svg viewBox="0 0 400 200" aria-hidden="true"><path d="M20 120 C 90 40 140 180 210 110 S 330 50 380 120" fill="none" stroke="#C9A24B" stroke-width="10" stroke-linecap="round"/></svg>
+            </div>
+            <span class="tagl t1">background · low saturation</span>
+            <span class="tagl t2">middle · material</span>
+          </div>
+        </div>
+        <figcaption><span class="verdict">Pass</span>Gradient ground, paper material, thick gold line. Three layers at three weights.</figcaption>
+      </figure>
+      <figure class="ex-bad">
+        <div class="frame"><div class="flat">one colour</div></div>
+        <figcaption><span class="verdict">Fail</span>A single flat rectangle with no middle layer and no line in front.</figcaption>
+      </figure>
+    </div>
+
+    <h3>3. Repetition</h3>
+    <p class="lead">No shape repeats more than three times in a frame without real change in length, weight or direction. Repetition is what opens the door to "there is no detail here".</p>
+    <div class="ex">
+      <figure class="ex-ok">
+        <div class="frame"><div class="repeats vary"><i></i><i></i><i></i></div></div>
+        <figcaption><span class="verdict">Pass</span>Three lines, each a different length, weight and colour.</figcaption>
+      </figure>
+      <figure class="ex-bad">
+        <div class="frame"><div class="repeats same"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <figcaption><span class="verdict">Fail</span>Nine identical dots: repetition with no change.</figcaption>
+      </figure>
+    </div>
+
+    <h3>4. Materials</h3>
+    <p class="lead">Any material (stone, paper, papyrus, cloth) has to be a real or generated image, not a colour gradient. A gradient erases the detail and puts the frame straight back to flat.</p>
+    <div class="ex">
+      <figure class="ex-ok">
+        <div class="frame"><div class="material"><img src="/assets/design/paper-fiber.png" alt="Paper with real fibre detail"><span>material · image</span></div></div>
+        <figcaption><span class="verdict">Pass</span>Real paper fibres, with detail and direction.</figcaption>
+      </figure>
+      <figure class="ex-bad">
+        <div class="frame"><div class="material grad"><span>material · gradient</span></div></div>
+        <figcaption><span class="verdict">Fail</span>The same stone as a grey-to-black gradient: no material at all.</figcaption>
+      </figure>
+    </div>
+
+    <h3>5. Line weight</h3>
+    <p class="lead">In a large frame no line may be thinner than 3px at final size. A thin line in a 1200px frame disappears, and the frame reads empty even when it is full of shapes.</p>
+    <div class="ex">
+      <figure class="ex-ok">
+        <div class="frame"><div class="weight">
+          <svg viewBox="0 0 400 200" aria-hidden="true"><path d="M20 130 C 90 50 140 190 210 120 S 330 60 380 130" fill="none" stroke="#C9A24B" stroke-width="14" stroke-linecap="round"/></svg>
+        </div></div>
+        <figcaption><span class="verdict">Pass</span>A 7px line at final size, visible at a glance.</figcaption>
+      </figure>
+      <figure class="ex-bad">
+        <div class="frame"><div class="weight">
+          <svg viewBox="0 0 400 200" aria-hidden="true"><path d="M20 130 C 90 50 140 190 210 120 S 330 60 380 130" fill="none" stroke="#C9A24B" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div></div>
+        <figcaption><span class="verdict">Fail</span>The same line at 0.7px: it is barely there.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="steps">
+  <div class="wrap">
+    <p class="rule-no">05</p>
+    <h2>The steps strip</h2>
+    <p class="lead">One strip per path (quote → invoice → payment, and the Finishes stages). The number fills in when a step is done, the current step takes a gold halo, the next step carries a border only. Never more than four steps in one strip.</p>
+    <div class="steps">
+      <div class="step done"><span class="state">Done</span><div class="n">1</div><b>Quote</b><span>The client agreed and the price is saved with its issue date.</span></div>
+      <div class="step now"><span class="state">Now</span><div class="n">2</div><b>Invoice</b><span>Generated from the quote. Nobody types the numbers again.</span></div>
+      <div class="step"><span class="state">Next</span><div class="n">3</div><b>Payment</b><span>The state is recorded and the balance shows in the report.</span></div>
+    </div>
+    <div class="steps-notes">
+      <div class="note"><b>Shape</b>The number sits in a 34px circle, the strip height is fixed, and the dividers are 18% gold. The strip sits between the hero and the content, never inside a card.</div>
+      <div class="note"><b>States</b>Four only: done, now, next, paused. "Paused" takes the secondary text colour. No red except on a real error message.</div>
+    </div>
+  </div>
+</section>
+
+<section id="freelance">
+  <div class="wrap">
+    <p class="rule-no">06</p>
+    <h2>Freelance page blocks</h2>
+    <p class="lead">Four blocks that go between the hero and the videos on the Nilo Freelance page, without touching the hero or the videos. Order: facts strip, feature cards, privacy block, three install steps.</p>
+
+    <h3>Facts strip</h3>
+    <div class="facts">
+      <div class="fact"><b>12</b><span>Interface languages</span></div>
+      <div class="fact"><b>46</b><span>Currencies in invoices</span></div>
+      <div class="fact"><b>Offline</b><span>Your data on your device</span></div>
+      <div class="fact"><b>No</b><span>Monthly subscription</span></div>
+    </div>
+    <p class="lead" style="margin-top:12px">One line of label underneath. Invoice figures are Latin and isolated, counters follow the page. No number without a source: 12 languages (12 lang-* files), 46 currencies (46 keys in RATES).</p>
+
+    <h3>Feature cards</h3>
+    <div class="cards">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></div><b>Quotes and invoices</b><span>A quote turns into an invoice with nothing retyped, and the numbering runs itself.</span></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg></div><b>Clients and projects</b><span>Every client keeps a record, every project keeps its time and its costs.</span></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 18V8l8-4 8 4v10"/><path d="M4 18h16"/></svg></div><b>Income reports</b><span>Income, spending and what is left, in each client's currency.</span></div>
+    </div>
+
+    <h3>Privacy block</h3>
+    <div class="privacy">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <div><b>Your data stays on your device</b><p>No account, and your work stays on your device. The online rate update is optional and asks before it sends anything. Never write "no server" or "no backend": there is an optional online rate update.</p></div>
+    </div>
+
+    <h3>Three install steps</h3>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><b>Download the file</b><span>One file, no installer.</span></div>
+      <div class="step"><div class="n">2</div><b>Open it</b><span>Runs in the browser or on the desktop.</span></div>
+      <div class="step"><div class="n">3</div><b>Start</b><span>First client and first quote in two minutes.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="brief">
+  <div class="wrap">
+    <p class="rule-no">07</p>
+    <h2>The brief, ready to paste</h2>
+    <p class="lead">This is what goes to any design agent. Copied as it stands, with no second version in circulation.</p>
+
+    <div class="brief">
+      <header><b>Artwork brief — Nilowave</b><button class="copy" data-copy="brief-art" type="button">Copy</button></header>
+<pre id="brief-art">Artwork brief — Nilowave Studio
+
+Deliverable: an SVG with paths, viewBox 0 0 1200 1200, named scene-N.svg.
+
+Frame rules (mandatory):
+1. The main element takes 55–65% of the frame width. Empty space never exceeds 20% of the frame area.
+2. Three layers: a low-saturation background, a material middle, a thick line in front. The line weight differs across the three.
+3. No shape repeats more than three times without a real change in length, weight or direction.
+4. Materials (stone, paper, papyrus, cloth) are a real or generated image. A colour gradient is not a material.
+5. In a large frame no line may be thinner than 3px at final size.
+6. Colours come from the identity only:
+   Navy #0B1220 · Gold #C9A24B · Teal #3F7D8C · Cream #F3ECDC
+   The four colours are the rule for Nilowave surfaces: the site, pages, covers, social. The product itself, a plate, a book, a print, an image, keeps its own material and its own colour. Stone stays stone; paper stays paper. The brief governs the page that shows the product, not the product.
+7. No model redraws the logo.
+8. No invented screenshots: any interface shown has to come from the real app.
+
+Before you deliver: open the drawing at 440px wide. If the element is not visible or the frame reads empty, make it again.</pre>
+    </div>
+
+    <div class="brief" style="margin-top:18px">
+      <header><b>Interface brief — Nilowave</b><button class="copy" data-copy="brief-ui" type="button">Copy</button></header>
+<pre id="brief-ui">Interface brief — Nilowave Studio
+
+Before you design anything: read the frame rules at /design/en/ and follow all five.
+
+1. Four colours only: Navy, Gold, Teal, Cream. No fifth colour.
+   The four colours are the rule for Nilowave surfaces: the site, pages, covers, social. The product itself, a plate, a book, a print, an image, keeps its own material and its own colour. Stone stays stone; paper stays paper. The brief governs the page that shows the product, not the product.
+   Codes: #0B1220 · #C9A24B · #3F7D8C · #F3ECDC
+2. Three typefaces: Cormorant Garamond for large headings, Inter for English, IBM Plex Sans Arabic for Arabic. No fourth typeface.
+   Any font weight that is not actually loaded turns into Type 3 in a PDF printed from Chrome. 500 on a variable font does, and so does the browser's default bold on a family with no bold weight loaded. The rule: an explicit font-weight: 400 on every element that holds text, or load the real weight. Not on body alone.
+3. Grid: 1240px max, 12 columns, 24px gap, side margins 16–40px.
+4. Four states for every interactive element: default, hover, focus, disabled. The state has to read without being told.
+5. No number or claim without a source in the repo. The language count is 12 and the currency count is 46, and never write "no server".
+6. Arabic is formal MSA. Latin digits in prices, Arabic-Indic digits for counts and years.
+7. Every Arabic string has an English twin, and every image has Arabic and English alt text.
+
+Delivery: a page on a branch, never on main, with 1440 and 390 renders for both languages.</pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Nilowave Studio · The frame rules · internal page, noindex</div>
+</footer>
+
+<script src="/assets/design/design.js" defer></script>
+</body>
+</html>
