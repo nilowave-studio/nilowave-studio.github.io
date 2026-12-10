@@ -2,14 +2,20 @@
    No new timing: the scroll event is already at frame rate, so the turn
    starts the instant the finger moves.
 
-   Arabic: binding on the right, the free edge swings towards the reader
-   (0 -> -90deg). English: binding on the left, 0 -> +90deg. A shadow crosses
-   the sheet as it comes round, and only the front face shows.
-   Nothing here runs on a desktop (>=820px) or in capture mode. */
+   Two shapes, one rule: the sheet that leaves the binding turns about the
+   binding and collapses to a line there.
+   - A phone shows one sheet per row, so that sheet turns about its own
+     bound edge: Arabic right, English left, 0 -> -90 / +90.
+   - A spread shows two sheets side by side. Only the sheet on the binding
+     side turns, and it turns about the gutter, so the other sheet keeps its
+     place and the perspective has something to bend.
+
+   A shadow crosses the sheet as it comes round, the sheet behind it dims,
+   and only the front face shows. Nothing here runs in capture mode or when
+   the reader asked for reduced motion. */
 (function () {
   "use strict";
   if (new URLSearchParams(location.search).has("capture")) return;
-  if (!window.matchMedia("(max-width: 819px)").matches) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   var vp = document.querySelector(".nw-viewport");
@@ -17,10 +23,28 @@
   var rtl = (document.documentElement.getAttribute("dir") || document.body.getAttribute("dir") || "rtl") === "rtl";
   var dir = rtl ? -1 : 1;
 
-  vp.style.perspective = "1100px";
-  vp.style.perspectiveOrigin = "50% 50%";
+  document.documentElement.setAttribute("data-flip", "on");
 
   var raf = 0;
+
+  function onePerRow() {
+    return !window.matchMedia("(min-width: 820px)").matches;
+  }
+
+  /* the sheet of this row that turns, and the edge it turns about */
+  function turner(row) {
+    var sheets = row.querySelectorAll(".nw-sheet");
+    if (!sheets.length) return null;
+    if (onePerRow()) {
+      return { sheet: sheets[0], origin: rtl ? "right center" : "left center" };
+    }
+    /* RTL: the bound sheet is the one on the right (the first in the row,
+       because the row itself runs right to left); it turns about its left
+       edge, which is the gutter. LTR is the mirror image. */
+    return rtl
+      ? { sheet: sheets[0], origin: "left center" }
+      : { sheet: sheets[sheets.length - 1], origin: "right center" };
+  }
 
   function dress(sheet) {
     if (sheet.__dressed) return;
@@ -38,29 +62,28 @@
     var rowH = vp.clientHeight || 1;
     var rows = vp.querySelectorAll(".nw-row");
     for (var i = 0; i < rows.length; i++) {
-      var sheet = rows[i].querySelector(".nw-sheet");
-      if (!sheet) continue;
+      var t = turner(rows[i]);
+      if (!t) continue;
+      var sheet = t.sheet;
       dress(sheet);
       var back = sheet.querySelector(".nw-flipback");
       var glow = sheet.querySelector(".nw-flipglow");
-      var next = rows[i + 1] && rows[i + 1].querySelector(".nw-sheet");
       var off = rows[i].offsetTop - vp.scrollTop;
       var a = -off / rowH;
       if (a < 0) a = 0; else if (a > 1) a = 1;
       if (a === 0) {
         sheet.style.transform = ""; sheet.style.boxShadow = ""; sheet.style.willChange = "";
+        sheet.style.transformOrigin = t.origin;
         back.style.opacity = "0"; glow.style.opacity = "0";
-        if (next) next.style.filter = "";
         continue;
       }
       var deg = a * 90 * dir;
-      sheet.style.transformOrigin = rtl ? "right center" : "left center";
+      sheet.style.transformOrigin = t.origin;
       sheet.style.transform = "rotateY(" + deg.toFixed(2) + "deg) translateZ(8px)";
       sheet.style.backfaceVisibility = "hidden";
       sheet.style.willChange = "transform";
       back.style.opacity = a > 0.5 ? "1" : "0";
       glow.style.opacity = (Math.sin(Math.PI * a) * 0.9).toFixed(3);
-      if (next) next.style.filter = "brightness(" + (1 - 0.16 * Math.sin(Math.PI * Math.min(1, a * 1.15))).toFixed(3) + ")";
     }
   }
   function onScroll() { if (!raf) raf = requestAnimationFrame(paint); }
@@ -68,4 +91,5 @@
   vp.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
   setTimeout(paint, 400);
+  setTimeout(paint, 1400);
 })();

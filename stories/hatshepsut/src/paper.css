@@ -116,6 +116,7 @@ html, body {
   display: flex; align-items: stretch;
   height: var(--rowh);
   gap: calc(var(--bw) * .012);
+
 }
 
 /* one sheet of paper */
@@ -227,6 +228,17 @@ html, body {
   content: ""; position: absolute; left: 0; right: 0; bottom: calc(var(--bh) * -.008);
   height: calc(var(--bh) * .010);
   background: linear-gradient(to bottom, #241a12, #120c08);
+}
+
+/* The page-turn layer (flip.js) turns a sheet inside its row, so the row is the
+   box that owns the perspective: a transform on .nw-rows would flatten the sheets
+   under it, and a perspective on the viewport only reaches its own children.
+   The vanishing point is the row's centre, which is the gutter of the spread.
+   Scoped to the attribute flip.js sets, so a page that does not load it renders
+   exactly as before. */
+html[data-flip="on"] .nw-row {
+  perspective: 1600px;
+  perspective-origin: 50% 50%;
 }
 
 /* ------------------------------------------------------- the closed volume */
