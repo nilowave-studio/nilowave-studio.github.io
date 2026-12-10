@@ -568,6 +568,6 @@ window.addEventListener('resize',function(){
   renderer.setSize(window.innerWidth,window.innerHeight,false);
   sizeRT();
 });
-window.__tw={scene:scene,camera:camera,renderer:renderer};
+window.__tw={scene:scene,camera:camera,renderer:renderer,mat:{floor:floorMat,wall:wallMat,vest:vestMat,col:colMat,jamb:jambMat,corn:cornMat,pil:pilMat,flute:fluteMat}};
 frame();
 })();
