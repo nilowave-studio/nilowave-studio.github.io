@@ -226,6 +226,7 @@
       }, 1500);
     };
 
+    self.open = open;   /* the page's own cue can open the book too */
     this.stage.style.setProperty("--open", "0");
     setTimeout(open, 1600);
     this.viewportEl.addEventListener("scroll", setRail, { passive: true });

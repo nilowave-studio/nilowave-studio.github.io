@@ -30,6 +30,7 @@ document.getElementById('s-type').addEventListener('change', function(){
 
 function fmt(n){ return n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.charAt(+d)}).replace(/\./g,'٫'); }
 function money(n){ return '<span class="num">' + fmt(n) + '</span> جنيه'; }
+function pct(x){ return fmt(x) + '٪'; }
 function show(id, html){ var el=document.getElementById(id); el.innerHTML=html; el.classList.add('show'); }
 function val(id){ var v=parseFloat(document.getElementById(id).value); return isNaN(v)?0:v; }
 
@@ -58,7 +59,7 @@ function calcMoney(){
   } else {
     var z = total * rate;
     html = '<p>الوعاء الزكوي: ' + money(total) + ' (النصاب: ' + money(n) + ')</p>';
-    html += '<p>الزكاة المستحقة (' + (rate*100) + '%): <span class="big">' + money(z) + '</span></p>';
+    html += '<p>الزكاة المستحقة (' + pct(rate*100) + '٪): <span class="big">' + money(z) + '</span></p>';
   }
   show('m-result', html);
 }
@@ -84,11 +85,11 @@ function calcMetals(){
   var n = nisabEGP();
   if (silver > 0 && n && totalValue >= n) parts.push('القيمة الإجمالية بالغة للنصاب النقدي');
   if (grams > 0 && pure >= nisabPure){
-    html += '<p>زكاة الذهب (2.5% من ' + money(goldValue) + '): <span class="big">' + money(goldValue*0.025) + '</span></p>';
-    if (silver > 0) html += '<p>زكاة الفضة (2.5% من ' + money(silver) + '): <span class="big">' + money(silver*0.025) + '</span></p>';
+    html += '<p>زكاة الذهب (٢٫٥٪ من ' + money(goldValue) + '): <span class="big">' + money(goldValue*0.025) + '</span></p>';
+    if (silver > 0) html += '<p>زكاة الفضة (٢٫٥٪ من ' + money(silver) + '): <span class="big">' + money(silver*0.025) + '</span></p>';
   } else if (silver > 0 && n && totalValue >= n){
     html += '<p>قيمة معدنيك (' + money(totalValue) + ') بالغة للنصاب النقدي (' + money(n) + ').</p>';
-    html += '<p>الزكاة (2.5%): <span class="big">' + money(totalValue*0.025) + '</span></p>';
+    html += '<p>الزكاة (٢٫٥٪): <span class="big">' + money(totalValue*0.025) + '</span></p>';
   } else {
     html = '<p>لم يبلغ ما تملكه النصاب (نصاب الذهب الخالص <span class="num">' + fmt(nisabPure) + '</span> جم' + (n ? '، والنصاب النقدي ' + money(n) : '') + ') — <span class="big">لا زكاة مستحقة</span>.</p>';
   }
@@ -105,7 +106,7 @@ function calcTrade(){
   if (w < n){
     html = '<p>وعاء التجارة (' + money(w) + ') أقل من النصاب (' + money(n) + ') — <span class="big">لا زكاة</span>.</p>';
   } else {
-    html = '<p>وعاء التجارة: ' + money(w) + '</p><p>الزكاة (' + (rate*100) + '%): <span class="big">' + money(w*rate) + '</span></p>';
+    html = '<p>وعاء التجارة: ' + money(w) + '</p><p>الزكاة (' + pct(rate*100) + '٪): <span class="big">' + money(w*rate) + '</span></p>';
   }
   show('t-result', html);
 }
@@ -121,12 +122,12 @@ function calcStocks(){
     if (w < n){
       html = '<p>القيمة (' + money(w) + ') أقل من النصاب (' + money(n) + ') — <span class="big">لا زكاة في الأصل</span>، وتُزكَّى الأرباح المقبوضة مع نقودك.</p>';
     } else {
-      html = '<p>أسهم تجارية بغرض البيع: تُزكَّى زكاة عروض تجارة.</p><p>الزكاة (2.5% من ' + money(w) + '): <span class="big">' + money(w*0.025) + '</span></p>';
+      html = '<p>أسهم تجارية بغرض البيع: تُزكَّى زكاة عروض تجارة.</p><p>الزكاة (٢٫٥٪ من ' + money(w) + '): <span class="big">' + money(w*0.025) + '</span></p>';
     }
   } else {
     var y = val('s-yield');
     if (y <= 0){ show('s-result','<p class="warn">أدخل العائد المقبوض.</p>'); return; }
-    html = '<p>أسهم للاحتفاظ والعائد: لا زكاة في أصل الأسهم.</p><p>زكاة العائد (10% من ' + money(y) + '): <span class="big">' + money(y*0.10) + '</span></p>';
+    html = '<p>أسهم للاحتفاظ والعائد: لا زكاة في أصل الأسهم.</p><p>زكاة العائد (١٠٪ من ' + money(y) + '): <span class="big">' + money(y*0.10) + '</span></p>';
     html += '<p class="note">تُخرج كلما قبضت العائد، حسب فتوى دار الإفتاء.</p>';
   }
   show('s-result', html);
@@ -184,7 +185,7 @@ function calcCrops(){
   }
   var rate = water === 'free' ? 0.10 : 0.05;
   var zkg = kg * rate;
-  html = '<p>النسبة: ' + (rate*100) + '% (' + (water==='free' ? 'سقي بلا كلفة' : 'سقي بكلفة') + ')</p>';
+  html = '<p>النسبة: ' + pct(rate*100) + '٪ (' + (water==='free' ? 'سقي بلا كلفة' : 'سقي بكلفة') + ')</p>';
   html += '<p>الزكاة عينًا: <span class="big"><span class="num">' + fmt(zkg) + '</span> كجم</span></p>';
   if (price > 0) html += '<p>أو قيمتها نقدًا: <span class="big">' + money(zkg*price) + '</span></p>';
   html += '<p class="note">تُخرج يوم الحصاد، ويجوز إخراج القيمة (رأي الإمام أبي حنيفة) كما في صدر الفتوى.</p>';
@@ -208,10 +209,10 @@ function calcDebt(){
   if (good <= 0 && bad <= 0){ show('d-result','<p class="warn">أدخل مبلغ دين واحد على الأقل.</p>'); return; }
   var html = '';
   if (good > 0){
-    html += '<p>الدين المرجو أداؤه: يُزكَّى مع مالك كل حول. زكاته هذا العام (2.5%): <span class="big">' + money(good*0.025) + '</span></p>';
+    html += '<p>الدين المرجو أداؤه: يُزكَّى مع مالك كل حول. زكاته هذا العام (٢٫٥٪): <span class="big">' + money(good*0.025) + '</span></p>';
   }
   if (bad > 0){
-    html += '<p>الدين غير المرجو الذي قبضته: يُزكَّى عن سنة واحدة عند القبض (2.5%): <span class="big">' + money(bad*0.025) + '</span></p>';
+    html += '<p>الدين غير المرجو الذي قبضته: يُزكَّى عن سنة واحدة عند القبض (٢٫٥٪): <span class="big">' + money(bad*0.025) + '</span></p>';
   }
   show('d-result', html);
 }
@@ -232,6 +233,6 @@ function calcHawl(){
     var remDays = Math.ceil((end - today) / 86400000);
     html = '<p>يتم الحول في <span class="big">' + endStr + '</span> (بعد <span class="num">' + remDays + '</span> يومًا تقريبًا).</p>';
   }
-  html += '<p class="note">يُزكَّى المال كله (الأصل + ما استُفيد أثناء الحول) في ذلك اليوم بنسبة ' + (days===365 ? '2.577' : '2.5') + '%.</p>';
+  html += '<p class="note">يُزكَّى المال كله (الأصل + ما استُفيد أثناء الحول) في ذلك اليوم بنسبة ' + (days===365 ? '2.577' : '2.5') + '٪.</p>';
   show('h-result', html);
 }
