@@ -137,7 +137,7 @@ var fTex=stone(512,'#3b2d1f',24,1011);fTex.repeat.set(3,14);
 var wTex2=stone(512,'#453625',22,29);
 var cTex=stone(256,'#6a5335',16,53);cTex.repeat.set(1,4);
 
-var floorMat=new THREE.MeshStandardMaterial({map:fTex,color:0x8a7355,roughness:0.95,metalness:0});
+var floorMat=new THREE.MeshStandardMaterial({map:fTex,color:0x8a7355,roughness:0.95,metalness:0,emissive:0x7a6146,emissiveMap:fTex,emissiveIntensity:1.0});
 var aSide=ashlar(1024,'#5b4a33',5);var aVest=ashlar(1024,'#604e36',91);
 var aSideN=normalFrom(aSide.image,7.0);aSideN.repeat.copy(aSide.repeat);
 var aVestN=normalFrom(aVest.image,7.0);aVestN.repeat.copy(aVest.repeat);
