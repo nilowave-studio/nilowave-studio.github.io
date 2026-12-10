@@ -68,7 +68,7 @@ function viewGypsum() {
     '<label class="fld"><span>المساحة (م²)</span><input type="text" inputmode="decimal" id="gy-area" min="0" inputmode="decimal" value="' + area + '" data-q18input="gy-area"></label>' +
     '<label class="fld"><span>الهالك %</span><input type="text" inputmode="decimal" id="gy-waste" min="0" max="50" value="' + waste + '" data-q18input="gy-waste"></label></div>' +
     '<label class="fld"><span>المحيط (م ط) - لشاسيه السي المحيطي</span><input type="text" inputmode="decimal" id="gy-per" min="0" inputmode="decimal" value="' + per + '" data-q18input="gy-per"></label></div>' +
-    '<div class="stats"><div class="stat"><small>ألواح 2.⁦4×1⁩.2</small><b>' + boards + '</b><em>لوح</em></div>' +
+    '<div class="stats"><div class="stat"><small>ألواح ⁦2.4×1.2⁩</small><b>' + boards + '</b><em>لوح</em></div>' +
     '<div class="stat"><small>شاسيه أوميجا 3م</small><b>' + omega + '</b><em>' + Math.round(omegaLen) + ' م ط</em></div></div>' +
     '<div class="card"><ul class="list">' +
     '<li><div class="grow"><b>شاسيه سي محيطي 3م</b><br><small>على محيط ' + per + ' م</small></div><b>' + cChan + '</b></li>' +
