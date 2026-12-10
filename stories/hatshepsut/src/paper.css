@@ -368,9 +368,14 @@ html, body {
   /* the ribbon hangs under the book: on a phone it is shorter so it clears the stage */
   .nw-ribbon { height: 30px; width: 13px; }
   .nw-stage {
-    --bw: min(82vw, calc(min(72vh, 600px) * .7042));
-    --bh: calc(var(--bw) / .7042);
+    /* a phone shows one page, and it runs to the screen edge: every pixel of
+       width is text size when the page is a picture */
+    --bw: min(calc(100vw - 28px), calc(min(100vh, 720px) * .7042));
+    /* one page, not a spread: the book is as tall as the page inside it, so the
+       page is never cropped and its text is as big as the screen allows */
+    --bh: calc(var(--bw) / .643);
   }
+  .nw-viewport { left: 2px; right: 2px; }
   .nw-band { width: calc(var(--bw) * .07); }
   .nw-row > .nw-sheet:last-child:not(:first-child) { display: none; }
   .nw-stage { --shift: 0px !important; }

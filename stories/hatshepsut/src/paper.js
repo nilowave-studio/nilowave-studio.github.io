@@ -205,7 +205,10 @@
       var settle = smooth(clamp(p * 4, 0, 1));
       self.stage.style.setProperty("--rx", (OV.rx0 * (1 - settle)).toFixed(2) + "deg");
       self.stage.style.setProperty("--rz", (-7 * (1 - settle)).toFixed(2) + "deg");
-      self.stage.style.setProperty("--scale", (0.84 + 0.16 * settle).toFixed(4));
+      /* on a phone the page is the text size, so it never shrinks below the
+         full width of the screen; on a desktop the 84% rest is the design */
+      var rest = window.matchMedia("(max-width: 819px)").matches ? 1 : 0.84;
+      self.stage.style.setProperty("--scale", (rest + (1 - rest) * settle).toFixed(4));
       self.stage.style.setProperty("--tilt-y", (26 * settle).toFixed(2) + "px");
     };
 
