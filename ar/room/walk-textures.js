@@ -55,7 +55,7 @@
     } else if (m === M.flute || m === M.col) {
       mat = swap(m, column, 3.0, 0xbfa985, false);
       mat.map.repeat.set(3, 4); /* three bands around the shaft, four up it, so the carving is not smeared */
-      mat.emissiveIntensity = 0.12;
+      mat.emissiveIntensity = 0; /* stone does not glow; the highlight has to come from specular */
     } else if (m === M.wall) {
       d = metres(o, 10);
       /* side walls and the back wall get the carved relief; the ceiling keeps its stone */

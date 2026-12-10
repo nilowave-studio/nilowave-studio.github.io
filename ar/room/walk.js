@@ -181,13 +181,13 @@ blk(DW+1.05,0.3,1.3,0,DH+1.0,0,cornMat);
 blk(0.16,DH+1.0,1.35,-(DW/2+0.05),(DH+1.0)/2,0,cornMat);
 blk(0.16,DH+1.0,1.35,(DW/2+0.05),(DH+1.0)/2,0,cornMat);
 
-var glow=new THREE.PointLight(0xffd9a0,190,60,2);
+var glow=new THREE.PointLight(0xffd9a0,90,60,2);
 glow.position.set(0,3.4,-7);scene.add(glow);
-var glow2=new THREE.PointLight(0xffc178,70,40,2);
+var glow2=new THREE.PointLight(0xffc178,40,40,2);
 glow2.position.set(0,1.2,-2.2);scene.add(glow2);
-var rim=new THREE.SpotLight(0xffd2a0,70,50,0.6,0.9,1.6);
+var rim=new THREE.SpotLight(0xffd2a0,25,50,0.6,0.9,1.6);
 rim.position.set(0,4.6,-9);rim.target.position.set(0,1.6,6);scene.add(rim);scene.add(rim.target);
-scene.add(new THREE.HemisphereLight(0x2b3548,0x0a0c12,0.30));
+scene.add(new THREE.HemisphereLight(0x2b3548,0x0a0c12,0.85));
 var lamp=new THREE.PointLight(0xffb877,7,24,2);
 lamp.position.set(-2.4,4.4,4.2);scene.add(lamp);
 var pilMat=new THREE.MeshStandardMaterial({map:aVest,color:0x9c8258,roughness:0.9,metalness:0});
@@ -205,10 +205,10 @@ function wash(x,z,i){
 wash(-3.15,5.2,10);wash(3.15,5.2,10);wash(-3.3,1.4,6);wash(3.3,1.4,6);
 /* the corridor goes dark past the entrance; these sit on the centre line so one
    light reaches both walls and the carving stays readable while you walk */
-wash(0,-14,4);wash(0,-28,3.5);wash(0,-42,3.2);
-var fill=new THREE.PointLight(0xffcf96,45,80,2);fill.position.set(0,2.6,-15);scene.add(fill);
-var deep=new THREE.PointLight(0xffb877,150,140,2);deep.position.set(0,3.0,-46);scene.add(deep);
-var sun=new THREE.SpotLight(0xffdcae,760,90,0.62,0.92,1.5);
+wash(0,-14,3);wash(0,-28,2.7);wash(0,-42,2.4);
+var fill=new THREE.PointLight(0xffcf96,14,80,2);fill.position.set(0,2.6,-15);scene.add(fill);
+var deep=new THREE.PointLight(0xffb877,40,140,2);deep.position.set(0,3.0,-46);scene.add(deep);
+var sun=new THREE.SpotLight(0xffdcae,150,90,0.62,0.92,1.5);
 sun.position.set(-3.6,9.4,-13);sun.target.position.set(1.6,0,-21);
 sun.castShadow=true;sun.shadow.mapSize.width=2048;sun.shadow.mapSize.height=2048;
 sun.shadow.camera.near=1;sun.shadow.camera.far=70;sun.shadow.bias=-0.0035;sun.shadow.normalBias=0.045;
