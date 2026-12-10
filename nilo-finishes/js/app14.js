@@ -19,7 +19,7 @@ function viewPaintCalc() {
     '<div class="card"><div class="card-h"><h3>' + icon('tiles', 'ic tiny') + ' السيراميك والأرضيات</h3></div><div class="form"><div class="two">' +
     '<label class="fld"><span>مساحة الأرضية (م²)</span><input type="text" inputmode="decimal" id="pc-floor" value="100" min="0"></label>' +
     '<label class="fld"><span>نسبة الهالك %</span><input type="text" inputmode="decimal" id="pc-waste" value="10" min="0" max="30"></label></div><div class="two">' +
-    '<label class="fld"><span>مقاس اللوح</span><select id="pc-tile" class="sel"><option value="1.44">60×60 (كرتونة 1.44 م²)</option><option value="1.92">80×80 (كرتونة 1.92 م²)</option><option value="1.28">40×40 (كرتونة 1.28 م²)</option><option value="1.5">60×120 (كرتونة 1.44-1.5 م²)</option></select></label>' +
+    '<label class="fld"><span>مقاس اللوح</span><select id="pc-tile" class="sel"><option value="1.44">⁦60×60⁩ (كرتونة 1.44 م²)</option><option value="1.92">⁦80×80⁩ (كرتونة 1.92 م²)</option><option value="1.28">⁦40×40⁩ (كرتونة 1.28 م²)</option><option value="1.5">⁦60×120⁩ (كرتونة 1.44-1.5 م²)</option></select></label>' +
     '<label class="fld"><span>تغطية الكرتونة (م²) - عدّلها من العبوة</span><input type="text" inputmode="decimal" id="pc-box" value="1.44" min="0.1" step="any"></label></div>' +
     '<button type="button" class="btn primary big" id="pc-tgo">احسب السيراميك</button></div></div>' +
     '<div id="pc-result"></div>', 'tools');

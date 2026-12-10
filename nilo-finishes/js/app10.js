@@ -35,7 +35,7 @@ function viewConcrete() {
     '<div class="two"><label class="fld"><span>طول الحائط (م)</span><input id="mb-l" type="text" inputmode="decimal" min="0" inputmode="decimal" value="0"></label>' +
     '<label class="fld"><span>ارتفاع الحائط (م)</span><input id="mb-h" type="text" inputmode="decimal" min="0" inputmode="decimal" value="3"></label></div>' +
     '<div class="two"><label class="fld"><span>سماكة الحائط</span><select id="mb-t" class="sel"><option value="0.12">نصف طوبة (12 سم)</option><option value="0.25">طوبة (25 سم)</option></select></label>' +
-    '<label class="fld"><span>نوع الطوب</span><select id="mb-b" class="sel"><option value="500">طوب أحمر 20×10×6</option><option value="70">طوب بلوك 40×20×20</option></select></label></div>' +
+    '<label class="fld"><span>نوع الطوب</span><select id="mb-b" class="sel"><option value="500">طوب أحمر ⁦20×10×6⁩</option><option value="70">طوب بلوك ⁦40×20×20⁩</option></select></label></div>' +
     '<button type="button" class="btn primary" data-q10="mbgo">احسب المباني</button><div id="mb-out"></div></div>');
 }
 function concCalc() {
