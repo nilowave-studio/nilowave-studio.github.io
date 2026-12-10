@@ -362,7 +362,7 @@ blk(portalW,H-portalH,0.7,0,portalH+(H-portalH)/2,-50,vestMat);
 var portalLight=new THREE.Mesh(new THREE.PlaneGeometry(portalW,portalH),
   new THREE.MeshBasicMaterial({color:0xffca8c,fog:false}));
 portalLight.position.set(0,portalH/2,-51.1);scene.add(portalLight);
-var doorTex=new THREE.TextureLoader().load('tex/door-stone-512.webp');
+var doorTex=new THREE.TextureLoader().load('/room/tex/door-stone-512.webp');
 doorTex.colorSpace=THREE.SRGBColorSpace;doorTex.wrapS=doorTex.wrapT=THREE.RepeatWrapping;doorTex.repeat.set(1.6,2.6);
 var doorLeaf=new THREE.Mesh(new THREE.PlaneGeometry(portalW-0.12,portalH-0.12),
   new THREE.MeshStandardMaterial({map:doorTex,color:0x9a7a52,roughness:0.85,metalness:0}));
