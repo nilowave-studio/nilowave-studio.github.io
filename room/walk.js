@@ -568,5 +568,6 @@ window.addEventListener('resize',function(){
   renderer.setSize(window.innerWidth,window.innerHeight,false);
   sizeRT();
 });
+window.__tw={scene:scene,camera:camera,renderer:renderer};
 frame();
 })();
