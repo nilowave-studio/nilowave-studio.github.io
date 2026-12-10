@@ -49,6 +49,11 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
 .relbox li{margin:0 0 10px}
 .relbox a{color:var(--kt-c9a24b);text-decoration:none;border-bottom:1px solid rgba(var(--rgb-201-162-75),.4);font-size:15px}
 .relbox small{display:block;color:var(--kt-9aa3b5);font-size:12.5px;margin-top:3px;line-height:1.6}
+
+.nw-faq{margin:34px 0 0;padding-top:16px;border-top:1px solid rgba(201,162,75,.28)}
+.nw-faq h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:20px;margin:0 0 10px;color:inherit}
+.nw-faq h3{font-size:15px;font-weight:600;margin:16px 0 6px;color:inherit}
+.nw-faq p{font-size:14px;line-height:1.7;margin:0 0 6px;opacity:.85}
 </style><link rel="stylesheet" href="/assets/nav/nav.css?v=22">
   <link rel="stylesheet" href="/assets/css/vision.css?v=10">
 <link rel="stylesheet" href="/assets/theme/theme.css?v=1">
@@ -106,6 +111,7 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
 <link rel="stylesheet" href="/assets/clock/clock.css?v=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/pwa/icon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "What do I get at the end?", "acceptedAnswer": {"@type": "Answer", "text": "A rendered signature you can copy as HTML or as plain text, after previewing how it looks."}}, {"@type": "Question", "name": "How do I add it to Gmail?", "acceptedAnswer": {"@type": "Answer", "text": "Copy the HTML, then in Gmail open Settings, then Signature, and paste the rendered preview."}}, {"@type": "Question", "name": "What if my email client strips the styling?", "acceptedAnswer": {"@type": "Answer", "text": "Some clients strip styles; the plain text version always works."}}]}</script>
 </head>
 
 <body class="nv-pad"><div class="wrap">
@@ -134,6 +140,15 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
 <div class="f"><label for="ac">Accent color</label><div class="in"><input id="ac" type="color" value="#C9A24B" style="padding:6px"></div></div></form>
 <div class="box" id="pv" style="background:#fff;color:#222"></div><button class="btn" id="cph">Copy HTML</button> <button class="btn" id="cpt">Copy plain text</button> <span id="ok" class="note"></span>
 <p class="note">Paste the HTML into your email client's signature settings (Gmail: Settings, then Signature, paste the rendered preview). Some clients strip styles; the plain text always works.</p>
+<section class="nw-faq">
+<h2>Common questions</h2>
+<h3>What do I get at the end?</h3>
+<p>A rendered signature you can copy as HTML or as plain text, after previewing how it looks.</p>
+<h3>How do I add it to Gmail?</h3>
+<p>Copy the HTML, then in Gmail open Settings, then Signature, and paste the rendered preview.</p>
+<h3>What if my email client strips the styling?</h3>
+<p>Some clients strip styles; the plain text version always works.</p>
+</section>
 <section class="relbox">
 <h2>Related tools and products</h2>
 <ul><li><a href="/products/arabic-social-media-kit/">Arabic social media kit</a><small>Keeps your signature, bio and captions saying the same thing.</small></li><li><a href="/products/cv-cover-letter-pack/">CV and cover letter pack</a><small>The long version of the same introduction.</small></li></ul>
