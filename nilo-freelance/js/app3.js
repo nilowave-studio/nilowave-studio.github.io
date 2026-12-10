@@ -6,7 +6,7 @@
   function today() { return C.todayISO(); }
 
   /* ---------- Tools: rate calculator, project estimate, mileage, tax ---------- */
-  function numIn(grp, k, label) { return f(label, '<input data-calc="' + grp + '" data-k="' + k + '" type="number" min="0" step="any" inputmode="decimal" value="' + esc(ui[grp][k]) + '">'); }
+  function numIn(grp, k, label) { return f(label, '<input data-calc="' + grp + '" data-k="' + k + '" type="text" min="0" step="any" inputmode="decimal" value="' + esc(ui[grp][k]) + '">'); }
   function calcOut() {
     var base = st().settings.baseCurrency, r = C.rateCalc(ui.calc);
     return '<div class="kv"><span>' + t('billableHoursMonth') + '</span><b>' + nd(r.billableHoursMonth) + '</b></div><div class="kv"><span>' + t('grossNeeded') + '</span><b>' + money(r.grossNeeded, base) + '</b></div><div class="kv big"><span>' + t('minHourly') + '</span><b>' + money(r.hourly, base) + '</b></div>';
@@ -84,6 +84,13 @@
     s.timeEntries.filter(function (e) { return e.end; }).sort(function (a, b) { return a.start - b.start; }).forEach(function (e) { var p = S.find('projects', e.projectId); tm.push([C.todayISO(new Date(e.start)), p ? p.name : '', p ? cn(p.clientId) : '', C.round2(C.entryHours(e)), e.billable ? 1 : 0, e.desc || '']); });
     var cl = [[t('name'), t('company'), t('email'), t('phone'), t('address'), t('currency'), t('taxId')]]; s.clients.forEach(function (c) { cl.push([c.name, c.company, c.email, c.phone, c.address, c.currency, c.taxId]); });
     return C.buildXlsx([{ name: 'Summary ' + yr, rows: sum }, { name: 'Invoices', rows: inv }, { name: 'Income', rows: txRows('income') }, { name: 'Expenses', rows: txRows('expense') }, { name: 'Time', rows: tm }, { name: 'Clients', rows: cl }]);
+  };
+  acts['sound-toggle'] = function () {
+    if (!window.NiloSound) return;
+    var wasMuted = NiloSound.muted();
+    NiloSound.setEnabled(wasMuted); /* turning it on when it was muted */
+    if (wasMuted) NiloSound.play('success');
+    U.render(); U.toast(wasMuted ? t('soundOn') : t('soundOff'));
   };
   acts['xlsx'] = function () { var yr = reportYear(); U.download('nilo-freelance-' + yr + '.xlsx', U.buildWorkbook(yr), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); };
   acts['print-year'] = function () { location.hash = '#/print/year/' + reportYear(); };
