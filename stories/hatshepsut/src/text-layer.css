@@ -1,0 +1,53 @@
+/* ============================================================================
+   text-layer.css — the real text of the book, under the illustration.
+   PHONE ONLY (<820px). Nothing in this file applies to a desktop render, so
+   the desktop spread stays exactly as it was.
+   ========================================================================== */
+@media (max-width: 819px) {
+
+  /* one page per row, and the row is now taller than the screen:
+     the illustration first, its text right underneath, then the next page. */
+  .nw-row {
+    height: auto;
+    flex-direction: column;
+    gap: 0;
+  }
+  .nw-row > .nw-sheet {
+    flex: 0 0 auto;
+    /* the height the sheet had before: the viewport minus its top/bottom inset */
+    height: calc(var(--bh) * .91);
+  }
+
+  /* the text continues the page's own panel: same colour as the bottom of the
+     artwork, same type, so the illustration and the text read as one page */
+  .nw-page-text {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 20px 22px 40px;
+    background: #0b1320;
+    color: #f3e7cc;
+    font-family: Amiri, "Noto Naskh Arabic", serif;
+    font-size: clamp(17px, 4.6vw, 21px);
+    line-height: 1.95;
+    text-align: start;
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+    touch-action: pan-y pinch-zoom;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  .nw-page-text p {
+    margin: 0 0 0.9em;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  .nw-page-text p:last-child { margin-bottom: 0; }
+
+  /* the cover page's four title lines, not a paragraph flow */
+  .nw-page-text[data-page="1"] p {
+    margin: 0 0 0.45em;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+}
