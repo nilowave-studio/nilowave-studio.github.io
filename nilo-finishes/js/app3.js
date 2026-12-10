@@ -317,7 +317,7 @@ function viewContractor() {
       '<label class="fld"><span>اسم الشركة / المقاول</span><input id="ct-name" value="' + esc(c.name) + '" placeholder="مثال: شركة النيل للتشطيبات"></label>' +
       '<label class="fld"><span>الهاتف</span><input id="ct-phone" value="' + esc(c.phone) + '" placeholder="01xxxxxxxxx" inputmode="tel"></label></div>' +
       '<label class="fld"><span>سطر تعريفي (اختياري)</span><input id="ct-tag" value="' + esc(c.tagline) + '" placeholder="تشطيبات على المفتاح بضمان"></label>' +
-      '<div class="two"><label class="fld"><span>نسبة ض.ق.م على الفواتير %</span><input id="ct-vat" type="number" min="0" max="30" inputmode="decimal" value="' + (store.vatRate == null ? 14 : store.vatRate) + '"></label><label class="fld"><span></span><small class="muted" style="margin-top:22px">تُطبق عند إصدار أي فاتورة من السجل. هذا نموذج فاتورة للطباعة وليس فاتورة أو إيصالًا إلكترونيًا بمنظومة مصلحة الضرائب؛ المعاملة الضريبية ونسبتها تختلف حسب طبيعة التعامل.</small></label></div>' +
+      '<div class="two"><label class="fld"><span>نسبة ض.ق.م على الفواتير %</span><input id="ct-vat" type="text" inputmode="decimal" min="0" max="30" inputmode="decimal" value="' + (store.vatRate == null ? 14 : store.vatRate) + '"></label><label class="fld"><span></span><small class="muted" style="margin-top:22px">تُطبق عند إصدار أي فاتورة من السجل. هذا نموذج فاتورة للطباعة وليس فاتورة أو إيصالًا إلكترونيًا بمنظومة مصلحة الضرائب؛ المعاملة الضريبية ونسبتها تختلف حسب طبيعة التعامل.</small></label></div>' +
       '<div class="two"><label class="fld"><span>العنوان (اختياري)</span><input id="ct-addr" value="' + esc(c.address) + '"></label>' +
       '<label class="fld"><span>السجل التجاري / رقم القيد (اختياري)</span><input id="ct-reg" value="' + esc(c.reg) + '"></label></div>' +
       '<div class="fld"><span>الشعار (اختياري)</span><div class="row wrap">' + (c.logo ? '<img class="ct-logo" src="' + c.logo + '" alt="شعار الشركة">' : '') +
@@ -328,8 +328,8 @@ function viewContractor() {
       '<label class="fld"><span>المشروع</span><select id="ct-proj" class="sel">' + projOpts + '</select></label>' +
       '<div class="two"><label class="fld"><span>نوع المستند</span><select id="ct-type" class="sel"><option value="boq"' + (o.type === 'boq' ? ' selected' : '') + '>مقايسة تفصيلية بالبنود</option><option value="quote"' + (o.type === 'quote' ? ' selected' : '') + '>عرض سعر مختصر بالمراحل</option></select></label>' +
       '<label class="fld"><span>اسم العميل</span><input id="ct-client" value="' + esc(o.client) + '"></label></div>' +
-      '<div class="two"><label class="fld"><span>هامش المقاول %</span><input id="ct-mk" type="number" min="0" max="100" step="0.5" inputmode="decimal" value="' + o.markup + '"></label>' +
-      '<label class="fld"><span>مدة صلاحية العرض (يوم)</span><input id="ct-valid" type="number" min="1" max="180" inputmode="numeric" value="' + o.valid + '"></label></div>' +
+      '<div class="two"><label class="fld"><span>هامش المقاول %</span><input id="ct-mk" type="text" inputmode="decimal" min="0" max="100" step="0.5" inputmode="decimal" value="' + o.markup + '"></label>' +
+      '<label class="fld"><span>مدة صلاحية العرض (يوم)</span><input id="ct-valid" type="text" inputmode="decimal" min="1" max="180" inputmode="numeric" value="' + o.valid + '"></label></div>' +
       '<label class="fld"><span>شروط الدفع (اختياري)</span><textarea id="ct-terms" rows="2" placeholder="اكتب جدول الدفعات المتفق عليه">' + esc(o.terms) + '</textarea></label>' +
       '<label class="fld"><span>ملاحظات (اختياري)</span><textarea id="ct-notes" rows="2" placeholder="مثال: لا يشمل الأجهزة والإضاءة">' + esc(o.notes) + '</textarea></label>' +
       '<label class="chk"><input type="checkbox" id="ct-unit"' + (o.showUnit ? ' checked' : '') + '> إظهار سعر الوحدة والمصنعية تحت كل بند (للمقايسة)</label>' +

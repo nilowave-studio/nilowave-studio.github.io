@@ -108,7 +108,7 @@
       const s = STEPS[st], cur = qe.a[s.k];
       let body;
       if (s.type === 'num') {
-        body = '<label class="fld"><span>' + s.q + '</span><input id="qe-num" type="number" min="0" inputmode="decimal" placeholder="' + s.ph + '" value="' + (cur == null ? '' : cur) + '"></label>';
+        body = '<label class="fld"><span>' + s.q + '</span><input id="qe-num" type="text" inputmode="decimal" min="0" inputmode="decimal" placeholder="' + s.ph + '" value="' + (cur == null ? '' : cur) + '"></label>';
       } else {
         body = '<p><b>' + s.q + '</b></p><div class="qe-opts">' + s.opts.map(o =>
           '<button type="button" class="qe-opt' + (cur === o[0] ? ' sel' : '') + '" data-q22="pick:' + s.k + ':' + o[0] + '"><b>' + o[1] + '</b>' + (o[2] ? '<small>' + o[2] + '</small>' : '') + '</button>').join('') + '</div>';
@@ -142,7 +142,7 @@
     return shell('<div class="page-h"><h1>أسعار التقدير</h1><a class="btn ghost small" href="#/quickest">رجوع</a></div>' +
       '<p class="muted">أسعار تخطيطية افتراضية بالجنيه للمتر أو الوحدة، من تقديرنا وليست أسعار موردين. عدّلها لتناسب منطقتك، وتبقى محفوظة على جهازك. مستوى اقتصادي × 0.8، لوكس × 1.5 (ما عدا التكسير).</p>' +
       '<div class="card">' + Object.keys(DEF).map(k => { const p = P(k); return '<div class="two"><label class="fld"><span>' + DEF[k][2] + '<small> (' + DEF[k][3] + ')</small></span></label>' +
-        '<div class="row"><input class="input" type="number" min="0" inputmode="decimal" data-q22price="' + k + ':0" value="' + p[0] + '" aria-label="الحد الأدنى"><input class="input" type="number" min="0" inputmode="decimal" data-q22price="' + k + ':1" value="' + p[1] + '" aria-label="الحد الأعلى"></div></div>'; }).join('') +
+        '<div class="row"><input class="input" type="text" inputmode="decimal" min="0" inputmode="decimal" data-q22price="' + k + ':0" value="' + p[0] + '" aria-label="الحد الأدنى"><input class="input" type="text" inputmode="decimal" min="0" inputmode="decimal" data-q22price="' + k + ':1" value="' + p[1] + '" aria-label="الحد الأعلى"></div></div>'; }).join('') +
       '<button type="button" class="btn ghost" data-q22="resetprices">استرجاع الأسعار الافتراضية</button></div>', 'tools');
   }
 
@@ -156,8 +156,8 @@
       '<label class="fld"><span>المشروع النشط</span>' + projSelect('q22-ap') + '</label>' +
       '<label class="fld"><span>اسم البند</span><input id="q22-name" value="' + esc(CALC_ROUTES[route]) + '"></label>' +
       '<label class="fld"><span>الكمية أو الوصف (اختياري)</span><input id="q22-label" placeholder="مثال: 45 م²"></label>' +
-      '<div class="two"><label class="fld"><span>التكلفة من (ج)</span><input id="q22-min" type="number" min="0" inputmode="decimal"></label>' +
-      '<label class="fld"><span>إلى (ج)</span><input id="q22-max" type="number" min="0" inputmode="decimal"></label></div>' +
+      '<div class="two"><label class="fld"><span>التكلفة من (ج)</span><input id="q22-min" type="text" inputmode="decimal" min="0" inputmode="decimal"></label>' +
+      '<label class="fld"><span>إلى (ج)</span><input id="q22-max" type="text" inputmode="decimal" min="0" inputmode="decimal"></label></div>' +
       '<button type="button" class="btn primary" data-q22="addcalc">أضف للمشروع</button>' +
       (ap ? '<p class="muted">إجمالي ' + esc(ap.name) + ' الآن: ' + projTotalLine(ap) + '</p>' : '') + '</div>';
   }

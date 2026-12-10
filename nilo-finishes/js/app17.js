@@ -15,7 +15,7 @@ function viewQuickAdd() {
     '<div id="qa-results"></div></div></div>' +
     '<div class="card"><div class="card-h"><h3>إضافة مباشرة بالكود</h3></div><div class="form"><div class="two">' +
     '<label class="fld"><span>الكود</span><input id="qa-code" placeholder="مثال: ' + esc(ITEMS[0].id) + '" dir="ltr"></label>' +
-    '<label class="fld"><span>الكمية</span><input type="number" id="qa-qty" value="1" min="0" step="any"></label></div>' +
+    '<label class="fld"><span>الكمية</span><input type="text" inputmode="decimal" id="qa-qty" value="1" min="0" step="any"></label></div>' +
     '<button type="button" class="btn primary" data-q17="qaadd">' + icon('plus', 'ic tiny') + ' أضف للمشروع</button></div></div>');
 }
 function qaRow(i) {
@@ -70,7 +70,7 @@ function viewProjAlerts() {
     '<p class="muted">خامات مشروعك التي ارتفع سعرها في المكتبة بأكثر من الحد الذي تضبطه، مقارنة بلقطة الأسعار المعتمدة (' + esc(store.snap.date) + ').</p>' +
     '<div class="card"><div class="form"><div class="two">' +
     '<label class="fld"><span>المشروع</span><select id="pa-proj" class="sel" data-q17change="paproj">' + projs + '</select></label>' +
-    '<label class="fld"><span>حد التنبيه %</span><input type="number" id="pa-th" value="' + th + '" min="1" max="100" data-q17change="path"></label></div></div></div>' +
+    '<label class="fld"><span>حد التنبيه %</span><input type="text" inputmode="decimal" id="pa-th" value="' + th + '" min="1" max="100" data-q17change="path"></label></div></div></div>' +
     '<div class="stats"><div class="stat"><small>بنود المشروع</small><b>' + rows.length + '</b></div>' +
     '<div class="stat warn"><small>تجاوزت الحد</small><b>' + risen.length + '</b><em>ارتفاع ≥ ' + th + '%</em></div></div>' +
     (risen.length ? '<div class="card"><div class="card-h"><h3>الخامات المتجاوزة</h3></div><ul class="list">' + list + '</ul></div>'

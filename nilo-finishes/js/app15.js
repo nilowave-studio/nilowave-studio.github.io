@@ -27,8 +27,8 @@ function viewDuel() {
     '<p class="muted">سجّل نفس البند من مقاولين اثنين وقارن سعر بسعر - تُحفظ على جهازك.</p>' +
     '<div class="card"><div class="card-h"><h3>أضف بندًا</h3></div>' +
     '<label class="fld"><span>البند</span><input id="du-name" placeholder="مثال: محارة الحمام الرئيسي"></label>' +
-    '<div class="two"><label class="fld"><span>سعر المقاول أ (ج)</span><input type="number" id="du-a" min="0" placeholder="0"></label>' +
-    '<label class="fld"><span>سعر المقاول ب (ج)</span><input type="number" id="du-b" min="0" placeholder="0"></label></div>' +
+    '<div class="two"><label class="fld"><span>سعر المقاول أ (ج)</span><input type="text" inputmode="decimal" id="du-a" min="0" placeholder="0"></label>' +
+    '<label class="fld"><span>سعر المقاول ب (ج)</span><input type="text" inputmode="decimal" id="du-b" min="0" placeholder="0"></label></div>' +
     '<button type="button" class="btn primary" data-q15="duadd">' + icon('plus', 'ic tiny') + ' أضف للمقارنة</button></div>' +
     (store.duel.rows.length ? '<div class="card"><div class="card-h"><h3>المقارنة</h3><button type="button" class="btn ghost small" data-q15="duclear">مسح الكل</button></div>' + rows + totals + '</div>'
       : '<div class="empty">لا بنود بعد. أضف نفس البند بسعر العرضين وستظهر المقارنة.</div>'));
@@ -41,7 +41,7 @@ function viewLvlCmp() {
     '<p class="muted">سعر المتر على المفتاح في المستويين المنشورين جنبًا إلى جنب لنفس المدينة.</p>' +
     '<div class="card"><div class="form"><div class="two">' +
     '<label class="fld"><span>المدينة</span><select id="lc-gov" class="sel">' + opts + '</select></label>' +
-    '<label class="fld"><span>المساحة (م²)</span><input type="number" id="lc-area" value="120" min="10"></label></div>' +
+    '<label class="fld"><span>المساحة (م²)</span><input type="text" inputmode="decimal" id="lc-area" value="120" min="10"></label></div>' +
     '<button type="button" class="btn primary big" id="lc-go">قارن المستويين</button></div></div>' +
     '<div id="lc-result"></div>');
 }

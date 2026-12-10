@@ -97,7 +97,7 @@ function viewSiteLog(pid) {
   return pg('دفتر يومية الموقع',
     '<p class="muted"><a href="#/site/' + p.id + '">' + esc(p.name) + '</a> · سجّل كل يوم عمل: ما أُنجز ونسبة التقدم والملاحظات.</p>' +
     '<div class="card"><div class="two"><label class="fld"><span>التاريخ</span><input type="date" id="dl-date" value="' + today() + '"></label>' +
-    '<label class="fld"><span>نسبة التقدم % (اختياري)</span><input id="dl-pct" type="number" min="0" max="100" inputmode="numeric"></label></div>' +
+    '<label class="fld"><span>نسبة التقدم % (اختياري)</span><input id="dl-pct" type="text" inputmode="decimal" min="0" max="100" inputmode="numeric"></label></div>' +
     '<label class="fld"><span>ما أُنجز اليوم</span><textarea id="dl-text" class="input" rows="2" placeholder="مثال: انتهاء محارة الدور الأول وحضور 6 عمال"></textarea></label>' +
     '<button type="button" class="btn primary" data-q13="logadd:' + p.id + '">سجّل اليومية</button></div>' +
     (rows ? '<div class="card"><div class="card-h"><h3>السجل</h3><span class="chip">' + p.dayLog.length + '</span></div><ul class="list">' + rows + '</ul></div>' : ''));
@@ -125,12 +125,12 @@ function viewSiteExp(pid) {
     '<div class="stat"><small>عهدة قائمة</small><b>' + money(p.custody.reduce((s, c) => s + c.amount, 0)) + '</b><em>' + p.custody.length + ' عهدة</em></div></div>' +
     '<div class="card"><div class="card-h"><h3>مصروف جديد</h3></div>' +
     '<div class="two"><label class="fld"><span>البند</span><input id="ex-item" placeholder="مثال: مواصلات خامات"></label>' +
-    '<label class="fld"><span>المبلغ (ج)</span><input id="ex-amount" type="number" min="0" inputmode="decimal"></label></div>' +
+    '<label class="fld"><span>المبلغ (ج)</span><input id="ex-amount" type="text" inputmode="decimal" min="0" inputmode="decimal"></label></div>' +
     '<label class="fld"><span>صرف من عهدة (اختياري)</span><select id="ex-by" class="sel"><option value="">—</option>' + p.custody.map(c => '<option>' + esc(c.worker) + '</option>').join('') + '</select></label>' +
     '<button type="button" class="btn primary" data-q13="expadd:' + p.id + '">سجّل المصروف</button></div>' +
     '<div class="card"><div class="card-h"><h3>تسليم عهدة</h3></div>' +
     '<div class="two"><label class="fld"><span>العامل</span><input id="cu-name" placeholder="مثال: الحاج رمضان"></label>' +
-    '<label class="fld"><span>المبلغ (ج)</span><input id="cu-amount" type="number" min="0" inputmode="decimal"></label></div>' +
+    '<label class="fld"><span>المبلغ (ج)</span><input id="cu-amount" type="text" inputmode="decimal" min="0" inputmode="decimal"></label></div>' +
     '<button type="button" class="btn ghost" data-q13="cusadd:' + p.id + '">سجّل العهدة</button>' +
     (custRows ? '<ul class="list">' + custRows + '</ul>' : '') + '</div>' +
     (expRows ? '<div class="card"><div class="card-h"><h3>سجل المصاريف</h3></div><ul class="list">' + expRows + '</ul></div>' : ''));

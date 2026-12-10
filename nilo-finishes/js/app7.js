@@ -16,19 +16,19 @@ function viewElecPlumb() {
   return pg('حاسبات الكهرباء والسباكة',
     '<p class="muted">أعداد النقاط والأطوال التقديرية لشقتك. النقطة هي مفتاح أو بريزة أو خرطوم إنارة؛ التكييف والسخان الكهربائي نقاط ثقيلة بسلك أسمك.</p>' +
     acc('ep-elec', 'الكهرباء',
-      '<div class="three"><label class="fld"><span>المساحة (م²)</span><input id="ep-area" type="number" min="0" inputmode="decimal" value="120"></label>' +
-      '<label class="fld"><span>غرف النوم</span><input id="ep-bed" type="number" min="0" inputmode="numeric" value="3"></label>' +
-      '<label class="fld"><span>الريسبشن</span><input id="ep-rec" type="number" min="0" inputmode="numeric" value="1"></label></div>' +
-      '<div class="three"><label class="fld"><span>المطابخ</span><input id="ep-kit" type="number" min="0" inputmode="numeric" value="1"></label>' +
-      '<label class="fld"><span>الحمامات</span><input id="ep-bath" type="number" min="0" inputmode="numeric" value="2"></label>' +
-      '<label class="fld"><span>التكييفات</span><input id="ep-ac" type="number" min="0" inputmode="numeric" value="2"></label></div>' +
+      '<div class="three"><label class="fld"><span>المساحة (م²)</span><input id="ep-area" type="text" inputmode="decimal" min="0" inputmode="decimal" value="120"></label>' +
+      '<label class="fld"><span>غرف النوم</span><input id="ep-bed" type="text" inputmode="decimal" min="0" inputmode="numeric" value="3"></label>' +
+      '<label class="fld"><span>الريسبشن</span><input id="ep-rec" type="text" inputmode="decimal" min="0" inputmode="numeric" value="1"></label></div>' +
+      '<div class="three"><label class="fld"><span>المطابخ</span><input id="ep-kit" type="text" inputmode="decimal" min="0" inputmode="numeric" value="1"></label>' +
+      '<label class="fld"><span>الحمامات</span><input id="ep-bath" type="text" inputmode="decimal" min="0" inputmode="numeric" value="2"></label>' +
+      '<label class="fld"><span>التكييفات</span><input id="ep-ac" type="text" inputmode="decimal" min="0" inputmode="numeric" value="2"></label></div>' +
       '<label class="chk"><input type="checkbox" id="ep-heater" checked><span>سخان كهرباء (نقطة ثقيلة إضافية)</span></label>' +
       '<div style="margin-top:8px"><button type="button" class="btn primary" data-q7="epcalc">احسب الكهرباء</button></div>' +
       '<div id="ep-res" style="margin-top:10px"></div>', true) +
     acc('ep-plumb', 'السباكة',
-      '<div class="three"><label class="fld"><span>الحمامات</span><input id="pp-bath" type="number" min="0" inputmode="numeric" value="2"></label>' +
-      '<label class="fld"><span>المطابخ</span><input id="pp-kit" type="number" min="0" inputmode="numeric" value="1"></label>' +
-      '<label class="fld"><span>غسالة أطباق؟</span><input id="pp-dw" type="number" min="0" max="1" inputmode="numeric" value="0"></label></div>' +
+      '<div class="three"><label class="fld"><span>الحمامات</span><input id="pp-bath" type="text" inputmode="decimal" min="0" inputmode="numeric" value="2"></label>' +
+      '<label class="fld"><span>المطابخ</span><input id="pp-kit" type="text" inputmode="decimal" min="0" inputmode="numeric" value="1"></label>' +
+      '<label class="fld"><span>غسالة أطباق؟</span><input id="pp-dw" type="text" inputmode="decimal" min="0" max="1" inputmode="numeric" value="0"></label></div>' +
       '<div style="margin-top:8px"><button type="button" class="btn primary" data-q7="ppcalc">احسب السباكة</button></div>' +
       '<div id="pp-res" style="margin-top:10px"></div>' +
       '<small class="note">الأطوال تقديرية لتقريب الكميات قبل المعاينة؛ المقاول يحسب النهائي على الطبيعة.</small>', true));
@@ -75,9 +75,9 @@ function ppCalc() {
 function viewAcLight() {
   return pg('حاسبة التكييف والإضاءة',
     acc('al-ac', 'قدرة التكييف المناسبة',
-      '<div class="three"><label class="fld"><span>الطول (م)</span><input id="ac-l" type="number" min="0" inputmode="decimal" value="5"></label>' +
-      '<label class="fld"><span>العرض (م)</span><input id="ac-w" type="number" min="0" inputmode="decimal" value="4"></label>' +
-      '<label class="fld"><span>الارتفاع (م)</span><input id="ac-h" type="number" min="0" inputmode="decimal" value="3"></label></div>' +
+      '<div class="three"><label class="fld"><span>الطول (م)</span><input id="ac-l" type="text" inputmode="decimal" min="0" inputmode="decimal" value="5"></label>' +
+      '<label class="fld"><span>العرض (م)</span><input id="ac-w" type="text" inputmode="decimal" min="0" inputmode="decimal" value="4"></label>' +
+      '<label class="fld"><span>الارتفاع (م)</span><input id="ac-h" type="text" inputmode="decimal" min="0" inputmode="decimal" value="3"></label></div>' +
       '<div class="row wrap"><label class="chk"><input type="checkbox" id="ac-top"><span>طابق أخير</span></label>' +
       '<label class="chk"><input type="checkbox" id="ac-sun"><span>شبابيك كبيرة أو واجهة غربية</span></label>' +
       '<label class="chk"><input type="checkbox" id="ac-kit"><span>مطبخ مفتوح</span></label></div>' +
@@ -86,7 +86,7 @@ function viewAcLight() {
     acc('al-light', 'الإضاءة',
       '<div class="two"><label class="fld"><span>نوع الغرفة</span><select id="lt-type" class="sel">' +
       '<option value="300">معيشة / ريسبشن (300 لومن/م²)</option><option value="200">نوم (200)</option><option value="400">مطبخ (400)</option><option value="250">حمام (250)</option><option value="500">مكتب وقراءة (500)</option><option value="150">ممر وطرقة (150)</option></select></label>' +
-      '<label class="fld"><span>المساحة (م²)</span><input id="lt-area" type="number" min="0" inputmode="decimal" value="16"></label></div>' +
+      '<label class="fld"><span>المساحة (م²)</span><input id="lt-area" type="text" inputmode="decimal" min="0" inputmode="decimal" value="16"></label></div>' +
       '<div style="margin-top:8px"><button type="button" class="btn primary" data-q7="ltcalc">احسب الإضاءة</button></div>' +
       '<div id="lt-res" style="margin-top:10px"></div>', true));
 }
@@ -130,7 +130,7 @@ function viewCamMeasure() {
     '<div class="card"><input type="file" id="cm-file" accept="image/*" capture="environment" class="input"></div>' +
     '<div class="card" id="cm-card" hidden>' +
     '<div class="p2-bar"><select id="cm-ref" class="input"><option value="90">مرجع: باب 90 سم</option><option value="60">مرجع: بلاطة 60 سم</option><option value="80">مرجع: بلاطة 80 سم</option><option value="29.7">مرجع: ورقة A4 (29.7 سم)</option><option value="custom">مرجع بمقاس أدخله</option></select>' +
-    '<input id="cm-refv" class="input" type="number" min="1" inputmode="decimal" value="90" style="max-width:110px" hidden>' +
+    '<input id="cm-refv" class="input" type="text" inputmode="decimal" min="1" inputmode="decimal" value="90" style="max-width:110px" hidden>' +
     '<button class="btn ghost sm" data-q7="cmmode:ref">١) حدّد المرجع</button>' +
     '<button class="btn primary sm" data-q7="cmmode:meas">٢) قِس</button>' +
     '<button class="btn ghost sm" data-q7="cmundo">تراجع</button></div>' +
@@ -204,9 +204,9 @@ function viewTiles() {
   return pg('شكل تركيب الأرضيات',
     '<p class="muted">شاهد توزيع البلاط في غرفتك قبل الشراء: البلاط الكامل والمقصوص ونسبة الهادر حسب شكل التركيب.</p>' +
     '<div class="card"><div class="three">' +
-    '<label class="fld"><span>طول الغرفة (م)</span><input id="tl-l" type="number" min="0" inputmode="decimal" value="4"></label>' +
-    '<label class="fld"><span>العرض (م)</span><input id="tl-w" type="number" min="0" inputmode="decimal" value="3.5"></label>' +
-    '<label class="fld"><span>فاصلة الترويبة (مم)</span><input id="tl-gap" type="number" min="0" max="10" inputmode="numeric" value="2"></label></div>' +
+    '<label class="fld"><span>طول الغرفة (م)</span><input id="tl-l" type="text" inputmode="decimal" min="0" inputmode="decimal" value="4"></label>' +
+    '<label class="fld"><span>العرض (م)</span><input id="tl-w" type="text" inputmode="decimal" min="0" inputmode="decimal" value="3.5"></label>' +
+    '<label class="fld"><span>فاصلة الترويبة (مم)</span><input id="tl-gap" type="text" inputmode="decimal" min="0" max="10" inputmode="numeric" value="2"></label></div>' +
     '<div class="two"><label class="fld"><span>مقاس البلاطة (سم)</span><select id="tl-size" class="sel">' + TILE_SIZES.map((s, i) => '<option value="' + i + '">' + s[0] + '</option>').join('') + '</select></label>' +
     '<label class="fld"><span>شكل التركيب</span><select id="tl-pat" class="sel">' + TILE_PATTERNS.map((p, i) => '<option value="' + i + '">' + p[1] + '</option>').join('') + '</select></label></div>' +
     '<button type="button" class="btn primary" data-q7="tlgo">اعرض التوزيع</button></div>' +
@@ -328,7 +328,7 @@ function viewGovCost() {
     '<div class="card"><div class="three">' +
     '<label class="fld"><span>المدينة</span><select id="gc-gov" class="sel">' + GOVS.map((g, ix) => '<option value="' + ix + '">' + esc(g.name) + '</option>').join('') + '</select></label>' +
     '<label class="fld"><span>المستوى</span><select id="gc-lvl" class="sel"><option value="superLux">سوبر لوكس</option><option value="luxury">فاخر</option></select></label>' +
-    '<label class="fld"><span>المساحة (م²)</span><input id="gc-area" type="number" min="0" inputmode="decimal" value="120"></label></div>' +
+    '<label class="fld"><span>المساحة (م²)</span><input id="gc-area" type="text" inputmode="decimal" min="0" inputmode="decimal" value="120"></label></div>' +
     '<button type="button" class="btn primary" data-q7="gcgo">احسب الإجمالي</button></div>' +
     '<div id="gc-res" style="margin-top:10px"></div>' +
     '<div class="card"><div class="card-h"><h3>مقارنة المدن (للمتر المربع)</h3></div>' +

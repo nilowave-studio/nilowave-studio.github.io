@@ -65,9 +65,9 @@ function viewGypsum() {
   return pg('حاسبة الجبس بورد',
     '<p class="muted">كميات ألواح الجبس بورد والشاسيه المعدني لسقف أو حائط - أرقام استرشادية تختلف حسب التصميم.</p>' +
     '<div class="card"><div class="two">' +
-    '<label class="fld"><span>المساحة (م²)</span><input type="number" id="gy-area" min="0" inputmode="decimal" value="' + area + '" data-q18input="gy-area"></label>' +
-    '<label class="fld"><span>الهالك %</span><input type="number" id="gy-waste" min="0" max="50" value="' + waste + '" data-q18input="gy-waste"></label></div>' +
-    '<label class="fld"><span>المحيط (م ط) - لشاسيه السي المحيطي</span><input type="number" id="gy-per" min="0" inputmode="decimal" value="' + per + '" data-q18input="gy-per"></label></div>' +
+    '<label class="fld"><span>المساحة (م²)</span><input type="text" inputmode="decimal" id="gy-area" min="0" inputmode="decimal" value="' + area + '" data-q18input="gy-area"></label>' +
+    '<label class="fld"><span>الهالك %</span><input type="text" inputmode="decimal" id="gy-waste" min="0" max="50" value="' + waste + '" data-q18input="gy-waste"></label></div>' +
+    '<label class="fld"><span>المحيط (م ط) - لشاسيه السي المحيطي</span><input type="text" inputmode="decimal" id="gy-per" min="0" inputmode="decimal" value="' + per + '" data-q18input="gy-per"></label></div>' +
     '<div class="stats"><div class="stat"><small>ألواح 2.4×1.2</small><b>' + boards + '</b><em>لوح</em></div>' +
     '<div class="stat"><small>شاسيه أوميجا 3م</small><b>' + omega + '</b><em>' + Math.round(omegaLen) + ' م ط</em></div></div>' +
     '<div class="card"><ul class="list">' +
@@ -127,14 +127,14 @@ function viewWaterproof() {
   return pg('حاسبة عزل الحمامات',
     '<p class="muted">كمية العزل الأسمنتي للأرضية وجوار الحوائط - أرقام استرشادية تختلف حسب المنتج.</p>' +
     '<div class="card"><div class="two">' +
-    '<label class="fld"><span>مساحة أرضية الحمام (م²)</span><input type="number" id="wp-area" min="0" inputmode="decimal" value="' + area + '" data-q18input="wp-area"></label>' +
-    '<label class="fld"><span>محيط الأرضية (م ط)</span><input type="number" id="wp-per" min="0" inputmode="decimal" value="' + per + '" data-q18input="wp-per"></label></div>' +
+    '<label class="fld"><span>مساحة أرضية الحمام (م²)</span><input type="text" inputmode="decimal" id="wp-area" min="0" inputmode="decimal" value="' + area + '" data-q18input="wp-area"></label>' +
+    '<label class="fld"><span>محيط الأرضية (م ط)</span><input type="text" inputmode="decimal" id="wp-per" min="0" inputmode="decimal" value="' + per + '" data-q18input="wp-per"></label></div>' +
     '<div class="two">' +
-    '<label class="fld"><span>ارتفاع العزل على الحوائط (م)</span><input type="number" id="wp-h" min="0" step="0.1" inputmode="decimal" value="' + h + '" data-q18input="wp-h"></label>' +
-    '<label class="fld"><span>عدد الحمامات</span><input type="number" id="wp-baths" min="1" inputmode="numeric" value="' + baths + '" data-q18input="wp-baths"></label></div>' +
+    '<label class="fld"><span>ارتفاع العزل على الحوائط (م)</span><input type="text" inputmode="decimal" id="wp-h" min="0" step="0.1" inputmode="decimal" value="' + h + '" data-q18input="wp-h"></label>' +
+    '<label class="fld"><span>عدد الحمامات</span><input type="text" inputmode="decimal" id="wp-baths" min="1" inputmode="numeric" value="' + baths + '" data-q18input="wp-baths"></label></div>' +
     '<div class="two">' +
-    '<label class="fld"><span>عدد الطبقات</span><input type="number" id="wp-coats" min="1" max="4" inputmode="numeric" value="' + coats + '" data-q18input="wp-coats"></label>' +
-    '<label class="fld"><span>معدل الاستهلاك (كجم/م²/طبقة)</span><input type="number" id="wp-rate" min="0" step="0.1" inputmode="decimal" value="' + rate + '" data-q18input="wp-rate"></label></div></div>' +
+    '<label class="fld"><span>عدد الطبقات</span><input type="text" inputmode="decimal" id="wp-coats" min="1" max="4" inputmode="numeric" value="' + coats + '" data-q18input="wp-coats"></label>' +
+    '<label class="fld"><span>معدل الاستهلاك (كجم/م²/طبقة)</span><input type="text" inputmode="decimal" id="wp-rate" min="0" step="0.1" inputmode="decimal" value="' + rate + '" data-q18input="wp-rate"></label></div></div>' +
     '<div class="stats"><div class="stat"><small>مساحة العزل الكلية</small><b>' + surf.toFixed(1) + '</b><em>م² (' + coats + ' طبقات)</em></div>' +
     '<div class="stat"><small>العزل المطلوب</small><b>' + Math.ceil(kg) + '</b><em>كجم</em></div></div>' +
     '<div class="card"><ul class="list">' +
@@ -159,12 +159,12 @@ function viewTransport() {
   return pg('تقدير نقل وشحن الخامات',
     '<p class="muted">تكلفة تقريبية لنقل الخامات إلى موقعك - عدّل الأسعار على أسعار منطقتك.</p>' +
     '<div class="card"><label class="fld"><span>نوع العربية</span><select id="tr-veh" class="sel" data-q18change="trveh">' + vehOpts + '</select></label>' +
-    '<div class="two"><label class="fld"><span>المسافة (كم)</span><input type="number" id="tr-km" min="0" inputmode="decimal" value="' + km + '" data-q18input="tr-km"></label>' +
-    '<label class="fld"><span>سعر الكيلو (ج)</span><input type="number" id="tr-rate" min="0" inputmode="numeric" value="' + perKm + '" data-q18input="tr-rate"></label></div>' +
-    '<div class="two"><label class="fld"><span>عمال تحميل وتنزيل</span><input type="number" id="tr-workers" min="0" inputmode="numeric" value="' + workers + '" data-q18input="tr-workers"></label>' +
-    '<label class="fld"><span>أجر العامل (ج)</span><input type="number" id="tr-wage" min="0" inputmode="numeric" value="' + wage + '" data-q18input="tr-wage"></label></div>' +
-    '<div class="two"><label class="fld"><span>رفع يدوي (أدوار)</span><input type="number" id="tr-floors" min="0" inputmode="numeric" value="' + floors + '" data-q18input="tr-floors"></label>' +
-    '<label class="fld"><span>سعر الدور (ج)</span><input type="number" id="tr-floorRate" min="0" inputmode="numeric" value="' + floorRate + '" data-q18input="tr-floorRate"></label></div>' +
+    '<div class="two"><label class="fld"><span>المسافة (كم)</span><input type="text" inputmode="decimal" id="tr-km" min="0" inputmode="decimal" value="' + km + '" data-q18input="tr-km"></label>' +
+    '<label class="fld"><span>سعر الكيلو (ج)</span><input type="text" inputmode="decimal" id="tr-rate" min="0" inputmode="numeric" value="' + perKm + '" data-q18input="tr-rate"></label></div>' +
+    '<div class="two"><label class="fld"><span>عمال تحميل وتنزيل</span><input type="text" inputmode="decimal" id="tr-workers" min="0" inputmode="numeric" value="' + workers + '" data-q18input="tr-workers"></label>' +
+    '<label class="fld"><span>أجر العامل (ج)</span><input type="text" inputmode="decimal" id="tr-wage" min="0" inputmode="numeric" value="' + wage + '" data-q18input="tr-wage"></label></div>' +
+    '<div class="two"><label class="fld"><span>رفع يدوي (أدوار)</span><input type="text" inputmode="decimal" id="tr-floors" min="0" inputmode="numeric" value="' + floors + '" data-q18input="tr-floors"></label>' +
+    '<label class="fld"><span>سعر الدور (ج)</span><input type="text" inputmode="decimal" id="tr-floorRate" min="0" inputmode="numeric" value="' + floorRate + '" data-q18input="tr-floorRate"></label></div>' +
     '<label class="fld"><span><input type="checkbox" id="tr-winch" ' + (r.winch ? 'checked' : '') + ' data-q18change="trwinch"> ونش رفع (+800ج استرشادي)</span></label></div>' +
     '<div class="stats"><div class="stat"><small>الإجمالي التقديري</small><b>' + money(total) + '</b><em>استرشادي</em></div></div>' +
     '<div class="card"><ul class="list">' +

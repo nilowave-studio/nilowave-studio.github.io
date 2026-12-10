@@ -72,8 +72,8 @@ function viewPlan2D() {
     '<div class="card"><div class="card-h"><h3>المساحات</h3></div><div id="p2-rooms"><p class="muted">ارسم غرفة ليظهر حسابها هنا.</p></div></div>' +
     '<div class="card"><div class="card-h"><h3>الكميات التلقائية</h3></div>' +
       '<div class="p2-bar">' +
-        '<label class="muted">نسبة الهالك <input id="p2-waste" class="input" type="number" min="0" max="50" value="10" style="width:70px"> %</label>' +
-        '<label class="muted">ارتفاع الحوائط <input id="p2-height" class="input" type="number" min="2" max="6" step="0.1" value="3" style="width:70px"> م</label>' +
+        '<label class="muted">نسبة الهالك <input id="p2-waste" class="input" type="text" inputmode="decimal" min="0" max="50" value="10" style="width:70px"> %</label>' +
+        '<label class="muted">ارتفاع الحوائط <input id="p2-height" class="input" type="text" inputmode="decimal" min="2" max="6" step="0.1" value="3" style="width:70px"> م</label>' +
         '<button class="btn ghost sm" id="p2-3d">عرض 3D مبسط</button>' +
       '</div>' +
       '<div id="p2-qty"><p class="muted">ارسم غرفًا لتُحسب الكميات تلقائيًا.</p></div>' +

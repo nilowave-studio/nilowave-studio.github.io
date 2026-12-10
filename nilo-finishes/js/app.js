@@ -62,7 +62,8 @@ function itemOf(id) {
   if (!ITEMS_BY_NORM) { ITEMS_BY_NORM = {}; ITEMS.forEach(i => { const k = normId(i.id); if (!ITEMS_BY_NORM[k]) ITEMS_BY_NORM[k] = i; }); }
   return ITEMS_BY_NORM[normId(id)];
 }
-function num(v, d) { const n = parseFloat(v); return isNaN(n) || n < 0 ? (d || 0) : n; }
+function ar2en(v){ return String(v==null?'':v).replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-0x0660}).replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-0x06F0}).replace(/\u066B/g,'.').replace(/[\u066C,\s]/g,''); }
+function num(v, d) { const n = parseFloat(ar2en(v)); return isNaN(n) || n < 0 ? (d || 0) : n; }
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); }
 
 /* ---------- theme (6 themes, dark navy/gold is the brand default) ---------- */
@@ -211,7 +212,7 @@ function viewLibrary() {
 /* ---------- calculators ---------- */
 function calcFields(i) {
   const f = [];
-  const fld = (id, label, val, step) => '<label class="fld"><span>' + label + '</span><input type="number" inputmode="decimal" id="' + id + '" value="' + val + '" min="0" step="' + (step || 'any') + '"></label>';
+  const fld = (id, label, val, step) => '<label class="fld"><span>' + label + '</span><input type="text" inputmode="decimal" inputmode="decimal" id="' + id + '" value="' + val + '" min="0" step="' + (step || 'any') + '"></label>';
   if (i.calc === 'paint') {
     f.push('<div class="three">' + fld('c-l', 'طول الغرفة (م)', 4) + fld('c-w', 'العرض (م)', 4) + fld('c-h', 'الارتفاع (م)', 3) + '</div>');
     f.push('<div class="three">' + fld('c-doors', 'عدد الأبواب', 1, 1) + fld('c-win', 'عدد الشبابيك', 1, 1) + fld('c-coats', 'عدد الأوجه', 2, 1) + '</div>');
@@ -238,8 +239,8 @@ function calcFields(i) {
   } else if (i.calc === 'area') {
     f.push('<div class="two">' + fld('c-area', 'المساحة (م²)', 100) + '</div>');
   }
-  f.push('<div class="two"><label class="fld"><span>مصنعية إضافية (ج / ' + esc(laborUnit(i)) + ') - اختياري</span><input type="number" inputmode="decimal" id="c-labor" value="' + (i.labor ? i.labor.min : 0) + '" min="0" step="any"></label>' +
-    '<label class="fld"><span>أقصى مصنعية (ج / ' + esc(laborUnit(i)) + ')</span><input type="number" inputmode="decimal" id="c-labor2" value="' + (i.labor ? i.labor.max : 0) + '" min="0" step="any"></label></div>');
+  f.push('<div class="two"><label class="fld"><span>مصنعية إضافية (ج / ' + esc(laborUnit(i)) + ') - اختياري</span><input type="text" inputmode="decimal" inputmode="decimal" id="c-labor" value="' + (i.labor ? i.labor.min : 0) + '" min="0" step="any"></label>' +
+    '<label class="fld"><span>أقصى مصنعية (ج / ' + esc(laborUnit(i)) + ')</span><input type="text" inputmode="decimal" inputmode="decimal" id="c-labor2" value="' + (i.labor ? i.labor.max : 0) + '" min="0" step="any"></label></div>');
   return f.join('');
 }
 function laborUnit(i) {
@@ -434,7 +435,7 @@ function viewProject(id) {
       return '<li><div class="grow"><b>' + esc(e.name) + '</b><br><small>' + esc(e.qtyLabel) + ' · ' + range(e.min, e.max) + ' / ' + esc(e.unit) +
         ((e.laborMin || e.laborMax) ? ' · مصنعية ' + range(e.laborMin, e.laborMax) + '/' + esc(e.laborUnit) : '') + '</small></div>' +
         '<div style="text-align:end"><b>' + range(t.min, t.max) + '</b>' +
-        '<input class="input act-cost" data-actcost="' + e.key + '" type="number" min="0" inputmode="decimal" placeholder="الفعلي" value="' + (e.actual == null ? '' : e.actual) + '"></div>' +
+        '<input class="input act-cost" data-actcost="' + e.key + '" type="text" inputmode="decimal" min="0" inputmode="decimal" placeholder="الفعلي" value="' + (e.actual == null ? '' : e.actual) + '"></div>' +
         '<button type="button" class="icon-btn" data-del="' + e.key + '" title="حذف">' + icon('trash') + '</button></li>';
     }).join('');
     html += '<div class="card"><div class="card-h"><h3>' + esc(ph) + '</h3><b class="gold-t">' + range(pMin, pMax) + '</b></div><ul class="list">' + rows + '</ul></div>';

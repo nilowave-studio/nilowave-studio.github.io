@@ -26,14 +26,14 @@ function viewConcrete() {
     '<p class="muted">كميات الأسمنت والرمل والسن والحديد والطوب من الأبعاد. النسب استرشادية شائعة في السوق المصري - يعتمدها مهندسك قبل الصرف.</p>' +
     '<div class="card"><div class="card-h"><h3>خرسانة</h3></div>' +
     '<label class="fld"><span>النوع</span><select id="cc-mix" class="sel">' + Object.keys(MIXES).map(k => '<option value="' + k + '">' + MIXES[k].n + '</option>').join('') + '</select></label>' +
-    '<div class="two"><label class="fld"><span>الطول (م)</span><input id="cc-l" type="number" min="0" inputmode="decimal" value="0"></label>' +
-    '<label class="fld"><span>العرض (م)</span><input id="cc-w" type="number" min="0" inputmode="decimal" value="0"></label></div>' +
-    '<div class="two"><label class="fld"><span>السماكة/الارتفاع (م)</span><input id="cc-t" type="number" min="0" inputmode="decimal" value="0.15"></label>' +
-    '<label class="fld"><span>حديد التسليح (كجم/م³)</span><input id="cc-steel" type="number" min="0" inputmode="decimal" value="100"></label></div>' +
+    '<div class="two"><label class="fld"><span>الطول (م)</span><input id="cc-l" type="text" inputmode="decimal" min="0" inputmode="decimal" value="0"></label>' +
+    '<label class="fld"><span>العرض (م)</span><input id="cc-w" type="text" inputmode="decimal" min="0" inputmode="decimal" value="0"></label></div>' +
+    '<div class="two"><label class="fld"><span>السماكة/الارتفاع (م)</span><input id="cc-t" type="text" inputmode="decimal" min="0" inputmode="decimal" value="0.15"></label>' +
+    '<label class="fld"><span>حديد التسليح (كجم/م³)</span><input id="cc-steel" type="text" inputmode="decimal" min="0" inputmode="decimal" value="100"></label></div>' +
     '<button type="button" class="btn primary" data-q10="ccgo">احسب الخرسانة</button><div id="cc-out"></div></div>' +
     '<div class="card"><div class="card-h"><h3>مباني (طوب)</h3></div>' +
-    '<div class="two"><label class="fld"><span>طول الحائط (م)</span><input id="mb-l" type="number" min="0" inputmode="decimal" value="0"></label>' +
-    '<label class="fld"><span>ارتفاع الحائط (م)</span><input id="mb-h" type="number" min="0" inputmode="decimal" value="3"></label></div>' +
+    '<div class="two"><label class="fld"><span>طول الحائط (م)</span><input id="mb-l" type="text" inputmode="decimal" min="0" inputmode="decimal" value="0"></label>' +
+    '<label class="fld"><span>ارتفاع الحائط (م)</span><input id="mb-h" type="text" inputmode="decimal" min="0" inputmode="decimal" value="3"></label></div>' +
     '<div class="two"><label class="fld"><span>سماكة الحائط</span><select id="mb-t" class="sel"><option value="0.12">نصف طوبة (12 سم)</option><option value="0.25">طوبة (25 سم)</option></select></label>' +
     '<label class="fld"><span>نوع الطوب</span><select id="mb-b" class="sel"><option value="500">طوب أحمر 20×10×6</option><option value="70">طوب بلوك 40×20×20</option></select></label></div>' +
     '<button type="button" class="btn primary" data-q10="mbgo">احسب المباني</button><div id="mb-out"></div></div>');
@@ -137,7 +137,7 @@ function viewCurrency() {
   s10();
   const r = store.rates;
   const rateRows = Object.keys(CUR_NAMES).map(k =>
-    '<label class="fld"><span>' + CUR_NAMES[k] + ' (' + k + ')</span><input type="number" min="0" step="0.01" inputmode="decimal" value="' + r[k] + '" data-rate="' + k + '"></label>').join('');
+    '<label class="fld"><span>' + CUR_NAMES[k] + ' (' + k + ')</span><input type="text" inputmode="decimal" min="0" step="0.01" inputmode="decimal" value="' + r[k] + '" data-rate="' + k + '"></label>').join('');
   return pg('حاسبة العملات للخامات المستوردة',
     '<p class="muted">حوّل أسعار الخامات المستوردة للجنيه واحسب تكلفتها النهائية بعد الجمارك والشحن. الأسعار تُدخل يدويًا - لا يوجد جلب تلقائي لسعر الصرف.</p>' +
     '<div class="card"><div class="card-h"><h3>أسعار الصرف (ج لكل وحدة)</h3><span class="chip">' + (r.updated ? 'آخر تحديث ' + esc(r.updated) : 'لم تُحدّث') + '</span></div>' +
@@ -145,10 +145,10 @@ function viewCurrency() {
     '<button type="button" class="btn ghost" data-q10="cursave">حفظ الأسعار</button>' +
     '<small class="note">حدّث الأسعار من مصدر موثوق قبل كل حساب مهم.</small></div>' +
     '<div class="card"><div class="card-h"><h3>تكلفة خامة مستوردة</h3></div>' +
-    '<div class="two"><label class="fld"><span>سعر الوحدة بالعملة الأجنبية</span><input id="cu-price" type="number" min="0" inputmode="decimal" value="0"></label>' +
+    '<div class="two"><label class="fld"><span>سعر الوحدة بالعملة الأجنبية</span><input id="cu-price" type="text" inputmode="decimal" min="0" inputmode="decimal" value="0"></label>' +
     '<label class="fld"><span>العملة</span><select id="cu-cur" class="sel">' + Object.keys(CUR_NAMES).map(k => '<option>' + k + '</option>').join('') + '</select></label></div>' +
-    '<div class="two"><label class="fld"><span>جمارك ورسوم (%)</span><input id="cu-customs" type="number" min="0" inputmode="decimal" value="14"></label>' +
-    '<label class="fld"><span>شحن ونقل (%)</span><input id="cu-ship" type="number" min="0" inputmode="decimal" value="10"></label></div>' +
+    '<div class="two"><label class="fld"><span>جمارك ورسوم (%)</span><input id="cu-customs" type="text" inputmode="decimal" min="0" inputmode="decimal" value="14"></label>' +
+    '<label class="fld"><span>شحن ونقل (%)</span><input id="cu-ship" type="text" inputmode="decimal" min="0" inputmode="decimal" value="10"></label></div>' +
     '<button type="button" class="btn primary" data-q10="cugo">احسب بالجنيه</button><div id="cu-out"></div></div>');
 }
 function curCalc() {

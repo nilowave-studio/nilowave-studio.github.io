@@ -140,10 +140,10 @@ function viewInstallment() {
   return shell(
     '<div class="page-h"><a class="btn ghost small" href="#/tools">' + icon('back', 'ic tiny') + ' الأدوات</a><h1>حاسبة التقسيط</h1></div>' +
     '<div class="card"><div class="form"><div class="two">' +
-    '<label class="fld"><span>إجمالي التكلفة (ج)</span><input type="number" id="i-total" value="300000" min="0"></label>' +
-    '<label class="fld"><span>المقدم %</span><input type="number" id="i-down" value="20" min="0" max="100"></label></div><div class="two">' +
-    '<label class="fld"><span>عدد الشهور</span><input type="number" id="i-months" value="24" min="1"></label>' +
-    '<label class="fld"><span>فائدة سنوية % (0 = بدون فائدة)</span><input type="number" id="i-rate" value="0" min="0" step="any"></label></div>' +
+    '<label class="fld"><span>إجمالي التكلفة (ج)</span><input type="text" inputmode="decimal" id="i-total" value="300000" min="0"></label>' +
+    '<label class="fld"><span>المقدم %</span><input type="text" inputmode="decimal" id="i-down" value="20" min="0" max="100"></label></div><div class="two">' +
+    '<label class="fld"><span>عدد الشهور</span><input type="text" inputmode="decimal" id="i-months" value="24" min="1"></label>' +
+    '<label class="fld"><span>فائدة سنوية % (0 = بدون فائدة)</span><input type="text" inputmode="decimal" id="i-rate" value="0" min="0" step="any"></label></div>' +
     '<button type="button" class="btn primary big" id="i-go">احسب القسط</button></div></div>' +
     '<div id="i-result"></div>', 'tools');
 }
@@ -166,10 +166,10 @@ function viewRental() {
   return shell(
     '<div class="page-h"><a class="btn ghost small" href="#/tools">' + icon('back', 'ic tiny') + ' الأدوات</a><h1>حاسبة العائد الإيجاري</h1></div>' +
     '<div class="card"><div class="form"><div class="two">' +
-    '<label class="fld"><span>تكلفة التشطيب (ج)</span><input type="number" id="r-cost" value="400000" min="0"></label>' +
-    '<label class="fld"><span>قيمة العقار (ج) - اختياري</span><input type="number" id="r-price" value="0" min="0"></label></div><div class="two">' +
-    '<label class="fld"><span>الإيجار الشهري بدون تشطيب (ج)</span><input type="number" id="r-before" value="6000" min="0"></label>' +
-    '<label class="fld"><span>الإيجار الشهري بعد التشطيب (ج)</span><input type="number" id="r-after" value="10000" min="0"></label></div>' +
+    '<label class="fld"><span>تكلفة التشطيب (ج)</span><input type="text" inputmode="decimal" id="r-cost" value="400000" min="0"></label>' +
+    '<label class="fld"><span>قيمة العقار (ج) - اختياري</span><input type="text" inputmode="decimal" id="r-price" value="0" min="0"></label></div><div class="two">' +
+    '<label class="fld"><span>الإيجار الشهري بدون تشطيب (ج)</span><input type="text" inputmode="decimal" id="r-before" value="6000" min="0"></label>' +
+    '<label class="fld"><span>الإيجار الشهري بعد التشطيب (ج)</span><input type="text" inputmode="decimal" id="r-after" value="10000" min="0"></label></div>' +
     '<button type="button" class="btn primary big" id="r-go">احسب العائد</button></div></div>' +
     '<div id="r-result"></div>', 'tools');
 }
@@ -196,8 +196,8 @@ function viewAppliances() {
       '<div class="kv"><span>القدرة التقديرية</span><b>' + (a.watt ? a.watt + ' واط' : 'غاز') + '</b></div>' +
       '<div class="kv"><span>تشغيل يومي معتاد</span><b>' + (a.hours ? a.hours + ' ساعة' : '—') + '</b></div>' +
       '<div class="kv"><span>سعر الشراء الاسترشادي</span><b>' + range(a.price[0], a.price[1]) + '</b></div>' +
-      '<div class="row"><label class="fld grow"><span>العدد</span><input type="number" min="0" value="' + sel.qty + '" data-app="' + ix + '" class="app-qty"></label>' +
-      '<label class="fld grow"><span>ساعات التشغيل يوميًا</span><input type="number" min="0" step="any" value="' + a.hours + '" data-hours="' + ix + '" class="app-hrs"></label></div></div>';
+      '<div class="row"><label class="fld grow"><span>العدد</span><input type="text" inputmode="decimal" min="0" value="' + sel.qty + '" data-app="' + ix + '" class="app-qty"></label>' +
+      '<label class="fld grow"><span>ساعات التشغيل يوميًا</span><input type="text" inputmode="decimal" min="0" step="any" value="' + a.hours + '" data-hours="' + ix + '" class="app-hrs"></label></div></div>';
   }).join('');
   return shell(
     '<div class="page-h"><a class="btn ghost small" href="#/tools">' + icon('back', 'ic tiny') + ' الأدوات</a><h1>الأجهزة وفاتورة الكهرباء</h1></div>' +
@@ -341,7 +341,7 @@ function viewHomeRecord() {
     '<label class="fld"><span>النوع</span><select id="hr-type">' + RECORD_TYPES.map(t => '<option>' + t + '</option>').join('') + '</select></label>' +
     '<label class="fld"><span>العنوان</span><input id="hr-title" placeholder="مثال: عقد مقاول التشطيب"></label></div><div class="two">' +
     '<label class="fld"><span>التاريخ</span><input type="date" id="hr-date" value="' + new Date().toISOString().slice(0, 10) + '"></label>' +
-    '<label class="fld"><span>مدة الضمان (شهر) - للضمانات</span><input type="number" id="hr-warr" min="0" value="12"></label></div>' +
+    '<label class="fld"><span>مدة الضمان (شهر) - للضمانات</span><input type="text" inputmode="decimal" id="hr-warr" min="0" value="12"></label></div>' +
     '<label class="fld"><span>ملاحظة</span><input id="hr-note" placeholder="رقم هاتف المقاول، رقم الفاتورة..."></label>' +
     '<button type="button" class="btn primary" id="hr-add">' + icon('plus', 'ic tiny') + ' أضف السجل</button></div>' +
     '<small>السجلات نصوص محفوظة على جهازك. احتفظ بصور المستندات في ملفاتك وأشر إليها في الملاحظة.</small></div>' +
@@ -365,7 +365,7 @@ let wizRooms = [{ type: 'reception', n: 1 }, { type: 'bedroom', n: 2 }, { type: 
 function viewWizard() {
   const roomRows = ROOM_TYPES.map(rt => {
     const cur = wizRooms.find(r => r.type === rt.id);
-    return '<label class="fld"><span>' + rt.name + ' (' + rt.l + '×' + rt.w + ' م)</span><input type="number" min="0" max="10" value="' + (cur ? cur.n : 0) + '" data-room="' + rt.id + '" class="wiz-n"></label>';
+    return '<label class="fld"><span>' + rt.name + ' (' + rt.l + '×' + rt.w + ' م)</span><input type="text" inputmode="decimal" min="0" max="10" value="' + (cur ? cur.n : 0) + '" data-room="' + rt.id + '" class="wiz-n"></label>';
   }).join('');
   const floorOpts = ITEMS.filter(i => i.calc === 'floor').map(i => '<option value="' + i.id + '">' + esc(i.name) + ' (' + range(i.min, i.max) + '/م²)</option>').join('');
   const paintOpts = ITEMS.filter(i => i.calc === 'paint' && i.size).map(i => '<option value="' + i.id + '">' + esc(i.name) + ' (' + range(i.min, i.max) + '/' + esc(i.unit) + ')</option>').join('');

@@ -72,9 +72,9 @@ function viewContractGen() {
   return pg('مولّد عقد المقاولة',
     '<p class="muted">عقد مقاولة تشطيب جاهز للطباعة ببنوده الأساسية، ببيانات شركتك ومشروعك ودفعاتك. راجعه مع محامٍ قبل التوقيع - النموذج استرشادي وليس استشارة قانونية.</p>' +
     '<div class="card"><div class="two"><label class="fld"><span>المشروع</span><select id="cg-proj" class="sel">' + store.projects.map(p => '<option value="' + p.id + '">' + esc(p.name) + '</option>').join('') + '</select></label>' +
-    '<label class="fld"><span>مدة التنفيذ (يوم)</span><input id="cg-days" type="number" min="1" inputmode="numeric" value="90"></label></div>' +
-    '<div class="two"><label class="fld"><span>غرامة التأخير اليومية (ج)</span><input id="cg-pen" type="number" min="0" inputmode="decimal" value="500"></label>' +
-    '<label class="fld"><span>ضمان التنفيذ (سنوات)</span><input id="cg-warr" type="number" min="0" inputmode="numeric" value="2"></label></div>' +
+    '<label class="fld"><span>مدة التنفيذ (يوم)</span><input id="cg-days" type="text" inputmode="decimal" min="1" inputmode="numeric" value="90"></label></div>' +
+    '<div class="two"><label class="fld"><span>غرامة التأخير اليومية (ج)</span><input id="cg-pen" type="text" inputmode="decimal" min="0" inputmode="decimal" value="500"></label>' +
+    '<label class="fld"><span>ضمان التنفيذ (سنوات)</span><input id="cg-warr" type="text" inputmode="decimal" min="0" inputmode="numeric" value="2"></label></div>' +
     '<label class="chk"><input type="checkbox" id="cg-mat" checked><span>المقاول يورد الخامات (ألغِ العلامة إذا كانت الخامات على العميل)</span></label>' +
     '<label class="chk"><input type="checkbox" id="cg-eng"><span>إشراف هندسي دوري ضمن العقد</span></label>' +
     '<div style="margin-top:10px"><button type="button" class="btn primary big" data-q8="cggo">' + icon('pdf', 'ic tiny') + ' إصدار العقد PDF</button></div>' +
@@ -128,7 +128,7 @@ function viewQuoteCompare() {
   return pg('قارن عروض المقاولين',
     '<p class="muted">سجّل العروض التي وصلتك من المقاولين بسعر المتر والمدينة والمستوى، وقارنها ببعضها وبنطاق الأسعار المنشورة.</p>' +
     '<div class="card"><div class="two"><label class="fld"><span>اسم المقاول / الشركة</span><input id="qa-name" placeholder="مثال: شركة النور"></label>' +
-    '<label class="fld"><span>سعر المتر المعروض (ج)</span><input id="qa-price" type="number" min="0" inputmode="decimal"></label></div>' +
+    '<label class="fld"><span>سعر المتر المعروض (ج)</span><input id="qa-price" type="text" inputmode="decimal" min="0" inputmode="decimal"></label></div>' +
     '<div class="two"><label class="fld"><span>المدينة</span><select id="qa-gov" class="sel">' + GOVS.map(g => '<option>' + esc(g.name) + '</option>').join('') + '</select></label>' +
     '<label class="fld"><span>المستوى</span><select id="qa-lvl" class="sel"><option value="superLux">سوبر لوكس</option><option value="luxury">فاخر</option></select></label></div>' +
     '<label class="fld"><span>ملاحظة (اختياري)</span><input id="qa-note" maxlength="100" placeholder="مثال: لا يشمل الأجهزة"></label>' +
@@ -154,7 +154,7 @@ function viewPriceLog() {
     '<button type="button" class="btn primary small" data-q8="plreview">راجعت الأسعار هذا الأسبوع</button></div>' +
     '<div class="card"><div class="card-h"><h3>سجّل سعرًا رأيته</h3></div>' +
     '<div class="two"><label class="fld"><span>الخامة</span><select id="pl-item" class="sel">' + ITEMS.map(i => '<option value="' + i.id + '">' + esc(i.name) + '</option>').join('') + '</select></label>' +
-    '<label class="fld"><span>السعر المعروض (ج)</span><input id="pl-price" type="number" min="0" inputmode="decimal"></label></div>' +
+    '<label class="fld"><span>السعر المعروض (ج)</span><input id="pl-price" type="text" inputmode="decimal" min="0" inputmode="decimal"></label></div>' +
     '<label class="fld"><span>المكان (اختياري)</span><input id="pl-place" maxlength="60" placeholder="مثال: مخزن البركة - شبرا"></label>' +
     '<input type="file" id="pl-file" accept="image/*" capture="environment" class="input">' +
     '<div style="margin-top:8px"><button type="button" class="btn primary" data-q8="pladd">حفظ السعر</button></div>' +

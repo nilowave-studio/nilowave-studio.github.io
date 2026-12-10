@@ -17,12 +17,12 @@ function viewInspect() {
     '<p class="muted">في المعاينة: سجّل القياسات والملاحظات سريعًا، وبعدها حوّلها لمشروع بضغطة واحدة.</p>' +
     '<div class="card"><div class="two">' +
     '<label class="fld"><span>اسم المعاينة (العميل/العنوان)</span><input id="in-name" placeholder="مثال: شقة كمبوند زيد - أحمد"></label>' +
-    '<label class="fld"><span>المساحة (م²)</span><input id="in-area" type="number" min="0" inputmode="decimal"></label></div>' +
+    '<label class="fld"><span>المساحة (م²)</span><input id="in-area" type="text" inputmode="decimal" min="0" inputmode="decimal"></label></div>' +
     '<div class="two">' +
-    '<label class="fld"><span>عدد الغرف</span><input id="in-rooms" type="number" min="0" inputmode="numeric"></label>' +
-    '<label class="fld"><span>عدد الحمامات</span><input id="in-baths" type="number" min="0" inputmode="numeric"></label></div>' +
+    '<label class="fld"><span>عدد الغرف</span><input id="in-rooms" type="text" inputmode="decimal" min="0" inputmode="numeric"></label>' +
+    '<label class="fld"><span>عدد الحمامات</span><input id="in-baths" type="text" inputmode="decimal" min="0" inputmode="numeric"></label></div>' +
     '<div class="two">' +
-    '<label class="fld"><span>الدور</span><input id="in-floor" type="number" min="0" inputmode="numeric"></label>' +
+    '<label class="fld"><span>الدور</span><input id="in-floor" type="text" inputmode="decimal" min="0" inputmode="numeric"></label>' +
     '<label class="fld"><span>حالة الوحدة</span><select id="in-state" class="sel"><option>على الطوب</option><option>نصف تشطيب</option><option>تجديد قديم</option><option>استلام من المطور</option></select></label></div>' +
     '<label class="fld"><span>ملاحظات المعاينة</span><textarea id="in-notes" class="input" rows="2" placeholder="مثال: حائط الرسيبشن به رطوبة، العداد 3 فاز"></textarea></label>' +
     '<button type="button" class="btn primary" data-q19="insadd">سجّل المعاينة</button></div>' +
@@ -74,14 +74,14 @@ function viewWallpaper() {
   return pg('حاسبة ورق الحائط',
     '<p class="muted">عدد الرولات من أطوال الحوائط والارتفاع وتكرار النقشة - أرقام استرشادية.</p>' +
     '<div class="card"><div class="two">' +
-    '<label class="fld"><span>إجمالي أطوال الحوائط (م ط)</span><input type="number" id="wp2-len" min="0" step="0.1" value="' + len + '" data-q19input="wp2-len"></label>' +
-    '<label class="fld"><span>الارتفاع (م)</span><input type="number" id="wp2-h" min="0" step="0.05" value="' + hgt + '" data-q19input="wp2-h"></label></div>' +
+    '<label class="fld"><span>إجمالي أطوال الحوائط (م ط)</span><input type="text" inputmode="decimal" id="wp2-len" min="0" step="0.1" value="' + len + '" data-q19input="wp2-len"></label>' +
+    '<label class="fld"><span>الارتفاع (م)</span><input type="text" inputmode="decimal" id="wp2-h" min="0" step="0.05" value="' + hgt + '" data-q19input="wp2-h"></label></div>' +
     '<div class="two">' +
-    '<label class="fld"><span>عرض الرولة (م)</span><input type="number" id="wp2-rw" min="0" step="0.01" value="' + rw + '" data-q19input="wp2-rw"></label>' +
-    '<label class="fld"><span>طول الرولة (م)</span><input type="number" id="wp2-rl" min="0" step="0.05" value="' + rl + '" data-q19input="wp2-rl"></label></div>' +
+    '<label class="fld"><span>عرض الرولة (م)</span><input type="text" inputmode="decimal" id="wp2-rw" min="0" step="0.01" value="' + rw + '" data-q19input="wp2-rw"></label>' +
+    '<label class="fld"><span>طول الرولة (م)</span><input type="text" inputmode="decimal" id="wp2-rl" min="0" step="0.05" value="' + rl + '" data-q19input="wp2-rl"></label></div>' +
     '<div class="two">' +
-    '<label class="fld"><span>تكرار النقشة (سم)</span><input type="number" id="wp2-rep" min="0" value="' + num(w.rep) + '" data-q19input="wp2-rep"></label>' +
-    '<label class="fld"><span>الهالك %</span><input type="number" id="wp2-waste" min="0" max="50" value="' + waste + '" data-q19input="wp2-waste"></label></div></div>' +
+    '<label class="fld"><span>تكرار النقشة (سم)</span><input type="text" inputmode="decimal" id="wp2-rep" min="0" value="' + num(w.rep) + '" data-q19input="wp2-rep"></label>' +
+    '<label class="fld"><span>الهالك %</span><input type="text" inputmode="decimal" id="wp2-waste" min="0" max="50" value="' + waste + '" data-q19input="wp2-waste"></label></div></div>' +
     '<div class="stats"><div class="stat"><small>الرولات المطلوبة</small><b>' + rolls + '</b><em>' + rollsBase + ' قبل الهالك</em></div>' +
     '<div class="stat"><small>الشرائح</small><b>' + strips + '</b><em>' + stripLen.toFixed(2) + ' م للشريحة</em></div></div>' +
     '<div class="card"><ul class="list">' +
@@ -100,14 +100,14 @@ function viewHdf() {
   return pg('حاسبة أرضيات HDF وباركيه',
     '<p class="muted">عدد الألواح والكراتين والوزرة من المساحة - أرقام استرشادية.</p>' +
     '<div class="card"><div class="two">' +
-    '<label class="fld"><span>المساحة (م²)</span><input type="number" id="hd-area" min="0" step="0.1" value="' + area + '" data-q19input="hd-area"></label>' +
-    '<label class="fld"><span>الهالك %</span><input type="number" id="hd-waste" min="0" max="50" value="' + waste + '" data-q19input="hd-waste"></label></div>' +
+    '<label class="fld"><span>المساحة (م²)</span><input type="text" inputmode="decimal" id="hd-area" min="0" step="0.1" value="' + area + '" data-q19input="hd-area"></label>' +
+    '<label class="fld"><span>الهالك %</span><input type="text" inputmode="decimal" id="hd-waste" min="0" max="50" value="' + waste + '" data-q19input="hd-waste"></label></div>' +
     '<div class="two">' +
-    '<label class="fld"><span>طول اللوح (م)</span><input type="number" id="hd-bl" min="0" step="0.01" value="' + bl + '" data-q19input="hd-bl"></label>' +
-    '<label class="fld"><span>عرض اللوح (م)</span><input type="number" id="hd-bw" min="0" step="0.01" value="' + bw + '" data-q19input="hd-bw"></label></div>' +
+    '<label class="fld"><span>طول اللوح (م)</span><input type="text" inputmode="decimal" id="hd-bl" min="0" step="0.01" value="' + bl + '" data-q19input="hd-bl"></label>' +
+    '<label class="fld"><span>عرض اللوح (م)</span><input type="text" inputmode="decimal" id="hd-bw" min="0" step="0.01" value="' + bw + '" data-q19input="hd-bw"></label></div>' +
     '<div class="two">' +
-    '<label class="fld"><span>ألواح الكرتونة</span><input type="number" id="hd-pack" min="1" value="' + pack + '" data-q19input="hd-pack"></label>' +
-    '<label class="fld"><span>محيط الغرفة (م ط) - للوزرة</span><input type="number" id="hd-per" min="0" step="0.1" value="' + per + '" data-q19input="hd-per"></label></div></div>' +
+    '<label class="fld"><span>ألواح الكرتونة</span><input type="text" inputmode="decimal" id="hd-pack" min="1" value="' + pack + '" data-q19input="hd-pack"></label>' +
+    '<label class="fld"><span>محيط الغرفة (م ط) - للوزرة</span><input type="text" inputmode="decimal" id="hd-per" min="0" step="0.1" value="' + per + '" data-q19input="hd-per"></label></div></div>' +
     '<div class="stats"><div class="stat"><small>الكراتين</small><b>' + packs + '</b><em>' + boards + ' لوح</em></div>' +
     '<div class="stat"><small>الوزرة</small><b>' + per + '</b><em>م ط</em></div></div>' +
     '<div class="card"><ul class="list">' +

@@ -31,13 +31,13 @@ function viewLeftovers() {
     '<label class="fld"><span>الخامة</span><input id="lo-name" placeholder="مثال: سيراميك أرضيات"></label>' +
     '<label class="fld"><span>الوحدة</span><select id="lo-unit" class="sel"><option>قطعة</option><option>متر</option><option>م²</option><option>شيكارة</option><option>كيلو</option><option>علبة</option><option>لفة</option></select></label></div>' +
     '<div class="two">' +
-    '<label class="fld"><span>الكمية</span><input id="lo-qty" type="number" min="0" inputmode="decimal"></label>' +
-    '<label class="fld"><span>سعر شراء الوحدة (ج)</span><input id="lo-price" type="number" min="0" inputmode="decimal"></label></div>' +
+    '<label class="fld"><span>الكمية</span><input id="lo-qty" type="text" inputmode="decimal" min="0" inputmode="decimal"></label>' +
+    '<label class="fld"><span>سعر شراء الوحدة (ج)</span><input id="lo-price" type="text" inputmode="decimal" min="0" inputmode="decimal"></label></div>' +
     '<label class="fld"><span>من مشروع</span><select id="lo-proj" class="sel">' + projOptions21() + '</select></label>' +
     '<button type="button" class="btn primary" data-q21="loadd">أضف البواقي</button></div>' +
     '<div class="stats"><div class="stat"><small>قيمة البواقي بسعر الشراء</small><b>' + money21(total) + ' ج</b><em>' + store.leftovers.length + ' بند</em></div>' +
     '<div class="stat"><small>تقدير البيع (' + num(store.leftRate) + '%)</small><b>' + money21(resale) + ' ج</b><em>لو بعتها</em></div></div>' +
-    '<div class="card"><label class="fld"><span>نسبة تقدير البيع من سعر الشراء %</span><input id="lo-rate" type="number" min="0" max="100" inputmode="decimal" value="' + num(store.leftRate) + '" data-q21input="lo-rate"></label></div>' +
+    '<div class="card"><label class="fld"><span>نسبة تقدير البيع من سعر الشراء %</span><input id="lo-rate" type="text" inputmode="decimal" min="0" max="100" inputmode="decimal" value="' + num(store.leftRate) + '" data-q21input="lo-rate"></label></div>' +
     (rows ? '<div class="card"><div class="card-h"><h3>البواقي المسجلة</h3><span class="chip">' + store.leftovers.length + '</span></div><ul class="list">' + rows + '</ul></div>'
       : '<div class="card"><p class="muted" style="margin:0">لا بواقي مسجلة بعد.</p></div>'));
 }
@@ -62,7 +62,7 @@ function viewChangeOrders() {
     '<label class="fld"><span>المشروع</span><select id="co-proj" class="sel">' + projOptions21() + '</select></label>' +
     '<label class="fld"><span>وصف التغيير</span><input id="co-desc" placeholder="مثال: إضافة برواز جبس لسقف الرسيبشن"></label>' +
     '<div class="two">' +
-    '<label class="fld"><span>أثر التكلفة (ج) - موجب زيادة / سالب خصم</span><input id="co-cost" type="number" inputmode="decimal"></label>' +
+    '<label class="fld"><span>أثر التكلفة (ج) - موجب زيادة / سالب خصم</span><input id="co-cost" type="text" inputmode="decimal" inputmode="decimal"></label>' +
     '<label class="fld"><span>الحالة</span><select id="co-status" class="sel"><option>معلق</option><option>مقبول</option><option>مرفوض</option></select></label></div>' +
     '<button type="button" class="btn primary" data-q21="coadd">سجّل أمر التغيير</button></div>' +
     (sums ? '<div class="stats">' + sums + '</div>' : '') +
@@ -91,7 +91,7 @@ function viewColorLog() {
     '<label class="fld"><span>اسم اللون</span><input id="cl-name" placeholder="مثال: بيج هادئ"></label></div>' +
     '<div class="two">' +
     '<label class="fld"><span>النوع</span><select id="cl-kind" class="sel"><option>بلاستيك مائي</option><option>زيتي</option><option>لاكيه</option><option>ديكور</option></select></label>' +
-    '<label class="fld"><span>الكمية (لتر)</span><input id="cl-liters" type="number" min="0" inputmode="decimal"></label></div>' +
+    '<label class="fld"><span>الكمية (لتر)</span><input id="cl-liters" type="text" inputmode="decimal" min="0" inputmode="decimal"></label></div>' +
     '<label class="fld"><span>نسبة التخفيف</span><input id="cl-dil" placeholder="مثال: 10% ماء"></label>' +
     '<button type="button" class="btn primary" data-q21="cladd">سجّل اللون</button></div>' +
     (groups || '<div class="card"><p class="muted" style="margin:0">لا ألوان مسجلة بعد.</p></div>'));

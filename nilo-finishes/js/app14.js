@@ -10,17 +10,17 @@ function viewPaintCalc() {
     '<div class="page-h"><a class="btn ghost small" href="#/tools">' + icon('back', 'ic tiny') + ' الأدوات</a><h1>حاسبة الدهانات والسيراميك</h1></div>' +
     '<p class="muted">كميات تقريبية بنسبة هالك، بعدد العبوات والكراتين. راجع عبوة المنتج الفعلية قبل الشراء.</p>' +
     '<div class="card"><div class="card-h"><h3>' + icon('paint', 'ic tiny') + ' الدهانات</h3></div><div class="form"><div class="two">' +
-    '<label class="fld"><span>مساحة الحوائط (م²)</span><input type="number" id="pc-walls" value="250" min="0"></label>' +
-    '<label class="fld"><span>مساحة الأسقف (م²)</span><input type="number" id="pc-ceil" value="100" min="0"></label></div><div class="two">' +
+    '<label class="fld"><span>مساحة الحوائط (م²)</span><input type="text" inputmode="decimal" id="pc-walls" value="250" min="0"></label>' +
+    '<label class="fld"><span>مساحة الأسقف (م²)</span><input type="text" inputmode="decimal" id="pc-ceil" value="100" min="0"></label></div><div class="two">' +
     '<label class="fld"><span>عدد الأوجه</span><select id="pc-coats" class="sel"><option value="2">وجهان (الشائع)</option><option value="3">3 أوجه</option></select></label>' +
-    '<label class="fld"><span>تغطية اللتر للوجه (م²)</span><input type="number" id="pc-cov" value="10" min="1" step="any"></label></div>' +
+    '<label class="fld"><span>تغطية اللتر للوجه (م²)</span><input type="text" inputmode="decimal" id="pc-cov" value="10" min="1" step="any"></label></div>' +
     '<label class="fld"><span>حجم العبوة</span><select id="pc-bucket" class="sel"><option value="4">جالون 4 لتر</option><option value="15">برميل 15 لتر</option><option value="2.5">عبوة 2.5 لتر</option><option value="1">عبوة 1 لتر</option></select></label>' +
     '<button type="button" class="btn primary big" id="pc-go">احسب الدهان</button></div></div>' +
     '<div class="card"><div class="card-h"><h3>' + icon('tiles', 'ic tiny') + ' السيراميك والأرضيات</h3></div><div class="form"><div class="two">' +
-    '<label class="fld"><span>مساحة الأرضية (م²)</span><input type="number" id="pc-floor" value="100" min="0"></label>' +
-    '<label class="fld"><span>نسبة الهالك %</span><input type="number" id="pc-waste" value="10" min="0" max="30"></label></div><div class="two">' +
+    '<label class="fld"><span>مساحة الأرضية (م²)</span><input type="text" inputmode="decimal" id="pc-floor" value="100" min="0"></label>' +
+    '<label class="fld"><span>نسبة الهالك %</span><input type="text" inputmode="decimal" id="pc-waste" value="10" min="0" max="30"></label></div><div class="two">' +
     '<label class="fld"><span>مقاس اللوح</span><select id="pc-tile" class="sel"><option value="1.44">60×60 (كرتونة 1.44 م²)</option><option value="1.92">80×80 (كرتونة 1.92 م²)</option><option value="1.28">40×40 (كرتونة 1.28 م²)</option><option value="1.5">60×120 (كرتونة 1.44-1.5 م²)</option></select></label>' +
-    '<label class="fld"><span>تغطية الكرتونة (م²) - عدّلها من العبوة</span><input type="number" id="pc-box" value="1.44" min="0.1" step="any"></label></div>' +
+    '<label class="fld"><span>تغطية الكرتونة (م²) - عدّلها من العبوة</span><input type="text" inputmode="decimal" id="pc-box" value="1.44" min="0.1" step="any"></label></div>' +
     '<button type="button" class="btn primary big" id="pc-tgo">احسب السيراميك</button></div></div>' +
     '<div id="pc-result"></div>', 'tools');
 }
@@ -69,7 +69,7 @@ function cableFor(amps) {
 function viewLoads() {
   const rows = LOAD_DEVICES.map((d, i) =>
     '<div class="crow"><span>' + esc(d[0]) + ' <small class="muted">(' + d[1] + ' واط)</small></span>' +
-    '<input type="number" class="ld-qty" data-w="' + d[1] + '" min="0" max="20" value="0" placeholder="0" inputmode="numeric"></div>').join('');
+    '<input type="text" inputmode="decimal" class="ld-qty" data-w="' + d[1] + '" min="0" max="20" value="0" placeholder="0" inputmode="numeric"></div>').join('');
   return shell(
     '<div class="page-h"><a class="btn ghost small" href="#/tools">' + icon('back', 'ic tiny') + ' الأدوات</a><h1>حاسبة الأحمال الكهربائية</h1></div>' +
     '<p class="muted">حدد عدد كل جهاز لمعرفة إجمالي الحمل وقاطع وسلك مناسبين <b>استرشاديًا</b>.</p>' +
@@ -108,7 +108,7 @@ function viewDuration() {
     '<div class="page-h"><a class="btn ghost small" href="#/tools">' + icon('back', 'ic tiny') + ' الأدوات</a><h1>تقدير مدة التشطيب</h1></div>' +
     '<p class="muted">مدة تقريبية لكل مرحلة حسب مساحة الوحدة وطاقم عمل نموذجي.</p>' +
     '<div class="card"><div class="form"><div class="two">' +
-    '<label class="fld"><span>مساحة الوحدة (م²)</span><input type="number" id="du-area" value="120" min="10"></label>' +
+    '<label class="fld"><span>مساحة الوحدة (م²)</span><input type="text" inputmode="decimal" id="du-area" value="120" min="10"></label>' +
     '<label class="fld"><span>حجم الطاقم</span><select id="du-crew" class="sel"><option value="1">عادي (صنايعي + مساعد)</option><option value="1.4">مضاعف (طاقمان)</option><option value="0.7">صغير / عمل متقطع</option></select></label></div>' +
     '<button type="button" class="btn primary big" id="du-go">قدّر المدة</button></div></div>' +
     '<div id="du-result"></div>', 'tools');

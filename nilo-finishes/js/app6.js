@@ -187,7 +187,7 @@ function viewSitePlan(pid) {
       '<ul class="list">' + payRows + '</ul>' +
       '<div class="kv" style="margin-top:6px"><span>المحصل</span><b>' + money(pr.pd) + ' من ' + money(pr.pt) + '</b></div>' +
       '<div class="three" style="margin-top:8px"><label class="fld"><span>اسم الدفعة</span><input id="pay-name" placeholder="مثال: دفعة المحارة"></label>' +
-      '<label class="fld"><span>المبلغ (ج)</span><input id="pay-amount" type="number" min="0" inputmode="decimal"></label>' +
+      '<label class="fld"><span>المبلغ (ج)</span><input id="pay-amount" type="text" inputmode="decimal" min="0" inputmode="decimal"></label>' +
       '<label class="fld"><span>تاريخ الاستحقاق</span><input id="pay-due" type="date"></label></div>' +
       '<div class="row wrap"><button type="button" class="btn primary small" data-q6="payadd:' + p.id + '">إضافة دفعة</button>' +
       '<button type="button" class="btn ghost small" data-q6="paydef:' + p.id + '">قسّم متوسط الميزانية على 4 دفعات</button></div>' +
@@ -269,7 +269,7 @@ function viewSiteWorkers(pid) {
     acc('sw-add', 'أضف عاملًا',
       '<div class="three"><label class="fld"><span>الاسم</span><input id="wk-name" placeholder="مثال: عم محمود"></label>' +
       '<label class="fld"><span>الصنعة</span><input id="wk-trade" placeholder="مثال: محار"></label>' +
-      '<label class="fld"><span>اليومية (ج)</span><input id="wk-wage" type="number" min="0" inputmode="decimal"></label></div>' +
+      '<label class="fld"><span>اليومية (ج)</span><input id="wk-wage" type="text" inputmode="decimal" min="0" inputmode="decimal"></label></div>' +
       '<button type="button" class="btn primary small" data-q6="wadd:' + p.id + '">إضافة</button>', true) +
     acc('sw-list', 'الفريق والمستحقات', '<ul class="list">' + rows + '</ul>' +
       '<div class="kv big" style="margin-top:6px"><span>إجمالي المستحق للعمال</span><b>' + money(totDue) + '</b></div>' +

@@ -22,14 +22,14 @@ function viewAluminum() {
   });
   const rows = a.rows.map((r, i) =>
     '<li><div class="grow"><input class="input" value="' + esc(r.n || '') + '" data-q20row="' + i + ':n" placeholder="البند">' +
-    '<div class="two" style="margin-top:6px"><label class="fld"><span>العرض (م)</span><input type="number" class="input" min="0" step="0.05" value="' + num(r.w) + '" data-q20row="' + i + ':w"></label>' +
-    '<label class="fld"><span>الارتفاع (م)</span><input type="number" class="input" min="0" step="0.05" value="' + num(r.h) + '" data-q20row="' + i + ':h"></label></div>' +
-    '<label class="fld"><span>العدد</span><input type="number" class="input" min="0" value="' + num(r.q) + '" data-q20row="' + i + ':q"></label></div>' +
+    '<div class="two" style="margin-top:6px"><label class="fld"><span>العرض (م)</span><input type="text" inputmode="decimal" class="input" min="0" step="0.05" value="' + num(r.w) + '" data-q20row="' + i + ':w"></label>' +
+    '<label class="fld"><span>الارتفاع (م)</span><input type="text" inputmode="decimal" class="input" min="0" step="0.05" value="' + num(r.h) + '" data-q20row="' + i + ':h"></label></div>' +
+    '<label class="fld"><span>العدد</span><input type="text" inputmode="decimal" class="input" min="0" value="' + num(r.q) + '" data-q20row="' + i + ':q"></label></div>' +
     '<button type="button" class="icon-btn" data-q20="aludel:' + i + '">' + icon('trash') + '</button></li>').join('');
   return pg('حاسبة الألوميتال',
     '<p class="muted">المساحة والزجاج وطول القطاعات من مقاسات الشبابيك والأبواب. أرقام استرشادية وسعر المتر من عندك.</p>' +
     '<div class="card"><ul class="list">' + rows + '</ul><button type="button" class="btn ghost small" data-q20="aluadd">+ أضف بندًا</button></div>' +
-    '<div class="card"><label class="fld"><span>سعر متر الألوميتال (ج.م/م²) من عرض المورد</span><input type="number" id="al-price" min="0" value="' + price + '" data-q20input="al-price"></label></div>' +
+    '<div class="card"><label class="fld"><span>سعر متر الألوميتال (ج.م/م²) من عرض المورد</span><input type="text" inputmode="decimal" id="al-price" min="0" value="' + price + '" data-q20input="al-price"></label></div>' +
     '<div class="stats"><div class="stat"><small>إجمالي المساحة</small><b>' + fmt20(area) + '</b><em>م² · ' + pcs + ' قطعة</em></div>' +
     '<div class="stat"><small>التكلفة التقريبية</small><b>' + money20(area * price) + '</b><em>ج.م</em></div></div>' +
     '<div class="card"><ul class="list"><li><div class="grow"><b>مساحة الزجاج</b><br><small>بعد خصم 5 سم للإطار من كل جهة</small></div><b>' + fmt20(glass) + ' م²</b></li>' +
@@ -92,7 +92,7 @@ function viewFlatCmp() {
     return { price, area, fin, total, per: area ? total / area : 0 };
   }
   const A = side('a', c.a), B = side('b', c.b);
-  const field = (k, f, lab, v, step) => '<label class="fld"><span>' + lab + '</span><input type="number" min="0" step="' + (step || 1) + '" value="' + v + '" data-q20input="fc-' + k + '-' + f + '"></label>';
+  const field = (k, f, lab, v, step) => '<label class="fld"><span>' + lab + '</span><input type="text" inputmode="decimal" min="0" step="' + (step || 1) + '" value="' + v + '" data-q20input="fc-' + k + '-' + f + '"></label>';
   const both = A.area > 0 && B.area > 0;
   const better = !both ? '' : A.per === B.per ? 'التكلفتان متساويتان للمتر.' : (A.per < B.per ? esc(c.a.n) : esc(c.b.n)) + ' أرخص للمتر بفارق ' + money20(Math.abs(A.per - B.per)) + ' ج.م/م²';
   return pg('مقارنة شقتين',
