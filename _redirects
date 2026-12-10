@@ -1,6 +1,8 @@
 # stories: the old build linked to /stories/stories/<slug> (a folder inside the folder)
-/stories/stories/hatshepsut.html /stories/hatshepsut-punt/ 301
-/stories/hatshepsut.html /stories/hatshepsut-punt/ 301
+/stories/stories/hatshepsut.html /stories/hatshepsut/ 301
+/stories/hatshepsut-punt/ /stories/hatshepsut/ 301
+/stories/hatshepsut-punt /stories/hatshepsut/ 301
+/stories/hatshepsut.html /stories/hatshepsut/ 301
 /stories/stories/* /stories/:splat 301
 /products/ /catalog/ 301
 /products/index.html /catalog/ 301
