@@ -27,7 +27,7 @@
   var smooth = function (x) { return x * x * (3 - 2 * x); };
 
   /* timeline, ms */
-  var T = { load: 3600, flip: 2200, settle: 1500, scroll: 15600, tail: 1900 };
+  var T = { load: 2200, flip: 2200, settle: 1500, scroll: 15600, tail: 1900 };
   T.flipEnd = T.load + T.flip;
   T.scrollStart = T.flipEnd + T.settle * 0.55;
   T.scrollEnd = T.scrollStart + T.scroll;

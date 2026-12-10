@@ -346,15 +346,38 @@ html, body {
   color: rgba(214,186,120,.62);
 }
 
+/* the frame is the volume's own silhouette: it sits inside .nw-closed, so it
+   takes the book's box and its 1.27deg tilt without measuring anything */
+.nw-status-frame {
+  position: absolute; inset: 0; pointer-events: none; z-index: 90;
+  padding: 1.5px; border-radius: 3px;
+  background: conic-gradient(from -90deg,
+    rgba(246,231,187,1) calc(var(--rail, 0) * 1%),
+    rgba(201,162,75,.2) 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  filter: drop-shadow(0 0 9px rgba(246,231,187,.45));
+}
+/* the head of the line */
+.nw-status-frame::after {
+  content: ""; position: absolute; width: 9px; height: 9px; border-radius: 50%;
+  margin: -4.5px 0 0 -4.5px; left: 0; top: 0;
+  background: #f8ecc4;
+  box-shadow: 0 0 12px 3px rgba(248,236,196,.6), 0 0 3px 1px rgba(255,255,255,.8);
+  offset-path: inset(0); offset-distance: calc(var(--rail, 0) * 100%);
+  offset-rotate: 0deg;
+}
+/* the words go on the paper under the book, never over a drawing */
 .nw-status {
-  position: absolute; left: 5.3%; bottom: 12%;
-  width: 210px; text-align: left;
+  position: absolute; left: 0; right: 0; bottom: 6%; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
 }
 .nw-status-label {
-  font-family: Amiri, serif; font-size: 13px; color: rgba(214,192,148,.55);
-  margin-bottom: 9px; letter-spacing: .02em;
+  font-family: Amiri, serif; font-size: 15px; color: rgba(232,207,148,.85);
+  letter-spacing: .02em; line-height: 1.5;
 }
-.nw-rail { display: none; }
 .nw-caption {
   margin-top: 12px;
   font-family: Amiri, serif; font-size: 11px; letter-spacing: .16em;
