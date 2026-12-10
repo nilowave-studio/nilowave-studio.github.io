@@ -59,17 +59,34 @@ function viewMore() {
 
 /* ---------- how to use ---------- */
 function viewHowto() {
+  var times = [1, 5, 9, 17];
+  var chs = ['المكتبة: ٦٠ خامة بأسعار مصرية', 'الخامة: السعر والماركات ومقاس الوحدة', 'حاسبة الكمية: مقاس الغرفة', 'احفظ البند، والإجمالي يتجمّع'];
+  var chHtml = chs.map(function (x, i) {
+    var mm = Math.floor(times[i] / 60), sec = times[i] % 60;
+    var lbl = (mm < 10 ? '0' : '') + mm + ':' + (sec < 10 ? '0' : '') + sec;
+    return '<li><button class="ht-ch" type="button" data-t="' + times[i] + '"><span class="ht-t">' + lbl + '</span><span>' + x + '</span></button></li>';
+  }).join('');
   return shell('<div class="page-h"><h1>كيفية الاستخدام</h1></div>' +
-    '<div class="card"><div class="ht-vid"><video id="ht-v" controls playsinline preload="none" poster="media/howto-ar.jpg">' +
-    '<source src="media/howto-ar.mp4" type="video/mp4">متصفحك لا يستطيع تشغيل الفيديو.</video></div>' +
-    '<p class="muted">فيديو قصير بلا صوت: من المكتبة إلى إضافة بند في مشروع وحساب التكلفة. أقل من نصف دقيقة.</p></div>' +
+    '<div class="card ht-card"><div class="ht-vid"><video id="ht-v" controls playsinline preload="none" poster="media/howto-ar.jpg" width="540" height="1168">' +
+    '<source src="media/howto-ar.mp4" type="video/mp4">متصفحك لا يستطيع تشغيل الفيديو.</video>' +
+    '</div>' +
+    '<p class="ht-cap">ديمو ٢٤ ثانية مسجّل من التطبيق نفسه: من المكتبة إلى بند محسوب داخل مشروع. الكابشنات على الشاشة، ومفيش تعليق صوتي.</p></div>' +
+    '<div class="card"><h3>اللي هتشوفه</h3><ol class="ht-chapters">' + chHtml + '</ol></div>' +
     '<div class="card"><h3>أربع خطوات</h3><ol class="ht-steps">' +
     '<li>افتح «المكتبة» واختر الخامة. كل خامة فيها نطاق سعر وماركات ومقاسات الوحدة.</li>' +
-    '<li>ابدأ مشروعًا جديدًا وأضف البنود: الكمية والمقاس والسعر، والتطبيق يحسب الإجمالي.</li>' +
-    '<li>استخدم الحاسبات للدهانات والسيراميك والخرسانة والألوميتال قبل ما تشتري.</li>' +
-    '<li>كل ما تحفظه يبقى على جهازك، وتقدر تصدّر المشروع CSV أو PDF للعميل.</li>' +
+    '<li>افتح الخامة وشوف سعرها ومقاس الوحدة قبل ما تحسب أي حاجة.</li>' +
+    '<li>استخدم حاسبة الكمية: اكتب مقاس الغرفة، والتطبيق يطلع الكمية والتكلفة بالجنيه.</li>' +
+    '<li>احفظ البند في المشروع، والإجمالي يتجمّع لوحده. كل حاجة تبقى على جهازك وتقدر تصدّر CSV أو PDF.</li>' +
     '</ol></div>', 'more');
 }
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.ht-ch');
+  if (!b) return;
+  var v = document.getElementById('ht-v');
+  if (!v) return;
+  v.currentTime = Number(b.getAttribute('data-t')) || 0;
+  if (v.play) { try { v.play(); } catch (err) {} }
+});
 
 /* ---------- global search ---------- */
 function nrm(s) {
