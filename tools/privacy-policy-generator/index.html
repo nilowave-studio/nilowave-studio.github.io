@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="build" content="d4b0ef48">
+<meta name="build" content="6ad91e46">
 <script>try{if(localStorage.getItem("nw-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <script src="/assets/js/events.js" defer></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -36,7 +36,7 @@ select{flex:1;min-width:0;background:none;border:0;color:var(--text);font:inheri
 .cta{margin-top:22px;text-align:center;font-size:13px;color:var(--mute)}
 .cta a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(var(--rgb-201-162-75),.4)}
 footer{margin-top:34px;text-align:center;font-size:12px;color:var(--kt-6c768a)}
-@media(max-width:380px){.row{grid-template-columns:1fr}h1{font-size:32px}}
+@media(max-width:560px){.row{grid-template-columns:1fr}h1{font-size:32px}}
 
 .tbl{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}.tbl th,.tbl td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}.tbl th{color:var(--mute);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.08em}.tbl td:last-child,.tbl th:last-child{text-align:right}.tbl tr.best td{color:var(--gold);font-weight:600}
 textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit;font-size:16px;padding:12px}
@@ -129,7 +129,7 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
 <p class="draftnote"><strong>This tool produces a draft, not legal advice.</strong> It cannot know what your site really does, and no lawyer has read what it writes. Check every sentence and have a lawyer review it before you publish.</p>
 <form id="pp_form" data-nosubmit novalidate>
 <div class="f"><label for="pp_name">Business or website name</label><div class="in"><input id="pp_name" placeholder="Northwind Studio"></div></div>
-<div class="row"><div class="f"><label for="pp_site">Website address</label><div class="in"><input id="pp_site" placeholder="northwind.example"></div></div><div class="f"><label for="pp_mail">Contact email</label><div class="in"><input id="pp_mail" type="email" placeholder="hello@northwind.example"></div></div></div>
+<div class="row"><div class="f"><label for="pp_site">Website address</label><div class="in"><input id="pp_site" placeholder="northwind.example"></div></div><div class="f"><label for="pp_mail">Contact email</label><div class="in"><input id="pp_mail" type="email" placeholder="you@example.com"></div></div></div>
 <div class="row"><div class="f"><label for="pp_ctry">Where you operate</label><div class="in"><select id="pp_ctry">
 <option value="European Union or EEA">European Union or EEA</option>
 <option value="United Kingdom">United Kingdom</option>
@@ -194,7 +194,7 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
 <option value="no">No</option>
 </select></div></div></div>
 
-<div class="f"><label for="pp_third">Services you use, separated by commas</label><div class="in"><input id="pp_third" placeholder="Buttondown for email, Cloudflare for hosting, OpenAI for the assistant"></div></div>
+<div class="f"><label for="pp_third">Services you use, separated by commas</label><div class="in"><input id="pp_third" placeholder="Email, hosting, AI"></div></div>
 </form>
 
 <button class="btn" id="pp_print" type="button">Print / save as PDF</button>
