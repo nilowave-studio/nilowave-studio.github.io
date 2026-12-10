@@ -1,7 +1,7 @@
 /* ============================================================================
    text-layer.js — the real text of the book, set into the page's own lower
-   band. PHONE ONLY (<820px) and only when asked for (?tl=1) until the panel is
-   approved, so a public page never shows the same words twice.
+   band. PHONE ONLY (<820px). The panel is live: it paints over the burnt-in
+   type of the artwork, so the same words are never on the page twice.
 
    Geometry comes from /stories/p/<ep>/panel.json, measured from the artwork
    itself: panel_band is the strip that must be painted over, bg is its colour.
