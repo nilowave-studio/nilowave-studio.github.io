@@ -12,7 +12,11 @@
   "use strict";
 
   var Q = new URLSearchParams(location.search);
-  if (Q.has("capture")) return;                          /* frame-exact renders stay untouched */
+  if (Q.has("capture")) return;
+  /* KILL SWITCH: the layer is only drawn when asked for (?tl=1). While the
+     burnt-in text is still part of the artwork, a page that shows both is a
+     page with the same words twice — so the public page draws neither. */
+  if (Q.get("tl") !== "1") return;                          /* frame-exact renders stay untouched */
   if (!window.matchMedia("(max-width: 819px)").matches) return;  /* desktop untouched */
   if (!window.NwPaper || !window.NwPaper.mount) return;
 

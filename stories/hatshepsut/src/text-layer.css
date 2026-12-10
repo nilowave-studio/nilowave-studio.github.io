@@ -7,12 +7,12 @@
 
   /* one page per row, and the row is now taller than the screen:
      the illustration first, its text right underneath, then the next page. */
-  .nw-row {
+  .has-page-text .nw-row {
     height: auto;
     flex-direction: column;
     gap: 0;
   }
-  .nw-row > .nw-sheet {
+  .has-page-text .nw-row > .nw-sheet {
     flex: 0 0 auto;
     /* the height the sheet had before: the viewport minus its top/bottom inset */
     height: calc(var(--bh) * .91);
@@ -20,7 +20,7 @@
 
   /* the text continues the page's own panel: same colour as the bottom of the
      artwork, same type, so the illustration and the text read as one page */
-  .nw-page-text {
+  .has-page-text .nw-page-text {
     box-sizing: border-box;
     width: 100%;
     padding: 20px 22px 40px;
@@ -37,15 +37,15 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
-  .nw-page-text p {
+  .has-page-text .nw-page-text p {
     margin: 0 0 0.9em;
     -webkit-user-select: text;
     user-select: text;
   }
-  .nw-page-text p:last-child { margin-bottom: 0; }
+  .has-page-text .nw-page-text p:last-child { margin-bottom: 0; }
 
   /* the cover page's four title lines, not a paragraph flow */
-  .nw-page-text[data-page="1"] p {
+  .has-page-text .nw-page-text[data-page="1"] p {
     margin: 0 0 0.45em;
     font-weight: 700;
     letter-spacing: 0;
