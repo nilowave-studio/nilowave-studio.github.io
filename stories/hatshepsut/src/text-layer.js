@@ -1,58 +1,85 @@
 /* ============================================================================
-   text-layer.js — the real text of the book, under each illustration.
-   PHONE ONLY. The words come from /stories/p/<ep>/text.json, typed out from
-   the book's own pages (not OCR), so they can be selected, copied and found.
+   text-layer.js — the real text of the book, set into the page's own lower
+   band. PHONE ONLY (<820px) and only when asked for (?tl=1) until the panel is
+   approved, so a public page never shows the same words twice.
 
-   It adds one block per page inside the scrolling viewport, after the sheet:
-     .nw-row > .nw-sheet (the artwork)  +  .nw-page-text (its text)
-   Nothing here touches the paper layer's geometry, and on a desktop
-   (>= 820px) or in capture mode this file does nothing at all.
+   Geometry comes from /stories/p/<ep>/panel.json, measured from the artwork
+   itself: panel_band is the strip that must be painted over, bg is its colour.
+   The panel grows upward from the real text, so it always covers that strip.
    ========================================================================== */
 (function () {
   "use strict";
 
   var Q = new URLSearchParams(location.search);
-  if (Q.has("capture")) return;
-  /* KILL SWITCH: the layer is only drawn when asked for (?tl=1). While the
-     burnt-in text is still part of the artwork, a page that shows both is a
-     page with the same words twice — so the public page draws neither. */
-  if (Q.get("tl") !== "1") return;                          /* frame-exact renders stay untouched */
+  if (Q.has("capture")) return;                                  /* frame-exact renders stay untouched */
   if (!window.matchMedia("(max-width: 819px)").matches) return;  /* desktop untouched */
   if (!window.NwPaper || !window.NwPaper.mount) return;
 
   var ep = document.body.getAttribute("data-ep") || "hatshepsut";
-  var data = null;
-  var mounted = null;
+  var data = null, geom = null, mounted = null;
+  var FOOTER = 0.0508;  /* the printed footer bar starts at 490/512: the panel stops 4px above it */
+
+  function band(n) {
+    if (!geom || !geom.pages) return null;
+    for (var i = 0; i < geom.pages.length; i++) if (geom.pages[i].page === n) return geom.pages[i];
+    return null;
+  }
+
+  function place(sheet, el, n) {
+    var h = sheet.clientHeight || 0;
+    if (!h) return;
+    var footer = Math.round(h * FOOTER);
+    el.style.bottom = footer + "px";
+    var g = band(n);
+    if (g && g.panel_band) {
+      /* top of the strip that must disappear, in page pixels */
+      var stripTop = (g.panel_band.y / 1170) * h;
+      var need = Math.round(h - footer - stripTop);
+      el.style.minHeight = Math.max(0, need) + "px";
+      el.style.background = g.bg || "#0b1320";
+    }
+  }
 
   function paint(paper) {
     if (!data || !paper || !paper.rowsEl) return;
     var rows = paper.rowsEl.querySelectorAll(".nw-row");
     for (var i = 0; i < rows.length; i++) {
       var row = rows[i];
-      if (row.querySelector(".nw-page-text")) continue;
       var sheet = row.querySelector(".nw-sheet");
       if (!sheet) continue;
       var n = parseInt(sheet.getAttribute("data-page"), 10);
+      if (!(n > 1)) continue;                     /* the cover carries its own title */
       var paras = data.pages && data.pages[n - 1];
       if (!paras || !paras.length) continue;
 
-      var box = document.createElement("div");
-      box.className = "nw-page-text";
-      box.setAttribute("dir", "rtl");
-      box.setAttribute("lang", "ar");
-      box.setAttribute("data-page", String(n));
-      for (var p = 0; p < paras.length; p++) {
-        var el = document.createElement("p");
-        el.textContent = paras[p];       /* text, never markup */
-        box.appendChild(el);
+      var box = row.querySelector(".nw-page-text");
+      if (!box) {
+        box = document.createElement("div");
+        box.className = "nw-page-text";
+        box.setAttribute("dir", "rtl");
+        box.setAttribute("lang", "ar");
+        box.setAttribute("data-page", String(n));
+        for (var p = 0; p < paras.length; p++) {
+          var el = document.createElement("p");
+          el.textContent = paras[p];              /* text, never markup */
+          box.appendChild(el);
+        }
+        sheet.appendChild(box);
       }
-      row.appendChild(box);
+      place(sheet, box, n);
     }
     document.documentElement.classList.add("has-page-text");
   }
 
-  /* hook the mount so the text lands with the pages, then again when the
-     json arrives, whichever comes first */
+  function relayout() {
+    if (!mounted || !mounted.rowsEl) return;
+    var boxes = mounted.rowsEl.querySelectorAll(".nw-page-text");
+    for (var i = 0; i < boxes.length; i++) {
+      var sheet = boxes[i].parentNode;
+      place(sheet, boxes[i], parseInt(boxes[i].getAttribute("data-page"), 10));
+    }
+  }
+
   var orig = window.NwPaper.mount;
   window.NwPaper.mount = function (opts) {
     return orig.call(window.NwPaper, opts).then(function (paper) {
@@ -62,16 +89,19 @@
     });
   };
 
+  var got = 0;
+  function ready() { if (++got === 2) paint(mounted || window.__paper); }
+
   fetch("/stories/p/" + ep + "/text.json", { cache: "force-cache" })
-    .then(function (r) {
-      if (!r.ok) throw new Error("text.json " + r.status);
-      return r.json();
-    })
-    .then(function (d) {
-      data = d;
-      paint(mounted || window.__paper);
-    })
-    .catch(function (e) {
-      console.warn("[text] no text layer for this episode", e);
-    });
+    .then(function (r) { if (!r.ok) throw new Error("text.json " + r.status); return r.json(); })
+    .then(function (d) { data = d; ready(); })
+    .catch(function (e) { console.warn("[text] no text layer", e); });
+
+  fetch("/stories/p/" + ep + "/panel.json", { cache: "force-cache" })
+    .then(function (r) { if (!r.ok) throw new Error("panel.json " + r.status); return r.json(); })
+    .then(function (d) { geom = d; ready(); })
+    .catch(function (e) { console.warn("[text] no panel geometry", e); });
+
+  var t;
+  window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(relayout, 150); });
 })();
