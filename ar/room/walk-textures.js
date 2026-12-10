@@ -34,6 +34,10 @@
     m.map = t;
     if (!keepNormal) m.normalMap = null;
     m.color = new THREE.Color(tint);
+    /* the photo carries the pores, so a highlight breaks up instead of running
+       across a smooth face like plastic */
+    m.roughness = 0.95;
+    m.metalness = 0;
     /* the corridor is dark; a little self-lit colour keeps the carving readable
        in the stretches between the wall washes without flattening it */
     m.emissiveMap = t;

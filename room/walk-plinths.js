@@ -20,6 +20,15 @@
   ];
 
   var stoneMat = new THREE.MeshStandardMaterial({ color: 0x7a5a35, roughness: 0.95, metalness: 0 });
+  /* real sandstone blocks on the plinths, so the lit band on a base reads as stone
+     with grain, not a smooth blob of light */
+  var stoneTex = new THREE.TextureLoader().load("/room/tex/door-stone-512.webp");
+  stoneTex.wrapS = stoneTex.wrapT = THREE.MirroredRepeatWrapping;
+  stoneTex.colorSpace = THREE.SRGBColorSpace;
+  stoneTex.repeat.set(1.6, 1.6);
+  stoneTex.anisotropy = 1;
+  stoneMat.map = stoneTex;
+  stoneMat.needsUpdate = true;
   var darkMat  = new THREE.MeshStandardMaterial({ color: 0x2a221a, roughness: 0.85, metalness: 0 });
 
   function plateTexture(name) {
