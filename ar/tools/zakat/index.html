@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="982552f9">
+<meta name="build" content="3db7abca">
 <script>try{if(localStorage.getItem("nw-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <script src="/assets/js/events.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -59,6 +59,17 @@ input:focus,select:focus{outline:none;border-color:var(--gold)}
 .result{margin-top:22px;background:var(--ink);border:1px solid var(--gold);border-radius:12px;padding:18px;display:none}
 .result.show{display:block}
 .result .big{font-size:1.5rem;font-weight:700;color:var(--gold)}
+/* a figure and its unit never split across lines, and each fact gets its own line */
+.result .zk-line{margin:0 0 4px}
+.result .zk-sub{margin:0 0 12px}
+.result .zk-amount{margin:2px 0 0;font-size:1.25em;font-weight:700;color:var(--gold)}
+.result .zk-val{white-space:nowrap}
+.result .num{white-space:nowrap}
+@media (max-width:420px){
+  .result{padding:14px}
+  .result .zk-amount{font-size:1.15em}
+}
+
 .note{font-size:.85rem;color:var(--mist);margin-top:16px}
 .note a{color:var(--nile)}
 .warn{color:var(--kt-e0b45a)}

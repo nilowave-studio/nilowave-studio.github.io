@@ -29,7 +29,7 @@ document.getElementById('s-type').addEventListener('change', function(){
 });
 
 function fmt(n){ return n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.charAt(+d)}).replace(/\./g,'٫'); }
-function money(n){ return '<span class="num">' + fmt(n) + '</span> جنيه'; }
+function money(n){ return '<span class="zk-val"><span class="num">' + fmt(n) + '</span>&#160;جنيه</span>'; }
 function pct(x){ var t=fmt(x); if(t.indexOf('٫')>-1) t=t.replace(/٠+$/,'').replace(/٫$/,''); return t + '٪'; }
 function show(id, html){ var el=document.getElementById(id); el.innerHTML=html; el.classList.add('show'); }
 function val(id){ var v=parseFloat(document.getElementById(id).value); return isNaN(v)?0:v; }
@@ -58,8 +58,10 @@ function calcMoney(){
     html = '<p>الوعاء الزكوي (' + money(total) + ') أقل من النصاب (' + money(n) + ') — <span class="big">لا زكاة مستحقة</span>.</p>';
   } else {
     var z = total * rate;
-    html = '<p>الوعاء الزكوي: ' + money(total) + ' (النصاب: ' + money(n) + ')</p>';
-    html += '<p>الزكاة المستحقة (' + pct(rate*100) + '): <span class="big">' + money(z) + '</span></p>';
+    html = '<p class="zk-line">الوعاء الزكوي: ' + money(total) + '</p>';
+    html += '<p class="zk-sub">(النصاب: ' + money(n) + ')</p>';
+    html += '<p class="zk-line">الزكاة المستحقة (' + pct(rate*100) + ')</p>';
+    html += '<p class="zk-amount">' + money(z) + '</p>';
   }
   show('m-result', html);
 }
