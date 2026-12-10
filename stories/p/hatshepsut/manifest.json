@@ -1,0 +1,133 @@
+{
+ "ep": "hatshepsut",
+ "title": "حتشبسوت ورحلة بونت",
+ "count": 12,
+ "w": 827,
+ "h": 1170,
+ "aspect": 0.706838,
+ "format": "webp",
+ "base": "/stories/p/hatshepsut/",
+ "pages": [
+  {
+   "n": 1,
+   "file": "01.webp",
+   "w": 827,
+   "h": 1170,
+   "bytes": 89018,
+   "sha256": "43f607b709e3242f",
+   "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQBACdASoWAB8APwFur1ArJiQiqA1RYCAJQBOgAeU/Yb6Acx1kkVVExdEVLF5pAAD+qkkUdwvyyN39igJqF536Jmgm+Y3UrpTRJZlW9qg0X99QjdDbFcc4pqCy+hmfgK0VODEEYzWpvI6dMwBB28p2lyxNccAA",
+   "lqip_bytes": 138
+  },
+  {
+   "n": 2,
+   "file": "02.webp",
+   "w": 827,
+   "h": 1170,
+   "bytes": 79710,
+   "sha256": "f8dbfd0695d5d818",
+   "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABwBQCdASoWAB8APwFkrk8rJSQiMBgMAWAgCWUAyrQMKwP1AnUrobKZ6+NuQjjGagwS3HrAAP7w33aq0s1H1MG7VCGQiqGmQ/ueLw/uGPhTkzx8wAEJLn6+L812mlAAhc1sGhklxE8dA1uybLMAAA==",
+   "lqip_bytes": 130
+  },
+  {
+   "n": 3,
+   "file": "03.webp",
+   "w": 827,
+   "h": 1170,
+   "bytes": 117926,
+   "sha256": "98b046b16af0ef37",
+   "lqip": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABwBQCdASoWAB8APwFur1CrJiQisBgIAWAgCWYAsR9VwaoH0ajUc8cG7+X4FIcL1PBZhOwAAP7lmigoZ0aITOqZPGIcWBeapK4vHke5StUdxuz/EvjTseROHqhD60suVpbCVmQi1o8TbavTVvhu0qTX+FoiGeYDhtWPDavJrL2NqT7YToUs8aHDiB9Dl+MZuYFdgAAA",
+   "lqip_bytes": 168
+  },
+  {
+   "n": 4,
+   "file": "04.webp",
+   "w": 827,
+   "h": 1170,
+   "bytes": 149380,
+   "sha256": "81943edfff4fed2c",
+   "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABwBACdASoWAB8APv1mrk6rJSSiMBgMAWAfiUATpljoK1w+YrwqWIjFqb3XsAD+OkPibBW6ICZkeRLmEO0WSpmbN3fzjflyZRPl2KnfcDwwBTq/OMiUmgZEZCA6W6KyKHf5DfObqtztFPhj6VN+Ogxb6Q6t0OVSv0A9AjEfe3IcPx2U/6AAAA==",
+   "lqip_bytes": 154
+  },
+  {
+   "n": 5,
+   "file": "05.webp",
+   "w": 827,
+   "h": 1170,
+   "bytes": 112536,
+   "sha256": "44713ab6f5507f3c",
+   "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADQBACdASoWAB8APwFwrVCrJiQiqA1RYCAJYgCdAAoNa1RMULdAEF5h7xX8TRof4AD545Tm0nkCowUuxyy9SavGpWDqwqLG8qQx3ItEXSLiZXBQvq8hRfCARka6ckkNyLsuJQ6q0LcwA1Is0mRpc1gzD5WXajj7bEeqJJK9FwAAAA==",
+   "lqip_bytes": 148
+  },
+  {
+   "n": 6,
+   "file": "06.webp",
+   "w": 827,
+   "h": 1170,
+   "bytes": 161288,
+   "sha256": "18d8e781d0caa30b",
+   "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwBACdASoWAB8APwFwsVGrJiSiqAqpYCAJQBWEK5AmPoVhW5Ulg75/11U1nepAzAAA/myGSbQcmZJtdizlQanR1OZlI76CRVbP5OuugYeaTTPy1Sb5zVtKodemMUZCXBy+6lfa4Py5+UxKubHKNKRkY2vx6jxRFq4CkAdCrYo0GY2Xovd2xAAA",
+   "lqip_bytes": 156
+  },
+  {
+   "n": 7,
+   "file": "07.webp",
+   "w": 827,
+   "h": 1170,
+   "bytes": 125742,
+   "sha256": "0e8cc170f2d5f664",
+   "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAQBQCdASoWAB8APwF4s1QrJySjKAgBYCAJQBhQAfYclAYBWUGs/B83euKxGOOJknwAAPKEw8IM3grEqfJUXK8nrIcJPRGgOvWrBkarn1FZhA61b37P/IiR/K6ZUoG5vggHms6fEig7dC/90EelYgZxcUh9cNfGkS0MKZrcuekcLWYgAAA=",
+   "lqip_bytes": 152
+  },
+  {
+   "n": 8,
+   "file": "08.webp",
+   "w": 827,
+   "h": 1170,
+   "bytes": 156456,
+   "sha256": "56b138a85476452a",
+   "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAwBQCdASoWAB8APwFurlCrJiQiqA1RYCAJQBYj2+At+XiZv8LrSV2bhpp5d3Nrm1p5gAD+5/LPVq1oyah5ezdl2ZoPgv46Qe9wN+mZ8I63C+VyFtBRoxOtH0pFgI02BM9P30OHIWyoGbA6G/HGx8fVuGaAZPjsHHinlv+iKesK9l5NMREAAA==",
+   "lqip_bytes": 154
+  },
+  {
+   "n": 9,
+   "file": "09.webp",
+   "w": 827,
+   "h": 1170,
+   "bytes": 134506,
+   "sha256": "66715656698f3292",
+   "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADQBACdASoWAB8APwFurlArJiQiqA1RYCAJQBOgAel3UiCSCoZlmMQ8Ol2uIBYAAAD+dq7UEPYe7qv/8hTiWjy0JhxG2euPQuTZCxQGyvhd0OhG14xfskei+vOpZDxyPyirWAjFOyyhniIC9qfhAgAA",
+   "lqip_bytes": 132
+  },
+  {
+   "n": 10,
+   "file": "10.webp",
+   "w": 827,
+   "h": 1170,
+   "bytes": 118538,
+   "sha256": "6e289ded74b896bf",
+   "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABwBQCdASoWAB8APwF0rlKrJqQiqAqpYCAJZAC7AAtVlrLJAH5IT1PBx6TCSsqq2ye1pREwAP6RlUQPVgGQEf00VjFBQ0wCLr5+6GglAsePIWSL+UL/HYT4oPo3euyHK2PuQH7EQ3bv4CnR+ccKShzHvbG/h8OhkotrsetEnHuoa1ttto5QiY/1abKY+UHv1ReVF/8oAAAAAA==",
+   "lqip_bytes": 172
+  },
+  {
+   "n": 11,
+   "file": "11.webp",
+   "w": 827,
+   "h": 1170,
+   "bytes": 121674,
+   "sha256": "fc4373621102f41b",
+   "lqip": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAABwBACdASoWAB8APwFwslIrJiSiqAqpYCAJZgC1F8CAhy8RMbqm0rt2T8UzFgD+QaxVtugiRUMAdk9ZmZkVpd32O5Tfdu2avnEBELjIYcx0BM+DmrLpPYHU7He1NOOTRNn72guxbrGjeCkhX44T1rJo4wJ/6VKUbUe8XOaaEhhF/AikHeM3Tx0VoqkhEAAAAAA=",
+   "lqip_bytes": 164
+  },
+  {
+   "n": 12,
+   "file": "12.webp",
+   "w": 827,
+   "h": 1170,
+   "bytes": 115250,
+   "sha256": "a3d897372ad3da84",
+   "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACQBQCdASoWAB8APwFmq1ArJSOisBgMAWAgCWQAnTLCgVy56Fc+oxkWhWXyylucnfKcQpk6dgDynPDYQ+B0fqSWV2TlsHgBoKpvp5p9mOmBLlMSkY/j/9IkMgVV5znw6FmsakrFKqrCXUMelrhEn8Bicl2/F5B+ifw15ElLniVSJIjAAAA=",
+   "lqip_bytes": 152
+  }
+ ],
+ "lqip_note": "22px blurred placeholder, inlined so the book opens before the pages arrive"
+}
