@@ -203,6 +203,9 @@ function wash(x,z,i){
   var l=new THREE.PointLight(0xffc287,i,20,2);l.position.set(x,3.6,z);scene.add(l);return l;
 }
 wash(-3.15,5.2,10);wash(3.15,5.2,10);wash(-3.3,1.4,6);wash(3.3,1.4,6);
+/* the corridor goes dark past the entrance; these sit on the centre line so one
+   light reaches both walls and the carving stays readable while you walk */
+wash(0,-14,13);wash(0,-28,12);wash(0,-42,11);
 var fill=new THREE.PointLight(0xffcf96,45,80,2);fill.position.set(0,2.6,-15);scene.add(fill);
 var deep=new THREE.PointLight(0xffb877,150,140,2);deep.position.set(0,3.0,-46);scene.add(deep);
 var sun=new THREE.SpotLight(0xffdcae,760,90,0.62,0.92,1.5);

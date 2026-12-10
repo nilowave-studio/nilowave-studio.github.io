@@ -18,6 +18,7 @@
   }
 
   var relief = prep(loader.load("/room/tex/wall-relief-1024.webp"));
+  var column = prep(loader.load("/room/tex/column-carved-512.webp"));
   var slabs  = prep(loader.load("/room/tex/floor-slabs-1024.webp"));
 
   function metres(o, fallback) {
@@ -51,12 +52,19 @@
       d = metres(o, 16);
       mat = swap(m, slabs, 3.0, 0xc9b391, false);
       mat.map.repeat.set(Math.max(1, d[0] / 3.0), Math.max(1, d[1] / 3.0));
+    } else if (m === M.flute || m === M.col) {
+      mat = swap(m, column, 3.0, 0xcdb591, false);
+      mat.map.repeat.set(3, 4); /* three bands around the shaft, four up it, so the carving is not smeared */
+      mat.emissiveIntensity = 0.3;
     } else if (m === M.wall) {
       d = metres(o, 10);
       /* side walls and the back wall get the carved relief; the ceiling keeps its stone */
       if (!(d[0] > 150 && d[1] > 150)) {
-        mat = swap(m, relief, 2.6, 0xd9c8a8, true);
-        mat.map.repeat.set(Math.max(1, d[0] / 2.6), Math.max(1, d[1] / 2.6));
+        var ceil = d[0] < 20 && d[1] > 100; /* the long thin plane overhead */
+        var tile = ceil ? 7.5 : 2.6;
+        mat = swap(m, relief, tile, 0xd9c8a8, true);
+        mat.map.repeat.set(Math.max(1, d[0] / tile), Math.max(1, d[1] / tile));
+        if (ceil) mat.map.offset.set(0.31, 0.62); /* break the repeat rhythm */
       }
     }
     if (mat) { o.material = mat; applied++; }
