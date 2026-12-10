@@ -22,3 +22,29 @@ document.addEventListener('click', function (e) {
     try { document.execCommand('copy'); done(); } catch (err) { btn.textContent = 'اختار وانسخ'; }
   }
 });
+
+// Phone widths: a wide reference table becomes a stack of labelled rows instead of
+// a strip that scrolls sideways with its first column hidden. The label comes from
+// the table's own header row, so no markup has to be repeated.
+(function () {
+  function label(t) {
+    var rows = t.rows;
+    if (!rows.length) return;
+    var head = rows[0], cells = head.cells, i, j, r;
+    if (!head.querySelector('th')) return;
+    for (i = 1; i < rows.length; i++) {
+      r = rows[i];
+      for (j = 0; j < r.cells.length; j++) {
+        if (cells[j] && !r.cells[j].hasAttribute('data-label')) {
+          r.cells[j].setAttribute('data-label', cells[j].textContent.trim());
+        }
+      }
+    }
+    t.setAttribute('data-stacked', '1');
+  }
+  function run() {
+    var ts = document.querySelectorAll('table');
+    for (var i = 0; i < ts.length; i++) label(ts[i]);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
