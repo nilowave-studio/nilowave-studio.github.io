@@ -35,7 +35,7 @@
     /* the plinth nearest the middle of the room is the one in the light */
     var mid = window.innerWidth / 2;
     for (var k = 0; k < ex.length; k++) {
-      var d = Math.min(1, Math.abs(centers[k] - x - mid) / Math.max(window.innerWidth * 0.55, 420));
+      var d = Math.min(1, Math.abs(centers[k] - x - mid) / (window.innerWidth * 0.55));
       var s = 1 - d * 0.14;
       ex[k].style.transform = "scale(" + s.toFixed(4) + ")";
       ex[k].style.filter = "brightness(" + (1 - d * 0.45).toFixed(3) + ")";
@@ -44,11 +44,6 @@
   }
 
   function onScroll() { if (!raf) raf = requestAnimationFrame(frame); }
-
-  var door = document.getElementById("door");
-  var MAPS = { ar: "/ar/tools/egypt-map/", en: "/tools/egypt-map/en/" };
-  function doorHref(lang) { if (door) door.setAttribute("href", MAPS[lang] || MAPS.en); }
-  doorHref(document.body.getAttribute("data-lang") || "en");
 
   document.querySelectorAll(".lang button").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -59,7 +54,6 @@
       document.querySelectorAll(".lang button").forEach(function (o) {
         o.setAttribute("aria-pressed", String(o === b));
       });
-      doorHref(lang);
       measure(); frame();
     });
   });
