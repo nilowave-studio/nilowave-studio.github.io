@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حتشبسوت ورحلة بونت — قصص مصرية</title>
+<meta name="theme-color" content="#0B1220">
+<link rel="stylesheet" href="live-stories.css">
+<link rel="stylesheet" href="fonts/amiri.css">
+<link rel="stylesheet" href="src/paper.css">
+<link rel="stylesheet" href="src/content.css">
+<style>
+  /* the live page chrome, with the book reader inside its stage */
+  main.rd-stage { padding: 0; display: block; background: var(--navy); overflow: hidden; }
+  main.rd-stage .nw-stage { position: absolute; inset: 0; background: transparent; }
+  .nw-surface { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 3%, #000 97%, transparent 100%);
+                mask-image: linear-gradient(to bottom, transparent 0, #000 3%, #000 97%, transparent 100%); }
+
+</style>
+</head>
+<body class="rd" data-ep="hatshepsut">
+<header class="rd-top">
+  <a class="rd-back" href="/stories/">→ قصص مصرية</a>
+  <h1 class="rd-title">حتشبسوت ورحلة بونت</h1>
+</header>
+<p class="rd-alt"><a href="/stories/hatshepsut-punt/">اقرأ الحلقة الأولى</a></p>
+<main class="rd-stage" id="rd-stage">
+<div class="nw-stage" id="stage">
+  <div class="nw-surface"></div>
+  <div class="nw-ambient"></div>
+
+  <div class="nw-scene">
+    <div class="nw-book" id="book">
+
+      <div class="nw-cast nw-cast-closed"></div>
+      <div class="nw-cast nw-cast-open"></div>
+
+      <!-- the open spread: two scrolling columns + fixed binding band -->
+      <div class="nw-spread">
+        <div class="nw-viewport" id="viewport">
+          <div class="nw-rows" id="rows"></div>
+        </div>
+        <div class="nw-spreadlight"></div>
+        <div class="nw-band"></div>
+        <div class="nw-topedge"></div>
+        <div class="nw-flipshade"></div>
+        <div class="nw-spread-block"></div>
+      </div>
+
+      <!-- the closed volume sitting on the right half, with the cover on top -->
+      <div class="nw-closed">
+        <div class="nw-spine"></div>
+        <div class="nw-closed-block"></div>
+        <div class="nw-ribbon" id="ribbon"><span></span></div>
+        <div class="nw-cover">
+          <div class="nw-cover-face"></div>
+          <div class="nw-cover-inner"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nw-hud">
+    <div class="nw-mark">
+      <span class="ar">قصص مصرية</span>
+      <span class="en">Egyptian Stories</span>
+    </div>
+    <div class="nw-status">
+      <div class="nw-status-label" id="statusLabel">جارٍ فتح الكتاب</div>
+      <div class="nw-rail"><div class="nw-rail-fill"></div></div>
+      <div class="nw-caption" id="caption">حتشبسوت ورحلة بونت</div>
+    </div>
+  </div>
+</div>
+</main>
+
+<script src="src/content.js"></script>
+<script src="src/paper.js"></script>
+<script src="src/source-demo.js"></script>
+<script src="src/source-tiles.js"></script>
+<script src="src/mount.js"></script>
+<script src="src/mount-live.js"></script>
+</body>
+</html>

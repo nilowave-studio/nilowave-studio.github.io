@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="13e7c934">
+<meta name="build" content="608541a2">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>حتشبسوت ورحلة بونت — قصص مصرية</title>
 <meta name="theme-color" content="#0B1220">
@@ -16,8 +16,6 @@
   /* the live page chrome, with the book reader inside its stage */
   main.rd-stage { padding: 0; display: block; background: var(--navy); overflow: hidden; }
   main.rd-stage .nw-stage { position: absolute; inset: 0; background: transparent; }
-  /* nothing drawn: the bookmark ribbon was a CSS shape, so it goes */
-  .nw-ribbon { display: none !important; }
   .nw-surface { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 3%, #000 97%, transparent 100%);
                 mask-image: linear-gradient(to bottom, transparent 0, #000 3%, #000 97%, transparent 100%); }
 
@@ -80,11 +78,11 @@
 </div>
 </main>
 
-<script src="/stories/js/tiles.js?v=3"></script>
 <script src="src/content.js"></script>
 <script src="src/paper.js"></script>
 <script src="src/source-demo.js"></script>
 <script src="src/source-tiles.js"></script>
 <script src="src/mount.js"></script>
+<script src="src/mount-live.js"></script>
 </body>
 </html>

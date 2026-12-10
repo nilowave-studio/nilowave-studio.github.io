@@ -21,7 +21,7 @@
   var Q = new URLSearchParams(location.search);
   var OV = {
     bh: parseFloat(Q.get("bh")) || 0,
-    rx0: Q.get("rx0") !== null ? parseFloat(Q.get("rx0")) : 45,
+    rx0: Q.get("rx0") !== null ? parseFloat(Q.get("rx0")) : 43.5,
     shift: Q.get("shift") !== null ? parseFloat(Q.get("shift")) : 0.030
   };
   var smooth = function (x) { return x * x * (3 - 2 * x); };
