@@ -2,7 +2,6 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="a5310aa2">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NERIVERSE · استوديو سوشيال ميديا للعلامات النامية</title>
@@ -74,13 +73,13 @@
 
 #gridWrap{position:absolute;inset:-34%;color:var(--ink);will-change:transform}
 #gridWrap svg{width:100%;height:100%}
-#sun{position:absolute;left:50%;top:50%;width:min(124vh,1120px);height:min(124vh,1120px);
+#sun{position:absolute;left:50%;top:50%;width:min(124svh,1120px);height:min(124svh,1120px);
   /* before v2.js runs, sit where the hero keyframe puts the sun (KF[0] = .44x, -.02y, 1.00)
      so the first paint already matches the settled hero instead of parking the disc on the text */
   transform:translate(-50%,-50%) translate3d(44vw,-2vh,0);transform-origin:50% 50%;will-change:transform,opacity}
 html[dir=rtl] #sun{transform:translate(-50%,-50%) translate3d(-44vw,-2vh,0)}
-@media (max-width:760px){#sun{transform:translate(-50%,-50%) translate3d(0,-29vh,0) scale(.5)}
-  html[dir=rtl] #sun{transform:translate(-50%,-50%) translate3d(0,-29vh,0) scale(.5)}}
+@media (max-width:760px){#sun{transform:translate(-50%,-50%) translate3d(0,-245px,0) scale(.5)}
+  html[dir=rtl] #sun{transform:translate(-50%,-50%) translate3d(0,-245px,0) scale(.5)}}
 #sun svg{width:100%;height:100%;overflow:visible}
 #sun .breathe{animation:breathe 11s ease-in-out infinite alternate;transform-box:view-box;transform-origin:50% 50%}
 #sun .breathe2{animation:breathe 7.5s ease-in-out infinite alternate;transform-box:view-box;transform-origin:50% 50%}
@@ -253,10 +252,10 @@ html[dir=rtl] .studio-sun{right:auto;left:-26%}
 @media (max-width:760px){.cols,.prin{grid-template-columns:1fr}}
 
 /* ---------- orbit navigation: one orbit, a point per section, one marker ---------- */
-.hero-orbit{position:absolute;right:-3vw;bottom:6vh;width:min(760px,56vw);height:auto;z-index:0;pointer-events:none}
+.hero-orbit{position:absolute;right:-3vw;bottom:48px;width:min(760px,56vw);height:auto;z-index:0;pointer-events:none}
 .hero-orbit svg{width:100%;height:auto;display:block;overflow:visible}
 html[dir=rtl] .hero-orbit{right:auto;left:-3vw}
-@media (max-width:980px){.hero-orbit{right:-14vw;bottom:10vh;width:78vw;opacity:.9}html[dir=rtl] .hero-orbit{right:auto;left:-14vw}}
+@media (max-width:980px){.hero-orbit{right:-14vw;bottom:80px;width:78vw;opacity:.9}html[dir=rtl] .hero-orbit{right:auto;left:-14vw}}
 @media (max-width:760px){.hero-orbit{position:absolute;top:88px;left:50%;right:auto;bottom:auto;transform:translateX(-50%);width:104vw;height:auto;opacity:1}
  .hero .copy{margin-top:300px}}
 /* rotation is SMIL on the transform itself: no layout, no repaint of the tree */

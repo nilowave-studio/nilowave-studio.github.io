@@ -484,10 +484,15 @@
     { x: 0.00, y: 0.30, s: 0.46, o: 0.00 }
   ];
   let vy = 0, lastY = scrollY, vel = 0, ticking = false;
+  /* the viewport height is pinned to the height the page loaded at: when a phone's URL bar
+     hides, innerHeight grows and anything keyed to it would jump. Only a width change
+     (a rotation) re-reads it. */
+  let VH = innerHeight, VW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== VW) { VW = innerWidth; VH = innerHeight; } }, { passive: true });
 
   function frame() {
     ticking = false;
-    const y = scrollY, vh = innerHeight, vw = innerWidth;
+    const y = scrollY, vh = VH, vw = innerWidth;
     const mob = vw < 760;
 
     // sun keyframes
