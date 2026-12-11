@@ -70,11 +70,14 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;bac
 .steps .st small{font-size:.78rem;color:var(--muted-2);line-height:1.5;max-width:18ch}
 .steps.tight .st{min-width:96px}
 @media (max-width:560px){
-  .steps{padding:var(--s4) var(--s3)}
-  .steps .st{min-width:0;gap:6px}
-  .steps .st small{display:none}
-  .steps .st b{font-size:.78rem}
-  .steps .dot{--dot:30px;width:30px;height:30px;font-size:.74rem}
+  .steps{flex-direction:column;align-items:stretch;gap:var(--s3);padding:var(--s4) var(--s3);overflow:visible}
+  .steps .st,.steps.tight .st{flex:0 0 auto;min-width:0;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;padding-inline-start:0}
+  .steps .st::before{display:none}
+  .steps .st:not(:last-child)::after{content:"";position:absolute;inset-inline-start:calc(var(--dot)/2 - 1px);top:var(--dot);height:calc(100% - var(--dot) + var(--s3) + 4px);width:2px;background:var(--line-soft)}
+  .steps .st.done:not(:last-child)::after,.steps .st.now:not(:last-child)::after{background:var(--gold)}
+  .steps .st small{display:block;max-width:none;text-align:start}
+  .steps .dot{--dot:28px;width:28px;height:28px;font-size:.7rem}
+  .steps .st b,[dir="rtl"] .steps .st b{font-size:.84rem}
 }
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
 @media (max-width:760px){.grid2{grid-template-columns:1fr}}
