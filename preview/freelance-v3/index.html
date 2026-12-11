@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive">
 
-<meta name="build" content="4f242847">
+<meta name="build" content="77da53e8">
 <script src="/assets/js/host-redirect.js"></script>
 <script>try{if(localStorage.getItem("nw-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -14,7 +14,7 @@
 .nf-k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 10px;font-weight:600}
 html[lang="ar"] .nf-k{letter-spacing:.02em;font-size:12px}
 .nf-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
-.nf-facts li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.nf-facts li{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-wrap:anywhere}
 .nf-facts b{display:block;font-family:"Cormorant Garamond",serif;font-size:25px;line-height:1.05;color:var(--gold);font-weight:600}
 html[lang="ar"] .nf-facts b{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:19px;font-weight:600}
 .nf-facts span{display:block;margin-top:7px;font-size:12.5px;line-height:1.35;color:var(--mute)}
@@ -29,7 +29,7 @@ html[lang="ar"] .nf-facts b{font-family:"IBM Plex Sans Arabic",sans-serif;font-s
 .nf-steps li{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
 .nf-steps i{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#1a1206;font-style:normal;font-size:12px;font-weight:600;display:grid;place-items:center;font-variant-numeric:tabular-nums}
 .nf-steps p{margin:0;font-size:13px;line-height:1.45;color:var(--text);padding-top:3px}
-@media(min-width:600px){.nf-facts{grid-template-columns:repeat(4,minmax(0,1fr))}.nf-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:600px){.nf-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 :root{--ink:var(--kb-0b1220);--panel:var(--kb-111a2e);--line:var(--kb-243049);--gold:#C9A24B;--text:#EAE6DA;--mute:#9AA3B5}
 *{box-sizing:border-box}
 body{margin:0;background:var(--ink);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
