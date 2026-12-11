@@ -527,7 +527,6 @@ footer .tag{font-size:clamp(17px,1.9vw,26px)!important;line-height:1.35!importan
   .top nav{display:none}
   .top .lang{display:flex;font-size:11px;letter-spacing:.02em;margin-inline-end:2px}
   .top .lang button{padding:4px 5px}
-  .top .lang button[data-lang="fr"]{display:none}
   .top .brand{font-size:13px;letter-spacing:.02em}
   .menu-inner{width:86vw}
 }
