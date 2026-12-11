@@ -2,7 +2,6 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="c1e05d9f">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NERIVERSE · استوديو سوشيال ميديا للعلامات النامية</title>
@@ -257,7 +256,9 @@ html[dir=rtl] .studio-sun{right:auto;left:-26%}
 .hero-orbit svg{width:100%;height:auto;display:block;overflow:visible}
 html[dir=rtl] .hero-orbit{right:auto;left:-3vw}
 @media (max-width:980px){.hero-orbit{right:-14vw;bottom:10vh;width:78vw;opacity:.9}html[dir=rtl] .hero-orbit{right:auto;left:-14vw}}
-@media (max-width:760px){.hero-orbit{display:none}}
+@media (max-width:760px){.hero-orbit{position:absolute;top:88px;left:50%;right:auto;bottom:auto;transform:translateX(-50%);width:106vw;height:auto;opacity:1}
+ .hero .copy{margin-top:300px}}
+/* rotation is SMIL on the transform itself: no layout, no repaint of the tree */
 @media (prefers-reduced-motion:reduce){.hero-orbit{opacity:.9}}
 
 .orb-planet{position:absolute;left:0;top:0;border-radius:50%;
@@ -283,7 +284,29 @@ html.dark .orb-planet{background:color-mix(in srgb,var(--cream) 48%,transparent)
 html.dark .langsel .ls-menu{background:transparent;border-color:color-mix(in srgb,var(--cream) 30%,transparent)}
 html.dark .langsel .ls-menu li a,html.dark .langsel .ls-menu li button{color:color-mix(in srgb,var(--cream) 70%,transparent)}
 html.dark .langsel .ls-menu [aria-selected="true"]{background:var(--cream);color:var(--ink)}
-@media (max-width:480px){.langsel .ls-menu li a,.langsel .ls-menu li button{padding:8px 10px;font-size:10.5px;line-height:1.6;min-width:0}.langsel .ls-menu .ls-c[lang="ar"]{font-family:var(--ar-text);font-size:14px;line-height:1.3;letter-spacing:0}.top .btn{padding:9px 11px}}
+@media (max-width:760px){
+  .langsel .ls-btn{display:inline-flex;height:44px;padding:0 12px;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;
+    border:1px solid color-mix(in srgb,var(--ink) 24%,transparent);background:color-mix(in srgb,var(--cream) 55%,transparent);color:var(--ink)}
+  .langsel .ls-btn::after{content:"";width:6px;height:6px;margin-top:-4px;border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+  .langsel.open .ls-btn::after{margin-top:2px;transform:rotate(-135deg)}
+  .langsel .ls-menu{position:absolute;display:none;flex-direction:column;top:calc(100% + 10px);right:0;left:auto;min-width:186px;
+    padding:6px;border-radius:16px;background:var(--cream);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);
+    box-shadow:0 18px 40px rgba(24,20,16,.16);overflow:hidden;z-index:60}
+  html[dir=rtl] .langsel .ls-menu{right:auto;left:0}
+  .langsel.open .ls-menu{display:flex}
+  .langsel .ls-menu li{display:block}
+  .langsel .ls-menu li a,.langsel .ls-menu li button{width:100%;justify-content:flex-start;gap:10px;min-height:44px;padding:11px 12px;
+    font-size:13px;letter-spacing:.02em;text-transform:none;border:0;border-radius:10px;color:var(--ink)}
+  .langsel .ls-menu li+li a,.langsel .ls-menu li+li button{border-inline-start:0}
+  .langsel .ls-menu .ls-n{display:block}
+  .langsel .ls-menu .ls-c{display:none}
+  .langsel .ls-menu .ls-b{display:block;width:14px;height:14px;flex:0 0 14px}
+  .langsel .ls-menu [aria-selected="true"]{background:var(--ink);color:var(--cream)}
+  html.dark .langsel .ls-menu{background:var(--ink);border-color:color-mix(in srgb,var(--cream) 26%,transparent)}
+  html.dark .langsel .ls-menu li a,html.dark .langsel .ls-menu li button{color:var(--cream)}
+  html.dark .langsel .ls-menu [aria-selected="true"]{background:var(--cream);color:var(--ink)}
+}
+@media (max-width:430px){.top .btn{padding:9px 11px}}
 
 /* ---------- refusals: approved copy, arabic with the english original beneath ---------- */
 .refs{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 44px}

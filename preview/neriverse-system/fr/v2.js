@@ -628,17 +628,28 @@
       }[n] || '';
       return '<svg viewBox="0 0 ' + s + ' ' + s + '" width="' + s + '" height="' + s + '" aria-hidden="true"><defs>' + g + '</defs>' + b2 + '</svg>';
     };
+    const orbitPath = 'M' + (cx - a) + ' ' + cy + ' A' + a + ' ' + b + ' 0 1 0 ' + (cx + a) + ' ' + cy +
+      ' A' + a + ' ' + b + ' 0 1 0 ' + (cx - a) + ' ' + cy;
     let out = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="100%" aria-hidden="true">' +
+      '<path id="nrOrbit" d="' + orbitPath + '" fill="none" stroke="none"/>' +
       '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + a + '" ry="' + b + '" fill="none" stroke="#C63A14" stroke-opacity=".28" stroke-width="1"/>' +
       '<circle cx="' + fx + '" cy="' + cy + '" r="' + SUN + '" fill="url(#hxSun)"/>' +
       '<defs><radialGradient id="hxSun" cx="42%" cy="38%"><stop offset="0" stop-color="#FFF6E4"/><stop offset=".5" stop-color="#EFD3A6"/><stop offset="1" stop-color="#C2A177"/></radialGradient></defs>';
-    BODY.forEach((p, i) => {
-      const r = rmin + AU[i] * (rmax - rmin);
-      const cosE = Math.max(-1, Math.min(1, (r / a - 1) / e));
-      const E = Math.acos(cosE) * (i % 2 ? -1 : 1);
-      const x = cx + a * Math.cos(E), y = cy + b * Math.sin(E);
+    const DUR = { Mercury: 40, Venus: 47, Earth: 54, Mars: 64, Jupiter: 82, Saturn: 98, Uranus: 120, Neptune: 140 };
+    const T0  = { Mercury: 205, Venus: 250, Earth: 20, Mars: 150, Jupiter: 215, Saturn: 100, Uranus: 330, Neptune: 60 };
+    const STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const at = t => { const th = t * Math.PI / 180; return [cx + a * Math.cos(th), cy + b * Math.sin(th)]; };
+    BODY.forEach((p) => {
       const s = Math.max(3, Math.round(PX[p.n] * PF));
-      out += '<g transform="translate(' + (x - s / 2).toFixed(1) + ' ' + (y - s / 2).toFixed(1) + ')">' + face(p.n, s) + '</g>';
+      const d = DUR[p.n], t0 = T0[p.n];
+      const faceG = '<g transform="translate(' + (-s / 2) + ' ' + (-s / 2) + ')">' + face(p.n, s) + '</g>';
+      if (STILL) {
+        const q = at(t0);
+        out += '<g class="pl-orbit" transform="translate(' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ')">' + faceG + '</g>';
+      } else {
+        out += '<g class="pl-orbit"><animateMotion dur="' + d + 's" begin="' + (-(t0 / 360) * d).toFixed(2) +
+          's" repeatCount="indefinite" rotate="0"><mpath href="#nrOrbit"/></animateMotion>' + faceG + '</g>';
+      }
     });
     out += '</svg>';
     const wrap = document.createElement('div');
