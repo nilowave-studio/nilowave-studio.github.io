@@ -421,6 +421,24 @@ html.dark .lang button[aria-pressed=true]{background:var(--cream);color:var(--in
 
 /* the H1 now sits at the system's clamp size, so the copy column grows to hold it */
 @media(min-width:1100px){.hero .copy{max-width:min(860px,60vw)}}
+
+/* own production: the studio's own feed, no client work */
+.ownfeed{margin-top:40px;border-top:1px solid var(--rule)}
+.ownfeed-row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;align-items:start;padding:20px 0;border-bottom:1px solid var(--rule)}
+.ownfeed-lbl{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sig-text);padding-top:6px}
+.strip{display:flex;gap:12px;margin:0;padding:0 0 6px;list-style:none;overflow-x:auto;scrollbar-width:thin}
+.strip li{flex:0 0 auto}
+.strip img{display:block;width:190px;height:auto;border:1px solid var(--rule)}
+.strip-tall img{width:132px}
+.strip-cover img{width:96px;border-radius:50%;border:0}
+.reel{position:relative;width:min(250px,62vw);background:var(--ink);border:1px solid var(--rule)}
+.reel video{display:block;width:100%;height:auto}
+.reel-play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(18,28,24,.32);border:0;cursor:pointer;color:var(--cream);transition:background .25s,opacity .25s}
+.reel-play svg{width:46px;height:46px}
+.reel-play:hover{background:rgba(198,58,20,.55)}
+.reel.playing .reel-play{opacity:0;pointer-events:none}
+.ownfeed-note{margin:18px 0 0;font-size:13.5px;color:var(--mut);max-width:62ch}
+@media(max-width:760px){.ownfeed-row{grid-template-columns:minmax(0,1fr);gap:10px}}
 </style>
 <link rel="preload" href="/preview/neriverse-system/fonts/HTxqL289NzCGg4MzN6KJ7eW6CYyF_g.woff2" as="font" type="font/woff2" crossorigin>
 </head>
@@ -646,6 +664,37 @@ html.dark .lang button[aria-pressed=true]{background:var(--cream);color:var(--in
       <span class="n" data-i18n="work.n">Gérées par nous</span>
     </div>
     <p class="workline" data-i18n="work.line" data-rev>Le studio gère ses propres marques. Pas de noms de clients, pas de logos empruntés.</p>
+    <div class="ownfeed" data-rev>
+      <div class="ownfeed-row">
+        <span class="ownfeed-lbl" data-i18n="work2.reel">Reel</span>
+        <div class="reel" data-reelbox>
+          <video data-reel poster="/preview/neriverse-system/work/reel-poster.jpg" preload="none" playsinline width="1080" height="1920" aria-label="NERIVERSE reel">
+            <source src="/preview/neriverse-system/work/reel.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="reel-play" data-reelplay aria-label="Lire">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="ownfeed-row">
+        <span class="ownfeed-lbl" data-i18n="work2.posts">Publications</span>
+        <ul class="strip"><li><img src="/preview/neriverse-system/work/fb-01.png" width="1080" height="1080" loading="lazy" alt="Facebook post: nobody stops for fine."></li><li><img src="/preview/neriverse-system/work/fb-02.jpg" width="1080" height="1080" loading="lazy" alt="Facebook post: the first second decides."></li><li><img src="/preview/neriverse-system/work/fb-03.png" width="1080" height="1080" loading="lazy" alt="Facebook post: a logo is not a brand."></li><li><img src="/preview/neriverse-system/work/ig-post-01.jpg" width="1080" height="1080" loading="lazy" alt="Instagram post."></li><li><img src="/preview/neriverse-system/work/ig-post-02.png" width="1080" height="1080" loading="lazy" alt="Instagram post."></li></ul>
+      </div>
+      <div class="ownfeed-row">
+        <span class="ownfeed-lbl" data-i18n="work2.carousel">Carrousel</span>
+        <ul class="strip"><li><img src="/preview/neriverse-system/work/ig-slide-01.png" width="1080" height="1080" loading="lazy" alt="Carousel slide 1 of 3."></li><li><img src="/preview/neriverse-system/work/ig-slide-02.png" width="1080" height="1080" loading="lazy" alt="Carousel slide 2 of 3."></li><li><img src="/preview/neriverse-system/work/ig-slide-03.jpg" width="1080" height="1080" loading="lazy" alt="Carousel slide 3 of 3."></li></ul>
+      </div>
+      <div class="ownfeed-row">
+        <span class="ownfeed-lbl" data-i18n="work2.stories">Stories</span>
+        <ul class="strip strip-tall"><li><img src="/preview/neriverse-system/work/story-01.png" width="1080" height="1920" loading="lazy" alt="Story: nobody stops for fine."></li><li><img src="/preview/neriverse-system/work/story-02.png" width="1080" height="1920" loading="lazy" alt="Story: the first second decides."></li><li><img src="/preview/neriverse-system/work/story-03.jpg" width="1080" height="1920" loading="lazy" alt="Story: a logo is not a brand."></li><li><img src="/preview/neriverse-system/work/story-rules.png" width="1080" height="1920" loading="lazy" alt="Highlight cover: the rules."></li></ul>
+      </div>
+      <div class="ownfeed-row">
+        <span class="ownfeed-lbl" data-i18n="work2.covers">Couvertures</span>
+        <ul class="strip strip-cover"><li><img src="/preview/neriverse-system/work/cover-work.png" width="300" height="533" loading="lazy" alt="Highlight cover: work."></li><li><img src="/preview/neriverse-system/work/cover-clients.png" width="300" height="533" loading="lazy" alt="Highlight cover: clients."></li><li><img src="/preview/neriverse-system/work/cover-contact.png" width="300" height="533" loading="lazy" alt="Highlight cover: contact."></li><li><img src="/preview/neriverse-system/work/cover-process.png" width="300" height="533" loading="lazy" alt="Highlight cover: process."></li><li><img src="/preview/neriverse-system/work/cover-rules.png" width="300" height="533" loading="lazy" alt="Highlight cover: rules."></li></ul>
+      </div>
+      <p class="ownfeed-note" data-i18n="work2.note">Production pour nos propres comptes. Aucun nom de client, aucun logo emprunté.</p>
+    </div>
+
   </div>
 </section>
 

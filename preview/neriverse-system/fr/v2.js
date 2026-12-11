@@ -699,6 +699,20 @@
     });
   }
 
+
+  /* own production: the reel plays only when asked, never on its own */
+  const reelBox = document.querySelector('[data-reelbox]');
+  if (reelBox) {
+    const v = document.querySelector('[data-reel]'), btn = document.querySelector('[data-reelplay]');
+    if (btn && v) btn.addEventListener('click', () => {
+      reelBox.classList.add('playing');
+      v.muted = false;
+      const p = v.play();
+      if (p && p.catch) p.catch(() => { v.muted = true; v.play().catch(() => {}); });
+    });
+    if (v) v.addEventListener('ended', () => { reelBox.classList.remove('playing'); v.currentTime = 0; });
+  }
+
   /* ---------------- boot ---------------- */
   buildSky();
   buildGrid();

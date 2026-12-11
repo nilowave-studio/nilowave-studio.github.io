@@ -128,6 +128,13 @@
     "ct.city": "El Cairo, Egipto",
     "ft.city": "El Cairo, Egipto",
     "hero.scroll": "Desliza",
+    "work2.reel": "Reel",
+    "work2.posts": "Publicaciones",
+    "work2.carousel": "Carrusel",
+    "work2.stories": "Stories",
+    "work2.covers": "Portadas",
+    "work2.play": "Reproducir",
+    "work2.note": "Producción para nuestras propias cuentas. Sin nombres de clientes ni logos prestados.",
     },
     fr: {
     "work.eyebrow": "03 · Notre travail",
@@ -789,6 +796,20 @@
       if (e.key === 'ArrowDown') { e.preventDefault(); bs[(i + 1) % bs.length].focus(); }
       if (e.key === 'ArrowUp') { e.preventDefault(); bs[(i - 1 + bs.length) % bs.length].focus(); }
     });
+  }
+
+
+  /* own production: the reel plays only when asked, never on its own */
+  const reelBox = document.querySelector('[data-reelbox]');
+  if (reelBox) {
+    const v = document.querySelector('[data-reel]'), btn = document.querySelector('[data-reelplay]');
+    if (btn && v) btn.addEventListener('click', () => {
+      reelBox.classList.add('playing');
+      v.muted = false;
+      const p = v.play();
+      if (p && p.catch) p.catch(() => { v.muted = true; v.play().catch(() => {}); });
+    });
+    if (v) v.addEventListener('ended', () => { reelBox.classList.remove('playing'); v.currentTime = 0; });
   }
 
   /* ---------------- boot ---------------- */
