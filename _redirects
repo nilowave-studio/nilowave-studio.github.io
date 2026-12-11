@@ -19,8 +19,8 @@
 /ar/products/claude-workbook-ar/index.html /ar/products/claude-workbook/ 301
 /tools/egypt-map/ /ar/tools/egypt-map/ 301
 /tools/egypt-map/index.html /ar/tools/egypt-map/ 301
-/products/nilo-freelance/ /en/nilo-freelance/ 301
-/products/nilo-freelance/index.html /en/nilo-freelance/ 301
+/products/nilo-freelance/ /nilo-freelance/ 301
+/products/nilo-freelance/index.html /nilo-freelance/ 301
 /ar/products/nilo-freelance/ /ar/nilo-freelance/ 301
 /ar/products/nilo-freelance/index.html /ar/nilo-freelance/ 301
 
@@ -31,3 +31,9 @@
 /en/nilo-courses/ /nilo-courses/ 301
 /en/nilo-courses/index.html /nilo-courses/ 301
 /en/nilo-courses/* /nilo-courses/:splat 301
+/en/nilo-freelance/ /nilo-freelance/ 301
+/en/nilo-freelance/index.html /nilo-freelance/ 301
+/en/nilo-freelance/* /nilo-freelance/:splat 301
+/en/nilo-finishes/ /nilo-finishes/ 301
+/en/nilo-finishes/index.html /nilo-finishes/ 301
+/en/nilo-finishes/* /nilo-finishes/:splat 301
