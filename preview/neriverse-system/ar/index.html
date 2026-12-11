@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="2c3bd2c4">
+<meta name="build" content="4b46189c">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NERIVERSE · استوديو سوشيال ميديا للعلامات النامية</title>
@@ -251,6 +251,37 @@ html[dir=rtl] .studio-sun{right:auto;left:-26%}
 .prin li{display:flex;gap:16px;align-items:baseline;padding:18px 0;border-top:1px solid color-mix(in srgb,var(--cream) 18%,transparent);font-size:16.5px;line-height:1.5;color:color-mix(in srgb,var(--cream) 88%,transparent)}
 .prin i{font-family:var(--mono);font-size:10.5px;font-style:normal;letter-spacing:.16em;color:var(--sig)}
 @media (max-width:760px){.cols,.prin{grid-template-columns:1fr}}
+
+/* ---------- refusals: approved copy, arabic with the english original beneath ---------- */
+.refs{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+.refs li{padding:26px 0;border-top:1px solid color-mix(in srgb,var(--cream) 18%,transparent);display:flex;flex-direction:column;gap:7px}
+.refs b{font-weight:400;font-family:var(--en-display);font-size:18px;line-height:1.3;letter-spacing:-.01em;color:var(--cream)}
+.refs span{font-size:15px;line-height:1.55;color:color-mix(in srgb,var(--cream) 68%,transparent)}
+.refs em{display:none;font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:color-mix(in srgb,var(--cream) 46%,transparent);direction:ltr;unicode-bidi:isolate;text-align:left}
+.refs span:empty{display:none}
+html[lang="ar"] .refs b{font-family:var(--ar-display);letter-spacing:0;font-size:20px;line-height:1.5}
+html[lang="ar"] .refs span{font-family:var(--ar-text);letter-spacing:0}
+html[lang="ar"] .refs em{display:block;text-align:right}
+@media (max-width:760px){.refs{grid-template-columns:1fr}}
+.studio{padding-bottom:240px}
+.studio-scrim{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(to left,rgba(18,28,24,0) 0%,rgba(18,28,24,0) 30%,rgba(18,28,24,.72) 56%,rgba(18,28,24,.92) 100%)}
+html[dir="rtl"] .studio-scrim{background:linear-gradient(to right,rgba(18,28,24,0) 0%,rgba(18,28,24,0) 30%,rgba(18,28,24,.72) 56%,rgba(18,28,24,.92) 100%)}
+@media (max-width:760px){.studio-scrim{background:linear-gradient(to bottom,rgba(18,28,24,0) 0%,rgba(18,28,24,.55) 45%,rgba(18,28,24,.9) 100%)}}
+
+
+/* ---------- field log: dated entries, newest first ---------- */
+.log{background:var(--cream);padding:64px 0 56px}
+.log .eyebrow{color:var(--mut)}
+.log .lede{margin:16px 0 0;max-width:48ch;font-size:16.5px;line-height:1.6;color:var(--mut)}
+.feed{list-style:none;padding:0;margin:24px 0 0}
+.feed li{padding:24px 0;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);display:grid;grid-template-columns:150px 1fr;gap:6px 40px;align-items:baseline}
+.feed time{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.feed h3{margin:0;font-weight:400;font-family:var(--en-display);font-size:22px;line-height:1.22;letter-spacing:-.01em;color:var(--ink)}
+.feed p{margin:8px 0 0;font-size:15.5px;line-height:1.6;color:var(--mut);max-width:62ch}
+html[lang="ar"] .feed h3{font-family:var(--ar-display);letter-spacing:0;font-size:24px;line-height:1.45}
+html[lang="ar"] .feed p{font-family:var(--ar-text);letter-spacing:0}
+@media (max-width:760px){.feed li{grid-template-columns:1fr;gap:8px}}
 
 /* contact */
 .contact{padding:104px 0 92px;min-height:100svh;display:flex;align-items:center}
@@ -588,6 +619,7 @@ html.dark .orb-moon{background:color-mix(in srgb,var(--cream) 88%,transparent)}
 <!-- ================= STUDIO ================= -->
 <section class="studio" id="studio">
   <div class="studio-sun" aria-hidden="true"></div>
+  <div class="studio-scrim" aria-hidden="true"></div>
   <p class="studio-credit">Sun image: courtesy of NASA/SDO and the AIA, EVE, and HMI science teams</p>
   <div class="wrap">
     <p class="eyebrow" data-i18n="stu.eyebrow" data-rev>04 · الاستوديو</p>
@@ -602,6 +634,29 @@ html.dark .orb-moon{background:color-mix(in srgb,var(--cream) 88%,transparent)}
       <li data-rev style="--d:160ms"><i>03</i><span data-i18n="stu.p3">الشخصان نفسهما، من الخطة إلى النشر.</span></li>
       <li data-rev style="--d:240ms"><i>04</i><span data-i18n="stu.p4">لا مدير حسابات ولا تسليمات.</span></li>
     </ul>
+    <ul class="refs">
+      <li data-rev><b data-i18n="stu.r1">مش بنشتغل مع براند مش عارف بيبيع إيه.</b><span data-i18n="stu.r1s">أول مكالمة بتحدد ده، ولو مش واضح بنقول لأ.</span><em data-i18n="stu.r1en">We don't take brands that can't say what they sell.</em></li>
+      <li data-rev style="--d:70ms"><b data-i18n="stu.r2">مش بنبيع وصول.</b><span data-i18n="stu.r2s">مفيش «هنوصلك لـ100 ألف». الوصول بيتباع بالفلوس، والجاذبية بتتبني.</span><em data-i18n="stu.r2en">We don't sell reach.</em></li>
+      <li data-rev style="--d:140ms"><b data-i18n="stu.r3">مش بنبيع حضور.</b><span data-i18n="stu.r3s">لو مفيش حاجة تتقال، مش هنملأ فيد.</span><em data-i18n="stu.r3en">We don't sell presence.</em></li>
+      <li data-rev style="--d:210ms"><b data-i18n="stu.r4">مش بنوعد بترند. بنوعد بمسار.</b><span data-i18n="stu.r4s">الترند حظ، والمسار شغل.</span><em data-i18n="stu.r4en">We don't promise virality. We promise a path.</em></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= FIELD LOG ================= -->
+<section class="log" id="log">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="log.eyebrow" data-rev>05 · سجل</p>
+    <p class="lede" data-i18n="log.lede" data-rev style="--d:90ms">إدخالات مؤرخة، الأحدث فوق. إدخال كل أسبوع، لمدة 12 أسبوع.</p>
+    <ol class="feed">
+      <li data-rev style="--d:160ms">
+        <time datetime="2026-12-11" data-i18n="log.1d">11 ديسمبر 2026</time>
+        <div>
+          <h3 data-i18n="log.1t">إزاي عملنا الصفحة دي</h3>
+          <p data-i18n="log.1p">البريف كان غلط، والتيم رجّع تلات معالجات موشن. محمد رفضهم بسؤال واحد: «دي أقوى حاجة طلّعوا بيها؟». الدرس إن المعالجات كانت حركة، مش فكرة.</p>
+        </div>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -620,7 +675,7 @@ html.dark .orb-moon{background:color-mix(in srgb,var(--cream) 88%,transparent)}
     </svg>
   </div>
   <div class="wrap">
-    <p class="eyebrow" data-i18n="ct.eyebrow" data-rev>05 · تواصل</p>
+    <p class="eyebrow" data-i18n="ct.eyebrow" data-rev>06 · تواصل</p>
     <h2 data-i18n="ct.h2" data-split>أخبرنا بما يفترض أن يبيعه الحساب.</h2>
     <div class="ctas" data-rev style="--d:120ms">
       <a class="btn" href="https://wa.me/201123463717" target="_blank" rel="noopener" data-mag data-cur="WHATSAPP" data-i18n="cta.book">احجز على واتساب</a>
