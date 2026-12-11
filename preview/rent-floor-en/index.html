@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta charset="UTF-8">
-<meta name="build" content="0b4ec7a3">
+<meta name="build" content="29662545c">
 <script src="/assets/js/host-redirect.js"></script>
 <script>try{if(localStorage.getItem("nw-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <script defer src="/assets/js/pages/home.1.js"></script>
@@ -437,6 +437,11 @@ html[lang="en"] .pf h1 { font-family: "Cormorant Garamond", serif; }
 .pf-note { margin-top: 26px; color: var(--mist); font-size: 0.9rem; }
 .pf-note summary { cursor: pointer; min-height: 44px; display: list-item; padding: 0.4rem 0px; color: var(--white); }
 .pf-note p { max-width: 70ch; }
+.pf .pf-fields label { display: flex; flex-direction: column; gap: 0.35rem; text-align: start; }
+.pf .pf-lbl { margin-bottom: 0px; }
+.pf .pf-fields select { appearance: none; background-repeat: no-repeat; background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23C9A24B' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+html[dir="rtl"] .pf .pf-fields select { background-position: left 0.9rem center; padding-left: 2.4rem; }
+html[dir="ltr"] .pf .pf-fields select, html:not([dir]) .pf .pf-fields select { background-position: right 0.9rem center; padding-right: 2.4rem; }
 @media (max-width: 860px){
 .pf-grid { grid-template-columns: 1fr; }
 }
