@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="b42c73a2">
+<meta name="build" content="b07ebf2e">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NERIVERSE — visual and motion system</title>
@@ -60,6 +60,9 @@ html[lang="ar"] .shead .lbl{font-family:var(--ar-text);font-weight:500;letter-sp
 .frame{position:relative;aspect-ratio:4/3;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--sand)}
 .frame .disc{position:absolute;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;background:radial-gradient(circle at 38% 32%,#ffb27a,#E8703F 45%,#C63A14 100%)}
 .frame .disc img{width:100%;height:100%;object-fit:cover;opacity:.55;mix-blend-mode:multiply}
+.frame .edge{position:absolute;top:24%;height:52%;width:3px;background:var(--sig);opacity:.85;border-radius:2px}
+.frame .edge.l{left:0}
+.frame .edge.r{right:0}
 .fmeta{margin-top:8px;font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--mut);letter-spacing:.02em}
 .fmeta b{display:block;color:var(--ink);letter-spacing:.08em;text-transform:uppercase;font-size:11px;margin-bottom:2px}
 .fsay{font-size:12.5px;color:var(--mut);margin-top:4px;line-height:1.45}
@@ -154,9 +157,9 @@ html[dir="rtl"] .fmeta .nums{display:block}
   <p class="note">The disc is a position reading, not a background. Five frames, five values, moved by scroll with a soft lerp. On mobile it exists in the hero only.</p>
   <div class="frames">
     <div><div class="frame"><div class="disc" style="left:44%;top:48%;transform:translate(-50%,-50%) scale(1);opacity:1"><img src="/preview/nrv-system/sun.webp" alt=""></div></div><div class="fmeta"><b>Hero</b><span class="nums" dir="ltr">x 0.44 · y −0.02 · 1.00 · 1.00</span><div class="fsay">The mass, whole, first time.</div></div></div>
-    <div><div class="frame"><div class="disc" style="left:-78%;top:49%;transform:translate(-50%,-50%) scale(.7);opacity:.4"><img src="/preview/nrv-system/sun.webp" alt=""></div></div><div class="fmeta"><b>How we work</b><span class="nums" dir="ltr">x −0.78 · y −0.01 · 0.70 · 0.40</span><div class="fsay">Out of frame; the words lead.</div></div></div>
+    <div><div class="frame"><i class="edge l"></i><div class="disc" style="left:-78%;top:49%;transform:translate(-50%,-50%) scale(.7);opacity:.4"><img src="/preview/nrv-system/sun.webp" alt=""></div></div><div class="fmeta"><b>How we work</b><span class="nums" dir="ltr">x −0.78 · y −0.01 · 0.70 · 0.40</span><div class="fsay">Out of frame; the words lead.</div></div></div>
     <div><div class="frame"><div class="disc" style="left:60%;top:55%;transform:translate(-50%,-50%) scale(.62);opacity:.3"><img src="/preview/nrv-system/sun.webp" alt=""></div></div><div class="fmeta"><b>Services</b><span class="nums" dir="ltr">x 0.60 · y 0.05 · 0.62 · 0.30</span><div class="fsay">Smaller and quieter; the list is the hero.</div></div></div>
-    <div><div class="frame" style="background:#121C18"><div class="disc" style="left:102%;top:52%;transform:translate(-50%,-50%) scale(1.1);opacity:.55"><img src="/preview/nrv-system/sun.webp" alt=""></div></div><div class="fmeta"><b>Studio</b><span class="nums" dir="ltr">x 1.02 · y 0.02 · 1.10 · 0.55</span><div class="fsay">Past the edge: the sun is the source, not a planet.</div></div></div>
+    <div><div class="frame" style="background:#121C18"><i class="edge r"></i><div class="disc" style="left:102%;top:52%;transform:translate(-50%,-50%) scale(1.1);opacity:.55"><img src="/preview/nrv-system/sun.webp" alt=""></div></div><div class="fmeta"><b>Studio</b><span class="nums" dir="ltr">x 1.02 · y 0.02 · 1.10 · 0.55</span><div class="fsay">Past the edge: the sun is the source, not a planet.</div></div></div>
     <div><div class="frame"><div class="disc" style="left:50%;top:53%;transform:translate(-50%,-50%) scale(.8);opacity:.34"><img src="/preview/nrv-system/sun.webp" alt=""></div></div><div class="fmeta"><b>Contact</b><span class="nums" dir="ltr">x 0.50 · y 0.03 · 0.80 · 0.34</span><div class="fsay">Back to the text; the orbit closes.</div></div></div>
   </div>
 </section>
