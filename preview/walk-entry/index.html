@@ -1430,12 +1430,12 @@ html[data-theme=light] #map-feature .mf-shot{border-color:var(--line);background
 <style id="walk-entry-css">
 #walk-entry{position:relative;isolation:isolate;overflow:hidden;background:#0B1220;margin:0;border-top:1px solid rgba(201,162,75,.14);border-bottom:1px solid rgba(201,162,75,.14)}
 #walk-entry .we{position:relative;display:block;text-decoration:none;color:#EADFCB}
-#walk-entry .we-frame{position:relative;aspect-ratio:21/9;min-height:clamp(200px,24vw,400px);overflow:hidden}
-#walk-entry .we-shot{position:absolute;inset:0;background:url(/assets/walk-entry/walk-entry-1200.webp) center 46%/cover no-repeat;
+#walk-entry .we-frame{display:block;position:relative;aspect-ratio:21/9;min-height:clamp(200px,24vw,400px);overflow:hidden}
+#walk-entry .we-shot{display:block;position:absolute;inset:0;background:url(/assets/walk-entry/walk-entry-1200.webp) center 46%/cover no-repeat;
   transform:scale(1.02);animation:weDrift 34s ease-in-out infinite alternate;will-change:transform}
 @media (min-width:900px){#walk-entry .we-shot{background-image:url(/assets/walk-entry/walk-entry-2400.webp)}}
 @keyframes weDrift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.10) translate3d(-1.4%,-.9%,0)}}
-#walk-entry .we-veil{position:absolute;inset:0;background:
+#walk-entry .we-veil{display:block;position:absolute;inset:0;background:
   radial-gradient(ellipse 64% 122% at 50% 58%,rgba(6,10,18,.26) 0%,rgba(6,10,18,.58) 60%,rgba(6,10,18,.84) 100%),
   linear-gradient(180deg,rgba(6,10,18,.52) 0%,rgba(6,10,18,.10) 36%,rgba(6,10,18,.70) 100%)}
 #walk-entry .we-cap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
