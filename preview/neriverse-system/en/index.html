@@ -2,7 +2,6 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="73568326">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Social media studio for growing brands · NERIVERSE</title>
@@ -255,7 +254,8 @@ html[dir=rtl] .studio-sun{right:auto;left:-26%}
 /* ---------- orbit navigation: one orbit, a point per section, one marker ---------- */
 .hero-orbit{position:absolute;right:-3vw;bottom:6vh;width:min(760px,56vw);height:auto;z-index:0;pointer-events:none}
 .hero-orbit svg{width:100%;height:auto;display:block;overflow:visible}
-@media (max-width:980px){.hero-orbit{right:-14vw;bottom:10vh;width:78vw;opacity:.9}}
+html[dir=rtl] .hero-orbit{right:auto;left:-3vw}
+@media (max-width:980px){.hero-orbit{right:-14vw;bottom:10vh;width:78vw;opacity:.9}html[dir=rtl] .hero-orbit{right:auto;left:-14vw}}
 @media (max-width:760px){.hero-orbit{display:none}}
 @media (prefers-reduced-motion:reduce){.hero-orbit{opacity:.9}}
 
