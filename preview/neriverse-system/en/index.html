@@ -2,7 +2,6 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="7659a6f6">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Social media studio for growing brands · NERIVERSE</title>
@@ -253,12 +252,18 @@ html[dir=rtl] .studio-sun{right:auto;left:-26%}
 @media (max-width:760px){.cols,.prin{grid-template-columns:1fr}}
 
 /* ---------- orbit navigation: one orbit, a point per section, one marker ---------- */
+.hero-orbit{position:absolute;right:-3vw;bottom:6vh;width:min(760px,56vw);height:auto;z-index:0;pointer-events:none}
+.hero-orbit svg{width:100%;height:auto;display:block;overflow:visible}
+@media (max-width:980px){.hero-orbit{right:-14vw;bottom:10vh;width:78vw;opacity:.9}}
+@media (max-width:760px){.hero-orbit{right:-24vw;bottom:14vh;width:96vw;opacity:.85}}
+@media (prefers-reduced-motion:reduce){.hero-orbit{opacity:.9}}
+
 .orb-planet{position:absolute;left:0;top:0;border-radius:50%;
   background:color-mix(in srgb,var(--ink) 34%,transparent);
   box-shadow:0 0 0 1px color-mix(in srgb,var(--cream) 55%,transparent)}
 .orb-planet:first-of-type,.orb-planet:nth-of-type(2){background:color-mix(in srgb,var(--ink) 46%,transparent)}
 html.dark .orb-planet{background:color-mix(in srgb,var(--cream) 48%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 45%,transparent)}
-@media (max-width:760px){.nav a{padding-block:12px;min-height:44px}.orb-planet{display:none}}
+@media (max-width:760px){.nav a{padding-block:12px;min-height:44px}}
 
 /* ---------- language: one pill, three cells ---------- */
 .langsel .ls-btn{display:none}
@@ -368,23 +373,8 @@ html.dark .lang button[aria-pressed=true]{background:var(--cream);color:var(--in
 @media (max-width:760px){.lang button{padding:6px 7px;font-size:9.5px}.top .btn{padding:11px 15px;font-size:11px;margin-left:2px;white-space:nowrap}.brand b{font-size:11px;letter-spacing:.16em}.hdr-right{gap:5px}.top{padding:16px var(--gut)}}
 @media (max-width:430px){.top .btn{padding:9px 13px;font-size:11px;letter-spacing:.02em}.lang button{padding:5px 6px;font-size:9px}.brand b{font-size:9.6px;letter-spacing:.09em}.brand svg{width:15px;height:15px}.brand .mark{width:18px;height:18px}.hdr-right{gap:4px}}
 
-/* ---------- orbital header ---------- */
-.top{--p:0}
+/* ---------- header ---------- */
 .top .brand,.top .nav,.top .hdr-right{position:relative;z-index:2}
-.orbit{position:absolute;inset:0;pointer-events:none;z-index:1;color:var(--ink);overflow:hidden}
-.arc{position:absolute;inset:0;width:100%;height:100%;display:block}
-.orb-body{position:absolute;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;will-change:transform}
-.orb-body .disc{position:absolute;inset:0;border-radius:50%;
-  background:radial-gradient(circle at 34% 28%,#F79256 0,#DE5A22 42%,#C63A14 66%,#8B2A0C 100%);
-  box-shadow:0 0 0 1.5px color-mix(in srgb,var(--cream) 78%,transparent)}
-.orb-body .ring{position:absolute;left:50%;top:50%;width:19px;height:7px;margin:-3.5px 0 0 -9.5px;border-radius:50%;
-  border:1px solid color-mix(in srgb,var(--ink) 78%,transparent);transform:rotate(var(--tilt,-17deg));transition:transform .25s linear}
-.orb-moon{position:absolute;left:0;top:0;width:2px;height:2px;margin:-1px 0 0 -1px;border-radius:50%;
-  background:color-mix(in srgb,var(--ink) 88%,transparent);will-change:transform}
-html.dark .orbit{color:var(--cream)}
-html.dark .orb-body .disc{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--ink) 70%,transparent)}
-html.dark .orb-body .ring{border-color:color-mix(in srgb,var(--cream) 80%,transparent)}
-html.dark .orb-moon{background:color-mix(in srgb,var(--cream) 88%,transparent)}
 
 /* ---------- planetary icon family ---------- */
 .ico{display:inline-flex;flex:none;width:24px;height:24px;align-items:center;justify-content:center;color:color-mix(in srgb,var(--ink) 62%,transparent)}
@@ -489,22 +479,6 @@ html.dark .orb-moon{background:color-mix(in srgb,var(--cream) 88%,transparent)}
 <div class="fibre"></div>
 
 <header class="top" id="top">
-  <div class="orbit" aria-hidden="true">
-    <svg class="arc" viewBox="0 0 1000 72" preserveAspectRatio="none">
-      <defs><linearGradient id="arcG" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="currentColor" stop-opacity="0"/>
-        <stop offset=".125" stop-color="currentColor" stop-opacity="0"/>
-        <stop offset=".19" stop-color="currentColor" stop-opacity=".38"/>
-        <stop offset=".5" stop-color="currentColor" stop-opacity=".26"/>
-        <stop offset=".81" stop-color="currentColor" stop-opacity=".38"/>
-        <stop offset=".875" stop-color="currentColor" stop-opacity="0"/>
-        <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
-      </linearGradient></defs>
-      <path d="M0 62 Q500 56 1000 62" fill="none" stroke="url(#arcG)" stroke-width="1" vector-effect="non-scaling-stroke"/>
-    </svg>
-    <span class="orb-moon"></span>
-    <span class="orb-body"><i class="disc"></i><i class="ring"></i></span>
-  </div>
   <a class="brand" href="#top" aria-label="NERIVERSE">
     <span class="mark">
     <svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="fcut"><path d="M34 28 L42 31 L42 92 L34 89 Z"/><path d="M78 28 L86 31 L86 92 L78 89 Z"/><path d="M44 32 L81 93" stroke="currentColor" stroke-width="7.5" fill="none"/></clipPath></defs>

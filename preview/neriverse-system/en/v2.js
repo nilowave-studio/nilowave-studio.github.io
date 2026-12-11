@@ -560,129 +560,106 @@
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
 
-  /* ---------------- orbital header ---------------- */
+
+  /* ---------------- hero: the system, drawn once ---------------- */
   (function () {
-    const top = $('#top');
-    if (!top) return;
-    const body = top.querySelector('.orb-body');
-    const moon = top.querySelector('.orb-moon');
-    const links = [...top.querySelectorAll('.nav a')];
-    const secs = links.map(a => document.querySelector(a.getAttribute('href')));
-    const orbitEl = top.querySelector('.orbit');
-    const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    /* one orbit, eight planets, real relative distance from the sun (AU), compressed with a
-       power curve so the inner four do not collapse into the brand mark */
-    const PLANETS = [
-      { n: 'Mercury', au: 0.39, d: 4879,  px: 4 },
-      { n: 'Venus',   au: 0.72, d: 12104, px: 9.5 },
-      { n: 'Earth',   au: 1.00, d: 12742, px: 10 },
-      { n: 'Mars',    au: 1.52, d: 6779,  px: 5 },
-      { n: 'Jupiter', au: 5.20, d: 139820, px: 110 },
-      { n: 'Saturn',  au: 9.58, d: 116460, px: 91 },
-      { n: 'Uranus',  au: 19.20, d: 50724, px: 40 },
-      { n: 'Neptune', au: 30.07, d: 49244, px: 39 }
+    const host = document.querySelector('.hero');
+    if (!host) return;
+    const W = 720, H = 460;
+    const cx = 400, cy = 235, a = 268, b = 152;
+    const c = Math.sqrt(a * a - b * b), e = c / a;
+    const fx = cx - c;                                  /* the sun sits at the focus */
+    const SUN = 12;                                      /* a distant star, 40% of the old 30 */
+    const BODY = [
+      { n: 'Mercury', au: 0.39, d: 4879 },
+      { n: 'Venus',   au: 0.72, d: 12104 },
+      { n: 'Earth',   au: 1.00, d: 12742 },
+      { n: 'Mars',    au: 1.52, d: 6779 },
+      { n: 'Jupiter', au: 5.20, d: 139820 },
+      { n: 'Saturn',  au: 9.58, d: 116460 },
+      { n: 'Uranus',  au: 19.20, d: 50724 },
+      { n: 'Neptune', au: 30.07, d: 49244 }
     ];
-    /* one factor for every planet: the header cannot hold a 110px Jupiter */
-    const PF = 0.17;
-    const dia = p => Math.max(3, Math.round(p.px * PF));
-    const PT = (() => {
-      const v = PLANETS.map(p => Math.pow(p.au, 0.35));
+    const PX = { Mercury: 4, Venus: 9.5, Earth: 10, Mars: 5, Jupiter: 110, Saturn: 91, Uranus: 40, Neptune: 39 };
+    const PF = 0.73;                                    /* Jupiter lands at 80px */
+    const rmin = a * (1 - e) + 34, rmax = a * (1 + e) - 26;
+    const AU = (() => {
+      const v = BODY.map(p => Math.pow(p.au, 0.35));
       const lo = Math.min.apply(null, v), hi = Math.max.apply(null, v);
       return v.map(x => (x - lo) / (hi - lo));
     })();
-    /* real looks, drawn small: no bitmaps, nothing square, nothing with a background */
     const face = (n, s) => {
-      const k = s / 2, id = 'pg' + n;
-      const ring = (tilt, over) => '<ellipse cx="' + k + '" cy="' + k + '" rx="' + (k * 1.75) + '" ry="' + (k * 0.52) +
-        '" transform="rotate(' + tilt + ' ' + k + ' ' + k + ')" fill="none" stroke="#C9B79A" stroke-width="' + Math.max(1, k * 0.28) +
-        '" stroke-dasharray="' + (over ? (Math.PI * k * 1.75).toFixed(1) + ' 999' : '999 ' + (Math.PI * k * 1.75).toFixed(1)) + '"/>';
-      const body = {
-        Mercury: '<circle cx="' + k + '" cy="' + k + '" r="' + k + '" fill="#9A9187"/><circle cx="' + (k * 1.3) + '" cy="' + (k * 1.35) + '" r="' + (k * 0.26) + '" fill="#7C746B"/><circle cx="' + (k * 0.7) + '" cy="' + (k * 1.6) + '" r="' + (k * 0.18) + '" fill="#7C746B"/>',
+      const k = s / 2, id = 'hx' + n;
+      const rings = (tilt, over) => '<ellipse cx="' + k + '" cy="' + k + '" rx="' + (k * 1.8) + '" ry="' + (k * 0.5) +
+        '" transform="rotate(' + tilt + ' ' + k + ' ' + k + ')" fill="none" stroke="#CDBB9C" stroke-width="' + Math.max(1.2, k * 0.26) +
+        '" stroke-dasharray="' + (over ? (Math.PI * k * 1.8).toFixed(1) + ' 999' : '999 ' + (Math.PI * k * 1.8).toFixed(1)) + '"/>';
+      const b2 = {
+        Mercury: '<circle cx="' + k + '" cy="' + k + '" r="' + k + '" fill="#9A9187"/>' +
+          '<circle cx="' + (k * 1.3) + '" cy="' + (k * 1.3) + '" r="' + (k * 0.3) + '" fill="#7C746B"/>' +
+          '<circle cx="' + (k * 0.75) + '" cy="' + (k * 1.62) + '" r="' + (k * 0.2) + '" fill="#7C746B"/>',
         Venus: '<circle cx="' + k + '" cy="' + k + '" r="' + k + '" fill="url(#' + id + ')"/>',
-        Earth: '<circle cx="' + k + '" cy="' + k + '" r="' + k + '" fill="url(#' + id + ')"/><path d="M' + (k * 0.5) + ' ' + (k * 0.75) + 'q' + (k * 0.7) + ' ' + (-k * 0.35) + ' ' + (k * 1.1) + ' ' + (k * 0.15) + 'q' + (-k * 0.25) + ' ' + (k * 0.5) + ' ' + (-k * 1.1) + ' ' + (-k * 0.15) + 'z" fill="#5C7F5A" opacity=".85"/>',
-        Mars: '<circle cx="' + k + '" cy="' + k + '" r="' + k + '" fill="url(#' + id + ')"/><ellipse cx="' + (k * 1.25) + '" cy="' + (k * 1.4) + '" rx="' + (k * 0.3) + '" ry="' + (k * 0.2) + '" fill="#8E3A1E" opacity=".55"/>',
-        Jupiter: '<defs><clipPath id="' + id + 'c"><circle cx="' + k + '" cy="' + k + '" r="' + k + '"/></clipPath></defs><circle cx="' + k + '" cy="' + k + '" r="' + k + '" fill="url(#' + id + ')"/><g clip-path="url(#' + id + 'c)" opacity=".55">' +
-          [-0.55, -0.2, 0.18, 0.55].map(o => '<ellipse cx="' + k + '" cy="' + (k + k * o) + '" rx="' + k + '" ry="' + (k * 0.13) + '" fill="#8B4A2A"/>').join('') +
-          '<ellipse cx="' + (k * 1.35) + '" cy="' + (k * 1.32) + '" rx="' + (k * 0.3) + '" ry="' + (k * 0.19) + '" fill="#B4553A"/></g>',
-        Saturn: '<defs><clipPath id="' + id + 'c"><circle cx="' + k + '" cy="' + k + '" r="' + k + '"/></clipPath></defs>' + ring(-27, false) +
-          '<circle cx="' + k + '" cy="' + k + '" r="' + k + '" fill="url(#' + id + ')"/><g clip-path="url(#' + id + 'c)" opacity=".4"><ellipse cx="' + k + '" cy="' + (k * 0.78) + '" rx="' + k + '" ry="' + (k * 0.1) + '" fill="#B08A4E"/><ellipse cx="' + k + '" cy="' + (k * 1.24) + '" rx="' + k + '" ry="' + (k * 0.09) + '" fill="#B08A4E"/></g>' + ring(-27, true),
-        Uranus: '<circle cx="' + k + '" cy="' + k + '" r="' + k + '" fill="url(#' + id + ')"/><ellipse cx="' + k + '" cy="' + k + '" rx="' + (k * 1.7) + '" ry="' + (k * 0.35) + '" transform="rotate(78 ' + k + ' ' + k + ')" fill="none" stroke="#9FD3D8" stroke-width="' + Math.max(0.6, k * 0.12) + '" opacity=".7"/>',
-        Neptune: '<circle cx="' + k + '" cy="' + k + '" r="' + k + '" fill="url(#' + id + ')"/><ellipse cx="' + (k * 1.15) + '" cy="' + (k * 1.25) + '" rx="' + (k * 0.34) + '" ry="' + (k * 0.2) + '" fill="#1F3F86" opacity=".6"/>'
+        Earth: '<circle cx="' + k + '" cy="' + k + '" r="' + k + '" fill="url(#' + id + ')"/>' +
+          '<path d="M' + (k * 0.45) + ' ' + (k * 0.8) + 'q' + (k * 0.75) + ' ' + (-k * 0.4) + ' ' + (k * 1.15) + ' ' + (k * 0.2) + 'q' + (-k * 0.3) + ' ' + (k * 0.55) + ' ' + (-k * 1.15) + ' ' + (-k * 0.2) + 'z" fill="#5C7F5A" opacity=".9"/>' +
+          '<ellipse cx="' + (k * 1.2) + '" cy="' + (k * 1.5) + '" rx="' + (k * 0.5) + '" ry="' + (k * 0.18) + '" fill="#FFFBF3" opacity=".55"/>',
+        Mars: '<circle cx="' + k + '" cy="' + k + '" r="' + k + '" fill="url(#' + id + ')"/>' +
+          '<ellipse cx="' + (k * 1.25) + '" cy="' + (k * 1.35) + '" rx="' + (k * 0.34) + '" ry="' + (k * 0.22) + '" fill="#8E3A1E" opacity=".6"/>' +
+          '<circle cx="' + (k * 0.7) + '" cy="' + (k * 0.7) + '" r="' + (k * 0.16) + '" fill="#F0C9A8" opacity=".8"/>',
+        Jupiter: '<defs><clipPath id="' + id + 'c"><circle cx="' + k + '" cy="' + k + '" r="' + k + '"/></clipPath></defs>' +
+          '<circle cx="' + k + '" cy="' + k + '" r="' + k + '" fill="url(#' + id + ')"/><g clip-path="url(#' + id + 'c)" opacity=".34">' +
+          [-0.66, -0.42, -0.18, 0.08, 0.34, 0.6].map((o, n) => '<ellipse cx="' + k + '" cy="' + (k + k * o) + '" rx="' + k + '" ry="' + (k * (n % 2 ? 0.055 : 0.085)) + '" fill="#8B4A2A"/>').join('') +
+          '<ellipse cx="' + (k * 1.32) + '" cy="' + (k * 1.28) + '" rx="' + (k * 0.26) + '" ry="' + (k * 0.14) + '" fill="#B4553A" opacity=".75"/></g>',
+        Saturn: '<defs><clipPath id="' + id + 'c"><circle cx="' + k + '" cy="' + k + '" r="' + k + '"/></clipPath></defs>' + rings(-27, false) +
+          '<circle cx="' + k + '" cy="' + k + '" r="' + k + '" fill="url(#' + id + ')"/><g clip-path="url(#' + id + 'c)" opacity=".45">' +
+          '<ellipse cx="' + k + '" cy="' + (k * 0.74) + '" rx="' + k + '" ry="' + (k * 0.09) + '" fill="#B08A4E"/>' +
+          '<ellipse cx="' + k + '" cy="' + (k * 1.26) + '" rx="' + k + '" ry="' + (k * 0.08) + '" fill="#B08A4E"/></g>' + rings(-27, true),
+        Uranus: '<circle cx="' + k + '" cy="' + k + '" r="' + k + '" fill="url(#' + id + ')"/>' +
+          '<ellipse cx="' + k + '" cy="' + k + '" rx="' + (k * 1.75) + '" ry="' + (k * 0.3) + '" transform="rotate(78 ' + k + ' ' + k + ')" fill="none" stroke="#9FD3D8" stroke-width="' + Math.max(0.8, k * 0.11) + '" opacity=".75"/>',
+        Neptune: '<circle cx="' + k + '" cy="' + k + '" r="' + k + '" fill="url(#' + id + ')"/>' +
+          '<ellipse cx="' + (k * 1.15) + '" cy="' + (k * 1.28) + '" rx="' + (k * 0.36) + '" ry="' + (k * 0.2) + '" fill="#1F3F86" opacity=".65"/>'
       }[n] || '';
-      const grads = {
+      const g = {
         Venus: '<radialGradient id="' + id + '" cx="35%" cy="30%"><stop offset="0" stop-color="#F6E3B4"/><stop offset="1" stop-color="#C9A66B"/></radialGradient>',
-        Earth: '<radialGradient id="' + id + '" cx="34%" cy="28%"><stop offset="0" stop-color="#7FB6D9"/><stop offset="1" stop-color="#1E4F7A"/></radialGradient>',
+        Earth: '<radialGradient id="' + id + '" cx="34%" cy="28%"><stop offset="0" stop-color="#8FC2E0"/><stop offset="1" stop-color="#1E4F7A"/></radialGradient>',
         Mars: '<radialGradient id="' + id + '" cx="34%" cy="28%"><stop offset="0" stop-color="#D2703F"/><stop offset="1" stop-color="#8E3A1E"/></radialGradient>',
-        Jupiter: '<radialGradient id="' + id + '" cx="34%" cy="26%"><stop offset="0" stop-color="#E8D2AE"/><stop offset="1" stop-color="#B98A5E"/></radialGradient>',
-        Saturn: '<radialGradient id="' + id + '" cx="34%" cy="26%"><stop offset="0" stop-color="#EFDFBC"/><stop offset="1" stop-color="#C2A472"/></radialGradient>',
-        Uranus: '<radialGradient id="' + id + '" cx="34%" cy="26%"><stop offset="0" stop-color="#CDEFF1"/><stop offset="1" stop-color="#8FC6CE"/></radialGradient>',
-        Neptune: '<radialGradient id="' + id + '" cx="34%" cy="26%"><stop offset="0" stop-color="#6E8FD6"/><stop offset="1" stop-color="#24418A"/></radialGradient>'
+        Jupiter: '<radialGradient id="' + id + '" cx="34%" cy="26%"><stop offset="0" stop-color="#EBD6B4"/><stop offset="1" stop-color="#B08256"/></radialGradient>',
+        Saturn: '<radialGradient id="' + id + '" cx="34%" cy="26%"><stop offset="0" stop-color="#F1E2C0"/><stop offset="1" stop-color="#C2A472"/></radialGradient>',
+        Uranus: '<radialGradient id="' + id + '" cx="34%" cy="26%"><stop offset="0" stop-color="#D3F2F3"/><stop offset="1" stop-color="#8FC6CE"/></radialGradient>',
+        Neptune: '<radialGradient id="' + id + '" cx="34%" cy="26%"><stop offset="0" stop-color="#7495DC"/><stop offset="1" stop-color="#24418A"/></radialGradient>'
       }[n] || '';
-      return '<svg viewBox="0 0 ' + s + ' ' + s + '" width="' + s + '" height="' + s + '" aria-hidden="true"><defs>' + grads + '</defs>' + body + '</svg>';
+      return '<svg viewBox="0 0 ' + s + ' ' + s + '" width="' + s + '" height="' + s + '" aria-hidden="true"><defs>' + g + '</defs>' + b2 + '</svg>';
     };
-    const planets = PLANETS.map(p => {
-      const s = dia(p);
-      const d = document.createElement('i');
-      d.className = 'orb-planet';
-      d.setAttribute('aria-hidden', 'true');
-      d.style.width = d.style.height = s + 'px';
-      d.style.margin = (-s / 2) + 'px 0 0 ' + (-s / 2) + 'px';
-      d.title = p.n;
-      d.innerHTML = face(p.n, s);
-      if (orbitEl) orbitEl.appendChild(d);
-      return d;
+    let out = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="100%" aria-hidden="true">' +
+      '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + a + '" ry="' + b + '" fill="none" stroke="#C63A14" stroke-opacity=".28" stroke-width="1"/>' +
+      '<circle cx="' + fx + '" cy="' + cy + '" r="' + SUN + '" fill="url(#hxSun)"/>' +
+      '<defs><radialGradient id="hxSun" cx="42%" cy="38%"><stop offset="0" stop-color="#FFF6E4"/><stop offset=".5" stop-color="#EFD3A6"/><stop offset="1" stop-color="#C2A177"/></radialGradient></defs>';
+    BODY.forEach((p, i) => {
+      const r = rmin + AU[i] * (rmax - rmin);
+      const cosE = Math.max(-1, Math.min(1, (r / a - 1) / e));
+      const E = Math.acos(cosE) * (i % 2 ? -1 : 1);
+      const x = cx + a * Math.cos(E), y = cy + b * Math.sin(E);
+      const s = Math.max(3, Math.round(PX[p.n] * PF));
+      out += '<g transform="translate(' + (x - s / 2).toFixed(1) + ' ' + (y - s / 2).toFixed(1) + ')">' + face(p.n, s) + '</g>';
     });
-    let target = 0, cur = 0, raf = 0, running = false;
-    const rtl = () => document.documentElement.dir === 'rtl';
-    const yAt = t => 62 - 6 * t * (1 - t);               /* quadratic arc along the header floor, viewBox 1000x72 */
-    const span = () => {
-      const W = top.clientWidth;
-      const b = top.querySelector('.brand').getBoundingClientRect();
-      const r = top.querySelector('.hdr-right').getBoundingClientRect();
-      const narrow = W <= 760;
-      const pad = narrow ? 28 : 40;
-      let xMin, xMax;
-      if (rtl()) { xMin = b.left - pad; xMax = r.right + pad; }
-      else { xMin = b.right + pad; xMax = r.left - pad; }
-      if (Math.abs(xMax - xMin) < 40) { xMin = W * 0.3; xMax = W * 0.7; }
-      return { W, xMin, xMax, narrow };
-    };
-    const put = (el, x) => {
-      if (!el) return;
-      const { W } = span();
-      const t = Math.min(0.985, Math.max(0.015, x / W));
-      const y = yAt(t) * (top.clientHeight / 72);
-      el.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0)';
-    };
-    const placePlanets = () => {
-      const { xMin, xMax } = span();
-      planets.forEach((d, i) => put(d, xMin + PT[i] * (xMax - xMin)));
-    };
-    const tick = () => {
-      if (REDUCE) cur = target;
-      else cur += (target - cur) * 0.085;
-      if (Math.abs(target - cur) < 0.0004) { cur = target; running = false; }
-      const { xMin, xMax, narrow } = span();
-      const x = xMin + cur * (xMax - xMin);
-      const gap = narrow ? 15 : 23;
-      put(body, x);
-      put(moon, rtl() ? x + gap : x - gap);
-      if (body) body.style.setProperty('--tilt', (-19 + cur * 16).toFixed(1) + 'deg');
-      if (running) raf = requestAnimationFrame(tick); else raf = 0;
-    };
-    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); running = true; };
+    out += '</svg>';
+    const wrap = document.createElement('div');
+    wrap.className = 'hero-orbit';
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.innerHTML = out;
+    host.appendChild(wrap);
+  })();
+
+  /* ---------------- header: active section + smooth nav ---------------- */
+  (function () {
+    const top = $('#top');
+    if (!top) return;
+    const links = [...top.querySelectorAll('.nav a')];
+    const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+    const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const set = () => {
-      const d = document.documentElement;
       const probe = scrollY + innerHeight * 0.32;
-      /* active section */
       let act = 0;
       secs.forEach((sec, i) => { if (sec && sec.offsetTop <= probe) act = i; });
       links.forEach((a, i) => a.classList.toggle('on', i === act));
-      const max = d.scrollHeight - innerHeight;
-      target = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-      top.style.setProperty('--p', target.toFixed(4));
-      placePlanets();
-      kick();
     };
     links.forEach((a, i) => a.addEventListener('click', e => {
       const sec = secs[i];
@@ -692,12 +669,7 @@
     }));
     addEventListener('scroll', set, { passive: true });
     addEventListener('resize', set, { passive: true });
-    document.addEventListener('lang', set);
-    if (window.ResizeObserver) new ResizeObserver(() => { cur = target; set(); }).observe(top);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { cur = target; set(); });
     set();
-    cur = target; tick();
-    requestAnimationFrame(() => requestAnimationFrame(() => { cur = target; set(); }));
   })();
 
   /* ---------------- cursor ---------------- */
