@@ -169,10 +169,15 @@ function niloMini(kind, size) {
       .map(function (s) { return '<a href="' + s[0] + '" target="_blank" rel="noopener">' + s[1] + '</a>'; }).join('');
     var legal = [['https://nilowave.pages.dev/privacy/', T('الخصوصية', 'Privacy')], ['https://nilowave.pages.dev/terms/', T('الشروط', 'Terms')], ['https://nilowave.pages.dev/refunds/', T('الاسترداد', 'Refunds')], ['https://nilowave.pages.dev/cookies/', T('الكوكيز', 'Cookies')]]
       .map(function (s) { return '<a href="' + s[0] + '" target="_blank" rel="noopener">' + s[1] + '</a>'; }).join('');
+    var IS_AR_PAGE = (document.documentElement.getAttribute('lang') || '').indexOf('ar') === 0 || location.pathname.indexOf('/ar/') === 0;
+    var ALT_URL = IS_AR_PAGE ? 'https://nilowave.pages.dev/nilo-cars/' : 'https://nilowave.pages.dev/ar/nilo-cars/';
+    var ALT_LANG = IS_AR_PAGE ? 'en' : 'ar';
+    var ALT_LABEL = IS_AR_PAGE ? 'English version' : 'النسخة العربية';
     return '<div class="af-social" aria-label="Nilowave on social media">' + soc + '</div>'
       + '<div class="af-stores" aria-label="Nilowave stores">' + stores + '</div>'
       + '<p class="af-copy">' + T('© 2026 نايلو ويف · استوديو منتجات رقمية', '© 2026 Nilowave · A digital products studio') + '</p>'
       + '<p class="af-operator">' + T('نايلو ويف استوديو مستقل يديره محمد عبد الرحيم، القاهرة، مصر', 'Nilowave is an independent studio operated by Mohamed AbdelRaheem, Cairo, Egypt') + ' · <a href="mailto:nilowave.studio@outlook.com">nilowave.studio@outlook.com</a></p>'
+      + '<p style="margin:14px 0 0;font-size:13px"><a href="' + ALT_URL + '" hreflang="' + ALT_LANG + '" style="color:#C9A24B;text-decoration:underline">' + ALT_LABEL + '</a></p>'
       + '<nav class="af-policy" aria-label="' + T('قانوني', 'Legal') + '">' + legal + '</nav>';
   }
   function footHtml() {
