@@ -145,6 +145,60 @@
 
   /* 08 — avatars are CSS */
 
+
+  /* 10 — zoom through, and it comes back */
+  $$('[data-zoom]').forEach((z) => {
+    let t;
+    z.addEventListener('click', () => {
+      const on = !z.classList.contains('on');
+      z.classList.toggle('on', on);
+      clearTimeout(t);
+      if (on) t = setTimeout(() => z.classList.remove('on'), 2400);
+    });
+  });
+
+  /* 11 — typewriter: types, holds, deletes */
+  const typer = $('[data-typer]');
+  if (typer) {
+    const out = $('[data-typerout]', typer), line = 'FOUNDER-LED STUDIO · CAIRO';
+    if (reduced()) out.textContent = line;
+    else {
+      let i = 0, dir = 1, hold = 0;
+      const step = () => {
+        if (hold > 0) { hold--; setTimeout(step, 60); return; }
+        i += dir;
+        out.textContent = line.slice(0, i);
+        if (dir > 0 && i >= line.length) { dir = -1; hold = 34; }
+        if (dir < 0 && i <= 0) { dir = 1; hold = 12; }
+        setTimeout(step, dir > 0 ? 55 : 26);
+      };
+      setTimeout(step, 500);
+    }
+  }
+
+  /* 12 — line draw on entry */
+  const orbit = $('.orbit'), redraw2 = $('[data-redraw2]');
+  const drawOrbit = () => { if (!orbit) return; orbit.classList.remove('drawn'); void orbit.getBoundingClientRect(); orbit.classList.add('drawn'); };
+  if (orbit) {
+    if (reduced()) orbit.classList.add('drawn');
+    else if ('IntersectionObserver' in window) {
+      const io3 = new IntersectionObserver((rows) => rows.forEach(r => { if (r.isIntersecting) { io3.unobserve(r.target); drawOrbit(); } }), { threshold: .5 });
+      io3.observe(orbit);
+    } else drawOrbit();
+    if (redraw2) redraw2.addEventListener('click', drawOrbit);
+  }
+
+  /* 13 — flip, returns on its own */
+  $$('[data-flip2]').forEach((c) => {
+    let t;
+    c.addEventListener('click', () => {
+      const on = c.getAttribute('aria-pressed') !== 'true';
+      c.setAttribute('aria-pressed', String(on));
+      clearTimeout(t);
+      t = setTimeout(() => c.setAttribute('aria-pressed', 'false'), 3200);
+    });
+  });
+
   /* 09 — drag to organize */
   const list = $('[data-drag]');
   if (list) {

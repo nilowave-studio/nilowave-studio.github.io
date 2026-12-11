@@ -135,6 +135,63 @@
     setTimeout(pass, 420);
   }
 
+
+  /* 10 — line draw, once on entry */
+  const wave = $('.wave'), redraw = $('[data-redraw]');
+  const drawWave = () => { if (!wave) return; wave.classList.remove('drawn'); void wave.getBoundingClientRect(); wave.classList.add('drawn'); };
+  if (wave) {
+    if (reduced()) wave.classList.add('drawn');
+    else if ('IntersectionObserver' in window) {
+      const io2 = new IntersectionObserver((rows) => rows.forEach(r => { if (r.isIntersecting) { io2.unobserve(r.target); drawWave(); } }), { threshold: .5 });
+      io2.observe(wave);
+    } else drawWave();
+    if (redraw) redraw.addEventListener('click', drawWave);
+  }
+
+  /* 11 — mask transition */
+  const mask = $('[data-mask]'), maskBtn = $('[data-maskgo]'), maskLbl = $('[data-masklabel]');
+  if (mask && maskBtn) {
+    const names = ['Nile at dusk', 'Gold field'];
+    maskBtn.addEventListener('click', () => {
+      const on = !mask.classList.contains('on');
+      mask.classList.toggle('on', on);
+      if (maskLbl) maskLbl.textContent = names[on ? 1 : 0];
+    });
+  }
+
+  /* 12 — flip, and it turns back on its own */
+  $$('[data-flip]').forEach((card) => {
+    let t;
+    card.addEventListener('click', () => {
+      const on = card.getAttribute('aria-pressed') !== 'true';
+      card.setAttribute('aria-pressed', String(on));
+      clearTimeout(t);
+      t = setTimeout(() => card.setAttribute('aria-pressed', 'false'), 3200);
+    });
+  });
+
+  /* 13 — parallax, pointer only, settles on its own */
+  const par = $('[data-par]');
+  if (par && !reduced()) {
+    const sun = $('.sun', par), layers = $$('.pl, .wave2', par);
+    let raf = 0, tx = 0, ty = 0, idle = 0;
+    const paint = () => {
+      raf = 0;
+      if (sun) sun.style.transform = `translate(${(tx * 6).toFixed(2)}px,${(ty * 6).toFixed(2)}px)`;
+      layers.forEach((l, i) => { const k = i === layers.length - 1 ? 14 : 20 + i * 4; l.style.transform = `translate(${(tx * k).toFixed(2)}px,${(ty * k).toFixed(2)}px)`; });
+    };
+    const rest = () => { tx = ty = 0; if (!raf) raf = requestAnimationFrame(paint); clearTimeout(idle); };
+    par.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const r = par.getBoundingClientRect();
+      tx = (e.clientX - r.left) / r.width - .5;
+      ty = (e.clientY - r.top) / r.height - .5;
+      if (!raf) raf = requestAnimationFrame(paint);
+      clearTimeout(idle); idle = setTimeout(rest, 1200);
+    });
+    par.addEventListener('pointerleave', rest);
+  }
+
   /* 09 — dropdown */
   $$('[data-dd]').forEach((dd) => {
     const btn = $('button', dd), list = $('ul', dd), label = $('[data-dd-label]', dd);

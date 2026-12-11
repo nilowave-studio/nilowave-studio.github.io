@@ -166,6 +166,37 @@ h1 em{font-style:italic;color:var(--gold2)}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .sk{animation:none}
 }
+
+/* 10 line draw */
+.wave{width:100%;max-width:360px;color:var(--gold)}
+.wave path{stroke-dasharray:560;stroke-dashoffset:560;transition:stroke-dashoffset 1.5s cubic-bezier(.22,.61,.36,1)}
+.wave.drawn path{stroke-dashoffset:0}
+/* 11 mask transition */
+.maskstage{position:relative;width:100%;max-width:320px;aspect-ratio:16/10;border-radius:10px;overflow:hidden;border:1px solid rgba(201,162,75,.25)}
+.mimg{position:absolute;inset:0}
+.mimg.a{background:radial-gradient(circle at 30% 30%,#2b3a58,#0d1830 70%)}
+.mimg.b{background:radial-gradient(circle at 65% 40%,var(--gold2),var(--gold-soft) 45%,#5a4210 90%);clip-path:inset(0 100% 0 0);transition:clip-path 760ms cubic-bezier(.22,.61,.36,1)}
+.maskstage.on .mimg.b{clip-path:inset(0 0 0 0)}
+.maskstage .tagline{position:absolute;left:12px;bottom:10px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--papyrus);z-index:2}
+/* 12 flip */
+.flipcard{position:relative;width:100%;max-width:300px;height:132px;perspective:900px;background:none;border:0;padding:0;cursor:pointer}
+.flipcard .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 620ms cubic-bezier(.22,.61,.36,1)}
+.flipcard[aria-pressed="true"] .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:10px;border:1px solid rgba(201,162,75,.28);
+  display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 16px;text-align:left}
+.face.front{background:linear-gradient(135deg,var(--ink3),#0d1830)}
+.face.back{background:var(--ink3);transform:rotateY(180deg)}
+.face .t{font-family:'Cormorant Garamond',Georgia,serif;font-size:17px;color:var(--papyrus)}
+.face .s{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft)}
+.face .d{font-size:12.5px;color:var(--mist)}
+/* 13 parallax */
+.par{position:relative;width:100%;max-width:340px;height:150px;border-radius:10px;overflow:hidden;border:1px solid rgba(201,162,75,.22);background:#0a1424}
+.par .sun{position:absolute;left:52%;top:38%;width:76px;height:76px;border-radius:50%;margin:-38px 0 0 -38px;
+  background:radial-gradient(circle at 36% 34%,var(--gold2),var(--gold-soft) 55%,#6b4f10);will-change:transform;transition:transform 180ms ease-out}
+.par .pl{position:absolute;width:34px;height:34px;border-radius:50%;background:linear-gradient(140deg,#2b3a58,#16213a);border:1px solid rgba(201,162,75,.2);will-change:transform;transition:transform 220ms ease-out}
+.par .p1{left:18%;top:56%}
+.par .p2{left:76%;top:22%;width:22px;height:22px}
+.par .wave2{position:absolute;left:0;right:0;bottom:-6px;height:38px;will-change:transform;transition:transform 260ms ease-out}
 </style>
 </head>
 <body>
@@ -281,6 +312,52 @@ h1 em{font-style:italic;color:var(--gold2)}
           <li role="option" aria-selected="false" tabindex="-1">Price, high to low</li>
           <li role="option" aria-selected="false" tabindex="-1">Largest first</li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="demo">
+    <div class="meta"><span class="n">10</span><h2>Line draw</h2></div>
+    <p>The Nile rule draws itself once, when it enters view. One gold path, no loop.</p>
+    <div class="stage" style="flex-direction:column;align-items:flex-start;gap:12px">
+      <svg class="wave" viewBox="0 0 360 90" aria-hidden="true"><path d="M4 62 C48 16 92 16 136 48 S224 84 268 50 S342 20 356 38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <button class="reload" type="button" data-redraw>Draw again</button>
+    </div>
+  </section>
+
+  <section class="demo">
+    <div class="meta"><span class="n">11</span><h2>Mask transition</h2></div>
+    <p>One piece gives way to the next behind a hard edge. No cross-fade, no dissolve.</p>
+    <div class="stage" style="flex-direction:column;align-items:flex-start;gap:12px">
+      <div class="maskstage" data-mask>
+        <div class="mimg a"></div><div class="mimg b"></div>
+        <span class="tagline" data-masklabel>Nile at dusk</span>
+      </div>
+      <button class="reload" type="button" data-maskgo>Swap the piece</button>
+    </div>
+  </section>
+
+  <section class="demo">
+    <div class="meta"><span class="n">12</span><h2>Flip</h2></div>
+    <p>The card turns to its own back for the measurements, then turns back on its own.</p>
+    <div class="stage">
+      <button class="flipcard" type="button" data-flip aria-pressed="false">
+        <span class="inner">
+          <span class="face front"><span class="t">Nile at Dusk</span><span class="s">Plate · 28cm</span></span>
+          <span class="face back"><span class="d">Stoneware, gold leaf rim</span><span class="s">28 × 3 cm · 1.1 kg</span><span class="d">Hand-thrown in Cairo</span></span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <section class="demo">
+    <div class="meta"><span class="n">13</span><h2>Parallax</h2></div>
+    <p>Three depths under one pointer: the sun moves least, the pieces most. It settles when you stop.</p>
+    <div class="stage">
+      <div class="par" data-par>
+        <span class="sun"></span><span class="pl p1"></span><span class="pl p2"></span>
+        <svg class="wave2" viewBox="0 0 340 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26 C60 4 120 4 170 20 S280 36 340 14" fill="none" stroke="#3f7d8c" stroke-width="1.5" opacity=".7"/></svg>
       </div>
     </div>
   </section>
