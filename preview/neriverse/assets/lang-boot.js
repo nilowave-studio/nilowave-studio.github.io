@@ -1,1 +1,1 @@
-(function(){var m=location.search.match(/[?&]lang=(en|ar|fr)/);var l=m?m[1]:(localStorage.getItem('nrv_lang')||'en');document.documentElement.lang=l;document.documentElement.dir=(l==='ar')?'rtl':'ltr';})();
+(function(){var m=location.search.match(/[?&]lang=(en|es|fr)/);var l=m?m[1]:(localStorage.getItem('nrv_lang')||'en');document.documentElement.lang=l;document.documentElement.dir=(l==='ar')?'rtl':'ltr';})();

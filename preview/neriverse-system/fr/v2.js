@@ -653,10 +653,10 @@
     });
     html.lang = l;
     const lc = document.querySelector('.ls-code');
-    if (lc) lc.textContent = ({ en: 'EN', fr: 'FR' })[l] || 'EN';
+    if (lc) lc.textContent = ({ en: 'EN', es: 'ES', fr: 'FR' })[l] || 'EN';
     const lsel = document.querySelector('.langsel');
-    if (lsel) lsel.style.setProperty('--a', ({ en: '0deg', ar: '120deg', fr: '240deg' })[l] || '0deg');
-    html.dir = l === 'ar' ? 'rtl' : 'ltr';
+    if (lsel) lsel.style.setProperty('--a', ({ en: '0deg', es: '120deg', fr: '240deg' })[l] || '0deg');
+    html.dir = 'ltr';
     document.body.dataset.lang = l;
     $$('[data-lang-btn]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.langBtn === l)));
     splitEls.forEach(el => { el.classList.remove('in'); splitLines(el); });
