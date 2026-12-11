@@ -286,8 +286,14 @@
   .desc li{margin-bottom:.45rem}
   .guarantee{margin-top:2rem;color:var(--nile);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
   @media (max-width:820px){
-    .pgrid{grid-template-columns:1fr;gap:1.8rem}
+    .pgrid{grid-template-columns:1fr;gap:0;margin-top:1.2rem}
     .product-page{padding-top:7rem}
+    /* on a phone the name, the price and the buy button come before the pictures */
+    .pinfo{display:contents}
+    .pinfo>*{order:1}
+    .pmedia{order:2;margin-top:1.6rem}
+    .pinfo>.desc{order:3;margin-top:1.8rem}
+    .pinfo>.guarantee{order:4}
   }
 
 
