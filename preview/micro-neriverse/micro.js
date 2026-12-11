@@ -11,8 +11,12 @@
   /* 01 — text state swap */
   const swapBox = $('[data-swap-box]');
   if (swapBox) {
-    const flip = () => swapBox.classList.toggle('go');
-    $('[data-swap]').addEventListener('click', flip);
+    let back = 0;
+    $('[data-swap]').addEventListener('click', () => {
+      swapBox.classList.toggle('go');
+      clearTimeout(back);
+      back = setTimeout(() => swapBox.classList.remove('go'), 3200);   /* the demo always returns to its line */
+    });
   }
 
   /* 02 — scramble */
@@ -60,10 +64,17 @@
       py = (e.clientY - r.top) / r.height - .5;
       if (!raf) raf = requestAnimationFrame(apply);
     });
-    card.addEventListener('pointerleave', () => {
+    let idle = 0;
+    const rest = () => {
       if (raf) { cancelAnimationFrame(raf); raf = 0; }
       card.style.transform = '';
-    });
+      card.style.removeProperty('--mx');
+      card.style.removeProperty('--my');
+      clearTimeout(idle);
+    };
+    card.addEventListener('pointermove', () => { clearTimeout(idle); idle = setTimeout(rest, 1400); });
+    card.addEventListener('pointerleave', rest);
+    card.addEventListener('pointercancel', rest);
   });
 
   /* 04 — gooey plus */
@@ -74,6 +85,7 @@
       goo.classList.toggle('on', on);
       goo.classList.add('anim');                 /* the goo is the transition, not the resting state */
       clearTimeout(goo._t); goo._t = setTimeout(() => goo.classList.remove('anim'), 560);
+      clearTimeout(goo._r); goo._r = setTimeout(() => { goo.classList.remove('on'); goo.setAttribute('aria-pressed','false'); goo.setAttribute('aria-label','Open'); }, 1600);
       goo.setAttribute('aria-pressed', String(on));
       goo.setAttribute('aria-label', on ? 'Close' : 'Open');
     });

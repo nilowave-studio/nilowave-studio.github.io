@@ -90,7 +90,8 @@ h1 em{font-style:italic;color:var(--gold2)}
 .btn .lbl{transition:opacity 120ms linear}
 .btn.is-done{background:var(--nile);color:var(--white)}
 .btn.is-done .lbl{opacity:0;width:0;overflow:hidden}
-.btn .chk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.btn .chk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity 120ms linear}
+.btn.is-done .chk{opacity:1}
 .btn .chk path{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset 260ms var(--ease) 60ms}
 .btn.is-done .chk path{stroke-dashoffset:0}
 
@@ -155,6 +156,12 @@ h1 em{font-style:italic;color:var(--gold2)}
 .dd li:hover,.dd li:focus-visible{background:rgba(201,162,75,.14);color:var(--papyrus);outline:0}
 
 @media(max-width:820px){.demos{grid-template-columns:minmax(0,1fr)}}
+/* no pointer to hover with: show the three pieces as a plain readable list */
+@media(hover:none){
+  .stack{height:auto;perspective:none}
+  .pcard{position:relative;transform:none;box-shadow:none;margin-bottom:8px}
+  .pcard:last-child{margin-bottom:0}
+}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .sk{animation:none}
@@ -265,7 +272,7 @@ h1 em{font-style:italic;color:var(--gold2)}
   <section class="demo">
     <div class="meta"><span class="n">09</span><h2>Dropdown</h2></div>
     <p>Catalogue sort: arrows move, Escape closes, the chosen row is marked for a screen reader.</p>
-    <div class="stage">
+    <div class="stage" style="min-height:226px">
       <div class="dd" data-dd>
         <button type="button" aria-haspopup="listbox" aria-expanded="false"><span data-dd-label>Newest</span><i class="chev" aria-hidden="true"></i></button>
         <ul role="listbox" tabindex="-1" aria-label="Sort pieces">
