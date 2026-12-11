@@ -9,13 +9,23 @@ const hasHover = window.matchMedia('(hover: hover)').matches;
   if (!ld) return;
   const finish = () => { ld.classList.add('done'); document.documentElement.classList.remove('is-loading'); };
   if (reduced) { finish(); return; }
+  let seen = false;
+  try { seen = sessionStorage.getItem('nrv_intro') === '1'; } catch (e) {}
+  if (seen) { finish(); return; }
   document.documentElement.classList.add('is-loading');
-  const tl = gsap.timeline({ onComplete: finish, defaults: { ease: 'power3.out' } });
-  tl.to(ld.querySelector('.ld-core'), { scale: 1, duration: .5, ease: 'power2.out' })
-    .to(ld.querySelector('.ld-core'), { scale: 34, duration: 1.5, ease: 'expo.inOut' }, '-=.1')
-    .to(ld.querySelector('.ld-name'), { opacity: 1, duration: .7 }, '-=1.35')
-    .to(ld.querySelector('.ld-name'), { opacity: 0, duration: .5 }, '-=.15')
-    .to(ld, { opacity: 0, duration: .6 }, '-=.2')
+  /* Absolute start times, so no relative offset can move a beat.
+     0.00 core appears -> 0.30 core holds its size
+     0.25 core expands to fill -> 0.95
+     0.35 wordmark in -> 0.60, holds at full opacity until 1.10
+     1.10 wordmark out -> 1.30
+     1.25 overlay out -> 1.50 */
+  const tl = gsap.timeline({ onComplete: () => { try { sessionStorage.setItem('nrv_intro', '1'); } catch (e) {} finish(); },
+    defaults: { ease: 'power3.out' } });
+  tl.to(ld.querySelector('.ld-core'), { scale: 1, duration: .3, ease: 'power2.out' }, 0)
+    .to(ld.querySelector('.ld-core'), { scale: 34, duration: .7, ease: 'expo.inOut' }, .25)
+    .to(ld.querySelector('.ld-name'), { opacity: 1, duration: .25 }, .35)
+    .to(ld.querySelector('.ld-name'), { opacity: 0, duration: .2 }, 1.1)
+    .to(ld, { opacity: 0, duration: .25 }, 1.25)
     .add(() => ld.classList.add('done'));
 })();
 
