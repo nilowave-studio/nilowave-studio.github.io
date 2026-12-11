@@ -69,6 +69,13 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;bac
 .steps .st.now b{color:var(--ink)}
 .steps .st small{font-size:.78rem;color:var(--muted-2);line-height:1.5;max-width:18ch}
 .steps.tight .st{min-width:96px}
+@media (max-width:560px){
+  .steps{padding:var(--s4) var(--s3)}
+  .steps .st{min-width:0;gap:6px}
+  .steps .st small{display:none}
+  .steps .st b{font-size:.78rem}
+  .steps .dot{--dot:30px;width:30px;height:30px;font-size:.74rem}
+}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
 @media (max-width:760px){.grid2{grid-template-columns:1fr}}
 .box{border:1px solid var(--line-soft);border-radius:var(--r-md);padding:var(--s4);background:var(--navy-deep)}

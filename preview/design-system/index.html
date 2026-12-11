@@ -78,6 +78,13 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84em;bac
 [dir="rtl"] .steps .st::before{inset-inline-end:50%;inset-inline-start:auto}
 [dir="rtl"] .steps .st{font-family:var(--ar)}
 [dir="rtl"] .steps .st b{font-size:.9rem}
+@media (max-width:560px){
+  .steps{padding:var(--s4) var(--s3)}
+  .steps .st{min-width:0;gap:6px}
+  .steps .st small{display:none}
+  .steps .st b{font-size:.78rem}
+  .steps .dot{--dot:30px;width:30px;height:30px;font-size:.74rem}
+}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
 @media (max-width:760px){.grid2{grid-template-columns:1fr}}
 .box{border:1px solid var(--line-soft);border-radius:var(--r-md);padding:var(--s4);background:var(--navy-deep)}
