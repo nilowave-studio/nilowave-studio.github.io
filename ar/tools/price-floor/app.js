@@ -6,8 +6,21 @@
   var defaults = { planned: '650', direct: '400', overhead: '40', rate: '3', fixed: '0.30', target: '25' };
   var msg = el('pf-msgs').dataset;
 
+  /* Arabic-Indic (U+0660-0669) and Persian (U+06F0-06F9) digits are what an
+     Arabic keyboard types. Normalise them to ASCII before the parser sees them,
+     along with the Arabic decimal separator U+066B and the thousands separator
+     U+066C. Anything else still fails the check below. */
+  function normalise(s) {
+    return String(s == null ? '' : s)
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/\u066B/g, '.')
+      .replace(/\u066C/g, '')
+      .replace(/\u200F|\u200E/g, '');
+  }
+
   function parse(s) {
-    s = (s || '').trim();
+    s = normalise(s).trim();
     if (!/^(?:\d{1,7}(?:[.,]\d{0,2})?|[.,]\d{1,2})$/.test(s)) return null;
     var p = s.replace(',', '.').split('.');
     var whole = p[0] || '0';
