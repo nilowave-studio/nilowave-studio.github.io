@@ -1,18 +1,33 @@
 {
   "name": "Nilo Cars",
   "short_name": "Nilo Cars",
-  "description": "All-in-one car owner app: maintenance, fuel, expenses, documents, trips, checklists and a cost calculator. Works offline, data stays on your device.",
-  "id": "/nilo-cars/",
-  "start_url": "/nilo-cars/",
-  "scope": "/nilo-cars/",
+  "description": "تطبيق Nilo Cars المجاني: سجل الصيانة وتذكيراتها، الوقود والمصروفات، المستندات والرحلات وقوائم الفحص في مكان واحد. يعمل دون إنترنت.",
+  "id": "/ar/nilo-cars/",
+  "start_url": "/ar/nilo-cars/",
+  "scope": "/ar/nilo-cars/",
   "display": "standalone",
   "background_color": "#0B1220",
   "theme_color": "#0B1220",
   "lang": "ar",
   "dir": "rtl",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

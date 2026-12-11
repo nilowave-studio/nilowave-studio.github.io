@@ -1,10 +1,10 @@
 {
   "name": "Nilo Courses",
   "short_name": "Nilo Courses",
-  "description": "Free courses by Nilowave Studio with progress saved on your device. Arabic and English.",
-  "id": "/nilo-courses/",
-  "start_url": "/nilo-courses/",
-  "scope": "/nilo-courses/",
+  "description": "دورات مجانية قصيرة من استوديو Nilowave. شاهد الدروس، واقرأ الخطوات الأساسية، وضع علامة على ما أنجزته، ثم اطبع شهادة الإتمام. يبقى تقدّمك على جهازك.",
+  "id": "/ar/nilo-courses/",
+  "start_url": "/ar/nilo-courses/",
+  "scope": "/ar/nilo-courses/",
   "display": "standalone",
   "background_color": "#0B1220",
   "theme_color": "#0B1220",
@@ -27,5 +27,7 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "lang": "ar",
+  "dir": "rtl"
 }
