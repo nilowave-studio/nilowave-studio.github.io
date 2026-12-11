@@ -9,24 +9,9 @@ const hasHover = window.matchMedia('(hover: hover)').matches;
   if (!ld) return;
   const finish = () => { ld.classList.add('done'); document.documentElement.classList.remove('is-loading'); };
   if (reduced) { finish(); return; }
-  let seen = false;
-  try { seen = sessionStorage.getItem('nrv_intro') === '1'; } catch (e) {}
-  if (seen) { finish(); return; }
-  document.documentElement.classList.add('is-loading');
-  /* Absolute start times, so no relative offset can move a beat.
-     0.00 core appears -> 0.30 core holds its size
-     0.25 core expands to fill -> 0.95
-     0.35 wordmark in -> 0.60, holds at full opacity until 1.10
-     1.10 wordmark out -> 1.30
-     1.25 overlay out -> 1.50 */
-  const tl = gsap.timeline({ onComplete: () => { try { sessionStorage.setItem('nrv_intro', '1'); } catch (e) {} finish(); },
-    defaults: { ease: 'power3.out' } });
-  tl.to(ld.querySelector('.ld-core'), { scale: 1, duration: .3, ease: 'power2.out' }, 0)
-    .to(ld.querySelector('.ld-core'), { scale: 34, duration: .7, ease: 'expo.inOut' }, .25)
-    .to(ld.querySelector('.ld-name'), { opacity: 1, duration: .25 }, .35)
-    .to(ld.querySelector('.ld-name'), { opacity: 0, duration: .2 }, 1.1)
-    .to(ld, { opacity: 0, duration: .25 }, 1.25)
-    .add(() => ld.classList.add('done'));
+  // the hero must be on screen from the first frame: no opening curtain
+  ld.style.display = 'none';
+  finish();
 })();
 
 /* ---------- WebGL field ---------- */
@@ -109,9 +94,9 @@ gsap.registerPlugin(ScrollTrigger);
 if (reduced) {
   gsap.set('.hero h1 .line, .reveal', { clearProps: 'all', opacity: 1, y: 0, clipPath: 'none' });
 } else {
-  gsap.set('.hero h1 .line', { clipPath: 'inset(105% 0% 0% 0%)' });
-  gsap.to('.hero h1 .line', { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.out', stagger: 0.12, delay: 0.15 });
-  gsap.from('.reveal', { y: 26, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.12, delay: 0.55 });
+  gsap.set('.hero h1 .line', { clipPath: 'inset(102% 0% 0% 0%)' });
+  gsap.to('.hero h1 .line', { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6, ease: 'expo.out', stagger: 0.06 });
+  gsap.from('.reveal', { y: 14, opacity: 0, duration: 0.28, ease: 'power2.out', stagger: 0.05 });
 
   gsap.to('.mq-track', { xPercent: -50, duration: 26, ease: 'none', repeat: -1 });
 
