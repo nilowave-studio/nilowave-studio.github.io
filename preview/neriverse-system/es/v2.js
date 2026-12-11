@@ -301,16 +301,12 @@
     if (!h1) return;
     const sp = [...h1.querySelectorAll('[data-split]')];
     if (!sp.length) return;
-    const base = parseFloat(h1.dataset.baseFs || '') || parseFloat(getComputedStyle(h1).fontSize) || 40;
-    h1.dataset.baseFs = base;
-    let fs = base;
-    for (let i = 0; i < 24; i++){
-      h1.style.fontSize = fs.toFixed(2) + 'px';
-      sp.forEach(s => splitLines(s));
-      if (!sp.some(s => s.querySelectorAll('.ln').length > 1)) return;
-      fs -= Math.max(0.6, base * 0.015);
-      if (fs <= 21){ h1.style.fontSize = '21px'; sp.forEach(s => splitLines(s)); return; }
-    }
+    /* the system's H1 is clamp(38px,5.1vw,76px). The size comes from the table,
+       not from how long the line happens to be; the split only decides where lines break. */
+    const fs = Math.min(76, Math.max(38, innerWidth * 0.051));
+    h1.style.fontSize = fs.toFixed(2) + 'px';
+    h1.dataset.baseFs = fs.toFixed(2);
+    sp.forEach(s => splitLines(s));
   }
 
   const splitEls = $$('[data-split]');
@@ -448,9 +444,9 @@
   const KF = [
     { x: 0.44, y: -0.02, s: 1.00, o: 1.00 },   // hero
     { x: -0.78, y: -0.01, s: 0.70, o: 0.40 },  // how
-    { x: 0.60, y: 0.05, s: 0.62, o: 0.40 },    // services
+    { x: 0.60, y: 0.05, s: 0.62, o: 0.30 },    // services
     { x: 1.02, y: 0.02, s: 1.10, o: 0.55 },    // studio
-    { x: 0.50, y: 0.03, s: 0.80, o: 0.55 }     // contact
+    { x: 0.50, y: 0.03, s: 0.80, o: 0.34 }     // contact
   ];
 
   const MOB = [
