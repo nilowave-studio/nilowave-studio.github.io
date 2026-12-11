@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nilowave design system — one set of rules for the site and the apps</title>
+<style>
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;src:url(/assets/fonts/cormorantgaramond-400-latin.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;src:url(/assets/fonts/inter-400-latin.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;src:url(/assets/fonts/ibmplexsansarabic-400-arabic.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;src:url(/assets/fonts/ibmplexsansarabic-600-arabic.woff2) format('woff2');font-display:swap}
+:root{
+  /* colour — the values the live site already uses, nothing invented */
+  --navy:#0b1220; --navy-deep:#0d1626; --panel:#101a2f; --panel-2:#141d33;
+  --gold:#c9a24b; --gold-light:#e8c876; --gold-deep:#9a7b2e;
+  --teal:#3f7d8c; --teal-soft:#8fb9c4;
+  --ink:#f6efdf; --ink-2:#eadfcb; --muted:#a9b5c9; --muted-2:#93a1b8;
+  --line:rgba(201,162,75,.22); --line-soft:rgba(255,255,255,.08);
+  /* type */
+  --display:'Cormorant Garamond',Georgia,serif;
+  --ui:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ar:'IBM Plex Sans Arabic','Inter',system-ui,sans-serif;
+  /* space and shape */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+  --r-sm:10px; --r-md:16px; --r-lg:22px;
+  --shadow:0 18px 48px rgba(0,0,0,.45);
+  --maxw:1120px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:var(--s7) var(--s5) var(--s8)}
+header.ds{border-bottom:1px solid var(--line);padding-bottom:var(--s5);margin-bottom:var(--s6)}
+.k{font-size:.62rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin:0 0 var(--s3)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,4vw,3rem);line-height:1.1;margin:0 0 var(--s3)}
+.lede{color:var(--muted);max-width:62ch;margin:0}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,2.2vw,1.75rem);margin:var(--s7) 0 var(--s2);padding-top:var(--s4);border-top:1px solid var(--line-soft)}
+h2:first-of-type{border-top:0;padding-top:0}
+.note{color:var(--muted-2);font-size:.9rem;margin:0 0 var(--s4);max-width:70ch}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:var(--s3);margin:var(--s4) 0}
+.sw div{border:1px solid var(--line-soft);border-radius:var(--r-sm);overflow:hidden;background:var(--navy-deep)}
+.sw i{display:block;height:62px}
+.sw b{display:block;font-size:.78rem;font-weight:600;padding:var(--s2) var(--s3) 0}
+.sw span{display:block;font-size:.7rem;color:var(--muted-2);padding:0 var(--s3) var(--s3);font-variant-numeric:tabular-nums}
+.type{border:1px solid var(--line-soft);border-radius:var(--r-md);padding:var(--s4) var(--s5);margin:var(--s4) 0}
+.type p{margin:0 0 var(--s2)}
+.type .lbl{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2);margin-bottom:var(--s2)}
+.t-d1{font-family:var(--display);font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.05}
+.t-d2{font-family:var(--display);font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.15}
+.t-b{font-family:var(--ui);font-size:1rem}
+.t-s{font-family:var(--ui);font-size:.84rem;color:var(--muted)}
+.t-ar{font-family:var(--ar);direction:rtl;text-align:right;font-size:1.1rem;line-height:1.7}
+ul.rules{list-style:none;padding:0;margin:var(--s4) 0;display:grid;gap:var(--s3)}
+ul.rules li{display:grid;grid-template-columns:26px 1fr;gap:var(--s3);align-items:start;border:1px solid var(--line-soft);border-radius:var(--r-sm);padding:var(--s3) var(--s4);background:var(--panel)}
+ul.rules li b{color:var(--gold-light);font-size:.8rem;font-weight:600;padding-top:2px}
+ul.rules li p{margin:0;font-size:.92rem;color:var(--ink-2)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84em;background:rgba(255,255,255,.06);padding:.12em .38em;border-radius:5px;color:var(--gold-light)}
+.row{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin:var(--s4) 0}
+.btn{font-family:var(--ui);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:.72rem 1.5rem;border-radius:var(--r-sm);border:1px solid var(--gold);background:var(--gold);color:#1a1206;text-decoration:none;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border-color:rgba(201,162,75,.6)}
+.btn.sm{font-size:.68rem;padding:.5rem 1rem}
+.plate{display:inline-block;background:linear-gradient(180deg,#8d6a33,#6f5024 55%,#553c18);border:1px solid rgba(246,226,186,.45);border-radius:6px;padding:.5rem .9rem;color:#f6e6c6;font-size:.82rem;font-weight:600}
+
+/* ---------- the step bar ---------- */
+.steps{--dot:34px;display:flex;align-items:flex-start;gap:0;margin:var(--s4) 0;padding:var(--s5) var(--s4);border:1px solid var(--line-soft);border-radius:var(--r-md);background:var(--panel);overflow-x:auto}
+.steps .st{position:relative;flex:1 1 0;min-width:132px;display:flex;flex-direction:column;align-items:center;gap:var(--s2);text-align:center}
+.steps .st::before{content:"";position:absolute;top:calc(var(--dot)/2 - 1px);inset-inline-end:50%;width:100%;height:2px;background:var(--line-soft);z-index:0}
+.steps .st:first-child::before{display:none}
+.steps .st.done::before,.steps .st.now::before{background:var(--gold)}
+.steps .dot{position:relative;z-index:1;width:var(--dot);height:var(--dot);border-radius:50%;display:grid;place-items:center;font-size:.82rem;font-weight:600;background:var(--navy-deep);border:1px solid var(--line-soft);color:var(--muted-2);font-variant-numeric:tabular-nums}
+.steps .st.done .dot{background:var(--gold-deep);border-color:var(--gold);color:#1a1206}
+.steps .st.now .dot{background:var(--gold);border-color:var(--gold-light);color:#1a1206;box-shadow:0 0 0 5px rgba(201,162,75,.16)}
+.steps .st b{font-size:.86rem;font-weight:600;color:var(--ink-2)}
+.steps .st.now b{color:var(--ink)}
+.steps .st small{font-size:.72rem;color:var(--muted-2);line-height:1.35;max-width:18ch}
+.steps.tight .st{min-width:96px}
+[dir="rtl"] .steps .st::before{inset-inline-end:50%;inset-inline-start:auto}
+[dir="rtl"] .steps .st{font-family:var(--ar)}
+[dir="rtl"] .steps .st b{font-size:.9rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.box{border:1px solid var(--line-soft);border-radius:var(--r-md);padding:var(--s4);background:var(--navy-deep)}
+.box h3{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2);margin:0 0 var(--s2);font-weight:600}
+footer.ds{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--line);color:var(--muted-2);font-size:.8rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="ds">
+  <p class="k">Nilowave · design system · v1</p>
+  <h1>One set of rules for the site and the apps</h1>
+  <p class="lede">Every value on this page is read from the live site, not invented: the navy of the gate, the gold of the plinth, the two typefaces and the Arabic face. Anything new should take its values from here, so a page cannot quietly arrive in a different language of shape.</p>
+</header>
+
+<h2>Colour</h2>
+<p class="note">Three navies for depth, one gold for anything the reader should act on, one teal for the river. Nothing else.</p>
+<div class="sw">
+  <div><i style="background:#0b1220"></i><b>Navy</b><span>#0b1220 · page</span></div>
+  <div><i style="background:#0d1626"></i><b>Navy deep</b><span>#0d1626 · wells</span></div>
+  <div><i style="background:#101a2f"></i><b>Panel</b><span>#101a2f · cards</span></div>
+  <div><i style="background:#c9a24b"></i><b>Gold</b><span>#c9a24b · action</span></div>
+  <div><i style="background:#e8c876"></i><b>Gold light</b><span>#e8c876 · hover, marks</span></div>
+  <div><i style="background:#9a7b2e"></i><b>Gold deep</b><span>#9a7b2e · done states</span></div>
+  <div><i style="background:#3f7d8c"></i><b>Teal</b><span>#3f7d8c · the river</span></div>
+  <div><i style="background:#f6efdf"></i><b>Ink</b><span>#f6efdf · body text</span></div>
+  <div><i style="background:#a9b5c9"></i><b>Muted</b><span>#a9b5c9 · secondary</span></div>
+</div>
+
+<h2>Type</h2>
+<div class="type">
+  <p class="lbl">Cormorant Garamond · display only</p>
+  <p class="t-d1">From the land of the Nile</p>
+  <p class="t-d2">Six products on stone plinths</p>
+  <p class="lbl" style="margin-top:var(--s4)">Inter · everything you read and click</p>
+  <p class="t-b">Clients, projects, quotes and invoices in one place. Set at 16 px, line-height 1.55.</p>
+  <p class="t-s">Secondary line, 0.84 rem, muted.</p>
+  <p class="lbl" style="margin-top:var(--s4)">IBM Plex Sans Arabic · every Arabic line</p>
+  <p class="t-ar">عملاء ومشاريع وعروض أسعار وفواتير وتتبع وقت ومال في مكان واحد هادئ.</p>
+</div>
+
+<h2>Space and shape</h2>
+<div class="row">
+  <span class="plate">4 · 8 · 12 · 16 · 24 · 32 · 48 · 64</span>
+  <span class="plate">radius 10 · 16 · 22</span>
+  <span class="plate">shadow 0 18px 48px rgba(0,0,0,.45)</span>
+  <span class="plate">max width 1120</span>
+</div>
+
+<h2>Right-to-left, written down</h2>
+<p class="note">These are the rules that stop an Arabic page from being an English page with Arabic words poured into it. They are not style advice; each one has already broken a page once.</p>
+<ul class="rules">
+  <li><b>1</b><p><b>Set the direction on the element, not the stylesheet.</b> <code>dir="rtl"</code> on the page or on the block, and <code>lang="ar"</code> beside it. Every page ships as a real twin at <code>/ar/…</code>, never as a toggle that rewrites text in place.</p></li>
+  <li><b>2</b><p><b>Logical properties only.</b> <code>margin-inline-start</code>, <code>padding-inline</code>, <code>inset-inline-end</code>, <code>text-align:start</code>. A <code>margin-left</code> in a shared stylesheet is a bug waiting for the Arabic page.</p></li>
+  <li><b>3</b><p><b>Mirror what points, not what is.</b> An arrow, a chevron, a progress bar and a back button flip. A logo, a clock face and a photograph do not.</p></li>
+  <li><b>4</b><p><b>Numbers.</b> Prices and money in Latin digits (<code>$12</code>), counts and years in Arabic-Indic (<code>٦ منتجات</code>, <code>٢٠٢٦</code>). Wrap any Latin amount inside an Arabic sentence in <code>U+2066 … U+2069</code> so it cannot reorder.</p></li>
+  <li><b>5</b><p><b>No Latin word inside an Arabic line.</b> A brand name keeps its own line or its own element. A trailing <code>لـ</code> glued to a Latin word leaves a stray letter at the wrong end of the sentence.</p></li>
+  <li><b>6</b><p><b>No letter-spacing and no text-transform on Arabic.</b> Both break the joins. Line-height 1.5–1.7 for Arabic against 1.4 for Latin, and never a fixed height on a line of Arabic type.</p></li>
+  <li><b>7</b><p><b>The Arabic face leads.</b> <code>'IBM Plex Sans Arabic','Inter',system-ui</code>. Latin UI never renders an Arabic word, and Cormorant is never used for Arabic.</p></li>
+  <li><b>8</b><p><b>The twin is fixed in the same commit.</b> An English page that changes without its Arabic twin is an unfinished change, not a shipped one.</p></li>
+</ul>
+
+<h2>The step bar</h2>
+<p class="note">One component for every path that has a beginning, a middle and an end: quote → invoice → payment in Freelance, and the stages in Finishes. Done, now, next. The connector flips with the page direction on its own.</p>
+<div class="steps">
+  <div class="st done"><span class="dot">✓</span><b>Quote</b><small>Sent and accepted</small></div>
+  <div class="st now"><span class="dot">2</span><b>Invoice</b><small>Numbered and issued</small></div>
+  <div class="st"><span class="dot">3</span><b>Payment</b><small>Recorded against it</small></div>
+</div>
+<div class="grid2">
+  <div class="box"><h3>Finishes · four stages</h3>
+    <div class="steps tight">
+      <div class="st done"><span class="dot">✓</span><b>Scope</b></div>
+      <div class="st done"><span class="dot">✓</span><b>Quantities</b></div>
+      <div class="st now"><span class="dot">3</span><b>Pricing</b></div>
+      <div class="st"><span class="dot">4</span><b>Handover</b></div>
+    </div>
+  </div>
+  <div class="box"><h3>Arabic, same component</h3>
+    <div class="steps tight" dir="rtl" lang="ar">
+      <div class="st done"><span class="dot">✓</span><b>عرض سعر</b></div>
+      <div class="st now"><span class="dot">٢</span><b>فاتورة</b></div>
+      <div class="st"><span class="dot">٣</span><b>دفع</b></div>
+    </div>
+  </div>
+</div>
+
+<h2>Buttons and plates</h2>
+<div class="row"><a class="btn" href="#">Primary action</a><a class="btn ghost" href="#">Secondary</a><a class="btn sm" href="#">Small</a><span class="plate">Copper plate</span></div>
+
+<footer class="ds">Preview copy · noindex · values read from the live site on 11 December 2026 · twin page: <a href="/preview/design-system/ar">العربية</a></footer>
+</div>
+</body></html>

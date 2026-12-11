@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نظام تصميم نيلوويف — مجموعة قواعد واحدة للموقع والتطبيقات</title>
+<style>
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;src:url(/assets/fonts/cormorantgaramond-400-latin.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;src:url(/assets/fonts/inter-400-latin.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;src:url(/assets/fonts/ibmplexsansarabic-400-arabic.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;src:url(/assets/fonts/ibmplexsansarabic-600-arabic.woff2) format('woff2');font-display:swap}
+:root{
+  --navy:#0b1220; --navy-deep:#0d1626; --panel:#101a2f;
+  --gold:#c9a24b; --gold-light:#e8c876; --gold-deep:#9a7b2e;
+  --teal:#3f7d8c; --teal-soft:#8fb9c4;
+  --ink:#f6efdf; --ink-2:#eadfcb; --muted:#a9b5c9; --muted-2:#93a1b8;
+  --line:rgba(201,162,75,.22); --line-soft:rgba(255,255,255,.08);
+  --display:'Cormorant Garamond',Georgia,serif;
+  --ui:'Inter',system-ui,'Segoe UI',sans-serif;
+  --ar:'IBM Plex Sans Arabic','Inter',system-ui,sans-serif;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+  --r-sm:10px; --r-md:16px; --r-lg:22px;
+  --maxw:1120px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:var(--ar);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:var(--s7) var(--s5) var(--s8)}
+header.ds{border-bottom:1px solid var(--line);padding-bottom:var(--s5);margin-bottom:var(--s6)}
+.k{font-size:.8rem;color:var(--gold);margin:0 0 var(--s3)}
+h1{font-family:var(--ar);font-weight:600;font-size:clamp(1.5rem,3.4vw,2.4rem);line-height:1.35;margin:0 0 var(--s3)}
+.lede{color:var(--muted);max-width:62ch;margin:0}
+h2{font-family:var(--ar);font-weight:600;font-size:clamp(1.15rem,2vw,1.45rem);line-height:1.4;margin:var(--s7) 0 var(--s2);padding-top:var(--s4);border-top:1px solid var(--line-soft)}
+h2:first-of-type{border-top:0;padding-top:0}
+.note{color:var(--muted-2);font-size:.92rem;margin:0 0 var(--s4);max-width:70ch}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:var(--s3);margin:var(--s4) 0}
+.sw div{border:1px solid var(--line-soft);border-radius:var(--r-sm);overflow:hidden;background:var(--navy-deep)}
+.sw i{display:block;height:62px}
+.sw b{display:block;font-size:.84rem;font-weight:600;padding:var(--s2) var(--s3) 0}
+.sw span{display:block;font-size:.76rem;color:var(--muted-2);padding:0 var(--s3) var(--s3);font-variant-numeric:tabular-nums;direction:ltr;text-align:end}
+.type{border:1px solid var(--line-soft);border-radius:var(--r-md);padding:var(--s4) var(--s5);margin:var(--s4) 0}
+.type p{margin:0 0 var(--s2)}
+.type .lbl{font-size:.76rem;color:var(--muted-2);margin-bottom:var(--s2)}
+.t-d1{font-family:var(--display);font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.1;direction:ltr;text-align:start}
+.t-d2{font-family:var(--display);font-size:clamp(1.3rem,2.4vw,1.9rem);line-height:1.15;direction:ltr;text-align:start}
+.t-b{font-family:var(--ar);font-size:1rem}
+.t-s{font-family:var(--ar);font-size:.88rem;color:var(--muted)}
+.t-en{font-family:var(--ui);direction:ltr;text-align:start;font-size:1rem}
+ul.rules{list-style:none;padding:0;margin:var(--s4) 0;display:grid;gap:var(--s3)}
+ul.rules li{display:grid;grid-template-columns:26px 1fr;gap:var(--s3);align-items:start;border:1px solid var(--line-soft);border-radius:var(--r-sm);padding:var(--s3) var(--s4);background:var(--panel)}
+ul.rules li b{color:var(--gold-light);font-size:.86rem;font-weight:600;padding-top:2px}
+ul.rules li p{margin:0;font-size:.95rem;color:var(--ink-2)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:rgba(255,255,255,.06);padding:.12em .38em;border-radius:5px;color:var(--gold-light);direction:ltr;unicode-bidi:isolate;display:inline-block}
+.row{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin:var(--s4) 0}
+.btn{font-family:var(--ar);font-size:.86rem;padding:.7rem 1.5rem;border-radius:var(--r-sm);border:1px solid var(--gold);background:var(--gold);color:#1a1206;text-decoration:none;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border-color:rgba(201,162,75,.6)}
+.btn.sm{font-size:.78rem;padding:.5rem 1rem}
+.plate{display:inline-block;background:linear-gradient(180deg,#8d6a33,#6f5024 55%,#553c18);border:1px solid rgba(246,226,186,.45);border-radius:6px;padding:.5rem .9rem;color:#f6e6c6;font-size:.86rem;font-weight:600}
+.steps{--dot:34px;display:flex;align-items:flex-start;margin:var(--s4) 0;padding:var(--s5) var(--s4);border:1px solid var(--line-soft);border-radius:var(--r-md);background:var(--panel);overflow-x:auto}
+.steps .st{position:relative;flex:1 1 0;min-width:132px;display:flex;flex-direction:column;align-items:center;gap:var(--s2);text-align:center}
+.steps .st::before{content:"";position:absolute;top:calc(var(--dot)/2 - 1px);inset-inline-end:50%;width:100%;height:2px;background:var(--line-soft);z-index:0}
+.steps .st:first-child::before{display:none}
+.steps .st.done::before,.steps .st.now::before{background:var(--gold)}
+.steps .dot{position:relative;z-index:1;width:var(--dot);height:var(--dot);border-radius:50%;display:grid;place-items:center;font-size:.86rem;font-weight:600;background:var(--navy-deep);border:1px solid var(--line-soft);color:var(--muted-2);font-variant-numeric:tabular-nums}
+.steps .st.done .dot{background:var(--gold-deep);border-color:var(--gold);color:#1a1206}
+.steps .st.now .dot{background:var(--gold);border-color:var(--gold-light);color:#1a1206;box-shadow:0 0 0 5px rgba(201,162,75,.16)}
+.steps .st b{font-size:.92rem;font-weight:600;color:var(--ink-2)}
+.steps .st.now b{color:var(--ink)}
+.steps .st small{font-size:.78rem;color:var(--muted-2);line-height:1.5;max-width:18ch}
+.steps.tight .st{min-width:96px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.box{border:1px solid var(--line-soft);border-radius:var(--r-md);padding:var(--s4);background:var(--navy-deep)}
+.box h3{font-size:.86rem;color:var(--muted-2);margin:0 0 var(--s2);font-weight:600}
+footer.ds{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--line);color:var(--muted-2);font-size:.84rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="ds">
+  <p class="k">نيلوويف · نظام التصميم · الإصدار الأول</p>
+  <h1>مجموعة قواعد واحدة للموقع والتطبيقات</h1>
+  <p class="lede">كل قيمة في الصفحة دي مقروءة من الموقع الحي، مش مخترعة: كحلي البوابة، وذهبي القاعدة، والخطين اللاتينيين، والخط العربي. أي حاجة جديدة تاخد قيمها من هنا، عشان ما تطلعش صفحة بلغة شكل تانية من غير ما حد ياخد باله.</p>
+</header>
+
+<h2>الألوان</h2>
+<p class="note">تلات كحليات للعمق، وذهبي واحد لأي حاجة المفروض القارئ يعملها، وفيروزي واحد للنهر. مفيش غيرهم.</p>
+<div class="sw">
+  <div><i style="background:#0b1220"></i><b>كحلي الصفحة</b><span>#0b1220</span></div>
+  <div><i style="background:#0d1626"></i><b>كحلي غامق</b><span>#0d1626</span></div>
+  <div><i style="background:#101a2f"></i><b>لوح الكروت</b><span>#101a2f</span></div>
+  <div><i style="background:#c9a24b"></i><b>ذهبي الحركة</b><span>#c9a24b</span></div>
+  <div><i style="background:#e8c876"></i><b>ذهبي فاتح</b><span>#e8c876</span></div>
+  <div><i style="background:#9a7b2e"></i><b>ذهبي غامق</b><span>#9a7b2e</span></div>
+  <div><i style="background:#3f7d8c"></i><b>فيروزي النهر</b><span>#3f7d8c</span></div>
+  <div><i style="background:#f6efdf"></i><b>حبر النص</b><span>#f6efdf</span></div>
+  <div><i style="background:#a9b5c9"></i><b>نص ثانوي</b><span>#a9b5c9</span></div>
+</div>
+
+<h2>الخطوط</h2>
+<div class="type">
+  <p class="lbl">Cormorant Garamond · للعناوين اللاتينية بس</p>
+  <p class="t-d1">From the land of the Nile</p>
+  <p class="t-d2">Six products on stone plinths</p>
+  <p class="lbl" style="margin-top:var(--s4)">IBM Plex Sans Arabic · كل سطر عربي</p>
+  <p class="t-b">عملاء ومشاريع وعروض أسعار وفواتير وتتبع وقت ومال في مكان واحد هادئ. حجم ١٦ بكسل، وارتفاع السطر ١.٧.</p>
+  <p class="t-s">سطر ثانوي، أصغر وأهدى.</p>
+  <p class="lbl" style="margin-top:var(--s4)">Inter · الواجهة اللاتينية بس</p>
+  <p class="t-en">Clients, projects, quotes and invoices in one place.</p>
+</div>
+
+<h2>المسافات والشكل</h2>
+<div class="row">
+  <span class="plate">٤ · ٨ · ١٢ · ١٦ · ٢٤ · ٣٢ · ٤٨ · ٦٤</span>
+  <span class="plate">استدارة ١٠ · ١٦ · ٢٢</span>
+  <span class="plate">أقصى عرض ١١٢٠</span>
+</div>
+
+<h2>الاتجاه من اليمين للشمال، مكتوب صراحة</h2>
+<p class="note">القواعد دي هي اللي بتمنع إن الصفحة العربية تبقى صفحة إنجليزية اتصب فيها كلام عربي. مش نصائح ستايل، كل واحدة فيهم كسرت صفحة قبل كده.</p>
+<ul class="rules">
+  <li><b>١</b><p><b>الاتجاه على العنصر نفسه، مش في الستايل شيت.</b> <code>dir="rtl"</code> على الصفحة أو على البلوك، و<code>lang="ar"</code> جنبه. وكل صفحة ليها توأم حقيقي على <code>/ar/…</code>، مش زرار بيغيّر الكلام في مكانه.</p></li>
+  <li><b>٢</b><p><b>خصائص منطقية بس.</b> <code>margin-inline-start</code> و<code>padding-inline</code> و<code>inset-inline-end</code> و<code>text-align:start</code>. أي <code>margin-left</code> في ستايل مشترك هو عيب مستني الصفحة العربية.</p></li>
+  <li><b>٣</b><p><b>اللي بيشاور بيتقلب، واللي هو حاجة لأ.</b> السهم والشيفرون وشريط التقدم وزرار الرجوع بيتقلبوا. اللوجو والساعة والصورة لأ.</p></li>
+  <li><b>٤</b><p><b>الأرقام.</b> الأسعار والفلوس بأرقام لاتينية، والعدد والسنين بأرقام عربية (<code>٦ منتجات</code>، <code>٢٠٢٦</code>). وأي مبلغ لاتيني جوّه جملة عربية يتلفّ في <code>U+2066 … U+2069</code> عشان ما يتلخبطش ترتيبه.</p></li>
+  <li><b>٥</b><p><b>ممنوع كلمة لاتينية جوّه سطر عربي.</b> اسم البراند ياخد سطره أو عنصره لوحده. و«لـ» الملزوقة في آخر كلمة لاتينية بتسيب حرف تايه في الناحية الغلط.</p></li>
+  <li><b>٦</b><p><b>ممنوع letter-spacing وممنوع text-transform على العربي.</b> الاتنين بيكسروا الوصل. وارتفاع السطر ١.٥–١.٧ للعربي مقابل ١.٤ للاتيني، وممنوع ارتفاع ثابت لسطر عربي.</p></li>
+  <li><b>٧</b><p><b>الخط العربي هو الأول.</b> <code>'IBM Plex Sans Arabic','Inter',system-ui</code>. الواجهة اللاتينية ما تعرضش كلمة عربية، وCormorant ما يتستخدمش للعربي أبدًا.</p></li>
+  <li><b>٨</b><p><b>التوأم يتصلّح في نفس الكوميت.</b> صفحة إنجليزية اتغيرت من غير توأمها العربي = شغل ناقص، مش شغل منشور.</p></li>
+</ul>
+
+<h2>شريط الخطوات</h2>
+<p class="note">مكوّن واحد لكل مسار له بداية ووسط ونهاية: عرض سعر ← فاتورة ← دفع في Freelance، والمراحل في Finishes. خلص، ودلوقتي، واللي بعده. والخط الواصل بيتقلب لوحده مع اتجاه الصفحة.</p>
+<div class="steps">
+  <div class="st done"><span class="dot">✓</span><b>عرض سعر</b><small>اتبعت واتقبل</small></div>
+  <div class="st now"><span class="dot">٢</span><b>فاتورة</b><small>مترقّمة وصادرة</small></div>
+  <div class="st"><span class="dot">٣</span><b>دفع</b><small>مسجّل عليها</small></div>
+</div>
+<div class="grid2">
+  <div class="box"><h3>Finishes · أربع مراحل</h3>
+    <div class="steps tight">
+      <div class="st done"><span class="dot">✓</span><b>الحصر</b></div>
+      <div class="st done"><span class="dot">✓</span><b>الكميات</b></div>
+      <div class="st now"><span class="dot">٣</span><b>التسعير</b></div>
+      <div class="st"><span class="dot">٤</span><b>التسليم</b></div>
+    </div>
+  </div>
+  <div class="box"><h3>نفس المكوّن بالإنجليزي</h3>
+    <div class="steps tight" dir="ltr" lang="en" style="font-family:'Inter',system-ui,sans-serif">
+      <div class="st done"><span class="dot">✓</span><b>Quote</b></div>
+      <div class="st now"><span class="dot">2</span><b>Invoice</b></div>
+      <div class="st"><span class="dot">3</span><b>Payment</b></div>
+    </div>
+  </div>
+</div>
+
+<h2>الأزرار والبلاطات</h2>
+<div class="row"><a class="btn" href="#">حركة أساسية</a><a class="btn ghost" href="#">ثانوية</a><a class="btn sm" href="#">صغيرة</a><span class="plate">بلاطة نحاس</span></div>
+
+<footer class="ds">نسخة بريفيو · noindex · القيم مقروءة من الموقع الحي في ١١ ديسمبر ٢٠٢٦ · الصفحة الإنجليزية: <a href="/preview/design-system/">English</a></footer>
+</div>
+</body></html>
