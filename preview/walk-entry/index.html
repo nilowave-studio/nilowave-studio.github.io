@@ -1428,33 +1428,40 @@ html[data-theme=light] #map-feature .mf-shot{border-color:var(--line);background
 <div class="gh-cap"><h2 id="gate-hero-t">Egypt starts at this gate</h2><p>Five thousand years on one map</p></div>
 </section>
 <style id="walk-entry-css">
-#walk-entry{position:relative;isolation:isolate;overflow:hidden;background:#0B1220;padding:0;margin:0;border-top:1px solid rgba(201,162,75,.16);border-bottom:1px solid rgba(201,162,75,.16)}
-#walk-entry .we{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;
-  width:100%;max-width:none;margin:0;min-height:clamp(196px,17vw,234px);padding:clamp(.95rem,2.2vw,1.35rem) clamp(1.2rem,5vw,3rem);
-  text-align:center;text-decoration:none;color:#EADFCB}
-#walk-entry .we-stone{position:absolute;inset:0;z-index:-2;background:url(/room/tex/column-carved-512.webp) center 40%/cover no-repeat;opacity:.5;filter:saturate(.72) contrast(1.06);
-  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%)}
-#walk-entry .we-spill{position:absolute;inset:0;z-index:-1;background:
-  radial-gradient(ellipse 56% 128% at 50% -8%,rgba(243,222,175,.28) 0%,rgba(201,162,75,.08) 42%,rgba(11,18,32,0) 74%),
-  radial-gradient(ellipse 46% 116% at 50% 52%,rgba(6,10,18,.78) 0%,rgba(6,10,18,.5) 52%,rgba(6,10,18,0) 82%),
-  linear-gradient(180deg,rgba(11,18,32,.7) 0%,rgba(11,18,32,.44) 44%,rgba(11,18,32,.9) 100%)}
-#walk-entry .we-t::before,#walk-entry .we-t::after{display:none!important;content:none!important}
+#walk-entry{position:relative;isolation:isolate;overflow:hidden;background:#0B1220;margin:0;border-top:1px solid rgba(201,162,75,.14);border-bottom:1px solid rgba(201,162,75,.14)}
+#walk-entry .we{position:relative;display:block;text-decoration:none;color:#EADFCB}
+#walk-entry .we-frame{position:relative;aspect-ratio:21/9;min-height:clamp(200px,24vw,400px);overflow:hidden}
+#walk-entry .we-shot{position:absolute;inset:0;background:url(/assets/walk-entry/walk-entry-1200.webp) center 46%/cover no-repeat;
+  transform:scale(1.02);animation:weDrift 34s ease-in-out infinite alternate;will-change:transform}
+@media (min-width:900px){#walk-entry .we-shot{background-image:url(/assets/walk-entry/walk-entry-2400.webp)}}
+@keyframes weDrift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.10) translate3d(-1.4%,-.9%,0)}}
+#walk-entry .we-veil{position:absolute;inset:0;background:
+  radial-gradient(ellipse 64% 122% at 50% 58%,rgba(6,10,18,.26) 0%,rgba(6,10,18,.58) 60%,rgba(6,10,18,.84) 100%),
+  linear-gradient(180deg,rgba(6,10,18,.52) 0%,rgba(6,10,18,.10) 36%,rgba(6,10,18,.70) 100%)}
+#walk-entry .we-cap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.5rem;text-align:center;padding:0 6vw}
 #walk-entry .we-k{font-size:.6rem;letter-spacing:.46em;text-transform:uppercase;color:#D3AE58;margin:0}
-#walk-entry .we-t{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(1.2rem,2.45vw,1.7rem);line-height:1.24;margin:0;max-width:34ch;text-shadow:0 2px 18px rgba(0,0,0,.65)}
-#walk-entry .we-cta{margin-top:.35rem;font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:#F6EFDF;border:1px solid rgba(201,162,75,.7);padding:.58rem 1.45rem;transition:background .3s,border-color .3s}
-#walk-entry .we:hover .we-cta,#walk-entry .we:focus-visible .we-cta{background:rgba(201,162,75,.18);border-color:#E0B75E}
+#walk-entry .we-t{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(1.25rem,2.5vw,1.9rem);line-height:1.24;
+  margin:0;max-width:32ch;color:#F6EFDF;text-shadow:0 2px 20px rgba(0,0,0,.8)}
+#walk-entry .we-t::before,#walk-entry .we-t::after{display:none!important;content:none!important}
+#walk-entry .we-cta{margin-top:.45rem;font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:#F6EFDF;
+  border:1px solid rgba(201,162,75,.75);padding:.58rem 1.45rem;transition:background .3s,border-color .3s}
+#walk-entry .we:hover .we-cta,#walk-entry .we:focus-visible .we-cta{background:rgba(201,162,75,.20);border-color:#E0B75E}
 [dir="rtl"] #walk-entry .we-k{letter-spacing:normal;font-size:.74rem}
 [dir="rtl"] #walk-entry .we-cta{letter-spacing:normal;font-size:.8rem;padding:.6rem 1.55rem}
-[dir="rtl"] #walk-entry .we-t{font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif;font-weight:400;font-size:clamp(1.08rem,2.1vw,1.42rem);line-height:1.5;max-width:30ch}
-@media(max-width:420px){#walk-entry .we-t{font-size:1.1rem}}
+[dir="rtl"] #walk-entry .we-t{font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif;font-weight:400;
+  font-size:clamp(1.1rem,2.15vw,1.5rem);line-height:1.5;max-width:28ch}
+@media (max-width:700px){#walk-entry .we-frame{aspect-ratio:16/9;min-height:230px}}
+@media (prefers-reduced-motion:reduce){#walk-entry .we-shot{animation:none}}
 </style>
 <section id="walk-entry" aria-labelledby="walk-entry-t">
 <a class="we" href="/preview/room-v2/">
-<span class="we-stone" aria-hidden="true"></span><span class="we-spill" aria-hidden="true"></span>
+<span class="we-frame"><span class="we-shot" aria-hidden="true"></span><span class="we-veil" aria-hidden="true"></span></span>
+<span class="we-cap">
 <span class="we-k">Temple walk</span>
 <h2 class="we-t" id="walk-entry-t">Walk a lit corridor of six products on stone plinths</h2>
 <span class="we-cta">Enter the walk</span>
-</a>
+</span></a>
 </section>
 <section id="map-feature">
 <div class="mf reveal">
