@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="build" content="f6cf1433">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NERIVERSE — Visual and Motion System</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --cream:#F6EDDE; --sand:#EFE1CC; --ink:#121C18; --soft:#FFFBF3; --mut:#55483A;
+  --sig:#C63A14; --sig-text:#BE3712; --sig-dark:#E8703F;
+  --en-display:'Archivo Black',Impact,sans-serif; --en-text:'Inter',system-ui,sans-serif;
+  --ar-display:'Cairo',sans-serif; --ar-text:'IBM Plex Sans Arabic',sans-serif;
+  --mono:'Space Grotesk',ui-monospace,monospace;
+  --gut:34px; --wrap:1400px; --top:72px;
+  --rule:rgba(18,28,24,.16); --rule-2:rgba(18,28,24,.12);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--cream);color:var(--ink);font-family:var(--en-text);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+html[lang="ar"] body{font-family:var(--ar-text);line-height:1.75}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+a{color:inherit}
+header.top{border-bottom:1px solid var(--rule);padding:22px 0}
+header.top .row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.lang{font-family:var(--mono);font-size:12px;letter-spacing:.06em;border:1px solid rgba(18,28,24,.24);border-radius:100px;padding:7px 14px;text-decoration:none}
+.lang:hover{border-color:rgba(18,28,24,.6);background:rgba(18,28,24,.04)}
+.intro{padding:64px 0 0}
+h1.title{font-family:var(--en-display);font-size:clamp(34px,4.4vw,64px);line-height:.96;letter-spacing:-.035em;margin:0 0 16px;max-width:19ch}
+html[lang="ar"] h1.title{font-family:var(--ar-display);font-weight:700;font-size:clamp(32px,4.2vw,58px);line-height:1.24;letter-spacing:0;max-width:22ch}
+.lede{color:var(--mut);max-width:62ch;margin:0 0 8px;font-size:19px}
+section{padding:64px 0 0}
+.shead{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-bottom:1px solid var(--rule);padding-bottom:16px;margin-bottom:26px}
+.shead h2{font-family:var(--en-display);font-size:clamp(24px,2.6vw,36px);line-height:1;letter-spacing:-.03em;margin:0}
+html[lang="ar"] .shead h2{font-family:var(--ar-display);font-weight:700;letter-spacing:0;line-height:1.3}
+.shead .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--sig-text);white-space:nowrap}
+html[lang="ar"] .shead .lbl{font-family:var(--ar-text);font-weight:500;letter-spacing:0;font-size:12px}
+.note{color:var(--mut);font-size:15px;max-width:70ch;margin:0 0 22px}
+/* colour rows */
+.crow{display:grid;grid-template-columns:64px minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--rule-2)}
+.crow:first-of-type{border-top:0}
+.sw{width:56px;height:56px;border-radius:10px;border:1px solid rgba(18,28,24,.18)}
+.cname{font-family:var(--mono);font-size:13px;letter-spacing:.02em}
+.cname b{display:block;font-weight:700;letter-spacing:.06em}
+.cname span{display:block;color:var(--mut);font-size:12px;letter-spacing:.04em;margin-top:4px}
+.ratio{font-family:var(--mono);font-size:14px;letter-spacing:.02em}
+.ratio small{display:block;color:var(--mut);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-top:3px}
+.use{font-size:14px;color:var(--mut);line-height:1.5}
+/* type rows */
+.trow{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:baseline;padding:22px 0;border-top:1px solid var(--rule-2)}
+.trow:first-of-type{border-top:0}
+.tmeta .r{font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+.tmeta .s{display:block;color:var(--mut);font-size:11px;line-height:1.6;margin-top:6px;font-family:var(--mono);letter-spacing:.02em}
+.spec{overflow-wrap:anywhere}
+/* disc frames */
+.frames{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.frame{position:relative;aspect-ratio:4/3;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--sand)}
+.frame .disc{position:absolute;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;background:radial-gradient(circle at 38% 32%,#ffb27a,#E8703F 45%,#C63A14 100%)}
+.frame .disc img{width:100%;height:100%;object-fit:cover;opacity:.55;mix-blend-mode:multiply}
+.fmeta{margin-top:8px;font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--mut);letter-spacing:.02em}
+.fmeta b{display:block;color:var(--ink);letter-spacing:.08em;text-transform:uppercase;font-size:11px;margin-bottom:2px}
+.fsay{font-size:12.5px;color:var(--mut);margin-top:4px;line-height:1.45}
+/* components */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start;padding:22px 0;border-top:1px solid var(--rule-2)}
+.demo:first-of-type{border-top:0}
+.states{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{font-family:var(--mono);font-size:13px;letter-spacing:.06em;border-radius:100px;padding:15px 24px;text-decoration:none;display:inline-block;border:1px solid transparent;transition:background 250ms ease,border-color 250ms ease}
+.btn.p{background:var(--ink);color:var(--soft)}
+.btn.p.hov{background:var(--sig);color:var(--soft)}
+.btn.p.foc{outline:2px solid var(--sig);outline-offset:2px}
+.btn.s{background:transparent;border-color:rgba(18,28,24,.24);color:var(--ink)}
+.btn.s.hov{border-color:rgba(18,28,24,.6);background:rgba(18,28,24,.04)}
+.btn.s.foc{outline:2px solid var(--sig);outline-offset:2px}
+.srow{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding:26px 0;border-top:1px solid var(--rule-2);align-items:baseline}
+.srow .n{font-family:var(--mono);font-size:12px;color:var(--mut);letter-spacing:.2em}
+.srow h3{font-family:var(--en-display);font-size:clamp(20px,1.85vw,27px);line-height:1.15;letter-spacing:-.02em;margin:0 0 6px}
+.srow p{margin:0;color:var(--mut);font-size:15px;max-width:48ch}
+.srow.hov h3{transform:translateX(2px);color:var(--sig-text)}
+html[lang="ar"] .srow.hov h3{transform:translateX(-2px)}
+.srow.hov .n{color:var(--sig)}
+.srow.cur h3{color:var(--sig-text)}
+.statelbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+/* spacing */
+.sp{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;padding:6px 0 0}
+.sp div{font-family:var(--mono);font-size:11px;color:var(--mut);text-align:center;letter-spacing:.04em}
+.sp i{display:block;background:var(--sig);border-radius:2px;margin-bottom:6px}
+table.pairs{width:100%;border-collapse:collapse;font-size:14px}
+table.pairs th{text-align:start;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);font-weight:400;padding:0 0 10px}
+table.pairs td{padding:11px 0;border-top:1px solid var(--rule-2);vertical-align:middle}
+table.pairs code{font-family:var(--mono);font-size:12.5px}
+footer{margin-top:64px;border-top:1px solid var(--rule);padding:26px 0 44px;color:var(--mut);font-family:var(--mono);font-size:11px;letter-spacing:.1em}
+@media(max-width:980px){
+  .frames{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trow{grid-template-columns:minmax(0,1fr);gap:10px}
+  .crow{grid-template-columns:56px minmax(0,1fr);row-gap:8px}
+  .crow .ratio,.crow .use{grid-column:2}
+  .demo{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+  :root{--gut:18px}
+  .frames{grid-template-columns:minmax(0,1fr)}
+  .intro{padding-top:44px}
+}
+@media (prefers-reduced-motion: reduce){*{transition-duration:.001ms!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap row">
+  <span class="brand">NERIVERSE · System</span>
+  <a class="lang" href="__LANGHREF__">__LANGLABEL__</a>
+</div></header>
+<main class="wrap">
+<div class="intro">
+  <h1 class="title">__TITLE__</h1>
+  <p class="lede">__LEDE__</p>
+</div>
+<section id="colour">
+  <div class="shead"><h2>الألوان</h2><span class="lbl">٠١ · الأساسات</span></div>
+  <p class="note">سطحان وحبر واحد. البرتقالي صبغة واحدة بثلاث درجات، لأن التباين يتغير مع الأرضية. النسب مقاسة لا مقدّرة.</p>
+  <div class="crow"><div class="sw" style="background:#F6EDDE"></div><div class="cname"><b>--cream</b><span>#F6EDDE</span></div><div class="ratio">15.01:1<small>الحبر على الكريمي</small></div><div class="use">أرضية كل صفحة.</div></div>
+  <div class="crow"><div class="sw" style="background:#EFE1CC"></div><div class="cname"><b>--sand</b><span>#EFE1CC</span></div><div class="ratio">—<small>سطح ثانوي</small></div><div class="use">السطح الثاني داخل الأرضية. ليس كارتًا أبدًا.</div></div>
+  <div class="crow"><div class="sw" style="background:#121C18"></div><div class="cname"><b>--ink</b><span>#121C18</span></div><div class="ratio">16.88:1<small>الناعم على الحبر</small></div><div class="use">الحبر وكل سطح غامق، ومنه شريط الاستوديو.</div></div>
+  <div class="crow"><div class="sw" style="background:#FFFBF3"></div><div class="cname"><b>--soft</b><span>#FFFBF3</span></div><div class="ratio">16.88:1<small>على الحبر</small></div><div class="use">النص على الأسطح الغامقة فقط.</div></div>
+  <div class="crow"><div class="sw" style="background:#55483A"></div><div class="cname"><b>--mut</b><span>#55483A</span></div><div class="ratio">7.62:1<small>على الكريمي</small></div><div class="use">النص الثانوي: المتن ونص الصفوف والملاحظات.</div></div>
+  <div class="crow"><div class="sw" style="background:#C63A14"></div><div class="cname"><b>--sig</b><span>#C63A14</span></div><div class="ratio">4.50:1<small>على الكريمي</small></div><div class="use">التعبئة والخط الكبير والخطوط الرفيعة. ليس للنص الصغير.</div></div>
+  <div class="crow"><div class="sw" style="background:#BE3712"></div><div class="cname"><b>--sig-text</b><span>#BE3712</span></div><div class="ratio">4.83:1<small>على الكريمي</small></div><div class="use">كل ليبل برتقالي صغير على أرضية فاتحة.</div></div>
+  <div class="crow"><div class="sw" style="background:#E8703F"></div><div class="cname"><b>--sig-dark</b><span>#E8703F</span></div><div class="ratio">5.66:1<small>على الحبر</small></div><div class="use">النص البرتقالي على الشريط الغامق.</div></div>
+  <div class="crow"><div class="sw" style="background:repeating-linear-gradient(45deg,#C63A14,#C63A14 6px,#121C18 6px,#121C18 12px)"></div><div class="cname"><b>--sig / --ink</b><span>3.33:1</span></div><div class="ratio" style="color:#BE3712">3.33:1<small>ممنوع كنص</small></div><div class="use">للتعبئة والخطوط فقط. ليس لون نص أبدًا.</div></div>
+</section>
+
+<section id="type">
+  <div class="shead"><h2>مقياس الخط</h2><span class="lbl">٠٢ · الخط</span></div>
+  <p class="note">سطر واحد لكل دور، والعربي بجانب الإنجليزي بالمقاس نفسه. العربي يأخذ ارتفاع سطر أعلى دائمًا: ١٫٢٤ للعناوين و١٫٧٥ للمتن. لا حجم خط خارج هذا الجدول.</p>
+  <div class="trow"><div class="tmeta"><span class="r">H1</span><span class="s">Archivo Black · clamp(38px,5.1vw,76px) · 0.94 · -0.038em</span></div><div class="spec" style="font-family:var(--en-display);font-size:clamp(30px,3.6vw,54px);line-height:.94;letter-spacing:-.038em">Brands get liked.</div><div class="spec" dir="rtl" style="font-family:var(--ar-display);font-weight:700;font-size:clamp(28px,3.4vw,50px);line-height:1.24;letter-spacing:0">علامات تُحَبّ، وجاذبية تُتْبَع.</div></div>
+  <div class="trow"><div class="tmeta"><span class="r">H2 · section</span><span class="s">Archivo Black · clamp(30px,4.1vw,58px) · 0.98 · -0.03em</span></div><div class="spec" style="font-family:var(--en-display);font-size:clamp(24px,2.8vw,40px);line-height:.98;letter-spacing:-.03em">Five services, scoped in writing.</div><div class="spec" dir="rtl" style="font-family:var(--ar-display);font-weight:700;font-size:clamp(22px,2.6vw,36px);line-height:1.3;letter-spacing:0">خمس خدمات، نطاقها مكتوب قبل أن نبدأ.</div></div>
+  <div class="trow"><div class="tmeta"><span class="r">H2 · studio</span><span class="s">Archivo Black · clamp(28px,3.7vw,52px) · 1.02 · --soft</span></div><div class="spec" style="font-family:var(--en-display);font-size:clamp(22px,2.5vw,34px);line-height:1.02;letter-spacing:-.03em;background:var(--ink);color:var(--soft);padding:14px 16px;border-radius:8px">The people on the first call are the people who write.</div><div class="spec" dir="rtl" style="font-family:var(--ar-display);font-weight:700;font-size:clamp(20px,2.3vw,30px);line-height:1.3;letter-spacing:0;background:var(--ink);color:var(--soft);padding:14px 16px;border-radius:8px">من تتحدث معهما في أول مكالمة هو من يكتب.</div></div>
+  <div class="trow"><div class="tmeta"><span class="r">Arabic companion</span><span class="s">Cairo 700 · clamp(17px,1.9vw,25px) · 1.4 · ink @ .72</span></div><div class="spec" style="color:var(--mut)">—</div><div class="spec" dir="rtl" style="font-family:var(--ar-display);font-weight:700;font-size:clamp(17px,1.9vw,25px);line-height:1.4;letter-spacing:0;color:rgba(18,28,24,.72)">علامات تُحَبّ، وجاذبية تُتْبَع.</div></div>
+  <div class="trow"><div class="tmeta"><span class="r">Hero body</span><span class="s">Inter 19.5px · 1.66 · 52ch · mut<br>AR: 1.75 · 46ch</span></div><div class="spec" style="font-size:19.5px;line-height:1.66;color:var(--mut);max-width:52ch">We write the strategy and the words, and we make the monthly content that stops the scroll. The same two people, from plan to publish.</div><div class="spec" dir="rtl" style="font-family:var(--ar-text);font-size:19.5px;line-height:1.75;color:var(--mut);max-width:46ch">نكتب الاستراتيجية والكلام، ونصنع محتوى الشهر الذي يوقف التمرير. الشخصان نفسهما، من الخطة إلى النشر.</div></div>
+  <div class="trow"><div class="tmeta"><span class="r">Row title</span><span class="s">Archivo Black · clamp(20px,1.85vw,27px) · 1.15 · -0.02em</span></div><div class="spec" style="font-family:var(--en-display);font-size:24px;line-height:1.15;letter-spacing:-.02em">Marketing strategy</div><div class="spec" dir="rtl" style="font-family:var(--ar-display);font-weight:700;font-size:23px;line-height:1.3;letter-spacing:0">استراتيجية التسويق</div></div>
+  <div class="trow"><div class="tmeta"><span class="r">Row body</span><span class="s">Inter 17px · 1.62 · 48ch · mut</span></div><div class="spec" style="font-size:17px;color:var(--mut);max-width:48ch">Positioning, audience, three content pillars, a 90-day plan, tone of voice, and a competitor read.</div><div class="spec" dir="rtl" style="font-family:var(--ar-text);font-size:17px;line-height:1.75;color:var(--mut);max-width:42ch">تحديد الموقع، والجمهور، وثلاث ركائز محتوى، وخطة لتسعين يومًا، ونبرة الصوت، وقراءة للمنافسين.</div></div>
+  <div class="trow"><div class="tmeta"><span class="r">Step number</span><span class="s">Archivo Black 34px · RTL: Space Grotesk 26px sig@30%</span></div><div class="spec" style="font-family:var(--en-display);font-size:34px;line-height:1;border:1px solid rgba(18,28,24,.34);display:inline-block;padding:4px 12px;border-radius:6px">01</div><div class="spec" dir="rtl"><span style="font-family:var(--mono);font-size:26px;line-height:1;color:rgba(198,58,20,.30)">٠١</span></div></div>
+  <div class="trow"><div class="tmeta"><span class="r">Mono label</span><span class="s">Space Grotesk 12px · .26em · uppercase<br>AR: IBM Plex Sans Arabic 500</span></div><div class="spec" style="font-family:var(--mono);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--mut)">Strategy · Monthly content · Paid ads</div><div class="spec" dir="rtl" style="font-family:var(--ar-text);font-weight:500;font-size:12px;letter-spacing:0;color:var(--mut)">استراتيجية، محتوى شهري، إعلانات مدفوعة</div></div>
+  <div class="trow"><div class="tmeta"><span class="r">Section label</span><span class="s">Space Grotesk 11px · .24em · --sig-text</span></div><div class="spec" style="font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--sig-text)">Four steps</div><div class="spec" dir="rtl" style="font-family:var(--ar-text);font-weight:500;font-size:12px;letter-spacing:0;color:var(--sig-text)">أربع خطوات</div></div>
+  <div class="trow"><div class="tmeta"><span class="r">Imagery credit</span><span class="s">Inter 10px · 1.7 · .01em · mut @ .5</span></div><div class="spec" style="font-size:10px;line-height:1.7;letter-spacing:.01em;color:rgba(85,72,58,.5)">Imagery: Sun NASA/SDO-HMI (public domain) · Jupiter NASA/JPL/USGS Cassini · Mars NASA/JPL Viking</div><div class="spec" dir="rtl" style="font-size:10px;line-height:1.7;letter-spacing:0;color:rgba(85,72,58,.5)">الصور: الشمس NASA/SDO-HMI · المشتري NASA/JPL/USGS Cassini · المريخ NASA/JPL Viking</div></div>
+  <div class="trow"><div class="tmeta"><span class="r">Button · Nav · Brand</span><span class="s">Space Grotesk 13px .06em · 14px .01em · 13px 700 .2em</span></div><div class="spec"><span class="btn p">Book on WhatsApp</span> <span style="font-family:var(--mono);font-size:14px;letter-spacing:.01em;margin:0 14px">How we work</span> <span style="font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.2em">NERIVERSE</span></div><div class="spec" dir="rtl"><span class="btn p" style="font-family:var(--ar-text);letter-spacing:0;font-size:13px">احجز على واتساب</span> <span style="font-family:var(--ar-text);font-size:14px;letter-spacing:0;margin:0 14px">كيف نعمل</span> <span style="font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.2em">NERIVERSE</span></div></div>
+</section>
+<section id="disc">
+  <div class="shead"><h2>القرص البرتقالي</h2><span class="lbl">٠٣ · القرص</span></div>
+  <p class="note">القرص قراءة موقع لا خلفية. خمسة إطارات وخمس قيم، يتحرك بالسكرول مع lerp ناعم. على الموبايل موجود في الهيرو فقط.</p>
+  <div class="frames">
+    <div><div class="frame"><div class="disc" style="left:44%;top:48%;transform:translate(-50%,-50%) scale(1);opacity:1"><img src="sun.webp" alt=""></div></div><div class="fmeta"><b>الهيرو</b>x 0.44 · y −0.02 · 1.00 · 1.00<div class="fsay">الكتلة كاملة، أول مرة.</div></div></div>
+    <div><div class="frame"><div class="disc" style="left:-78%;top:49%;transform:translate(-50%,-50%) scale(.7);opacity:.4"><img src="sun.webp" alt=""></div></div><div class="fmeta"><b>كيف نعمل</b>x −0.78 · y −0.01 · 0.70 · 0.40<div class="fsay">بعيدًا عن الكادر، والكلام هو المقدمة.</div></div></div>
+    <div><div class="frame"><div class="disc" style="left:60%;top:55%;transform:translate(-50%,-50%) scale(.62);opacity:.3"><img src="sun.webp" alt=""></div></div><div class="fmeta"><b>الخدمات</b>x 0.60 · y 0.05 · 0.62 · 0.30<div class="fsay">أصغر وأهدى، والقائمة هي البطل.</div></div></div>
+    <div><div class="frame" style="background:#121C18"><div class="disc" style="left:102%;top:52%;transform:translate(-50%,-50%) scale(1.1);opacity:.55"><img src="sun.webp" alt=""></div></div><div class="fmeta"><b>الاستوديو</b>x 1.02 · y 0.02 · 1.10 · 0.55<div class="fsay">خارج الحافة: الشمس هي المصدر لا كوكب في مدار.</div></div></div>
+    <div><div class="frame"><div class="disc" style="left:50%;top:53%;transform:translate(-50%,-50%) scale(.8);opacity:.34"><img src="sun.webp" alt=""></div></div><div class="fmeta"><b>التواصل</b>x 0.50 · y 0.03 · 0.80 · 0.34<div class="fsay">عودة إلى النص، ودورة اكتملت.</div></div></div>
+  </div>
+</section>
+
+<section id="components">
+  <div class="shead"><h2>الصفوف والأزرار</h2><span class="lbl">٠٤ · المكوّنات</span></div>
+  <p class="note">لا كروت في النظام. الصف هو الحاوية الوحيدة. الحالات معروضة مجبرة جنبًا إلى جنب، لتُقارن من غير ماوس.</p>
+  <div class="demo">
+    <div class="states"><span class="btn p">احجز على واتساب</span><span class="btn p hov">تحويم</span><span class="btn p foc">تركيز</span></div>
+    <div class="use">الأساسي: تعبئة حبر ونص ناعم، ٢٥٠ مللي ثانية إلى البرتقالي عند التحويم، وحلقة برتقالية ٢ بكسل عند التركيز.</div>
+  </div>
+  <div class="demo">
+    <div class="states"><span class="btn s">كيف نعمل</span><span class="btn s hov">تحويم</span><span class="btn s foc">تركيز</span></div>
+    <div class="use">الثانوي: شفاف، حدّ ١ بكسل حبر بـ٢٤٪، ويتسع إلى ٦٠٪ مع غسلة ٤٪ عند التحويم.</div>
+  </div>
+  <div class="demo">
+    <div>
+      <div class="srow"><span class="n">01</span><div><h3>Marketing strategy</h3><p>Positioning, audience, three content pillars, a 90-day plan.</p></div></div>
+      <div class="srow hov"><span class="n">02</span><div><h3>Presence setup</h3><p>التحويم: العنوان يتحرك ٢ بكسل والرقم يتحول للبرتقالي. ٤٥٠ مللي ثانية.</p></div></div>
+      <div class="srow cur"><span class="n">03</span><div><h3>Monthly management</h3><p>الحالي: عنوان الصف برتقالي كنص، لا كتعبئة.</p></div></div>
+    </div>
+    <div class="use">حالات الصف من أعلى لأسفل: افتراضي، تحويم، حالي. على اللمس لا يوجد تحويم.</div>
+  </div>
+</section>
+
+<section id="space">
+  <div class="shead"><h2>المسافات</h2><span class="lbl">٠٥ · الشبكة</span></div>
+  <p class="note">مقياس واحد بأساس ٤، ولا رقم خارجه. ثلاث نقاط توقف فقط: ٩٨٠ و٧٦٠ و٤٨٠.</p>
+  <div class="sp">
+    <div><i style="width:4px;height:8px"></i>4</div><div><i style="width:8px;height:8px"></i>8</div><div><i style="width:12px;height:8px"></i>12</div><div><i style="width:16px;height:8px"></i>16</div><div><i style="width:22px;height:8px"></i>22</div><div><i style="width:26px;height:8px"></i>26</div><div><i style="width:34px;height:8px"></i>34</div><div><i style="width:44px;height:8px"></i>44</div><div><i style="width:56px;height:8px"></i>56</div><div><i style="width:64px;height:8px"></i>64</div><div><i style="width:92px;height:8px"></i>92</div><div><i style="width:104px;height:8px"></i>104</div><div><i style="width:120px;height:8px"></i>120</div>
+  </div>
+</section>
+
+<section id="motion">
+  <div class="shead"><h2>الموشن</h2><span class="lbl">٠٦ · الحركة</span></div>
+  <p class="note">ثلاث بدائيات. أي حركة في الصفحة واحدة منها، أو تُشال.</p>
+  <table class="pairs">
+    <tr><th>البدائية</th><th>ما هي</th><th>المنحنى والمدة</th></tr>
+    <tr><td><b>PASS</b></td><td>عنصر يصل من خارج مستوى المدار إلى سطره.</td><td><code>opacity .9s ease · transform 1s cubic-bezier(.16,1,.3,1) · 90ms</code></td></tr>
+    <tr><td><b>APPROACH</b></td><td>القرص يقترب ويبعد حسب موضع السكرول.</td><td><code>scroll-linked · lerp · no duration</code></td></tr>
+    <tr><td><b>ORBIT</b></td><td>دوران مستمر ثابت: الشعار، ومداره العكسي، ونسيج الشمس، والبلازما.</td><td><code>8s · 26s · 24s · 30s · linear / ease-in-out</code></td></tr>
+  </table>
+</section>
+
+<footer><div class="wrap">نظام نيريفرس · القيم مقروءة من nrv-team-src · نسخة بريفيو، noindex · الصفحة التوأم: English</div></footer>
+</main>
+</body>
+</html>
