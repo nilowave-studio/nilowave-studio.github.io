@@ -554,6 +554,23 @@ body { padding-left: 0px !important; }
 .pf-alt a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,162,75,.45);padding-bottom:2px}
 .pf-alt a:hover{border-bottom-color:var(--gold)}
 </style>
+<style id="nilo-boot-css">
+#nilo-boot{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:var(--kb-0b1220);transition:opacity .32s ease}
+#nilo-boot.is-gone{opacity:0;pointer-events:none}
+#nilo-boot{animation:niloBootAuto .9s ease forwards}
+@keyframes niloBootAuto{0%,52%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}
+.ns-in{display:flex;flex-direction:column;align-items:center;gap:12px}
+.ns-mark{width:132px;height:106px;display:block;overflow:visible}
+.ns-sun{opacity:0;transform:translateY(26px);transform-origin:70px 52px;animation:nsRise 1.05s cubic-bezier(.3,0,.2,1) forwards}
+.ns-wave{stroke-dasharray:220;stroke-dashoffset:220;animation:nsDraw 1.1s cubic-bezier(.4,0,.2,1) forwards}
+.ns-wave2{animation-delay:.22s}
+.ns-word{font-family:"Cormorant Garamond",Georgia,serif;color:var(--kt-f3e6c8);font-size:26px;letter-spacing:.06em;opacity:0;animation:nsFade .5s .28s ease forwards;font-variant-numeric:lining-nums}
+.ns-tag{font-family:Inter,system-ui,sans-serif;color:var(--kt-c9a24b);font-size:11px;letter-spacing:.09em;opacity:0;animation:nsFade .5s .72s ease forwards}
+@keyframes nsRise{to{opacity:1;transform:translateY(0)}}
+@keyframes nsDraw{to{stroke-dashoffset:0}}
+@keyframes nsFade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ns-sun{animation:none;opacity:1;transform:none}.ns-wave{animation:none;stroke-dashoffset:0}.ns-word,.ns-tag{animation:none;opacity:1}#nilo-boot{transition:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -631,8 +648,8 @@ body { padding-left: 0px !important; }
 <script src="app.js" defer></script>
 <footer>
   <div class="f-pylon" role="group" aria-label="Cairo time and the Coptic date">
-    <img class="f-py" src="/assets/footer/pylon-1280.webp?v=5" loading="lazy" decoding="async" srcset="/assets/footer/pylon-390.webp?v=5 1170w, /assets/footer/pylon-1280.webp?v=5 2560w" sizes="100vw" alt="The pylon of Luxor, photographed frontally, in the colours of the footer" decoding="async">
-    <img class="f-py-l" src="/assets/footer/pylon-light-1280.webp?v=5" loading="lazy" decoding="async" srcset="/assets/footer/pylon-light-390.webp?v=5 1170w, /assets/footer/pylon-light-1280.webp?v=5 2560w" sizes="100vw" alt="" aria-hidden="true" decoding="async">
+    <img width="2560" height="768" class="f-py" src="/assets/footer/pylon-1280.webp?v=5" loading="lazy" decoding="async" srcset="/assets/footer/pylon-390.webp?v=5 1170w, /assets/footer/pylon-1280.webp?v=5 2560w" sizes="100vw" alt="The pylon of Luxor, photographed frontally, in the colours of the footer" decoding="async">
+    <img width="2560" height="768" class="f-py-l" src="/assets/footer/pylon-light-1280.webp?v=5" loading="lazy" decoding="async" srcset="/assets/footer/pylon-light-390.webp?v=5 1170w, /assets/footer/pylon-light-1280.webp?v=5 2560w" sizes="100vw" alt="" aria-hidden="true" decoding="async">
     <div class="f-sun" aria-hidden="true"></div>
     <div class="f-clk"><span class="f-hm">--:--</span><span class="f-mer"></span><span class="f-dt"></span><span class="f-cop"></span></div>
   </div>

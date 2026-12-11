@@ -35,6 +35,23 @@
 <link rel="alternate" hreflang="x-default" href="https://nilowave.pages.dev/nilo-courses/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Nilowave", "url": "https://nilowave.pages.dev/", "logo": "https://nilowave.pages.dev/og.png", "sameAs": ["https://nilowave.gumroad.com/", "https://payhip.com/Nilowave", "https://ko-fi.com/nilowave", "https://www.youtube.com/@Nilowave", "https://www.instagram.com/nilowave.studio/", "https://www.tiktok.com/@nilowave.studio", "https://www.pinterest.com/nilowave/"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Nilo Courses", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "url": "https://nilowave.pages.dev/ar/nilo-courses/", "description": "دورات مجانية قصيرة من استوديو Nilowave. شاهد الدروس، واقرأ الخطوات الأساسية، وضع علامة على ما أنجزته، ثم اطبع شهادة الإتمام. يبقى تقدّمك على جهازك.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Nilowave", "url": "https://nilowave.pages.dev/"}, "inLanguage": "ar"}</script>
+<style id="nilo-boot-css">
+#nilo-boot{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:var(--kb-0b1220);transition:opacity .32s ease}
+#nilo-boot.is-gone{opacity:0;pointer-events:none}
+#nilo-boot{animation:niloBootAuto .9s ease forwards}
+@keyframes niloBootAuto{0%,52%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}
+.ns-in{display:flex;flex-direction:column;align-items:center;gap:12px}
+.ns-mark{width:132px;height:106px;display:block;overflow:visible}
+.ns-sun{opacity:0;transform:translateY(26px);transform-origin:70px 52px;animation:nsRise 1.05s cubic-bezier(.3,0,.2,1) forwards}
+.ns-wave{stroke-dasharray:220;stroke-dashoffset:220;animation:nsDraw 1.1s cubic-bezier(.4,0,.2,1) forwards}
+.ns-wave2{animation-delay:.22s}
+.ns-word{font-family:"Cormorant Garamond",Georgia,serif;color:var(--kt-f3e6c8);font-size:26px;letter-spacing:.06em;opacity:0;animation:nsFade .5s .28s ease forwards;font-variant-numeric:lining-nums}
+.ns-tag{font-family:Inter,system-ui,sans-serif;color:var(--kt-c9a24b);font-size:11px;letter-spacing:.09em;opacity:0;animation:nsFade .5s .72s ease forwards}
+@keyframes nsRise{to{opacity:1;transform:translateY(0)}}
+@keyframes nsDraw{to{stroke-dashoffset:0}}
+@keyframes nsFade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ns-sun{animation:none;opacity:1;transform:none}.ns-wave{animation:none;stroke-dashoffset:0}.ns-word,.ns-tag{animation:none;opacity:1}#nilo-boot{transition:none}}
+</style>
 </head>
 <body>
 
