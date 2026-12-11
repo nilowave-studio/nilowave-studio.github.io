@@ -37,6 +37,7 @@ select{flex:1;min-width:0;background:none;border:0;color:var(--text);font:inheri
 .cta{margin-top:22px;text-align:center;font-size:13px;color:var(--mute)}
 .cta a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(var(--rgb-201-162-75),.4)}
 footer{margin-top:34px;text-align:center;font-size:12px;color:var(--kt-6c768a)}
+@media(max-width:560px){.row.stack{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:380px){.row{grid-template-columns:1fr}h1{font-size:32px}}
 
 .tbl{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}.tbl th,.tbl td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}.tbl th{color:var(--mute);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.08em}.tbl td:last-child,.tbl th:last-child{text-align:right}.tbl tr.best td{color:var(--gold);font-weight:600}
@@ -127,7 +128,7 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
 <h1>A <em>bilingual</em> service agreement</h1>
 <p class="sub">Fill in the deal and get a plain agreement in English and Arabic side by side, ready to print or save as PDF. Nothing leaves your browser.</p>
 <form data-nosubmit novalidate>
-<div class="row"><div class="f"><label for="pa">Service provider (you)</label><div class="in"><input id="pa" placeholder="Name or business"></div></div><div class="f"><label for="pb">Client</label><div class="in"><input id="pb" placeholder="Client name"></div></div></div>
+<div class="row stack"><div class="f"><label for="pa">Service provider (you)</label><div class="in"><input id="pa" placeholder="Name or business"></div></div><div class="f"><label for="pb">Client</label><div class="in"><input id="pb" placeholder="Client name"></div></div></div>
 <div class="f"><label for="sc">Scope of work</label><textarea id="sc" rows="3" placeholder="Design of a 5-page website, including two rounds of revisions"></textarea></div>
 <div class="row"><div class="f"><label for="pr">Total fee</label><div class="in"><input id="pr" type="number" min="0" inputmode="decimal" value="1000"></div></div><div class="f"><label for="cu">Currency</label><div class="in"><input id="cu" value="USD" maxlength="4" style="text-transform:uppercase"></div></div></div>
 <div class="row"><div class="f"><label for="dp">Deposit before work starts (%)</label><div class="in"><input id="dp" type="number" min="0" max="100" value="50"><b>%</b></div></div><div class="f"><label for="dl">Delivery (days)</label><div class="in"><input id="dl" type="number" min="1" value="14"></div></div></div>

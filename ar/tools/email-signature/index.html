@@ -38,6 +38,7 @@ select{flex:1;min-width:0;background:none;border:0;color:var(--text);font:inheri
 .cta{margin-top:22px;text-align:center;font-size:13px;color:var(--mute)}
 .cta a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(var(--rgb-201-162-75),.4)}
 footer{margin-top:34px;text-align:center;font-size:12px;color:var(--kt-6c768a)}
+@media(max-width:560px){.row.stack{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:380px){.row{grid-template-columns:1fr}h1{font-size:32px}}
 
 .tbl{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}.tbl th,.tbl td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}.tbl th{color:var(--mute);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.08em}.tbl td:last-child,.tbl th:last-child{text-align:right}.tbl tr.best td{color:var(--gold);font-weight:600}
@@ -107,7 +108,7 @@ select{direction:rtl}
 <form data-nosubmit novalidate>
 <div class="f"><label for="nm">الاسم</label><div class="in"><input id="nm" placeholder="اسمك"></div></div>
 <div class="f"><label for="rl">المسمى أو العبارة التعريفية</label><div class="in"><input id="rl" placeholder="مصمم فريلانس"></div></div>
-<div class="row"><div class="f"><label for="em">البريد الإلكتروني</label><div class="in"><input id="em" type="email" placeholder="you@example.com"></div></div><div class="f"><label for="ph">الهاتف</label><div class="in"><input id="ph" placeholder="+20 ..."></div></div></div>
+<div class="row stack"><div class="f"><label for="em">البريد الإلكتروني</label><div class="in"><input id="em" type="email" placeholder="you@example.com"></div></div><div class="f"><label for="ph">الهاتف</label><div class="in"><input id="ph" placeholder="+20 ..."></div></div></div>
 <div class="f"><label for="web">الموقع</label><div class="in"><input id="web" placeholder="example.com"></div></div>
 <div class="f"><label for="ac">لون التمييز</label><div class="in"><input id="ac" type="color" value="#C9A24B" style="padding:6px"></div></div></form>
 <div class="box" id="pv" style="background:#fff;color:#222"></div><button class="btn" id="cph">نسخ HTML</button> <button class="btn" id="cpt">نسخ النص العادي</button> <span id="ok" class="note"></span>
