@@ -326,8 +326,8 @@
 
     /* real photography: NASA planet images, lit side turned to the scene sun */
     const planets = [
-      { src: '/ref/jup.webp',  r: 27, rx: 214, ry: 62,  tilt: -19, ang: -7  },
-      { src: '/ref/mars.webp', r: 15, rx: 178, ry: 106, tilt: 11,  ang: 192 }
+      { src: '/preview/neriverse-system/ref/jup.webp',  r: 27, rx: 214, ry: 62,  tilt: -19, ang: -7  },
+      { src: '/preview/neriverse-system/ref/mars.webp', r: 15, rx: 178, ry: 106, tilt: 11,  ang: 192 }
     ];
     let pdefs = '', pg = '';
     planets.forEach((p, i) => {
@@ -355,7 +355,7 @@
       '</defs>' +
       '<circle cx="300" cy="300" r="300" fill="url(#cor2)"/>' +
 
-      '<image href="/ref/sun.webp" x="' + (cx - R) + '" y="' + (cy - R) + '" width="' + (2 * R) + '" height="' + (2 * R) +
+      '<image href="/preview/neriverse-system/ref/sun.webp" x="' + (cx - R) + '" y="' + (cy - R) + '" width="' + (2 * R) + '" height="' + (2 * R) +
       '" preserveAspectRatio="xMidYMid slice" clip-path="url(#disc2)"/>' +
       '<g fill="none" stroke="#C63A14" stroke-opacity=".30" stroke-width=".9" mask="url(#noDisc)">' +
       '<g transform="translate(300 300) rotate(-19)"><ellipse rx="214" ry="62"/></g>' +
