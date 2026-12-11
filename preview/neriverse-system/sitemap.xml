@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://nilowave.pages.dev/preview/neriverse-system/en/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilowave.pages.dev/preview/neriverse-system/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilowave.pages.dev/preview/neriverse-system/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nilowave.pages.dev/preview/neriverse-system/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilowave.pages.dev/preview/neriverse-system/en/"/>
+  </url>
+  <url>
+    <loc>https://nilowave.pages.dev/preview/neriverse-system/ar/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilowave.pages.dev/preview/neriverse-system/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilowave.pages.dev/preview/neriverse-system/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nilowave.pages.dev/preview/neriverse-system/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilowave.pages.dev/preview/neriverse-system/en/"/>
+  </url>
+  <url>
+    <loc>https://nilowave.pages.dev/preview/neriverse-system/fr/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilowave.pages.dev/preview/neriverse-system/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilowave.pages.dev/preview/neriverse-system/ar/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://nilowave.pages.dev/preview/neriverse-system/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilowave.pages.dev/preview/neriverse-system/en/"/>
+  </url>
+</urlset>
