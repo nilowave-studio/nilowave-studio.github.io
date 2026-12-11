@@ -164,6 +164,15 @@ html.js [data-rev].in{opacity:1;transform:none}
 .step:last-child{border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
 .step .num{font-family:var(--en-display);font-size:34px;line-height:1;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--ink) 34%,transparent);transition:color .45s,-webkit-text-stroke-color .45s}
 .step:hover .num{color:var(--sig);-webkit-text-stroke-color:transparent}
+/* stage 1: each step draws its rule and takes the orange as it arrives */
+.step{position:relative}
+.step::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--sig);
+  transform:scaleX(0);transform-origin:left center;
+  transition:transform .75s cubic-bezier(.22,.7,.2,1) var(--sd,0ms)}
+html[dir=rtl] .step::before{transform-origin:right center}
+.step.on::before{transform:scaleX(1)}
+.step.on .num{color:var(--sig);-webkit-text-stroke-color:transparent;transition-delay:calc(var(--sd,0ms) + 120ms)}
+@media (prefers-reduced-motion:reduce){.step::before{transition:none}.step.on::before{transform:scaleX(1)}}
 html[dir=rtl] .step .num{font-family:var(--mono);font-size:26px;-webkit-text-stroke:0;color:color-mix(in srgb,var(--sig) 30%,transparent)}
 .step .t{display:flex;flex-direction:column;gap:7px}
 .step .t span{font-family:var(--en-display);font-size:clamp(19px,1.7vw,24px);letter-spacing:-.02em}
@@ -448,7 +457,7 @@ html.dark .lang button[aria-pressed=true]{background:var(--cream);color:var(--in
   .reelpair .strip li:nth-child(-n+3){grid-column:span 2}
   .reelpair .strip img{width:100%;height:auto}
 }
-@media(max-width:900px){.reelpair{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:900px){.reelpair{grid-template-columns:minmax(0,1fr);gap:14px}.reel{width:min(100%,calc(min(65vh,480px)*.5625))}}
 .ownfeed-note{margin:18px 0 0;font-size:13.5px;color:var(--mut);max-width:62ch}
 @media(max-width:760px){.ownfeed-row{grid-template-columns:minmax(0,1fr);gap:10px}}
 </style>
@@ -818,5 +827,6 @@ html.dark .lang button[aria-pressed=true]{background:var(--cream);color:var(--in
 <div class="velo"><span data-i18n="hero.scroll">Desliza</span><b id="vnum">00</b><span class="bar"><i id="vbar"></i></span></div>
 
 <script src="v2.js" defer></script>
+<script src="/preview/neriverse-system/ux.js?v=1" defer></script>
 </body>
 </html>
