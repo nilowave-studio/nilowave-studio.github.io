@@ -23,3 +23,11 @@
 /products/nilo-freelance/index.html /en/nilo-freelance/ 301
 /ar/products/nilo-freelance/ /ar/nilo-freelance/ 301
 /ar/products/nilo-freelance/index.html /ar/nilo-freelance/ 301
+
+# the app pages moved: English now sits at the root, Arabic under /ar/
+/en/nilo-cars/ /nilo-cars/ 301
+/en/nilo-cars/index.html /nilo-cars/ 301
+/en/nilo-cars/* /nilo-cars/:splat 301
+/en/nilo-courses/ /nilo-courses/ 301
+/en/nilo-courses/index.html /nilo-courses/ 301
+/en/nilo-courses/* /nilo-courses/:splat 301
