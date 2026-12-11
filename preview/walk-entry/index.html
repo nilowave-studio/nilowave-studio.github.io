@@ -1428,11 +1428,11 @@ html[data-theme=light] #map-feature .mf-shot{border-color:var(--line);background
 <div class="gh-cap"><h2 id="gate-hero-t">Egypt starts at this gate</h2><p>Five thousand years on one map</p></div>
 </section>
 <style id="walk-entry-css">
-#walk-entry{position:relative;isolation:isolate;overflow:hidden;background:#0B1220;margin:0;border-top:1px solid rgba(201,162,75,.14);border-bottom:1px solid rgba(201,162,75,.14)}
+#walk-entry{position:relative;isolation:isolate;overflow:hidden;background:#0B1220;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);border-top:1px solid rgba(201,162,75,.14);border-bottom:1px solid rgba(201,162,75,.14)}
 #walk-entry .we{position:relative;display:block;text-decoration:none;color:#EADFCB}
-#walk-entry .we-frame{display:block;position:relative;aspect-ratio:21/9;min-height:clamp(200px,24vw,400px);overflow:hidden}
-#walk-entry .we-shot{display:block;position:absolute;inset:0;background:url(/assets/walk-entry/walk-entry-1200.webp) center 46%/cover no-repeat;
-  transform:scale(1.02);animation:weDrift 34s ease-in-out infinite alternate;will-change:transform}
+#walk-entry .we-frame{display:block;position:relative;height:clamp(240px,30vw,520px);overflow:hidden}
+#walk-entry .we-shot{display:block;position:absolute;inset:0;background:url(/assets/walk-entry/walk-entry-1200.webp) center 48%/cover no-repeat;
+  filter:brightness(1.14) contrast(1.06) saturate(1.06);transform:scale(1.02);animation:weDrift 34s ease-in-out infinite alternate;will-change:transform}
 @media (min-width:900px){#walk-entry .we-shot{background-image:url(/assets/walk-entry/walk-entry-2400.webp)}}
 @keyframes weDrift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.10) translate3d(-1.4%,-.9%,0)}}
 #walk-entry .we-veil{display:block;position:absolute;inset:0;background:
@@ -1451,7 +1451,7 @@ html[data-theme=light] #map-feature .mf-shot{border-color:var(--line);background
 [dir="rtl"] #walk-entry .we-cta{letter-spacing:normal;font-size:.8rem;padding:.6rem 1.55rem}
 [dir="rtl"] #walk-entry .we-t{font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif;font-weight:400;
   font-size:clamp(1.1rem,2.15vw,1.5rem);line-height:1.5;max-width:28ch}
-@media (max-width:700px){#walk-entry .we-frame{aspect-ratio:16/9;min-height:230px}}
+@media (max-width:700px){#walk-entry .we-frame{height:auto;aspect-ratio:16/9;min-height:220px}}
 @media (prefers-reduced-motion:reduce){#walk-entry .we-shot{animation:none}}
 </style>
 <section id="walk-entry" aria-labelledby="walk-entry-t">
