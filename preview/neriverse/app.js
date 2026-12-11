@@ -209,7 +209,7 @@ if (yq !== null) { window.addEventListener('load', () => { setTimeout(() => {
   const label = cur.querySelector('span');
   cur.classList.add('big', 'has-label', 'demo');
   const l = document.documentElement.lang;
-  if (label) label.textContent = m[1] === 'see' ? (l === 'ar' ? 'شاهد' : l === 'fr' ? 'Voir' : 'See') : (l === 'ar' ? 'احجز' : l === 'fr' ? 'Réserver' : 'Book');
+  if (label) label.textContent = m[1] === 'see' ? ( l === 'fr' ? 'Voir' : 'See') : ( l === 'fr' ? 'Réserver' : 'Book');
 })();
 
 /* ---------- sun + orbits (hero) ---------- */

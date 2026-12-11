@@ -936,7 +936,7 @@ html{overflow-x:clip}
 /* ───────── v2 port (phase 1 fixes) ───────── */
 
 /* Arabic typography. Latin mono/display has no Arabic glyphs, so the browser falls back
-   per character and the joins inside a word break (واتساب → وا تساب). Arabic runs get the
+   per character and the joins inside a word break (a word like WhatsApp breaks mid-word). Arabic runs get the
    Arabic face and lose Latin tracking; Latin-only runs (wordmark, language codes) keep theirs. */
 html[lang="ar"] *{letter-spacing:normal!important;word-spacing:normal!important}
 html[lang="ar"] :is(.brand span,.lang button,.loader .ld-name){letter-spacing:.18em!important}

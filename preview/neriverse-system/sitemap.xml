@@ -6,17 +6,6 @@
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nilowave.pages.dev/preview/neriverse-system/en/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://nilowave.pages.dev/preview/neriverse-system/ar/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://nilowave.pages.dev/preview/neriverse-system/fr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilowave.pages.dev/preview/neriverse-system/en/"/>
-  </url>
-  <url>
-    <loc>https://nilowave.pages.dev/preview/neriverse-system/ar/</loc>
-    <lastmod>2026-12-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nilowave.pages.dev/preview/neriverse-system/en/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://nilowave.pages.dev/preview/neriverse-system/ar/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://nilowave.pages.dev/preview/neriverse-system/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nilowave.pages.dev/preview/neriverse-system/en/"/>
   </url>
@@ -26,7 +15,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://nilowave.pages.dev/preview/neriverse-system/en/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://nilowave.pages.dev/preview/neriverse-system/ar/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://nilowave.pages.dev/preview/neriverse-system/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nilowave.pages.dev/preview/neriverse-system/en/"/>
   </url>
