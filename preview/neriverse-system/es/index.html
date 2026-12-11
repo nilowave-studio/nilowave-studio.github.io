@@ -433,12 +433,22 @@ html.dark .lang button[aria-pressed=true]{background:var(--cream);color:var(--in
 .strip img{display:block;width:190px;height:auto;border:1px solid var(--rule)}
 .strip-tall img{width:132px}
 .strip-cover img{width:96px;border-radius:50%;border:0}
-.reel{position:relative;width:min(250px,62vw);background:var(--ink);border:1px solid var(--rule)}
+.reel{position:relative;width:100%;background:var(--ink);border:1px solid var(--rule)}
 .reel video{display:block;width:100%;height:auto}
 .reel-play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(18,28,24,.32);border:0;cursor:pointer;color:var(--cream);transition:background .25s,opacity .25s}
 .reel-play svg{width:46px;height:46px}
 .reel-play:hover{background:rgba(198,58,20,.55)}
 .reel.playing .reel-play{opacity:0;pointer-events:none}
+.reelpair{display:grid;grid-template-columns:minmax(0,.47fr) minmax(0,1fr);gap:16px;align-items:start}
+.reelpair>*{min-width:0}
+.reelpair-side .ownfeed-lbl{display:block;padding-top:0;margin-bottom:10px}
+@media(min-width:901px){
+  .reelpair .strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;overflow:visible;padding-bottom:0}
+  .reelpair .strip li{flex:none;min-width:0;grid-column:span 3}
+  .reelpair .strip li:nth-child(-n+3){grid-column:span 2}
+  .reelpair .strip img{width:100%;height:auto}
+}
+@media(max-width:900px){.reelpair{grid-template-columns:minmax(0,1fr);gap:14px}}
 .ownfeed-note{margin:18px 0 0;font-size:13.5px;color:var(--mut);max-width:62ch}
 @media(max-width:760px){.ownfeed-row{grid-template-columns:minmax(0,1fr);gap:10px}}
 </style>
@@ -667,9 +677,10 @@ html.dark .lang button[aria-pressed=true]{background:var(--cream);color:var(--in
     </div>
     <p class="workline" data-i18n="work.line" data-rev>El estudio gestiona sus propias marcas. Ningún nombre de cliente, ningún logo prestado.</p>
     <div class="ownfeed" data-rev>
-      <div class="ownfeed-row">
+      <div class="ownfeed-row ownfeed-reel">
         <span class="ownfeed-lbl" data-i18n="work2.reel">Reel</span>
-        <div class="reel" data-reelbox>
+        <div class="reelpair">
+          <div class="reel" data-reelbox>
           <video data-reel poster="/preview/neriverse-system/work/reel-poster.jpg" preload="none" playsinline width="1080" height="1920" aria-label="NERIVERSE reel">
             <source src="/preview/neriverse-system/work/reel.mp4" type="video/mp4">
           </video>
@@ -677,11 +688,13 @@ html.dark .lang button[aria-pressed=true]{background:var(--cream);color:var(--in
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
           </button>
         </div>
+          <div class="reelpair-side">
+            <span class="ownfeed-lbl" data-i18n="work2.posts">Publicaciones</span>
+            <ul class="strip"><li><img src="/preview/neriverse-system/work/fb-01.png" width="1080" height="1080" loading="lazy" alt="Facebook post: nobody stops for fine."></li><li><img src="/preview/neriverse-system/work/fb-02.jpg" width="1080" height="1080" loading="lazy" alt="Facebook post: the first second decides."></li><li><img src="/preview/neriverse-system/work/fb-03.png" width="1080" height="1080" loading="lazy" alt="Facebook post: a logo is not a brand."></li><li><img src="/preview/neriverse-system/work/ig-post-01.jpg" width="1080" height="1080" loading="lazy" alt="Instagram post."></li><li><img src="/preview/neriverse-system/work/ig-post-02.png" width="1080" height="1080" loading="lazy" alt="Instagram post."></li></ul>
+          </div>
+        </div>
       </div>
-      <div class="ownfeed-row">
-        <span class="ownfeed-lbl" data-i18n="work2.posts">Publicaciones</span>
-        <ul class="strip"><li><img src="/preview/neriverse-system/work/fb-01.png" width="1080" height="1080" loading="lazy" alt="Facebook post: nobody stops for fine."></li><li><img src="/preview/neriverse-system/work/fb-02.jpg" width="1080" height="1080" loading="lazy" alt="Facebook post: the first second decides."></li><li><img src="/preview/neriverse-system/work/fb-03.png" width="1080" height="1080" loading="lazy" alt="Facebook post: a logo is not a brand."></li><li><img src="/preview/neriverse-system/work/ig-post-01.jpg" width="1080" height="1080" loading="lazy" alt="Instagram post."></li><li><img src="/preview/neriverse-system/work/ig-post-02.png" width="1080" height="1080" loading="lazy" alt="Instagram post."></li></ul>
-      </div>
+      
       <div class="ownfeed-row">
         <span class="ownfeed-lbl" data-i18n="work2.carousel">Carrusel</span>
         <ul class="strip"><li><img src="/preview/neriverse-system/work/ig-slide-01.png" width="1080" height="1080" loading="lazy" alt="Carousel slide 1 of 3."></li><li><img src="/preview/neriverse-system/work/ig-slide-02.png" width="1080" height="1080" loading="lazy" alt="Carousel slide 2 of 3."></li><li><img src="/preview/neriverse-system/work/ig-slide-03.jpg" width="1080" height="1080" loading="lazy" alt="Carousel slide 3 of 3."></li></ul>
