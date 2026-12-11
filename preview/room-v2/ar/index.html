@@ -33,7 +33,7 @@ body{min-height:100vh;overflow-x:hidden}
   font-family:Inter,system-ui,sans-serif;font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;
   padding:1rem 2.6rem;cursor:pointer;transition:background .3s,border-color .3s}
 .entry-go:hover{background:rgba(201,162,75,.14);border-color:#C9A24B}
-#gate-open{position:fixed;left:0;right:0;bottom:clamp(2.2rem,7vh,4.5rem);z-index:6;display:flex;justify-content:center;
+#gate-open{position:fixed;left:0;right:0;bottom:calc(clamp(2.6rem,8vh,5rem) + env(safe-area-inset-bottom,0px));z-index:6;display:flex;justify-content:center;
   opacity:0;pointer-events:none;transition:opacity .9s ease}
 #gate-open.on{opacity:1;pointer-events:auto}
 #gate-open .go-line{margin:0;display:flex;align-items:baseline;gap:.9rem;padding:.55rem 1.2rem;
@@ -66,7 +66,7 @@ body.locked{overflow:hidden}
 #pw-card .pw-a{display:inline-block;border:1px solid rgba(201,162,75,.75);color:#F6EFDF;text-decoration:none;
   font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;padding:.6rem 1.3rem;transition:background .3s,border-color .3s}
 #pw-card .pw-a:hover{background:rgba(201,162,75,.18);border-color:#E0B75E}
-.pw-hint{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:3.2vh;font-size:.6rem;letter-spacing:.36em;
+.pw-hint{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(5vh + env(safe-area-inset-bottom,0px));font-size:.6rem;letter-spacing:.36em;
   text-transform:uppercase;color:rgba(201,162,75,.85);opacity:0;transition:opacity .6s;pointer-events:none}
 .pw-hint.on{opacity:1}
 

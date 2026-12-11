@@ -27,7 +27,7 @@
     {
       slug: "architect-toolkit-for-claude",
       img: "/assets/covers/room/architect-toolkit-for-claude-1200.webp",
-      name: AR ? "عدة المعماري لـ Claude" : "Architect Toolkit for Claude",
+      name: AR ? "عدة المعماري" : "Architect Toolkit for Claude",
       line: AR ? "ثلاث مهام مكتبية متكررة في خطوات واضحة، فلا تبدأ من نص فارغ."
                : "Three recurring office tasks structured, so you never start from an empty prompt.",
     },
@@ -85,22 +85,22 @@
   var goldMat = new THREE.MeshStandardMaterial({ color: 0xc9a24b, roughness: 0.34, metalness: 0.8,
     emissive: 0x2a1c07, emissiveIntensity: 1 });
   var goldHot = goldMat.clone();
-  goldHot.emissive = new THREE.Color(0x6b4a12);
-  goldHot.emissiveIntensity = 1.6;
+  goldHot.emissive = new THREE.Color(0x5a3d0f);
+  goldHot.emissiveIntensity = 1.12;
 
   /* a soft round light spill, so a cover reads as a lit display and not a flat print */
   function spillTexture() {
     var c = document.createElement("canvas"); c.width = c.height = 256;
     var g = c.getContext("2d");
     var gr = g.createRadialGradient(128, 128, 6, 128, 128, 128);
-    gr.addColorStop(0, "rgba(255,226,170,.85)");
-    gr.addColorStop(0.45, "rgba(255,206,132,.30)");
-    gr.addColorStop(1, "rgba(255,196,120,0)");
+    gr.addColorStop(0, "rgba(255,208,138,.62)");
+    gr.addColorStop(0.45, "rgba(240,186,104,.22)");
+    gr.addColorStop(1, "rgba(228,172,92,0)");
     g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
     var t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   }
   var spillMat = new THREE.MeshBasicMaterial({ map: spillTexture(), transparent: true,
-    opacity: 0.34, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+    opacity: 0.20, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
 
   function plateTexture(name) {
     var W = 512, H = 144;

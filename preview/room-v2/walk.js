@@ -609,7 +609,7 @@ function easeInOut(x){return x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}
 /* one constant speed for the whole walk, then a calculated dwell into the door: the last
    stretch of the scroll covers a few metres at a third of the speed, so you arrive at the
    door instead of being stopped by it. No easing curve and no slow start. */
-var WALK_Z0=8.8,WALK_Z1=-49.35,WALK_D=WALK_Z0-WALK_Z1;
+var WALK_Z0=8.8,WALK_Z1=-39.5,WALK_D=WALK_Z0-WALK_Z1;
 var DWELL_FROM=0.86,DWELL_V=0.28;
 var DWELL_AREA=(1-DWELL_FROM)*(1+DWELL_V)/2;
 var WALK_TOTAL=DWELL_FROM+DWELL_AREA;
@@ -669,6 +669,11 @@ function frame(){
   var hy=Math.sin(t*0.51+0.9)*0.009+Math.sin(t*1.11+2.3)*0.004;
   var rise=0.14*Math.min(1,Math.max(0,(prog-0.02)/0.16));
   camera.position.z=cz;
+  /* the dwell ends with a slow lens push, so the door grows without the camera
+     walking into it: 50 deg to 41 deg over the last stretch */
+  var dq=Math.min(1,Math.max(0,(prog-DWELL_FROM)/(1-DWELL_FROM)));
+  var fovNow=50-9*(dq*dq*(3-2*dq));
+  if(Math.abs(camera.fov-fovNow)>0.01){camera.fov=fovNow;camera.updateProjectionMatrix();}
   camera.position.x=THREE.MathUtils.lerp(mouse.x*0.22,0,0.0)+hx;
   camera.position.y=1.62+rise+mouse.y*-0.06+hy;
   camera.lookAt(mouse.x*0.45,2.02-rise*0.4-mouse.y*0.12,cz-6);
