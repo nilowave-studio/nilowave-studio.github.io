@@ -157,7 +157,7 @@ html[lang="en"] .svc-head h2{font-family:var(--en-display);font-weight:400;lette
 .card .p small{font-family:var(--ar-text);font-size:11px;font-weight:400;color:var(--mut);margin-top:6px;letter-spacing:0}
 
 .work{max-width:1400px;margin:0 auto;padding:120px 34px}
-.work h2{font-family:var(--ar-display);font-weight:700;font-size:clamp(30px,4.4vw,62px);line-height:1.1;margin:16px 0 46px}
+.work h2{font-family:var(--ar-display);font-weight:700;font-size:clamp(30px,4.4vw,62px);line-height:1.1;margin:16px 0 0}
 html[lang="en"] .work h2{font-family:var(--en-display);font-weight:400}
 .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .w{border:1px solid rgba(16,32,28,.12);overflow:hidden;background:#FFFDF8}
@@ -544,42 +544,10 @@ html.search-open .top #searchOpen{opacity:0;pointer-events:none;transition:opaci
 .cf-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px}
 .cf-h2{font-family:var(--ar-display);font-weight:700;font-size:clamp(28px,4.2vw,58px);line-height:1.08;margin:14px 0 0;max-width:19ch}
 html[lang="en"] .cf-h2,html[lang="fr"] .cf-h2{font-family:var(--en-display);font-weight:400;letter-spacing:-.015em}
-.cf-filter{position:relative;display:flex;gap:2px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;padding-bottom:8px}
-.cf-filter button{border:0;background:none;padding:8px 13px;color:var(--mut);font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;transition:color .3s}
-.cf-filter button.is-on{color:var(--bone)}
-.cf-glow{position:absolute;left:0;bottom:0;height:2px;width:40px;border-radius:2px;background:var(--bone);
-  box-shadow:0 0 12px 2px rgba(196,85,43,.45);transition:left .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1)}
-.cf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,300px));justify-content:center;gap:26px;margin-top:34px}
-.cf-card{min-width:0}
-.cf-frame{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;display:grid;align-items:end;
-  padding:20px 18px;border:1px solid rgba(16,32,28,.10);
-  background:radial-gradient(120% 78% at 72% 6%,#FCF7EE 0%,#F0E7D7 44%,#E1D4BF 100%)}
-.cf-frame::before{content:"";position:absolute;left:50%;top:26%;width:78%;aspect-ratio:1;transform:translateX(-50%);
-  background:radial-gradient(closest-side,rgba(196,85,43,.20),rgba(196,85,43,0) 72%);filter:blur(4px)}
-.cf-orbit{position:absolute;left:-18%;right:-18%;top:47%;aspect-ratio:2.7/1;border:1px solid rgba(16,32,28,.22);
-  border-radius:50%;transform:rotate(-14deg)}
-.cf-orbit::after{content:"";position:absolute;inset:-34% -12%;border:1px solid rgba(16,32,28,.1);border-radius:50%}
-.cf-frame::after{content:"";position:absolute;inset:11px;border:1px solid rgba(16,32,28,.09);border-radius:10px;pointer-events:none}
-.cf-card:hover .cf-frame{transform:translateY(-5px);box-shadow:0 26px 50px -28px rgba(16,32,28,.45)}
-.cf-frame{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
-.cf-no{position:absolute;top:16px;left:18px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:rgba(16,32,28,.5)}
-.cf-tag{position:absolute;top:13px;right:14px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
-  color:rgba(16,32,28,.62);border:1px solid rgba(16,32,28,.16);border-radius:99px;padding:4px 8px}
-.cf-name{position:relative;font-family:var(--ar-display);font-weight:700;font-size:clamp(24px,2.6vw,40px);line-height:1;color:var(--bone)}
-html[lang="en"] .cf-name,html[lang="fr"] .cf-name{font-family:var(--en-display);font-weight:400;letter-spacing:-.02em}
-.cf-meta{margin-top:15px}
-.cf-meta h3{margin:0 0 6px;font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-.cf-meta p{margin:0;color:var(--mut);font-size:14px;line-height:1.55}
-.cf-kind{display:inline-block;margin-top:11px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(16,32,28,.68)}
-.cf-card[hidden]{display:none}
-.cf-slot .cf-frame{background:none;border:1px dashed rgba(16,32,28,.3);align-items:center;justify-items:center}
-.cf-slot .cf-frame::before,.cf-slot .cf-name{display:none}
-.cf-slot .cf-frame .cf-name{display:block;position:static;font-family:var(--mono);font-size:12px;font-weight:500;
-  letter-spacing:.24em;text-transform:uppercase;color:rgba(16,32,28,.42)}
-.cf-slot .cf-meta h3,.cf-slot .cf-meta p,.cf-slot .cf-kind{color:rgba(16,32,28,.68)}
 
 /* ── the decision ─────────────────────────────────────────── */
 .decision{max-width:1400px;margin:110px auto 0;padding:0 34px}
+.work + .decision{margin-top:40px}
 .dec-stage{position:relative;margin-top:30px;border-radius:20px;overflow:hidden;aspect-ratio:16/7;min-height:330px;
   isolation:isolate;cursor:crosshair;--mx:50%;--my:50%}
 .dec-layer{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);
@@ -621,45 +589,12 @@ html[lang="en"] .cf-name,html[lang="fr"] .cf-name{font-family:var(--en-display);
   background:rgba(247,242,231,.82);padding:5px 9px;border-radius:6px;backdrop-filter:blur(2px)}
 .dec-hint{position:absolute;left:20px;bottom:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;
   text-transform:uppercase;color:rgba(16,32,28,.5);mix-blend-mode:multiply;pointer-events:none}
-/* case frames: real captures, same treatment for all three */
-.cf-frame.k-nilo,.cf-frame.k-wara,.cf-frame.k-menage{background-size:cover;background-position:top center;background-repeat:no-repeat;
-  align-content:end;grid-template-columns:1fr auto;row-gap:9px}
-.cf-frame.k-nilo .cf-no,.cf-frame.k-wara .cf-no,.cf-frame.k-menage .cf-no{position:static;justify-self:start;top:auto;left:auto;color:rgba(247,242,231,.66)}
-.cf-frame.k-nilo .cf-tag,.cf-frame.k-wara .cf-tag,.cf-frame.k-menage .cf-tag{position:static;justify-self:end;top:auto;right:auto}
-.cf-frame.k-nilo .cf-name,.cf-frame.k-wara .cf-name,.cf-frame.k-menage .cf-name{grid-column:1/-1}
-.cf-frame.k-nilo{background-image:url(assets/case-nilo.jpg)}
-.cf-frame.k-wara{background-image:url(assets/case-wara.jpg)}
-.cf-frame.k-menage{background-image:url(assets/case-menage.jpg)}
-.cf-frame.k-nilo::before,.cf-frame.k-wara::before,.cf-frame.k-menage::before{
-  background:linear-gradient(to top,rgba(6,10,14,.82) 0%,rgba(6,10,14,.42) 15%,rgba(6,10,14,.10) 32%,transparent 50%)}
-.cf-frame.k-nilo .cf-orbit,.cf-frame.k-wara .cf-orbit,.cf-frame.k-menage .cf-orbit{display:none}
-.cf-frame.k-nilo .cf-no,.cf-frame.k-wara .cf-no,.cf-frame.k-menage .cf-no{color:rgba(247,242,231,.72)}
-.cf-frame.k-nilo .cf-tag,.cf-frame.k-wara .cf-tag,.cf-frame.k-menage .cf-tag{
-  color:rgba(247,242,231,.9);border-color:rgba(247,242,231,.35);background:rgba(8,14,18,.35)}
-.cf-frame.k-nilo .cf-name,.cf-frame.k-wara .cf-name,.cf-frame.k-menage .cf-name{color:#FBF6EC}
 @media (max-width:720px){
-  .cf-grid{grid-template-columns:repeat(2,1fr);gap:14px}
-  .cf-frame{padding:14px 12px;border-radius:12px}
-  .cf-name{font-size:22px}
   .dec-stage{aspect-ratio:3/4;min-height:420px}
   .dec-layer.after{-webkit-mask-image:radial-gradient(circle 132px at var(--mx) var(--my),#000 0 94%,transparent 100%);
     mask-image:radial-gradient(circle 132px at var(--mx) var(--my),#000 0 94%,transparent 100%)}
   .dec-layer{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr)}
   .cf-head{gap:14px}
-}
-
-/* --- case cards: the artwork carries its own number, tag and name, so the frame overlay is removed --- */
-.cf-frame.k-nilo,.cf-frame.k-wara,.cf-frame.k-menage{padding:0;align-content:end;background-color:#0B100C}
-.cf-frame.k-nilo::before,.cf-frame.k-wara::before,.cf-frame.k-menage::before,
-.cf-frame.k-nilo::after,.cf-frame.k-wara::after,.cf-frame.k-menage::after{display:none}
-.cf-frame.k-nilo .cf-no,.cf-frame.k-wara .cf-no,.cf-frame.k-menage .cf-no,
-.cf-frame.k-nilo .cf-tag,.cf-frame.k-wara .cf-tag,.cf-frame.k-menage .cf-tag,
-.cf-frame.k-nilo .cf-name,.cf-frame.k-wara .cf-name,.cf-frame.k-menage .cf-name{display:none}
-
-/* --- case cards on phones: one column so the artwork is readable --- */
-@media (max-width:560px){
-  .cf-grid{grid-template-columns:minmax(0,1fr);justify-items:center;gap:30px}
-  .cf-card{width:100%;max-width:380px}
 }
 
 
@@ -689,10 +624,6 @@ html[lang="ar"] .hero-en{font-family:'Cairo','IBM Plex Sans Arabic',sans-serif;f
 .card .p small{font-size:14px}
 .num b{font-size:clamp(32px,4vw,60px)}
 .num b.word{font-size:clamp(24px,2.8vw,40px)}
-.cf-meta h3{font-size:15px}
-.cf-kind{font-size:13px}
-.cf-filter{font-size:14px}
-.cf-filter button{min-height:44px;min-width:44px;padding:10px 15px}
 .btn{font-size:var(--t-btn);min-height:48px}
 .btn.big{font-size:18px}
 .nav a{font-size:var(--t-nav);letter-spacing:.06em;min-height:44px;display:inline-flex;align-items:center}
@@ -710,7 +641,6 @@ footer,.foot{font-size:15px}
 @media (max-width:720px){
   :root{--t-label:13px;--t-small:12px;--t-body:16px;--t-nav:18px;--t-btn:16px;--t-h3:22px;--t-num:32px}
   .lead{font-size:17px}
-  .cf-filter{font-size:16px}
   .nav a{min-height:48px}
 }
 
@@ -724,8 +654,6 @@ footer,.foot{font-size:15px}
 .dec-lab{font-size:13px}
 .cursor span{font-size:13px}
 html[lang="en"] .card p,html[lang="fr"] .card p{font-size:var(--t-body)}
-html[lang="en"] .cf-meta p,html[lang="fr"] .cf-meta p{font-size:var(--t-body)}
-.cf-meta p{font-size:var(--t-body);line-height:1.65}
 @media (max-width:720px){
   .brand span{font-size:15px}
   .cta .note{font-size:14px}
@@ -855,7 +783,6 @@ html[lang="ar"] .eyebrow{unicode-bidi:isolate;word-spacing:.14em}
 .ft-lang a:hover{opacity:1;color:var(--bone)}
 @media(max-width:700px){.ft-lang{margin-inline-start:0;margin-top:10px}}
 /* case-file filter: let the chips wrap instead of pushing the page wide (FR is the long one) */
-@media(max-width:640px){.cf-filter{flex-wrap:wrap;row-gap:0}.cf-filter button{padding:8px 11px}}
 
 /* ── tighter vertical rhythm (~28% less) ── */
 .work{padding:72px 34px}
@@ -963,8 +890,6 @@ button.btn:disabled{font-family:inherit;opacity:1;background:#E6D8C7;border-colo
 html[dir="rtl"] .wk-title b{text-align:right}
 .wk-title .ar{font-family:var(--ar-display);font-weight:700;font-size:clamp(15px,1.35vw,19px);line-height:1.25;color:rgba(16,32,28,.72);margin-bottom:2px}
 html[lang="ar"] .wk-title b{letter-spacing:0}
-.wk-card .cf-meta p{margin-top:12px;font-size:14px;line-height:1.6}
-.wk-card .cf-kind{margin-top:9px}
 @media(max-width:720px){
   .wk-grid{grid-template-columns:1fr;gap:18px}
   .wk-frame{aspect-ratio:5/4}
@@ -1022,10 +947,10 @@ html[lang="ar"] :is(.brand span,.lang button,.ft-lang a[data-lang="en"],.ft-lang
 
 /* sections hold a full screen with their content centred; numbers band keeps its own height */
 .work,.decision,.about,.studio,.fdr,.cta{display:flex;flex-direction:column;justify-content:center;min-height:100svh}
-.work{justify-content:center;min-height:440px;padding:96px 34px}
+.work{justify-content:center;min-height:auto;padding:84px 34px 28px}
 .work .cf-head{flex-direction:column;align-items:flex-start;gap:16px}
 .work .cf-sub{max-width:56ch;font-size:16.5px;line-height:1.7}
-@media(max-width:700px){.work{min-height:auto;padding:64px 18px 72px}}
+@media(max-width:700px){.work{min-height:auto;padding:52px 18px 22px}}
 
 /* mid-page call to action, right after the services list */
 .midcta{max-width:1400px;margin:0 auto;padding:0 34px 96px;display:flex;flex-wrap:wrap;
