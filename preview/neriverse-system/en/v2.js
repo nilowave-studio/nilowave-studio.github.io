@@ -640,22 +640,15 @@
     const sunMarkup = '<circle cx="' + fx + '" cy="' + cy + '" r="' + SUN + '" fill="url(#hxSun)"/>';
     const DUR = { Mercury: 40, Venus: 47, Earth: 54, Mars: 64, Jupiter: 82, Saturn: 98, Uranus: 120, Neptune: 140 };
     const T0  = { Mercury: 205, Venus: 250, Earth: 20, Mars: 150, Jupiter: 215, Saturn: 100, Uranus: 330, Neptune: 60 };
-    const STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    /* the drawn size shrinks with the strip on a phone, so Mercury's floor is set in rendered pixels */
-    const hostW = innerWidth <= 760 ? innerWidth * 1.06 : Math.min(760, innerWidth * 0.56);
+    const hostW = innerWidth <= 760 ? innerWidth * 1.04 : Math.min(760, innerWidth * 0.56);
     const MERC = Math.max(3, Math.ceil(3 / (hostW / W)));
     const at = t => { const th = t * Math.PI / 180; return [cx + a * Math.cos(th), cy + b * Math.sin(th)]; };
     BODY.forEach((p) => {
-      const s = Math.max(MERC, Math.round(PX[p.n] * PF));
-      const d = DUR[p.n], t0 = T0[p.n];
-      const faceG = '<g transform="translate(' + (-s / 2) + ' ' + (-s / 2) + ')">' + face(p.n, s) + '</g>';
-      if (STILL) {
-        const q = at(t0);
-        out += '<g class="pl-orbit" transform="translate(' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ')">' + faceG + '</g>';
-      } else {
-        out += '<g class="pl-orbit"><animateMotion dur="' + d + 's" begin="' + (-(t0 / 360) * d).toFixed(2) +
-          's" repeatCount="indefinite" rotate="0"><mpath href="#nrOrbit"/></animateMotion>' + faceG + '</g>';
-      }
+      const sz = Math.max(MERC, Math.round(PX[p.n] * PF));
+      const q = at(T0[p.n]);
+      out += '<g class="pl-orbit" data-dur="' + DUR[p.n] + '" data-a="' + T0[p.n] + '" transform="translate(' +
+        q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ')">' +
+        '<g transform="translate(' + (-sz / 2) + ' ' + (-sz / 2) + ')">' + face(p.n, sz) + '</g></g>';
     });
     out += sunMarkup + '</svg>';
     const wrap = document.createElement('div');
@@ -666,6 +659,26 @@
   }
   buildOrbit();
   window.__nrvOrbitBuild = buildOrbit;
+
+  /* the planets are driven here, frame by frame: no CSS media query and no browser
+     motion setting can stop them, and only the planets move - the strip never does */
+  (function orbitTick() {
+    const CX = 400, CY = 235, A = 268, B = 152;
+    let last = performance.now(), acc = 0;
+    const step = (now) => {
+      const dt = Math.min(80, now - last); last = now;
+      const gs = document.querySelectorAll('.hero-orbit .pl-orbit');
+      if (gs.length) {
+        for (const g of gs) {
+          g._a = (g._a === undefined ? +g.dataset.a : g._a) + dt * (360 / (+g.dataset.dur * 1000));
+          const th = g._a * Math.PI / 180;
+          g.setAttribute('transform', 'translate(' + (CX + A * Math.cos(th)).toFixed(2) + ' ' + (CY + B * Math.sin(th)).toFixed(2) + ')');
+        }
+      }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  })();
 
   /* ---------------- header: active section + smooth nav ---------------- */
   (function () {
