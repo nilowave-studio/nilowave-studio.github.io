@@ -562,9 +562,11 @@
 
 
   /* ---------------- hero: the system, drawn once ---------------- */
-  (function () {
+  function buildOrbit() {
     const host = document.querySelector('.hero');
     if (!host) return;
+    const prev = document.querySelector('.hero-orbit');
+    if (prev) prev.remove();
     const W = 720, H = 460;
     const cx = 400, cy = 235, a = 268, b = 152;
     const c = Math.sqrt(a * a - b * b), e = c / a;
@@ -631,16 +633,20 @@
     const orbitPath = 'M' + (cx - a) + ' ' + cy + ' A' + a + ' ' + b + ' 0 1 0 ' + (cx + a) + ' ' + cy +
       ' A' + a + ' ' + b + ' 0 1 0 ' + (cx - a) + ' ' + cy;
     let out = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="100%" aria-hidden="true">' +
+      '<defs><radialGradient id="hxSun" cx="42%" cy="38%"><stop offset="0" stop-color="#FFF6E4"/><stop offset=".5" stop-color="#EFD3A6"/><stop offset="1" stop-color="#C2A177"/></radialGradient></defs>' +
       '<path id="nrOrbit" d="' + orbitPath + '" fill="none" stroke="none"/>' +
-      '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + a + '" ry="' + b + '" fill="none" stroke="#C63A14" stroke-opacity=".28" stroke-width="1"/>' +
-      '<circle cx="' + fx + '" cy="' + cy + '" r="' + SUN + '" fill="url(#hxSun)"/>' +
-      '<defs><radialGradient id="hxSun" cx="42%" cy="38%"><stop offset="0" stop-color="#FFF6E4"/><stop offset=".5" stop-color="#EFD3A6"/><stop offset="1" stop-color="#C2A177"/></radialGradient></defs>';
+      '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + a + '" ry="' + b + '" fill="none" stroke="#C63A14" stroke-opacity=".28" stroke-width="1"/>';
+    /* the sun is painted last: planets pass behind it, never across its face */
+    const sunMarkup = '<circle cx="' + fx + '" cy="' + cy + '" r="' + SUN + '" fill="url(#hxSun)"/>';
     const DUR = { Mercury: 40, Venus: 47, Earth: 54, Mars: 64, Jupiter: 82, Saturn: 98, Uranus: 120, Neptune: 140 };
     const T0  = { Mercury: 205, Venus: 250, Earth: 20, Mars: 150, Jupiter: 215, Saturn: 100, Uranus: 330, Neptune: 60 };
     const STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* the drawn size shrinks with the strip on a phone, so Mercury's floor is set in rendered pixels */
+    const hostW = innerWidth <= 760 ? innerWidth * 1.06 : Math.min(760, innerWidth * 0.56);
+    const MERC = Math.max(3, Math.ceil(3 / (hostW / W)));
     const at = t => { const th = t * Math.PI / 180; return [cx + a * Math.cos(th), cy + b * Math.sin(th)]; };
     BODY.forEach((p) => {
-      const s = Math.max(3, Math.round(PX[p.n] * PF));
+      const s = Math.max(MERC, Math.round(PX[p.n] * PF));
       const d = DUR[p.n], t0 = T0[p.n];
       const faceG = '<g transform="translate(' + (-s / 2) + ' ' + (-s / 2) + ')">' + face(p.n, s) + '</g>';
       if (STILL) {
@@ -651,13 +657,15 @@
           's" repeatCount="indefinite" rotate="0"><mpath href="#nrOrbit"/></animateMotion>' + faceG + '</g>';
       }
     });
-    out += '</svg>';
+    out += sunMarkup + '</svg>';
     const wrap = document.createElement('div');
     wrap.className = 'hero-orbit';
     wrap.setAttribute('aria-hidden', 'true');
     wrap.innerHTML = out;
     host.appendChild(wrap);
-  })();
+  }
+  buildOrbit();
+  window.__nrvOrbitBuild = buildOrbit;
 
   /* ---------------- header: active section + smooth nav ---------------- */
   (function () {
@@ -760,6 +768,7 @@
     h1.style.fontSize = '';
     delete h1.dataset.baseFs;
     fitHeadline();
+    if (window.__nrvOrbitBuild) window.__nrvOrbitBuild();
     frame();
   }
   let lastW = innerWidth, rT;
