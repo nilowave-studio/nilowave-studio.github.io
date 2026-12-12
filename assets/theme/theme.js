@@ -31,7 +31,26 @@ function build(){
  function go(){if(!run){run=true;last=performance.now();requestAnimationFrame(step)}}
  function toggle(){var t=get()==='light'?'dark':'light';set(t);
   if(!reduce){de.classList.add('nw-anim');setTimeout(function(){de.classList.remove('nw-anim')},450)}
+  reveal(t);
   apply(t)}
+ /* the new theme opens out of the switch itself: the old background is laid
+    back over the page and pulled away in a circle from the point that was
+    pressed. The theme is already applied underneath, so an interrupted or
+    reduced-motion switch still lands on the right colours. */
+ function reveal(t){
+  if(reduce||!btn||!document.body||!document.body.animate)return;
+  var from=t==='light'?'#0B1220':'#f6f1e6';
+  var r=btn.getBoundingClientRect();
+  var x=r.left+r.width/2,y=r.top+r.height/2;
+  var rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  var v=document.createElement('div');
+  v.setAttribute('aria-hidden','true');
+  v.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:9998;background:'+from+';will-change:clip-path';
+  document.body.appendChild(v);
+  var a=v.animate([{clipPath:'circle('+rad+'px at '+x+'px '+y+'px)'},{clipPath:'circle(0px at '+x+'px '+y+'px)'}],
+    {duration:560,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'});
+  a.finished.then(function(){v.remove()},function(){v.remove()});
+ }
  function pullIt(){toggle();if(!reduce){pull=24;vel=0;paint();go()}}
  var drag=null;
  btn.addEventListener('pointerdown',function(e){drag={y:e.clientY,moved:false,id:e.pointerId};try{btn.setPointerCapture(e.pointerId)}catch(x){}run=false;});
