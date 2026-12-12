@@ -31,6 +31,6 @@
 /en/nilo-courses/ /nilo-courses/ 301
 /en/nilo-courses/index.html /nilo-courses/ 301
 /en/nilo-courses/* /nilo-courses/:splat 301
-/en/nilo-finishes/ /nilo-finishes/ 301
-/en/nilo-finishes/index.html /nilo-finishes/ 301
-/en/nilo-finishes/* /nilo-finishes/:splat 301
+/en/nilo-finishes/ /ar/nilo-finishes/ 301
+/en/nilo-finishes/index.html /ar/nilo-finishes/ 301
+/en/nilo-finishes/* /ar/nilo-finishes/ 301
