@@ -257,7 +257,7 @@ function calcRun(i) {
     const coats = Math.max(1, v('c-coats'));
     const kg = area * coats / (i.coverage || 8);
     const buckets = Math.ceil(kg / i.size);
-    qty = buckets; qtyLabel = buckets + ' × ' + i.unit + ' (' + kg.toFixed(1) + ' كجم لـ ' + area.toFixed(1) + ' م² في ' + coats + ' وجه)';
+    qty = buckets; qtyLabel = buckets + ' × ' + i.unit + ' — ' + kg.toFixed(1) + ' كجم / ' + area.toFixed(1) + ' م² في ' + coats + ' وجه';
     if ($('#c-primer') && $('#c-primer').checked) {
       const pails = Math.ceil(area / 75);
       extra = { name: 'سيلر مائي (بريمر)', qty: pails, unit: 'بستلة 7.5 لتر', min: pails * 419, max: pails * 419 };

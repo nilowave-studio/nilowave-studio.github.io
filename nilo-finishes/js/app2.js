@@ -414,7 +414,7 @@ function runWizard() {
   const buckets = Math.ceil(kg / paint.size);
   const ex = withPrimer ? { name: 'سيلر مائي (بريمر)', qty: Math.ceil(wallArea / 75), unit: 'بستلة 7.5 لتر', min: Math.ceil(wallArea / 75) * 419, max: Math.ceil(wallArea / 75) * 419 } : null;
   p.items.push({ key: uid(), itemId: paint.id, name: paint.name, unit: paint.unit, phase: paint.phase,
-    qty: buckets, qtyLabel: buckets + ' × ' + paint.unit + ' (' + kg.toFixed(1) + ' كجم لـ ' + wallArea.toFixed(1) + ' م² في وجهين)',
+    qty: buckets, qtyLabel: buckets + ' × ' + paint.unit + ' — ' + kg.toFixed(1) + ' كجم / ' + wallArea.toFixed(1) + ' م² في وجهين',
     min: paint.min, max: paint.max, laborMin: 0, laborMax: 0, laborUnit: 'م²', laborBase: +wallArea.toFixed(2), extra: ex, date: paint.date });
   const wallTileArea = (kitchens * 20) + (baths * 15);
   if (wallTileArea) {
