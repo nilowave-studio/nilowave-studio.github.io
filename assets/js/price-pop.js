@@ -1,7 +1,7 @@
 /* The price is the one number a product page is judged on, so it arrives instead of
-   just sitting there: it scales in and the digits settle onto the real value.
-   The server-rendered price is the source of truth: the exact original string is put
-   back the moment the count ends, and with reduced motion nothing runs at all. */
+   just sitting there: it settles in with scale and opacity. The digits never change:
+   the number on the page is always the number the server wrote. With reduced motion
+   nothing runs at all. */
 (function () {
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
   if (calm && calm.matches) return;
@@ -21,14 +21,12 @@
       if (!t0) t0 = t;
       var p = Math.min(1, (t - t0) / dur);
       var e = 1 - Math.pow(1 - p, 3);
-      var shown = target * (0.55 + 0.45 * e);   /* never shows a made-up low price */
-      var txt = target % 1 === 0 ? String(Math.round(shown)) : shown.toFixed(1);
-      el.textContent = final.replace(m[1], txt);
+      /* the digits never move: a price that counts up shows numbers that are not
+         the price, and one screenshot mid-way is a wrong price on a selling page */
       el.style.transform = 'scale(' + (0.94 + 0.06 * e).toFixed(3) + ')';
       el.style.opacity = String(0.55 + 0.45 * e);
       if (p < 1) requestAnimationFrame(frame);
       else {
-        el.textContent = final;      /* the real string, never a rounded one */
         el.style.transform = '';
         el.style.opacity = '';
         el.style.willChange = '';
