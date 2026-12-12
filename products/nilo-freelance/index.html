@@ -103,7 +103,7 @@
     display:inline-flex;align-items:center;justify-content:center;color:var(--mist);
     transition:color .25s,border-color .25s,transform .25s;
   }
-  footer .social-icons a:hover{color:var(--gold);border-color:var(--gold);transform:translateY(-2px)}
+  @media (hover:hover) and (pointer:fine){footer .social-icons a:hover{color:var(--gold);border-color:var(--gold);transform:translateY(-2px)}}
   footer .social-icons svg{width:1.05rem;height:1.05rem;fill:currentColor}
   footer .store-links{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-bottom:1.6rem}
   footer .store-links a{
@@ -112,7 +112,7 @@
     color:var(--papyrus);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
     transition:color .25s,border-color .25s,transform .25s,background .25s;
   }
-  footer .store-links a:hover{color:var(--ink);background:var(--gold);border-color:var(--gold);transform:translateY(-2px)}
+  @media (hover:hover) and (pointer:fine){footer .store-links a:hover{color:var(--ink);background:var(--gold);border-color:var(--gold);transform:translateY(-2px)}}
   footer .store-links svg{width:.95rem;height:.95rem;fill:currentColor}
   footer a{color:var(--gold);text-decoration:none;margin:0 .8rem}
   footer .store-links a{margin:0}
@@ -121,6 +121,9 @@
     .vid-row{gap:36px}
     .vid{flex-basis:300px;max-width:300px}
   }
+
+  /* touch: these effects need a real pointer, and a press should answer instead */
+  .btn-gold:active,.btn-ghost:active{transform:translateY(1px);filter:brightness(.95)}
 </style>
 <link rel="stylesheet" href="/assets/nav/nav.css?v=22">
 <link rel="stylesheet" href="/assets/css/vision.css?v=10">
@@ -150,7 +153,7 @@
     display:inline-flex;align-items:center;justify-content:center;color:var(--mist);
     transition:color .25s,border-color .25s,transform .25s;
   }
-  footer .social-icons a:hover{color:var(--gold);border-color:var(--gold);transform:translateY(-2px)}
+  @media (hover:hover) and (pointer:fine){footer .social-icons a:hover{color:var(--gold);border-color:var(--gold);transform:translateY(-2px)}}
   footer .social-icons svg{width:1.05rem;height:1.05rem;fill:currentColor}
   footer .store-links{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-bottom:0}
   footer .store-links a{
@@ -159,7 +162,7 @@
     color:var(--papyrus);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
     transition:color .25s,border-color .25s,transform .25s,background .25s;
   }
-  footer .store-links a:hover{color:var(--ink);background:var(--gold);border-color:var(--gold);transform:translateY(-2px)}
+  @media (hover:hover) and (pointer:fine){footer .store-links a:hover{color:var(--ink);background:var(--gold);border-color:var(--gold);transform:translateY(-2px)}}
   footer .store-links svg{width:.95rem;height:.95rem;fill:currentColor}
   footer .f-copy{margin:1.8rem 0 0;padding-top:1.3rem;border-top:1px solid rgba(var(--rgb-201-162-75),.16);font-size:.8rem;color:var(--mist)}
   @media(max-width:600px){footer .f-art svg{height:86px}footer .f-brand span{font-size:1.7rem}footer .f-tag{letter-spacing:.18em}}
