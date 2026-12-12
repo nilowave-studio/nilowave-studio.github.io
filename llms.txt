@@ -1,0 +1,51 @@
+# Nilowave
+
+> Nilowave is a digital products studio. Practical tools, templates and courses for freelancers and creators. From the land of the Nile to the world.
+
+Nilowave Studio builds downloadable templates, trackers, Claude skill packs, design assets and small web apps. Products are sold on Gumroad; the site is a static catalogue with no cart, no countdown and no tracking scripts. Pages exist in English and Arabic.
+
+Store: https://nilowave.gumroad.com/
+Site: https://nilowave.pages.dev/
+
+## Products
+- [Nile Motifs: 22 Ornaments, 6 Patterns](https://nilowave.pages.dev/products/nile-motifs/): $12. Original ornaments drawn from the line language of the Nile, as clean SVG and 2048 px PNG, with a commercial licence.
+- [Games of the Pharaohs: Four Egyptian Games](https://nilowave.pages.dev/products/games-of-the-pharaohs/): $9. Four games the Egyptians played, rebuilt for a kitchen table.
+- [Architect Toolkit for Claude: 3 Skills](https://nilowave.pages.dev/products/architect-toolkit-for-claude/): $12. Three recurring office tasks, structured, so you do not start from an empty prompt every time.
+- [Architect Calculator: Space Program and Takeoff](https://nilowave.pages.dev/products/nilowave-architect-calculator/): $9. A practical starting point for architects working through early project numbers, in English and Arabic.
+- [Freelancer Starter Pack: 3 Excel Templates](https://nilowave.pages.dev/products/freelancer-starter-pack/): $12. Three ready templates for freelancers in one pack.
+- [Video Editor Asset Pack: LUTs, SFX, Transitions](https://nilowave.pages.dev/products/video-editor-asset-pack/): $12. A starter kit for editors and creators: colour LUTs, simple sound effects and alpha transitions.
+- [Freelancer Skills Kit](https://nilowave.pages.dev/products/claude-skills-kit/): $19. Six ready-to-install skills for the work around freelance projects.
+- [Etsy Seller Profit Tracker](https://nilowave.pages.dev/products/etsy-seller-profit-tracker/): $8. See your real profit on every order, every product and every month, after Etsy's fees, shipping labels and what each item cost you.
+- [YouTube Creator Income & Expense Tracker](https://nilowave.pages.dev/products/youtube-creator-income-tracker/): $7. Log every income stream, sponsor deal and cost.
+- [Rideshare Driver Income & Expense Tracker](https://nilowave.pages.dev/products/rideshare-driver-tracker/): $6. Find out what you really earn per hour after the app takes its cut and the car takes its share.
+- [CV & Cover Letter Pack, Arabic + English](https://nilowave.pages.dev/products/cv-cover-letter-pack/): $5. Three clean CV layouts and a cover letter, each in English and in Arabic (right to left).
+- [Wedding Budget & Guest Planner](https://nilowave.pages.dev/products/wedding-budget-planner/): $9. Plan the money, the guests and the tables in one file.
+- [Arabic Social Media Kit](https://nilowave.pages.dev/products/arabic-social-media-kit/): $9. 20 ready-to-post Arabic designs for Instagram, Facebook and LinkedIn, in one clean system.
+- [The Freelancer's Workbook: Free Workbook](https://nilowave.pages.dev/products/claude-workbook/): Free. The full workbook for The Freelance Workbook, plus a ready-made Skill file you can import into your writing tool in a minute.
+- [كتاب عمل الفريلانسر: كتاب العمل المجاني](https://nilowave.pages.dev/ar/products/claude-workbook/): Free. كتاب عمل دورة الفريلانسر كاملًا، ومعه ملف المهارة جاهز للعروض تستورده في دقيقة.
+
+## Apps
+- [Nilo Cars](https://nilowave.pages.dev/nilo-cars/)
+- [Nilo Courses](https://nilowave.pages.dev/nilo-courses/)
+- [Nilo Finishes](https://nilowave.pages.dev/nilo-finishes/)
+- [Nilo Freelance](https://nilowave.pages.dev/nilo-freelance/)
+
+## Free tools
+- [Write your name in hieroglyphs](https://nilowave.pages.dev/tools/hieroglyph-name/)
+- [Egypt Through the Ages](https://nilowave.pages.dev/tools/egypt-map/en/)
+- [All free tools](https://nilowave.pages.dev/tools/)
+
+## Pages
+- [Home](https://nilowave.pages.dev/)
+- [Catalog](https://nilowave.pages.dev/catalog/)
+- [Courses](https://nilowave.pages.dev/course/)
+- [Studio](https://nilowave.pages.dev/studio/)
+- [Articles](https://nilowave.pages.dev/articles/)
+- [Updates](https://nilowave.pages.dev/updates/)
+- [Arabic home](https://nilowave.pages.dev/ar/)
+- [Arabic catalog](https://nilowave.pages.dev/ar/catalog/)
+
+## Notes
+- Prices are the current Gumroad prices shown on each product page.
+- Products marked Free are free downloads on Gumroad.
+- No account, no newsletter wall and no checkout on this site: every buy button goes to Gumroad.
