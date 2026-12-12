@@ -17,4 +17,16 @@
       steps.forEach((s) => io.observe(s));
     }
   }
+
+  /* the five service rows: on touch the line arrives with the row, not with a tap */
+  const prows = [...document.querySelectorAll('.prow')];
+  if (prows.length) {
+    if (calm.matches || !('IntersectionObserver' in window)) prows.forEach((r) => r.classList.add('on'));
+    else {
+      const io2 = new IntersectionObserver((rows) => {
+        rows.forEach((r) => { if (r.isIntersecting) { r.target.classList.add('on'); io2.unobserve(r.target); } });
+      }, { threshold: 0.25 });
+      prows.forEach((r) => io2.observe(r));
+    }
+  }
 })();

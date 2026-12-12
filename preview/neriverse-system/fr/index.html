@@ -161,7 +161,7 @@ html.js [data-rev].in{opacity:1;transform:none}
   padding:18px 0;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
 .step:last-child{border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
 .step .num{font-family:var(--en-display);font-size:34px;line-height:1;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--ink) 34%,transparent);transition:color .45s,-webkit-text-stroke-color .45s}
-.step:hover .num{color:var(--sig);-webkit-text-stroke-color:transparent}
+@media (hover:hover) and (pointer:fine){.step:hover .num{color:var(--sig);-webkit-text-stroke-color:transparent}}
 /* stage 1: each step draws its rule and takes the orange as it arrives */
 .step{position:relative}
 .step::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--sig);
@@ -198,16 +198,21 @@ html[dir=rtl] .prow .term{font-family:var(--ar-text)}
 .prow > div:nth-child(3){grid-column:2;grid-row:1/span 2}
 .prow .hv{position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--sig);transform:scaleX(0);transform-origin:0 50%;transition:transform .62s cubic-bezier(.16,1,.3,1)}
 html[dir=rtl] .prow .hv{transform-origin:100% 50%}
-.prow:hover .hv{transform:scaleX(1)}
-.prow:hover{padding-top:38px}
-.prow:hover h3{transform:translateX(6px);color:var(--sig)}
-html[dir=rtl] .prow:hover h3{transform:translateX(-6px)}
-.prow:hover .price{transform:scale(1.04)}
+/* Hover only where a real pointer exists. On touch an unguarded hover sticks after
+   the tap and leaves the row open and shifted, which reads as a broken page.
+   Touch gets the line from the scroll reveal instead (.prow.on). */
+@media (hover:hover) and (pointer:fine){
+  .prow:hover .hv{transform:scaleX(1)}
+  .prow:hover{padding-top:38px}
+  .prow:hover h3{transform:translateX(6px);color:var(--sig)}
+  html[dir=rtl] .prow:hover h3{transform:translateX(-6px)}
+  .prow:hover .price{transform:scale(1.04)}
+}
+.prow.on .hv{transform:scaleX(1)}
 @media (max-width:860px){
   .prow{grid-template-columns:40px 1fr;gap:14px;padding:26px 0}
   .prow .price{grid-column:2;grid-row:auto;text-align:start;margin-top:12px}
   .prow .term{grid-column:2;grid-row:auto;text-align:start;padding-top:4px;font-size:12px}
-  .prow:hover{padding-top:30px}
 }
 
 /* work: our own brands — rows, same grid as the price list */
@@ -257,9 +262,11 @@ html[dir=rtl] .studio-sun{right:auto;left:-26%}
 .who b{font-family:var(--en-display);font-size:clamp(17px,1.5vw,21px);letter-spacing:-.01em;font-weight:400}
 /* stage 1: the two co-founders lift and take the orange on hover and on keyboard focus */
 .who{transition:transform .5s cubic-bezier(.16,1,.3,1)}
-.who:hover,.who:focus-within{transform:translateY(-3px)}
+@media (hover:hover) and (pointer:fine){.who:hover{transform:translateY(-3px)}}
+.who:focus-within{transform:translateY(-3px)}
 .who b,.who span{transition:color .4s}
-.who:hover span,.who:focus-within span{color:var(--sig)}
+@media (hover:hover) and (pointer:fine){.who:hover span{color:var(--sig)}}
+.who:focus-within span{color:var(--sig)}
 @media (prefers-reduced-motion:reduce){.who{transition:none}.who:hover,.who:focus-within{transform:none}}
 .who span{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:color-mix(in srgb,var(--cream) 62%,transparent)}
 .prin{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
@@ -425,14 +432,14 @@ html.dark .lang button[aria-pressed=true]{background:var(--cream);color:var(--in
 .ico .af{fill:var(--sig);stroke:none}
 .prow h3{display:flex;align-items:center;gap:13px}
 .prow h3 .ico{transition:color .4s ease}
-.prow:hover h3 .ico{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.prow:hover h3 .ico{color:var(--ink)}}
 @media (max-width:760px){.prow h3{gap:10px}.ico,.ico svg{width:22px;height:22px}}
 @media (max-width:480px){.lang{display:none}}
 
 /* ── from the system: focus ring, row states, frame table ── */
 :focus-visible{outline:2px solid var(--sig);outline-offset:3px}
 .prow .i{transition:color .28s ease}
-.prow:hover .i{color:var(--sig)}
+@media (hover:hover) and (pointer:fine){.prow:hover .i{color:var(--sig)}}
 
 /* the H1 now sits at the system's clamp size, so the copy column grows to hold it */
 @media(min-width:1100px){.hero .copy{max-width:min(860px,60vw)}}
@@ -464,6 +471,11 @@ html.dark .lang button[aria-pressed=true]{background:var(--cream);color:var(--in
 @media(max-width:900px){.reelpair{grid-template-columns:minmax(0,1fr);gap:14px}.reel{width:min(100%,calc(min(65vh,480px)*.5625));margin-inline:auto}}
 .ownfeed-note{margin:18px 0 0;font-size:13.5px;color:var(--mut);max-width:62ch}
 @media(max-width:760px){.ownfeed-row{grid-template-columns:minmax(0,1fr);gap:10px}}
+
+/* touch: the contact buttons keep a resting surface and answer the press */
+.ctas .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.ctas .btn:active{transform:translateY(1px);filter:brightness(.94)}
+.ctas .btn.ghost:active{background:var(--ink);color:var(--cream)}
 </style>
 <link rel="preload" href="/preview/neriverse-system/fonts/HTxqL289NzCGg4MzN6KJ7eW6CYyF_g.woff2" as="font" type="font/woff2" crossorigin>
 </head>
