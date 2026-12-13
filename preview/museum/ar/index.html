@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الخط المصري — Nilowave</title>
+<meta name="description" content="الخط المصري — عشر لوحات من قطع أثرية حقيقية، عربي وإنجليزي.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="/assets/fonts/cormorantgaramond-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=3">
+<style>
+:root{--ink:#0b1220;--ink2:#0e1628;--gold:#c9a24b;--gold-soft:#a8863c;--nile:#3f7d8c;--papyrus:#e8d5a3;--mist:#93a1b8;--cream:#f4f1e8}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cream);font-family:'Inter','Noto Sans Arabic',system-ui,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(120% 60% at 50% -10%,rgba(201,162,75,.10),transparent 60%),radial-gradient(80% 50% at 100% 100%,rgba(63,125,140,.10),transparent 60%)}
+a{color:inherit;text-decoration:none}
+.nv{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 5vw;background:rgba(11,18,32,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,162,75,.18)}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:.02em}
+.brand svg{width:30px;height:30px}
+.nv-links{display:flex;align-items:center;gap:26px;font-size:14px;color:var(--mist)}
+.nv-links a:hover{color:var(--cream)}
+.nv-links .lang{color:var(--gold);border:1px solid rgba(201,162,75,.35);padding:6px 14px;border-radius:999px;font-size:13px}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 5vw}
+.hero{padding:clamp(64px,10vw,132px) 0 clamp(40px,6vw,72px);text-align:center}
+.kicker{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+h1{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(40px,7vw,84px);line-height:1.05;letter-spacing:.01em}
+h1 em{font-style:italic;color:var(--papyrus)}
+.lede{max-width:720px;margin:26px auto 0;color:#c9d1de;font-size:clamp(15px,1.6vw,18px)}
+.rule{width:64px;height:1px;background:var(--gold);margin:38px auto 0;opacity:.7}
+.count{display:inline-flex;gap:14px;align-items:center;margin-top:30px;font-size:13px;color:var(--mist);letter-spacing:.12em;text-transform:uppercase}
+.count b{color:var(--gold);font-weight:600}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:clamp(28px,4vw,56px);padding:clamp(24px,4vw,48px) 0 clamp(64px,9vw,120px)}
+.plate{position:relative;display:flex;flex-direction:column}
+.frame{position:relative;background:#0a101d;border:1px solid rgba(201,162,75,.22);padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.2,.7,.3,1),border-color .5s,box-shadow .5s}
+.plate:hover .frame{transform:translateY(-6px);border-color:rgba(201,162,75,.5);box-shadow:0 34px 80px rgba(0,0,0,.6)}
+.frame img{display:block;width:100%;height:auto}
+.label{margin-top:22px;padding-inline-start:16px;border-inline-start:1px solid rgba(201,162,75,.35)}
+.num{font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+.label h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(22px,2.4vw,28px);line-height:1.2;margin:8px 0 10px}
+.label p{font-size:14.5px;color:#b7c1d1;line-height:1.65}
+.src{margin-top:12px;font-size:11.5px;color:#7d8aa0;line-height:1.5}
+.view{display:inline-block;margin-top:14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid rgba(201,162,75,.4);padding-bottom:3px}
+.closing{border-top:1px solid rgba(201,162,75,.18);padding:clamp(48px,7vw,88px) 0;text-align:center}
+.closing h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(26px,3.4vw,40px);margin-bottom:16px}
+.closing p{color:var(--mist);max-width:640px;margin:0 auto 28px}
+.btn{display:inline-block;border:1px solid rgba(201,162,75,.5);color:var(--gold);padding:14px 30px;border-radius:999px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;transition:background .3s,color .3s}
+.btn:hover{background:var(--gold);color:#0b1220}
+footer{border-top:1px solid rgba(201,162,75,.14);padding:34px 5vw;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:12.5px;color:#7d8aa0}
+[dir=rtl] body,[dir=rtl]{font-family:'Noto Sans Arabic','Inter',sans-serif}
+[dir=rtl] h1,[dir=rtl] .label h2,[dir=rtl] .closing h2,[dir=rtl] .num{font-family:'Noto Sans Arabic','Cormorant Garamond',serif}
+[dir=rtl] h1{line-height:1.25}
+[dir=rtl] .kicker,[dir=rtl] .count,[dir=rtl] .view,[dir=rtl] .btn{letter-spacing:0}
+@media(max-width:640px){.nv-links{gap:14px;font-size:12.5px}.nv-links a:not(.lang){display:none}.wall{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="nv">
+<a class="brand" href="/ar/"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="20" r="9" fill="#c9a24b"/><path d="M4 34c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/><path d="M4 41c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#c9a24b" stroke-width="3" stroke-linecap="round" opacity=".65"/></svg><span>Nilowave</span></a>
+<nav class="nv-links"><a href="/ar/studio/">الاستوديو</a><a href="/ar/catalog/">المنتجات</a><a href="/ar/tools/">الأدوات المجانية</a><a href="/ar/course/">الدورات</a><a class="lang" href="/preview/museum/" hreflang="en">English</a></nav>
+</header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">مجموعة من عشرة لوحات</div>
+  <h1>الخط <em>المصري</em></h1>
+  <p class="lede">عشرة منتجات مطبوعة من قطع حقيقية في المتاحف، كل واحدة بلوحة واحدة: القطعة الأصلية، وتحتها سطران يشرحانها، والاسم مطبوع عليها. النسخة العربية والإنجليزية من كل لوحة، بنفس الورق ونفس الحبر.</p>
+  <div class="rule"></div>
+  <div class="count"><b>١٠</b> لوحات &nbsp;·&nbsp; عربي وإنجليزي</div>
+</section>
+<section class="wall">
+<article class="plate">
+  <a class="frame" href="/preview/museum/img/negative-confession-ar.jpg" target="_blank" rel="noopener"><img src="/preview/museum/img/negative-confession-ar.jpg" alt="الاعتراف بالنفي" loading="lazy" width="1400" height="1980"></a>
+  <div class="label">
+    <div class="num">01</div>
+    <h2>الاعتراف بالنفي</h2>
+    <p>الفصل ١٢٥ من كتاب الموتى هو المحاكمة: يُوزن القلب مقابل ريشة الحق، ويجيب المتوفى على اثنتين وأربعين تهمة، واحدة بعد الأخرى. هذا مشهد من بردية ناوني، مطبوع من البردية نفسها.</p>
+    <div class="src">بردية كتاب الموتى للمغنّية ناوني، متحف المتروبوليتان، رقم 30.3.31.</div>
+    <a class="view" href="/preview/museum/img/negative-confession-ar.jpg" target="_blank" rel="noopener">الحجم الكامل</a>
+  </div>
+</article>
+<article class="plate">
+  <a class="frame" href="/preview/museum/img/royal-decree-ar.jpg" target="_blank" rel="noopener"><img src="/preview/museum/img/royal-decree-ar.jpg" alt="المرسوم الملكي" loading="lazy" width="1400" height="1980"></a>
+  <div class="label">
+    <div class="num">02</div>
+    <h2>المرسوم الملكي</h2>
+    <p>اللوحات المصرية كانت وثائق رسمية تُحفر لتبقى: صيغ القرابين في الأعلى، والمرسوم في أعمدة رأسية، وصاحب اللوحة جالس أمام مائدة. هذه اللوحة تضع مرسومك داخل لوحة حقيقية من الدولة الوسطى.</p>
+    <div class="src">لوحة الخازن منتو-وسر، متحف المتروبوليتان، رقم الجرد 12.184.</div>
+    <a class="view" href="/preview/museum/img/royal-decree-ar.jpg" target="_blank" rel="noopener">الحجم الكامل</a>
+  </div>
+</article>
+<article class="plate">
+  <a class="frame" href="/preview/museum/img/egyptian-year-ar.jpg" target="_blank" rel="noopener"><img src="/preview/museum/img/egyptian-year-ar.jpg" alt="السنة المصرية" loading="lazy" width="1400" height="1980"></a>
+  <div class="label">
+    <div class="num">03</div>
+    <h2>السنة المصرية</h2>
+    <p>السنة المصرية كانت تجري على النيل وعلى الشعرى اليمانية: ثلاثة فصول، واثنا عشر شهرًا من ثلاثين يومًا، وخمسة أيام تُضاف في النهاية. الشريط سقف فلكي مطبوع بألوانه.</p>
+    <div class="src">سقف فلكي، متحف المتروبوليتان، رقم الجرد 48.105.52.</div>
+    <a class="view" href="/preview/museum/img/egyptian-year-ar.jpg" target="_blank" rel="noopener">الحجم الكامل</a>
+  </div>
+</article>
+<article class="plate">
+  <a class="frame" href="/preview/museum/img/dendera-zodiac-ar.jpg" target="_blank" rel="noopener"><img src="/preview/museum/img/dendera-zodiac-ar.jpg" alt="زودياك دندرة" loading="lazy" width="1400" height="1980"></a>
+  <div class="label">
+    <div class="num">04</div>
+    <h2>زودياك دندرة</h2>
+    <p>سقف معبد حتحور بدندرة يحمل السماء بالألوان: أرضية زرقاء، ودائرة البروج، والديكانات واقفة في مراكبها. مطبوع من صورة للسقف في المعبد، دون أي إعادة رسم.</p>
+    <div class="src">السقف الفلكي الملوّن، معبد حتحور، دندرة، مصر.</div>
+    <a class="view" href="/preview/museum/img/dendera-zodiac-ar.jpg" target="_blank" rel="noopener">الحجم الكامل</a>
+  </div>
+</article>
+<article class="plate">
+  <a class="frame" href="/preview/museum/img/five-scripts-ar.jpg" target="_blank" rel="noopener"><img src="/preview/museum/img/five-scripts-ar.jpg" alt="الاسم بخمس خطوط" loading="lazy" width="1400" height="1980"></a>
+  <div class="label">
+    <div class="num">05</div>
+    <h2>الاسم بخمس خطوط</h2>
+    <p>اسم واحد بخمس طرق: هيروغليفي محفور في الحجر، وقبطي بالحروف اليونانية مع علامات محفوظة من الخط القديم، وبعده يوناني وعربي ولاتيني. وتحت كل سطر مرجع التهجئة.</p>
+    <div class="src">نص ديموطيقي من حجر رشيد، المتحف البريطاني.</div>
+    <a class="view" href="/preview/museum/img/five-scripts-ar.jpg" target="_blank" rel="noopener">الحجم الكامل</a>
+  </div>
+</article>
+<article class="plate">
+  <a class="frame" href="/preview/museum/img/sky-on-your-night-ar.jpg" target="_blank" rel="noopener"><img src="/preview/museum/img/sky-on-your-night-ar.jpg" alt="سماء ليلتك" loading="lazy" width="1400" height="1980"></a>
+  <div class="label">
+    <div class="num">06</div>
+    <h2>سماء ليلتك</h2>
+    <p>أعطِ تاريخًا ووقتًا ومكانًا، فتحسب اللوحة السماء التي كانت فوقك فعلًا: كل نجم فوق الأفق في موضعه الحقيقي، مرسومة كخريطة فلكية مصرية، وحول حافتها ستة وثلاثون ديكانًا.</p>
+    <div class="src">مواضع النجوم من كتالوج HYG؛ وشكل السقف عن الأسقف الفلكية في دندرة.</div>
+    <a class="view" href="/preview/museum/img/sky-on-your-night-ar.jpg" target="_blank" rel="noopener">الحجم الكامل</a>
+  </div>
+</article>
+<article class="plate">
+  <a class="frame" href="/preview/museum/img/family-tree-ar.jpg" target="_blank" rel="noopener"><img src="/preview/museum/img/family-tree-ar.jpg" alt="شجرة العائلة" loading="lazy" width="1400" height="1980"></a>
+  <div class="label">
+    <div class="num">07</div>
+    <h2>شجرة العائلة</h2>
+    <p>كل فرد في العائلة له خرطوشة، والخراطيش موزّعة على الأجيال، واسم العائلة أكبر في الرأس. تستوعب أربعين اسمًا، ويُعاد إصدار الملف كلما كبرت العائلة.</p>
+    <div class="src">شكل الخرطوش عن أمثلة ملكية وخاصة من الدولة الحديثة.</div>
+    <a class="view" href="/preview/museum/img/family-tree-ar.jpg" target="_blank" rel="noopener">الحجم الكامل</a>
+  </div>
+</article>
+<article class="plate">
+  <a class="frame" href="/preview/museum/img/scribes-notebook-ar.jpg" target="_blank" rel="noopener"><img src="/preview/museum/img/scribes-notebook-ar.jpg" alt="دفتر الكاتب" loading="lazy" width="1400" height="1980"></a>
+  <div class="label">
+    <div class="num">08</div>
+    <h2>دفتر الكاتب</h2>
+    <p>دفتر تدريب يسير على النهج الذي تعلّم به الكاتب: العلامات أولًا، ثم الكلمات التي تصنعها، ثم لغز يثبت الفهم. أحد عشر صفحة A4، وخرطوشة فارغة لاسم القارئ.</p>
+    <div class="src">لوحة خرطوش حتشبسوت، متحف المتروبوليتان، رقم الجرد 89.2.409.</div>
+    <a class="view" href="/preview/museum/img/scribes-notebook-ar.jpg" target="_blank" rel="noopener">الحجم الكامل</a>
+  </div>
+</article>
+<article class="plate">
+  <a class="frame" href="/preview/museum/img/nile-deck-ar.jpg" target="_blank" rel="noopener"><img src="/preview/museum/img/nile-deck-ar.jpg" alt="مجموعة النيل" loading="lazy" width="1400" height="1980"></a>
+  <div class="label">
+    <div class="num">09</div>
+    <h2>مجموعة النيل</h2>
+    <p>اثنتان وخمسون ورقة مع جوكرين، والأنواع الأربعة أُعيد رسمها من زخارف مصرية، والأوراق المصوّرة لأربعة آلهة. الوجوه مأخوذة من قطع حقيقية في المتاحف.</p>
+    <div class="src">جعران منقوش بخرطوش ماعت كا رع (حتشبسوت)، متحف المتروبوليتان، رقم الجرد 26.7.157.</div>
+    <a class="view" href="/preview/museum/img/nile-deck-ar.jpg" target="_blank" rel="noopener">الحجم الكامل</a>
+  </div>
+</article>
+<article class="plate">
+  <a class="frame" href="/preview/museum/img/young-scribe-ar.jpg" target="_blank" rel="noopener"><img src="/preview/museum/img/young-scribe-ar.jpg" alt="الكاتب الصغير" loading="lazy" width="1400" height="1980"></a>
+  <div class="label">
+    <div class="num">10</div>
+    <h2>الكاتب الصغير</h2>
+    <p>أربع وعشرون علامة، وأربع متاهـات، وثلاث صفحات لفك الرموز، وصفحة أخيرة يكتب فيها القارئ اسمه في خرطوشة. كل إجابة في صفحتها.</p>
+    <div class="src">لوح كتابة لكاتب متدرّب، متحف المتروبوليتان، رقم 28.9.5.</div>
+    <a class="view" href="/preview/museum/img/young-scribe-ar.jpg" target="_blank" rel="noopener">الحجم الكامل</a>
+  </div>
+</article>
+</section>
+<section class="closing">
+  <h2>المجموعة كاملة</h2>
+  <p>كل لوحة اتبنت على قطعة موثّقة، ورقم الجرد مطبوع عليها. اللوحات موجودة في صفحة المنتجات.</p>
+  <a class="btn" href="/ar/catalog/">المنتجات</a>
+</section>
+</main>
+<footer><span>نيـلوويف — استوديو منتجات رقمية. من أرض النيل إلى العالم.</span><span><a href="/ar/">الرئيسية</a></span></footer>
+</body></html>
