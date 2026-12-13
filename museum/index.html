@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Egyptian Line — Nilowave</title>
+<meta name="description" content="The Egyptian Line — ten plates built from real museum objects, English and Arabic.">
+<link rel="canonical" href="https://nilowave.pages.dev/museum/">
+<link rel="alternate" hreflang="en" href="https://nilowave.pages.dev/museum/">
+<link rel="alternate" hreflang="ar" href="https://nilowave.pages.dev/ar/museum/">
+<link rel="alternate" hreflang="x-default" href="https://nilowave.pages.dev/museum/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nilowave">
+<meta property="og:title" content="The Egyptian Line — Nilowave">
+<meta property="og:description" content="The Egyptian Line — ten plates built from real museum objects, English and Arabic.">
+<meta property="og:url" content="https://nilowave.pages.dev/museum/">
+<meta property="og:image" content="https://nilowave.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230b1220'/%3E%3Ccircle cx='24' cy='18' r='8' fill='%23c9a24b'/%3E%3Cpath d='M6 32c5-6 9-6 14 0s9 6 14 0 9-6 12 0' stroke='%233f7d8c' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M6 39c5-6 9-6 14 0s9 6 14 0 9-6 12 0' stroke='%23c9a24b' stroke-width='3' fill='none' stroke-linecap='round' opacity='.65'/%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/cormorantgaramond-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=3">
+<style>
+:root{--ink:#0b1220;--ink2:#0e1628;--gold:#c9a24b;--gold-soft:#a8863c;--nile:#3f7d8c;--papyrus:#e8d5a3;--mist:#93a1b8;--cream:#f4f1e8}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cream);font-family:'Inter',system-ui,sans-serif;font-weight:400;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(120% 60% at 50% -10%,rgba(201,162,75,.10),transparent 60%),radial-gradient(80% 50% at 100% 100%,rgba(63,125,140,.10),transparent 60%)}
+a{color:inherit;text-decoration:none}
+.nv{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 5vw;background:rgba(11,18,32,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,162,75,.18)}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;letter-spacing:.02em}
+.brand svg{width:30px;height:30px}
+.nv-links{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:400;color:var(--mist)}
+.nv-links a:hover{color:var(--cream)}
+.nv-links .lang{color:var(--gold);border:1px solid rgba(201,162,75,.35);padding:6px 14px;border-radius:999px;font-size:13px}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 5vw}
+.hero{padding:clamp(64px,10vw,132px) 0 clamp(40px,6vw,72px);text-align:center}
+.kicker{font-size:.75rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1.3rem}
+h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(3rem,8vw,5.6rem);line-height:1.05;letter-spacing:.02em}
+h1 span{color:var(--papyrus)}
+.lede{max-width:720px;margin:26px auto 0;color:#c9d1de;font-size:clamp(15px,1.6vw,18px);line-height:1.6}
+.rule{width:64px;height:1px;background:var(--gold);margin:38px auto 0;opacity:.7}
+.count{display:inline-flex;gap:14px;align-items:center;margin-top:30px;font-size:.7rem;font-weight:500;color:var(--mist);letter-spacing:.22em;text-transform:uppercase}
+.count b{color:var(--gold);font-weight:600}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:clamp(28px,4vw,56px);padding:clamp(24px,4vw,48px) 0 clamp(64px,9vw,120px)}
+.plate{position:relative;display:flex;flex-direction:column}
+.frame{position:relative;background:#0a101d;border:1px solid rgba(201,162,75,.22);padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.2,.7,.3,1),border-color .5s,box-shadow .5s}
+.plate:hover .frame{transform:translateY(-6px);border-color:rgba(201,162,75,.5);box-shadow:0 34px 80px rgba(0,0,0,.6)}
+.frame img{display:block;width:100%;height:auto}
+.label{margin-top:22px;padding-inline-start:16px;border-inline-start:1px solid rgba(201,162,75,.35)}
+.num{font-size:.7rem;font-weight:500;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+.label h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.4rem,2vw,1.85rem);line-height:1.25;margin:6px 0 10px}
+.label p{font-size:14.5px;color:#b7c1d1;line-height:1.6}
+.src{margin-top:12px;font-size:11.5px;color:#7d8aa0;line-height:1.5}
+.view{display:inline-block;margin-top:14px;font-size:.7rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid rgba(201,162,75,.4);padding-bottom:3px}
+.closing{border-top:1px solid rgba(201,162,75,.18);padding:clamp(48px,7vw,88px) 0;text-align:center}
+.closing h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.15;margin-bottom:16px}
+.closing p{color:var(--mist);max-width:640px;margin:0 auto 28px}
+.btn{display:inline-block;border:1px solid rgba(201,162,75,.5);color:var(--gold);padding:14px 30px;border-radius:999px;font-size:.7rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;transition:background .3s,color .3s}
+.btn:hover{background:var(--gold);color:#0b1220}
+footer{border-top:1px solid rgba(201,162,75,.14);padding:34px 5vw;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:12.5px;color:#7d8aa0}
+html[lang=ar] body{font-family:'IBM Plex Sans Arabic',Inter,system-ui,sans-serif}
+html[lang=ar] h1,html[lang=ar] h2{font-family:'IBM Plex Sans Arabic','Cormorant Garamond',serif}
+html[lang=ar] .brand span{font-family:'Cormorant Garamond',serif}
+html[lang=ar] nav a,html[lang=ar] .kicker,html[lang=ar] .num,html[lang=ar] .view,html[lang=ar] .btn,html[lang=ar] .count{font-family:'IBM Plex Sans Arabic',Inter,sans-serif}
+html[lang=ar] h1{line-height:1.2}
+html[lang=ar] .label h2{line-height:1.45;font-size:clamp(1.25rem,1.8vw,1.6rem)}
+@media(max-width:640px){.nv-links{gap:14px;font-size:12.5px}.nv-links a:not(.lang){display:none}.wall{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="nv">
+<a class="brand" href="/"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="20" r="9" fill="#c9a24b"/><path d="M4 34c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/><path d="M4 41c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#c9a24b" stroke-width="3" stroke-linecap="round" opacity=".65"/></svg><span>Nilowave</span></a>
+<nav class="nv-links"><a href="/studio/">Studio</a><a href="/catalog/">Products</a><a href="/tools/">Free tools</a><a href="/course/">Courses</a><a class="lang" href="/ar/museum/" hreflang="ar" lang="ar">العربية</a></nav>
+</header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">A collection of ten plates</div>
+  <h1>The Egyptian <span>Line</span></h1>
+  <p class="lede">Ten printed pieces built from real objects in museum collections: the artifact, two lines that explain it, and the name printed on it. Every plate is set in English and Arabic, on the same paper, in the same ink.</p>
+  <div class="rule"></div>
+  <div class="count"><b>10</b> plates &nbsp;·&nbsp; English &amp; Arabic</div>
+</section>
+<section class="wall">
+<article class="plate">
+  <a class="frame" href="/museum/img/negative-confession-en.jpg" target="_blank" rel="noopener"><img src="/museum/img/negative-confession-en.jpg" alt="The Negative Confession" loading="lazy" width="1400" height="1980"></a>
+  <div class="label">
+    <div class="num">01</div>
+    <h2>The Negative Confession</h2>
+    <p>Chapter 125 of the Book of the Dead is the trial: the heart is weighed against the feather of truth, and the dead answer forty-two charges one by one. This is the scene from the papyrus of Nauny, printed from the sheet itself.</p>
+    <div class="src">Book of the Dead for the Chantress of Amun, Nauny, The Metropolitan Museum of Art, acc. 30.3.31.</div>
+    <a class="view" href="/museum/img/negative-confession-en.jpg" target="_blank" rel="noopener">Full plate</a>
+  </div>
+</article>
+<article class="plate">
+  <a class="frame" href="/museum/img/royal-decree-en.jpg" target="_blank" rel="noopener"><img src="/museum/img/royal-decree-en.jpg" alt="The Royal Decree" loading="lazy" width="1400" height="1980"></a>
+  <div class="label">
+    <div class="num">02</div>
+    <h2>The Royal Decree</h2>
+    <p>Egyptian stelae were official documents cut to last: offering formulae at the top, the decree in vertical columns, the owner seated before a table. This plate sets a decree of your own inside a real Middle Kingdom stela.</p>
+    <div class="src">Stela of the Steward Mentuwoser, The Metropolitan Museum of Art, acc. 12.184.</div>
+    <a class="view" href="/museum/img/royal-decree-en.jpg" target="_blank" rel="noopener">Full plate</a>
+  </div>
+</article>
+<article class="plate">
+  <a class="frame" href="/museum/img/egyptian-year-en.jpg" target="_blank" rel="noopener"><img src="/museum/img/egyptian-year-en.jpg" alt="The Egyptian Year" loading="lazy" width="1400" height="1980"></a>
+  <div class="label">
+    <div class="num">03</div>
+    <h2>The Egyptian Year</h2>
+    <p>The Egyptian year ran on the Nile and on the star Sirius: three seasons, twelve months of thirty days, and five days added at the end. The band is an astronomical ceiling, printed in its own colour.</p>
+    <div class="src">Astronomical ceiling, The Metropolitan Museum of Art, acc. 48.105.52.</div>
+    <a class="view" href="/museum/img/egyptian-year-en.jpg" target="_blank" rel="noopener">Full plate</a>
+  </div>
+</article>
+<article class="plate">
+  <a class="frame" href="/museum/img/dendera-zodiac-en.jpg" target="_blank" rel="noopener"><img src="/museum/img/dendera-zodiac-en.jpg" alt="The Dendera Zodiac" loading="lazy" width="1400" height="1980"></a>
+  <div class="label">
+    <div class="num">04</div>
+    <h2>The Dendera Zodiac</h2>
+    <p>The ceiling of the temple of Hathor at Dendera carries the sky in paint: a blue ground, the zodiac, the decans standing in their barques. Printed from a photograph of the ceiling in the temple, nothing redrawn.</p>
+    <div class="src">Painted astronomical ceiling, temple of Hathor, Dendera, Egypt.</div>
+    <a class="view" href="/museum/img/dendera-zodiac-en.jpg" target="_blank" rel="noopener">Full plate</a>
+  </div>
+</article>
+<article class="plate">
+  <a class="frame" href="/museum/img/five-scripts-en.jpg" target="_blank" rel="noopener"><img src="/museum/img/five-scripts-en.jpg" alt="The Name in Five Scripts" loading="lazy" width="1400" height="1980"></a>
+  <div class="label">
+    <div class="num">05</div>
+    <h2>The Name in Five Scripts</h2>
+    <p>One name, written five ways: hieroglyphs cut in stone, Coptic in the Greek alphabet with signs kept from the old script, then Greek, Arabic and Latin. Each row prints the name and the spelling reference under it.</p>
+    <div class="src">Demotic text on the Rosetta Stone, The British Museum.</div>
+    <a class="view" href="/museum/img/five-scripts-en.jpg" target="_blank" rel="noopener">Full plate</a>
+  </div>
+</article>
+<article class="plate">
+  <a class="frame" href="/museum/img/sky-on-your-night-en.jpg" target="_blank" rel="noopener"><img src="/museum/img/sky-on-your-night-en.jpg" alt="The Sky on Your Night" loading="lazy" width="1400" height="1980"></a>
+  <div class="label">
+    <div class="num">06</div>
+    <h2>The Sky on Your Night</h2>
+    <p>Give a date, a time and a place, and this plate computes the sky that was actually overhead: every star above the horizon at its real position, drawn as an Egyptian planisphere with thirty-six decans around the rim.</p>
+    <div class="src">Star positions from the HYG star catalogue; the ceiling format after the Dendera astronomical ceilings.</div>
+    <a class="view" href="/museum/img/sky-on-your-night-en.jpg" target="_blank" rel="noopener">Full plate</a>
+  </div>
+</article>
+<article class="plate">
+  <a class="frame" href="/museum/img/family-tree-en.jpg" target="_blank" rel="noopener"><img src="/museum/img/family-tree-en.jpg" alt="The Family Tree" loading="lazy" width="1400" height="1980"></a>
+  <div class="label">
+    <div class="num">07</div>
+    <h2>The Family Tree</h2>
+    <p>Every member of a family gets a cartouche of their own, laid out in generations, with the family name larger at the head. Up to forty names, and the file is reissued as the family grows.</p>
+    <div class="src">Cartouche form after royal and private examples of the New Kingdom.</div>
+    <a class="view" href="/museum/img/family-tree-en.jpg" target="_blank" rel="noopener">Full plate</a>
+  </div>
+</article>
+<article class="plate">
+  <a class="frame" href="/museum/img/scribes-notebook-en.jpg" target="_blank" rel="noopener"><img src="/museum/img/scribes-notebook-en.jpg" alt="The Scribe's Notebook" loading="lazy" width="1400" height="1980"></a>
+  <div class="label">
+    <div class="num">08</div>
+    <h2>The Scribe's Notebook</h2>
+    <p>A writing workbook built the way a scribe learned: signs first, then the words they make, then a puzzle to prove it, in eleven A4 pages that end with a blank cartouche for the reader's own name.</p>
+    <div class="src">Cartouche plaque of Hatshepsut, The Metropolitan Museum of Art, acc. 89.2.409.</div>
+    <a class="view" href="/museum/img/scribes-notebook-en.jpg" target="_blank" rel="noopener">Full plate</a>
+  </div>
+</article>
+<article class="plate">
+  <a class="frame" href="/museum/img/nile-deck-en.jpg" target="_blank" rel="noopener"><img src="/museum/img/nile-deck-en.jpg" alt="The Nile Deck" loading="lazy" width="1400" height="1980"></a>
+  <div class="label">
+    <div class="num">09</div>
+    <h2>The Nile Deck</h2>
+    <p>Fifty-two cards and two jokers, the four suits redrawn from Egyptian motifs and the court cards given to four gods. The faces are set from real objects in museum collections.</p>
+    <div class="src">Scarab inscribed with the cartouche of Maatkare (Hatshepsut), The Metropolitan Museum of Art, acc. 26.7.157.</div>
+    <a class="view" href="/museum/img/nile-deck-en.jpg" target="_blank" rel="noopener">Full plate</a>
+  </div>
+</article>
+<article class="plate">
+  <a class="frame" href="/museum/img/young-scribe-en.jpg" target="_blank" rel="noopener"><img src="/museum/img/young-scribe-en.jpg" alt="The Young Scribe" loading="lazy" width="1400" height="1980"></a>
+  <div class="label">
+    <div class="num">10</div>
+    <h2>The Young Scribe</h2>
+    <p>Twenty-four signs, four mazes and three decoding pages, and a last page where the reader writes their own name in a cartouche. Every answer sits on the page it belongs to.</p>
+    <div class="src">Writing board of an apprentice scribe, The Metropolitan Museum of Art, acc. 28.9.5.</div>
+    <a class="view" href="/museum/img/young-scribe-en.jpg" target="_blank" rel="noopener">Full plate</a>
+  </div>
+</article>
+</section>
+<section class="closing">
+  <h2>The full collection</h2>
+  <p>Every plate is built on a documented object, with its accession number printed on the sheet. All ten are in the product catalogue.</p>
+  <a class="btn" href="/catalog/">Products</a>
+</section>
+</main>
+<footer><span>Nilowave — digital products studio. From the land of the Nile to the world.</span><span><a href="/">Home</a></span></footer>
+</body></html>
