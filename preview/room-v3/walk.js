@@ -7,6 +7,11 @@ renderer.setSize(window.innerWidth,window.innerHeight,false);
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=2.45;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+/* the sun and every shadow caster in this hall are static, and moving the camera does not
+   change a light-space map. So the shadow pass runs for the first few frames and is then
+   frozen: one whole pass less per frame, and the picture is identical. */
+renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
+var shadowWarm=0;
 
 var scene=new THREE.Scene();
 scene.fog=new THREE.FogExp2(0x0d0806,0.010);
@@ -562,6 +567,7 @@ var postMat=new THREE.ShaderMaterial({
   ' coc=pow(coc,1.25);',
   ' vec3 acc=c;float w=1.0;',
   '#if TAPS > 0',
+  ' if(coc>0.004){',
   ' for(int i=0;i<TAPS;i++){',
   '   float fi=float(i);',
   '   float ang=fi*2.39996+0.7;',
@@ -569,6 +575,7 @@ var postMat=new THREE.ShaderMaterial({
   '   vec2 off=vec2(cos(ang),sin(ang))*rr*coc*uMaxBlur*(uRes.y/uRes.x*1.6);',
   '   vec3 s=texture2D(tColor,uv+off).rgb;',
   '   acc+=s;w+=1.0;',
+  ' }',
   ' }',
   '#endif',
   ' vec3 col=acc/w;',
@@ -641,6 +648,44 @@ var STILLS={
   col2:[[0.6,1.7,-13.6],[3.05,2.6,-19.9]]
 };
 var clock=new THREE.Clock();
+
+/* ---------- ?fps=1: a small frame-rate readout, for measuring only ---------- */
+var FPSBOX=null,fpsLast=0,fpsWin=0,fpsFrames=0,fpsWorst=0;
+try{
+  if(/[?&]fps=1(&|$)/.test(location.search)){
+    FPSBOX=document.createElement('div');
+    FPSBOX.id='fps-readout';
+    FPSBOX.style.cssText='position:fixed;left:10px;bottom:10px;z-index:60;pointer-events:none;'+
+      'font:600 15px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#F6EFDF;'+
+      'background:rgba(7,5,10,.74);border:1px solid rgba(201,162,75,.55);border-radius:6px;'+
+      'padding:7px 10px;white-space:pre;text-align:left;direction:ltr';
+    FPSBOX.textContent='fps …';
+    (document.body||document.documentElement).appendChild(FPSBOX);
+    fpsWin=performance.now();
+  }
+}catch(e){}
+function fpsTick(){
+  if(!FPSBOX)return;
+  var n=performance.now();
+  if(!fpsLast){fpsLast=n;return;}
+  var d=n-fpsLast;fpsLast=n;fpsFrames++;
+  if(d>fpsWorst)fpsWorst=d;
+  if(n-fpsWin>=600){
+    var span=n-fpsWin,f=fpsFrames*1000/span;
+    FPSBOX.textContent='fps '+Math.round(f)+'   '+Math.round(span/fpsFrames)+' ms\n'+
+      'worst '+Math.round(fpsWorst)+' ms   tier '+(window.__tierNow===undefined?1:window.__tierNow);
+    fpsWin=n;fpsFrames=0;fpsWorst=0;
+  }
+}
+/* one call that answers "how heavy is this frame": render cost, draw calls, triangles */
+window.__stats=function(){
+  var i=renderer.info.render,lc=0;
+  scene.traverse(function(o){if(o.isLight)lc++;});
+  return {bench_ms:window.__bench(8),calls:i.calls,tris:i.triangles,lights:lc,
+    pr:renderer.getPixelRatio(),rt:[rt.width,rt.height],
+    tier:window.__tierNow===undefined?1:window.__tierNow,
+    shadowAuto:renderer.shadowMap.autoUpdate};
+};
 var fpsAcc=0,fpsN=0,tierChecked=0;
 window.__bench=function(n){
   n=n||10;var gl=renderer.getContext();
@@ -654,6 +699,7 @@ window.__bench=function(n){
 window.__lights=function(){var c=0;scene.traverse(function(o){if(o.isLight)c++;});return c;};
 function frame(){
   var dt=Math.min(0.05,clock.getDelta()),t=clock.elapsedTime;
+  if(shadowWarm<4){shadowWarm++;renderer.shadowMap.needsUpdate=true;}
   if(STILL){
     if(gate)gate.style.display='none';
     if(!window.__lamp){window.__lamp=new THREE.PointLight(0xffd8a8,26,9,2);scene.add(window.__lamp);}
@@ -668,6 +714,7 @@ function frame(){
     postUni.uTime.value=t;
     renderer.setRenderTarget(rt);renderer.render(scene,camera);renderer.setRenderTarget(null);
     renderer.render(postScene,postCam);
+    fpsTick();
     requestAnimationFrame(frame);return;
   }
   var pk=1-Math.exp(-dt*6.5);
@@ -712,6 +759,7 @@ function frame(){
   renderer.render(scene,camera);
   renderer.setRenderTarget(null);
   renderer.render(postScene,postCam);
+  fpsTick();
   if(!window.__perf)window.__perf={n:0,ms:0,min:1e9,max:0};
   var _p=window.__perf;_p.n++;_p.ms+=dt*1000;if(dt*1000<_p.min)_p.min=dt*1000;if(dt*1000>_p.max)_p.max=dt*1000;
   window.__ri=renderer.info.render;
