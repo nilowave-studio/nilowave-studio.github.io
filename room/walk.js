@@ -5,7 +5,7 @@ var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,powerPreferen
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
 renderer.setSize(window.innerWidth,window.innerHeight,false);
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=0.95;
+renderer.toneMappingExposure=2.45;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 
 var scene=new THREE.Scene();
@@ -185,7 +185,7 @@ var glow=new THREE.PointLight(0xffd9a0,90,60,2);
 glow.position.set(0,3.4,-7);scene.add(glow);
 
 
-scene.add(new THREE.HemisphereLight(0x3a4356,0x14100c,1.6));
+scene.add(new THREE.HemisphereLight(0x3a4356,0x14100c,2.0));
 /* one high light so the ceiling is not a black void */
 var ceiling=new THREE.PointLight(0xffd9b0,26,18,2);ceiling.position.set(0,5.2,-22);ceiling.castShadow=false;scene.add(ceiling);
 
@@ -211,6 +211,16 @@ torch(-1.9,-12,24);torch(1.9,-26,24);torch(-1.9,-40,22);
 /* grazers: low lights hugging the side walls so the relief casts its own shadows */
 function graze(x,z,i){var l=new THREE.PointLight(0xffc79a,i,11,2);l.castShadow=false;l.position.set(x,1.1,z);scene.add(l);return l;}
 graze(-3.9,-18,14);graze(3.9,-24,14);graze(-3.9,-34,14);graze(3.9,-40,14);
+/* vestibule: you stand here before you enter. Warm light on the door surround,
+   the near floor and the carved jambs. Short range on purpose so none of it
+   reaches the hall, the door glow or the fog. */
+function vestLight(x,y,z,i,d){var l=new THREE.PointLight(0xffcf9c,i,d,2);l.castShadow=false;l.position.set(x,y,z);scene.add(l);return l;}
+vestLight(0,4.2,6.6,40,16);
+vestLight(0,5.4,4.4,26,14);
+vestLight(0,0.75,5.2,14,8);
+vestLight(0,0.55,7.8,12,7);
+vestLight(-4.1,1.7,4.6,26,8);
+vestLight(4.1,1.7,4.6,26,8);
 
 
 var sun=new THREE.SpotLight(0xffdcae,150,90,0.62,0.92,1.5);
