@@ -82,7 +82,10 @@
   stoneTex.anisotropy = 8;
   var stoneMat = new THREE.MeshStandardMaterial({ color: 0x7a5a35, roughness: 0.95, metalness: 0, map: stoneTex });
   var darkMat = new THREE.MeshStandardMaterial({ color: 0x2a221a, roughness: 0.85, metalness: 0 });
-  var goldMat = new THREE.MeshStandardMaterial({ color: 0xc9a24b, roughness: 0.34, metalness: 0.8,
+  /* roughness near 1 keeps the gold a metal but spreads its highlight: at 0.34 the bar
+     under the niche light clipped to pure white at close range, which reads as a light
+     leak, not metal. Colour and the warm light behind are untouched. */
+  var goldMat = new THREE.MeshStandardMaterial({ color: 0xc9a24b, roughness: 0.95, metalness: 0.85,
     emissive: 0x2a1c07, emissiveIntensity: 1 });
   var goldHot = goldMat.clone();
   goldHot.emissive = new THREE.Color(0x5a3d0f);
