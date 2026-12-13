@@ -13,6 +13,6 @@
     e.preventDefault();
     a.classList.add("is-open");
     var href = a.getAttribute("href");
-    setTimeout(function () { window.location.href = href; }, 220);
+    setTimeout(function () { window.location.href = href; }, 320);
   });
 })();

@@ -11,6 +11,8 @@
   var TOTAL = 13;
   var page = 1;
   var touchX = null;
+  var stageEl = document.getElementById("rd-stage");
+  var lamp = window.NwMotion ? NwMotion.lamp(stageEl) : null;
 
   function url(n) {
     return "/stories/pages-en/" + EP + "/p-" + (n < 10 ? "0" + n : "" + n) + ".jpg";
@@ -22,15 +24,29 @@
 
   function show(n) {
     if (n < 1 || n > TOTAL) return;
+    var from = page;
     page = n;
-    img.src = url(n);
-    img.alt = document.querySelector(".rd-title").textContent + ", page " + n;
     countEl.textContent = "Page " + n + " of " + TOTAL;
     btnPrev.disabled = n <= 1;
     btnNext.disabled = n >= TOTAL;
-    if (msg) msg.textContent = "";
-    preload(n + 1);
-    preload(n - 1);
+    var leaving = (img.getAttribute("src") && window.NwMotion) ? NwMotion.snap(img) : null;
+    var next = url(n);
+    if (lamp) lamp.show(0, "Loading page " + n + "…");
+    var pre = new Image();
+    pre.onload = function () {
+      if (lamp) lamp.hide();
+      img.src = next;
+      img.alt = document.querySelector(".rd-title").textContent + ", page " + n;
+      if (msg) msg.textContent = "";
+      var dur = 0;
+      if (leaving) dur = NwMotion.turn(stageEl, leaving, img, n < from ? "prev" : "next");
+      setTimeout(function () { preload(n + 1); preload(n - 1); }, dur);
+    };
+    pre.onerror = function () {
+      if (lamp) lamp.hide();
+      if (msg) msg.textContent = "This page did not load. Check the connection and try again.";
+    };
+    pre.src = next;
   }
 
   btnPrev.addEventListener("click", function () { show(page - 1); });

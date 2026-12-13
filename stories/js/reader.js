@@ -12,6 +12,7 @@
   var countEl = document.getElementById("rd-count");
   var total = parseInt(document.body.getAttribute("data-pages") || "0", 10);
   var page = 1, current = null, busy = false, label = "";
+  var lamp = window.NwMotion ? NwMotion.lamp(stage) : null;
 
   function say(t) {
     if (!msg) return;
@@ -40,26 +41,38 @@
 
   function show(n) {
     if (busy || n < 1 || n > total) return;
+    var from = page;
     busy = true;
     page = n;
     setCount();
     say("جارٍ تحميل الصفحة…");
+    if (lamp) lamp.show(0, "جارٍ تحميل الصفحة…");
     NwTiles.page(EP, page, function (done, all) {
-      if (done < all) say("جارٍ تحميل الصفحة… " + NwTiles.arNum(Math.round((done / all) * 100)) + "٪");
+      var pct = Math.round((done / all) * 100);
+      say("جارٍ تحميل الصفحة… " + NwTiles.arNum(pct) + "٪");
+      if (lamp) lamp.progress(pct, "جارٍ تحميل الصفحة… " + NwTiles.arNum(pct) + "٪");
     }).then(function (res) {
+      /* the copy of the page on screen has to be taken before the new one is drawn */
+      var leaving = (current && window.NwMotion) ? NwMotion.snap(canvas) : null;
       current = res.canvas;
       label = "nilowave · " + (res.session.sid || "") + " · " + (res.session.clock || "");
       say("");
+      if (lamp) lamp.hide();
       render();
-      busy = false;
+      var dur = 0;
+      if (leaving) dur = NwMotion.turn(stage, leaving, canvas, n < from ? "prev" : "next");
+      if (dur) setTimeout(function () { busy = false; }, dur);
+      else busy = false;
       if (page < total) NwTiles.page(EP, page + 1).catch(function () {});
     }).catch(function () {
       say("تعذّر تحميل الصفحة. جرّب تحديث الصفحة.");
+      if (lamp) lamp.hide();
       busy = false;
     });
   }
 
   function wipe() {
+    if (lamp) lamp.hide();
     NwTiles.clear(canvas);
     blank.classList.add("on");
     say("");

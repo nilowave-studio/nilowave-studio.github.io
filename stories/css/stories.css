@@ -74,8 +74,8 @@ body{background:var(--navy);color:var(--text);font-family:Cairo,system-ui,-apple
 #rd-canvas{width:100%;height:100%;display:block;-webkit-user-drag:none;user-select:none}
 .rd-blank{position:absolute;inset:0;background:var(--navy);display:none;z-index:2}
 .rd-blank.on{display:block}
-.rd-msg{position:absolute;inset:auto 0 18px;text-align:center;font-size:12px;color:var(--dim);pointer-events:none;opacity:0;transition:opacity .2s;z-index:3}
-.rd-msg.on{opacity:1}
+/* the visible progress lives in the lamp; this element is the screen-reader channel */
+.rd-msg{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .rd-bar{flex:0 0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;
   padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 .rd-btn{appearance:none;background:transparent;border:1px solid var(--line);color:var(--champ);
@@ -140,4 +140,88 @@ body{background:var(--navy);color:var(--text);font-family:Cairo,system-ui,-apple
   position: absolute; inset: 0; opacity: 0;
   background: linear-gradient(to left, rgba(255,250,235,.22), rgba(255,250,235,0) 58%);
   mix-blend-mode: screen;
+}
+
+/* ---------- the lamp: a stone ring round a sun that fills with light ---------- */
+.rd-load{
+  position:absolute; inset:0; z-index:6; display:none;
+  place-items:center; align-content:center; justify-items:center; gap:18px;
+  background:radial-gradient(58% 46% at 50% 46%, rgba(201,162,75,.07), rgba(11,18,32,.92) 72%);
+  transition:opacity .24s ease;
+}
+.rd-load.on{display:grid}
+.rd-load.is-done{opacity:0}
+.rd-lamp{position:relative; display:block; width:92px; height:92px}
+.rd-lamp-ticks{
+  position:absolute; inset:-8px; border-radius:50%;
+  background:repeating-conic-gradient(from 0deg, rgba(201,162,75,.55) 0 1.3deg, transparent 1.3deg 18deg);
+  -webkit-mask:radial-gradient(closest-side, transparent 85%, #000 86%);
+  mask:radial-gradient(closest-side, transparent 85%, #000 86%);
+  opacity:.45; animation:rdTicks 30s linear infinite;
+}
+.rd-lamp-ring{
+  position:absolute; inset:0; border-radius:50%;
+  background:conic-gradient(from -90deg, var(--gold) calc(var(--p,0) * 1%), rgba(201,162,75,.12) 0);
+  -webkit-mask:radial-gradient(closest-side, transparent 76%, #000 77%);
+  mask:radial-gradient(closest-side, transparent 76%, #000 77%);
+  filter:drop-shadow(0 0 5px rgba(201,162,75,.35));
+}
+.rd-lamp-core{
+  position:absolute; inset:15px; border-radius:50%;
+  background:radial-gradient(circle at 50% 34%, #fdf0c8 0%, #f0d79a 26%, #c9a24b 52%, #4a3d1f 78%, #16203a 100%);
+  opacity:calc(.26 + var(--p,0) / 130);
+  box-shadow:inset 0 0 16px rgba(0,0,0,.7), 0 0 calc(var(--p,0) * .2px) rgba(240,215,154,.5);
+  transform:scale(calc(.7 + var(--p,0) / 330));
+  transition:transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s ease, box-shadow .3s ease;
+}
+.rd-lamp-rays{
+  position:absolute; inset:15px; border-radius:50%; pointer-events:none;
+  background:repeating-conic-gradient(from 0deg, rgba(255,246,214,.24) 0 1.7deg, transparent 1.7deg 20deg);
+  -webkit-mask:radial-gradient(closest-side, transparent 32%, #000 92%);
+  mask:radial-gradient(closest-side, transparent 32%, #000 92%);
+  opacity:calc(var(--p,0) / 100 * .8);
+  animation:rdRays 22s linear infinite;
+}
+.rd-load.is-wait .rd-lamp-ring{
+  background:conic-gradient(from -90deg, var(--gold) 0 26%, rgba(201,162,75,.12) 0);
+  animation:rdSpin 1.5s linear infinite;
+}
+.rd-load.is-wait .rd-lamp-core{animation:rdBreathe 1.5s ease-in-out infinite}
+.rd-load.is-done .rd-lamp-core{
+  opacity:1; transform:scale(1.07);
+  box-shadow:0 0 36px 7px rgba(240,215,154,.55), inset 0 0 16px rgba(0,0,0,.6);
+}
+.rd-lamp-t{font-size:12px; letter-spacing:.1em; color:var(--champ); opacity:.82; text-shadow:0 1px 0 rgba(0,0,0,.7)}
+@keyframes rdTicks{to{transform:rotate(360deg)}}
+@keyframes rdRays{to{transform:rotate(-360deg)}}
+@keyframes rdSpin{to{transform:rotate(360deg)}}
+@keyframes rdBreathe{0%,100%{opacity:.4}50%{opacity:.85}}
+
+/* ---------- the leaf: the page that leaves turns on its spine ---------- */
+.rd-leaf{
+  position:absolute; z-index:7; pointer-events:none;
+  transform-style:preserve-3d; backface-visibility:hidden; will-change:transform;
+  box-shadow:0 28px 64px -32px rgba(0,0,0,.95);
+}
+.rd-leaf-face{position:absolute; inset:0; background-color:#0b1220;
+  background-size:100% 100%; background-repeat:no-repeat}
+.rd-leaf-face canvas{display:block; width:100%; height:100%}
+.rd-leaf-back{
+  position:absolute; inset:0; opacity:0;
+  background:
+    repeating-linear-gradient(90deg, rgba(120,96,52,.07) 0 1px, transparent 1px 7px),
+    linear-gradient(180deg,#f4e9d2 0%,#e3d1ac 44%,#cdb98f 100%);
+  box-shadow:inset 0 0 0 1px rgba(120,96,52,.32), inset 22px 0 40px -24px rgba(90,70,30,.55);
+}
+.rd-leaf.is-rtl .rd-leaf-back{
+  box-shadow:inset 0 0 0 1px rgba(120,96,52,.32), inset -22px 0 40px -24px rgba(90,70,30,.55);
+}
+.rd-leaf-seam{
+  position:absolute; top:0; bottom:0; left:0; width:3px; opacity:0;
+  background:linear-gradient(180deg, rgba(255,246,214,0) 0%, #fff6d8 16%, #ffe9b0 50%, #fff6d8 84%, rgba(255,246,214,0) 100%);
+  box-shadow:0 0 20px 4px rgba(255,235,180,.55);
+}
+.rd-leaf.is-rtl .rd-leaf-seam{left:auto; right:0}
+@media (prefers-reduced-motion:reduce){
+  .rd-lamp-ticks,.rd-lamp-rays,.rd-load.is-wait .rd-lamp-ring,.rd-load.is-wait .rd-lamp-core{animation:none}
 }
