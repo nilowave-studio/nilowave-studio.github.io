@@ -754,20 +754,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="legal-wrap" id="main"><article class="legal">
 <p class="kicker">Trust</p>
 <h1>Trust</h1>
-<p class="meta">Last verified 10 December 2026</p>
+<p class="meta">Last verified 10 December 2026 &middot; measuring tools re-checked 14 December 2026</p>
 
 <h2>What this page covers</h2>
-<p>This page says what this website does with your data, and what our security work covers. Every statement below was checked against the live site and against its source on 10 December 2026. Where you can check a statement from your own browser, the check is written next to it.</p>
+<p>This page says what this website does with your data, and what our security work covers. Every statement below was checked against the live site and against its source on 10 December 2026. The measuring-tools section was rewritten and re-checked on 14 December 2026, when the error reporter was added. Where you can check a statement from your own browser, the check is written next to it.</p>
 
 <h2>No accounts</h2>
 <p>There is no sign-up, no login and no user account anywhere on this site. No page on the site has a password field, and nothing on the site creates a user record.</p>
 <p>What you type into a tool stays in your browser. The fee calculator, the contract generator, the bio generator and the rest run inside the page, and what they produce is never sent anywhere.</p>
 <p>Check it yourself: open any page, press Ctrl+U to see the source, and search it for "password". There is nothing to find.</p>
 
-<h2>The only third-party script</h2>
-<p>The one script any page loads from another domain is Cloudflare Web Analytics. It is cookieless, it does not fingerprint your device, and it counts visits in aggregate. What we see is numbers: how many people opened a page, which pages are read. Never who.</p>
+<h2>Every script is served from this site, except one</h2>
+<p>Every page loads its scripts from this site itself, with one exception: Cloudflare Web Analytics, which is cookieless, does not fingerprint your device, and counts visits in aggregate. The error reporting we added later, Sentry, is served from this site, not from anyone else's domain, and it sets no cookie.
 <p>There is no advertising, no pixel, no session recording, no heat map, and no third-party font. The typefaces are served from this site.</p>
-<p>That is enforced, not just promised. Every page is served with a Content-Security-Policy that allows scripts only from this site and from Cloudflare's analytics host. A script from anywhere else is blocked by your browser before it runs.</p>
+<p>That is enforced, not just promised. Every page is served with a Content-Security-Policy that allows scripts only from this site and from Cloudflare's analytics host. A script from anywhere else is blocked by your browser before it runs. The same policy lets Sentry send its error reports to its own server, and to nothing else.</p>
 <p>Check it yourself: press Ctrl+U and search the source for "script src". Every result points at this site, except the analytics beacon.</p>
 
 <h2>What the server keeps</h2>
@@ -788,7 +788,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 
 <h2>What this page is not</h2>
-<p>It is not a certification, and no outside firm has audited this site. It is a statement of what we checked, on the date at the top, and how you can check it too. If the site changes how it handles data, this page changes with it and the date moves.</p>
+<p>It is not a certification, and no outside firm has audited this site. It is a statement of what we checked, on the dates at the top, and how you can check it too. If the site changes how it handles data, this page changes with it and the dates move.</p>
 
 <h2>Something wrong?</h2>
 <p>If you find a problem with anything on this page, or with the site, write to nilowave.studio@outlook.com. We would rather hear it from you than not.</p>
