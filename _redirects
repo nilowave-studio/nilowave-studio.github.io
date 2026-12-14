@@ -34,3 +34,6 @@
 /en/nilo-finishes/ /ar/nilo-finishes/ 301
 /en/nilo-finishes/index.html /ar/nilo-finishes/ 301
 /en/nilo-finishes/* /ar/nilo-finishes/ 301
+
+# The automation preview moved to the NERIVERSE site (brand separation).
+/preview/n8n-automation/*  https://neriverse.pages.dev/preview/n8n-automation/:splat  301
