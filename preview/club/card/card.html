@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+@page{size:91mm 60mm;margin:0}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:91mm;height:60mm;background:#fff}
+.card{position:absolute;left:3mm;top:3mm;width:85mm;height:54mm;background:
+  radial-gradient(120% 90% at 12% 0%,rgba(120,150,190,.14),rgba(0,0,0,0) 62%),
+  linear-gradient(155deg,#13202f 0%,#0c1626 55%,#0a1320 100%);
+  border-radius:2.2mm;overflow:hidden;color:#f4f1e8}
+.card:before{content:"";position:absolute;inset:1.6mm;border:.25mm solid rgba(201,162,75,.55);border-radius:1.4mm}
+.card:after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.02) 16%,rgba(255,255,255,0) 34%,rgba(255,255,255,0) 70%,rgba(255,255,255,.05) 88%,rgba(255,255,255,0) 100%)}
+.in{position:absolute;inset:4.6mm 5.2mm;display:flex;flex-direction:column;justify-content:space-between;z-index:2}
+.top{display:flex;align-items:flex-start;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:1.6mm}
+.mark{width:5.4mm;height:5.4mm}
+.bn{font-family:'Cormorant Garamond',Georgia,serif;font-size:4.4mm;letter-spacing:.02em;color:#f2ead7}
+.club{font-family:'Inter',sans-serif;font-size:1.9mm;letter-spacing:.42em;color:#b08f47;padding-top:1mm}
+.mid{display:flex;align-items:flex-end;justify-content:space-between}
+.num{font-family:'Cormorant Garamond',Georgia,serif;font-size:9.6mm;line-height:.9;color:#e8d5a3;letter-spacing:.01em}
+.num small{font-size:4.2mm;letter-spacing:.06em;color:#a8863c;margin-inline-end:1mm}
+.who{text-align:right}
+.nm{font-family:'Inter',sans-serif;font-size:2.6mm;letter-spacing:.16em;text-transform:uppercase;color:#f4f1e8;border-bottom:.2mm dotted rgba(201,162,75,.45);padding-bottom:.8mm;max-width:52mm;white-space:nowrap;overflow:hidden}
+.sub{font-family:'Inter',sans-serif;font-size:1.7mm;letter-spacing:.2em;text-transform:uppercase;color:#7f8b9f;margin-top:1mm}
+.bot{display:flex;align-items:center;justify-content:space-between;font-family:'Inter',sans-serif;font-size:1.6mm;letter-spacing:.18em;text-transform:uppercase;color:#6f7c91}
+.bot .g{color:#b08f47}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="in">
+    <div class="top">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="18" r="8" fill="#c9a24b"/><path d="M5 32c5-6 9-6 14 0s9 6 14 0 9-6 10 0" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/><path d="M5 39c5-6 9-6 14 0s9 6 14 0 9-6 10 0" stroke="#c9a24b" stroke-width="3" stroke-linecap="round" opacity=".65"/></svg>
+        <span class="bn">Nilowave</span>
+      </div>
+      <span class="club">CLUB</span>
+    </div>
+    <div class="mid">
+      <div class="num"><small>Nº</small>__NUMBER__</div>
+      <div class="who">
+        <div class="nm">__NAME__</div>
+        <div class="sub">Member</div>
+      </div>
+    </div>
+    <div class="bot">
+      <span>nilowave.com</span>
+      <span class="g">◉</span>
+      <span>Since __YEAR__</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
