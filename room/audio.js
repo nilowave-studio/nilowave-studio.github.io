@@ -2,7 +2,7 @@
    without touching code. Nothing here draws or synthesises: it only plays the files
    in audio/. Missing files are skipped quietly, so the walk works before they arrive. */
 (function () {
-  var BASE = 'audio/', V = 3; /* bump V with every master swap so the browser cannot serve the old bytes */
+  var BASE = '/room/audio/', V = 3; /* bump V with every master swap so the browser cannot serve the old bytes */
   var FILES = {
     room: 'room-tone.mp3',
     steps: 'footsteps.mp3',

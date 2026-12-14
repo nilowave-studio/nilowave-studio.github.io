@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
-<meta name="build" content="615a73dde"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="build" content="dce670c9"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Temple walk — six products on plinths | Nilowave</title>
-<meta name="description" content="Scroll to walk a lit temple corridor. Six Nilowave products stand on stone plinths, each with its real cover and its name on a copper plate, and the door at the end opens onto the map of Egypt through the ages.">
 <link rel="canonical" href="https://nilowave.pages.dev/room/">
 <link rel="alternate" hreflang="en" href="https://nilowave.pages.dev/room/">
 <link rel="alternate" hreflang="ar" href="https://nilowave.pages.dev/ar/room/">
 <link rel="alternate" hreflang="x-default" href="https://nilowave.pages.dev/room/">
+<meta name="description" content="Scroll to walk a lit temple corridor. Six Nilowave products stand on stone plinths, each with its real cover and its name on a copper plate, and the door at the end opens onto the map of Egypt through the ages.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Temple walk — six products on plinths | Nilowave">
 <meta property="og:description" content="Walk a lit temple corridor: six products on stone plinths, and a door that opens onto the map of Egypt through the ages.">
@@ -37,15 +37,34 @@ body{min-height:100vh;overflow-x:hidden}
   font-family:Inter,system-ui,sans-serif;font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;
   padding:1rem 2.6rem;cursor:pointer;transition:background .3s,border-color .3s}
 .entry-go:hover{background:rgba(201,162,75,.14);border-color:#C9A24B}
-#gate-open{position:fixed;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .9s ease;background:radial-gradient(ellipse 66% 58% at 50% 50%,rgba(6,5,8,.82) 0%,rgba(5,4,8,.93) 58%,rgba(5,4,8,.97) 100%)}
+#gate-open{position:fixed;left:0;right:0;bottom:calc(clamp(2.6rem,8vh,5rem) + env(safe-area-inset-bottom,0px));z-index:6;display:flex;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .9s ease}
 #gate-open.on{opacity:1;pointer-events:auto}
-#gate-open .go-in{max-width:min(30rem,86vw);text-align:center;padding:2.4rem 1.9rem 2.2rem;border:1px solid rgba(201,162,75,.34);border-radius:2px;background:linear-gradient(180deg,rgba(11,9,13,.94),rgba(8,7,11,.97));box-shadow:0 24px 70px rgba(0,0,0,.65)}
-#gate-open .go-k{font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;color:#EAD9AE;margin:0 0 1.15rem;opacity:.95}
-#gate-open h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(1.9rem,4.6vw,3.2rem);line-height:1.12;color:#F6EFDF;margin:0 0 1rem}
-#gate-open p{color:#EAD9AE;font-size:1.02rem;line-height:1.8;margin:0 auto 1.9rem;max-width:27ch}
-#gate-open a{display:inline-block;border:1px solid rgba(201,162,75,.8);color:#F6EFDF;text-decoration:none;font-size:.8rem;letter-spacing:.22em;padding:1rem 2.4rem;transition:background .3s,border-color .3s}
-#gate-open a:hover{background:rgba(201,162,75,.2);border-color:#E0B75E}
+#gate-open .go-line{margin:0;display:flex;align-items:baseline;gap:.9rem;padding:.55rem 1.2rem;
+  background:linear-gradient(180deg,rgba(7,5,10,.0),rgba(7,5,10,.72) 42%,rgba(7,5,10,.85));
+  text-shadow:0 2px 18px rgba(0,0,0,.85)}
+#gate-open .go-k{font-size:.58rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(234,217,174,.7)}
+#gate-open a{color:#F6EFDF;text-decoration:none;font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(1.05rem,1.6vw,1.35rem);border-bottom:1px solid rgba(201,162,75,.6);padding-bottom:.12rem}
+#gate-open a:hover{color:#E0B75E;border-color:#E0B75E}
 body.locked{overflow:hidden}
+
+/* product card: what the cover you are pointing at actually is */
+#pw-card{position:fixed;z-index:5;right:clamp(1.5rem,5vw,4rem);bottom:clamp(4.5rem,12vh,7rem);width:min(23rem,84vw);
+  padding:1.15rem 1.35rem 1.25rem;text-align:left;background:linear-gradient(180deg,rgba(11,9,13,.95),rgba(8,7,11,.97));
+  border:1px solid rgba(201,162,75,.4);box-shadow:0 20px 60px rgba(0,0,0,.6);
+  opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease;pointer-events:none}
+#pw-card.on{opacity:1;transform:none;pointer-events:auto}
+#pw-card .pw-k{font-size:.58rem;letter-spacing:.44em;text-transform:uppercase;color:#C9A24B;margin:0 0 .55rem}
+#pw-card .pw-n{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:1.5rem;line-height:1.2;color:#F6EFDF;margin:0 0 .45rem}
+#pw-card .pw-d{color:rgba(234,217,174,.92);font-size:.92rem;line-height:1.6;margin:0 0 .7rem}
+#pw-card .pw-p{color:#E0B75E;font-size:.95rem;margin:0 0 .85rem}
+#pw-card .pw-a{display:inline-block;border:1px solid rgba(201,162,75,.75);color:#F6EFDF;text-decoration:none;
+  font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;padding:.6rem 1.3rem;transition:background .3s,border-color .3s}
+#pw-card .pw-a:hover{background:rgba(201,162,75,.18);border-color:#E0B75E}
+.pw-hint{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(5vh + env(safe-area-inset-bottom,0px));font-size:.6rem;letter-spacing:.36em;
+  text-transform:uppercase;color:rgba(201,162,75,.85);opacity:0;transition:opacity .6s;pointer-events:none}
+.pw-hint.on{opacity:1}
 </style></head><body class="locked">
 <canvas id="gl"></canvas>
 <div style="position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 88% 74% at 50% 48%,rgba(0,0,0,0) 46%,rgba(0,0,0,.3) 82%,rgba(0,0,0,.55) 100%)"></div>
@@ -59,19 +78,22 @@ body.locked{overflow:hidden}
 </div>
 <div class="hint" id="hint">Scroll to walk in</div>
 <div id="gate-open" aria-hidden="true">
-  <div class="go-in">
-    <p class="go-k">End of the corridor</p>
-    <h2>The door opens onto the map</h2>
-    <p>From here Egypt through the ages begins: five thousand years on one map.</p>
-    <a href="/tools/egypt-map/en/">Open the map</a>
-  </div>
+  <p class="go-line"><span class="go-k">End of the corridor</span><a href="/tools/egypt-map/en/">The door opens onto the map</a></p>
 </div>
+<aside id="pw-card" aria-live="polite" aria-hidden="true">
+  <p class="pw-k">Temple walk</p>
+  <h2 class="pw-n"></h2>
+  <p class="pw-d"></p>
+  <p class="pw-p"></p>
+  <a class="pw-a" href="#"></a>
+</aside>
+<div class="pw-hint" id="pw-hint">Click a product to open it</div>
 <div id="track"></div>
 <script src="three.min.js"></script>
 <script src="entry.js" defer></script>
-<script src="audio.js?v=3" defer></script>
+<script src="audio.js?v=4" defer></script>
 <script src="door.js?v=2" defer></script>
-<script src="walk.js"></script>
+<script src="walk.js?v=2"></script>
 <script src="walk-textures.js"></script>
-<script src="walk-plinths.js"></script>
+<script src="walk-products.js?v=2"></script>
 </body></html>

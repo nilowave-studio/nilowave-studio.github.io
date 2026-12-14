@@ -7,6 +7,11 @@ renderer.setSize(window.innerWidth,window.innerHeight,false);
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=2.45;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+/* the sun and every shadow caster in this hall are static, and moving the camera does not
+   change a light-space map. So the shadow pass runs for the first few frames and is then
+   frozen: one whole pass less per frame, and the picture is identical. */
+renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
+var shadowWarm=0;
 
 var scene=new THREE.Scene();
 scene.fog=new THREE.FogExp2(0x0d0806,0.010);
@@ -276,7 +281,15 @@ function fluteColumn(){
     {geo:shaft,m:M(0,shaftH/2+0.56,0)},
     {geo:capA,m:M(0,shaftH+0.56+0.21,0)},
     {geo:capB,m:M(0,shaftH+0.56+0.42+0.1,0)},
-    {geo:neck,m:M(0,shaftH+0.5,0)},
+    {geo:neck,m:M(0,shaftH+0.5,0)}
+  ]);
+}
+/* the base gets its own plain stone: the carved map stretched across a 0.34 m torus read as a colour band */
+function columnBase(){
+  var M=function(x,y,z){return new THREE.Matrix4().makeTranslation(x,y,z);};
+  var baseA=new THREE.CylinderGeometry(0.6,0.66,0.34,28);
+  var baseB=new THREE.BoxGeometry(1.2,0.22,1.2);
+  return mergeGeos([
     {geo:baseA,m:M(0,0.73,0)},
     {geo:baseB,m:M(0,0.11,0)}
   ]);
@@ -285,13 +298,16 @@ var fluteMat=new THREE.MeshStandardMaterial({map:cTex,color:0x9a7f57,roughness:0
 var colGeo=fluteColumn();
 var colCount=18;
 var colInst=new THREE.InstancedMesh(colGeo,fluteMat,colCount);
+var baseMat=new THREE.MeshStandardMaterial({color:0x4a3c28,roughness:1,metalness:0});
+var baseInst=new THREE.InstancedMesh(columnBase(),baseMat,colCount);
 var tmpM=new THREE.Matrix4(),ci=0;
 for(var i=0;i<9;i++){
   var z=-6-i*7;
-  tmpM.makeTranslation(-3.1,0,z);colInst.setMatrixAt(ci++,tmpM);
-  tmpM.makeTranslation(3.1,0,z);colInst.setMatrixAt(ci++,tmpM);
+  tmpM.makeTranslation(-3.1,0,z);colInst.setMatrixAt(ci,tmpM);baseInst.setMatrixAt(ci++,tmpM);
+  tmpM.makeTranslation(3.1,0,z);colInst.setMatrixAt(ci,tmpM);baseInst.setMatrixAt(ci++,tmpM);
 }
 colInst.instanceMatrix.needsUpdate=true;colInst.frustumCulled=false;colInst.castShadow=true;colInst.receiveShadow=true;scene.add(colInst);
+baseInst.instanceMatrix.needsUpdate=true;baseInst.frustumCulled=false;baseInst.castShadow=true;baseInst.receiveShadow=true;scene.add(baseInst);
 var beamTex=(function(){
   var c=document.createElement('canvas');c.width=128;c.height=256;var g=c.getContext('2d');
   var gr=g.createLinearGradient(0,0,0,256);
@@ -313,12 +329,12 @@ function dust(count,spread,centerY,centerZ,opacity,size){
     spd[i]=0.15+Math.random()*0.5;
   }
   g.setAttribute('position',new THREE.BufferAttribute(pos,3));
-  var m=new THREE.PointsMaterial({color:0xffdca8,size:size,transparent:true,opacity:opacity,
-    blending:THREE.AdditiveBlending,depthWrite:false,sizeAttenuation:true});
+  var m=new THREE.PointsMaterial({color:0xe0b47a,size:size,transparent:true,opacity:opacity,
+    blending:THREE.NormalBlending,depthWrite:false,sizeAttenuation:true});
   var p=new THREE.Points(g,m);p.userData.spd=spd;scene.add(p);return p;
 }
-var dustInBeam=dust(460,3.4,2.4,3.0,0.55,0.013);
-var dustRoom=dust(150,12,3.4,6.5,0.09,0.009);
+var dustInBeam=dust(140,3.4,2.4,3.0,0.16,0.006);
+var dustRoom=dust(55,12,3.4,6.5,0.05,0.005);
 
 /* ---- light shafts: real volumes, spreading, soft edges ---- */
 var shaftShaderV='varying vec3 vN;varying vec3 vV;varying vec3 vW;varying vec3 vP;void main(){vec4 wp=modelMatrix*vec4(position,1.0);vW=wp.xyz;vP=position;vec4 mv=viewMatrix*wp;vV=normalize(-mv.xyz);vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*mv;}';
@@ -363,30 +379,129 @@ var bloomMat=new THREE.MeshBasicMaterial({map:glowTex,transparent:true,opacity:0
 var bloom=new THREE.Mesh(new THREE.PlaneGeometry(7.2,6.6),bloomMat);
 bloom.position.set(0,2.9,-0.6);scene.add(bloom);
 
-/* ---- far portal: the walk has a destination ---- */
+/* ---- far portal: the walk has a destination, and the door is a door ----
+   A recess half a metre deep, a carved architrave in front, two leaves that meet on a
+   dark seam, and light that only comes through that seam and the gap around the leaves. */
 var portalW=3.0,portalH=5.4;
 blk((W-portalW)/2,H,0.7,-(portalW/2+(W-portalW)/4),H/2,-50,vestMat);
 blk((W-portalW)/2,H,0.7,(portalW/2+(W-portalW)/4),H/2,-50,vestMat);
 blk(portalW,H-portalH,0.7,0,portalH+(H-portalH)/2,-50,vestMat);
-/* light behind the door: it only shows through the gap around the leaf and the jamb edges */
-var portalLight=new THREE.Mesh(new THREE.PlaneGeometry(portalW,portalH),
-  new THREE.MeshBasicMaterial({color:0xffca8c,fog:false}));
-portalLight.position.set(0,portalH/2,-51.1);scene.add(portalLight);
-var doorTex=new THREE.TextureLoader().load('/room/tex/door-stone-512.webp');
-doorTex.colorSpace=THREE.SRGBColorSpace;doorTex.wrapS=doorTex.wrapT=THREE.RepeatWrapping;doorTex.repeat.set(1.6,2.6);
-var doorLeaf=new THREE.Mesh(new THREE.PlaneGeometry(portalW-0.12,portalH-0.12),
-  new THREE.MeshStandardMaterial({map:doorTex,color:0x9a7a52,roughness:0.85,metalness:0}));
-doorLeaf.position.set(0,(portalH-0.12)/2,-50.86);scene.add(doorLeaf);
-/* a thin warm kicker so the carving on the leaf is not a flat silhouette */
-var doorKick=new THREE.PointLight(0xffc98a,3,6,2);doorKick.position.set(0,1.2,-47.6);scene.add(doorKick);
+
+/* light behind the leaves: it has nowhere to go but the seam and the edges */
+/* the light behind the leaves: strongest at the floor, thinning as it climbs, so the seam
+   reads as light escaping under and through a door rather than as a neon outline */
+var seamTex=(function(){
+  var c=document.createElement('canvas');c.width=8;c.height=256;var g=c.getContext('2d');
+  var gr=g.createLinearGradient(0,256,0,0);
+  gr.addColorStop(0.00,'#fff2dc');
+  gr.addColorStop(0.10,'#ffe6c0');
+  gr.addColorStop(0.42,'#e0b483');
+  gr.addColorStop(0.78,'#b98c5d');
+  gr.addColorStop(1.00,'#a97c50');
+  g.fillStyle=gr;g.fillRect(0,0,8,256);
+  var t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+})();
+var portalLight=new THREE.Mesh(new THREE.PlaneGeometry(portalW+0.4,portalH+0.4),
+  new THREE.MeshBasicMaterial({map:seamTex,color:0xffc48a,fog:false}));
+portalLight.position.set(0,portalH/2,-51.2);scene.add(portalLight);
+
+/* the light that escapes pools on the floor in front of the threshold */
+var poolTex=(function(){
+  var c=document.createElement('canvas');c.width=128;c.height=128;var g=c.getContext('2d');
+  var gr=g.createRadialGradient(64,64,4,64,64,64);
+  gr.addColorStop(0,'rgba(255,206,150,0.55)');gr.addColorStop(0.45,'rgba(255,196,138,0.20)');gr.addColorStop(1,'rgba(255,190,130,0)');
+  g.fillStyle=gr;g.fillRect(0,0,128,128);
+  return new THREE.CanvasTexture(c);
+})();
+var floorPool=new THREE.Mesh(new THREE.PlaneGeometry(portalW+1.8,2.6),
+  new THREE.MeshBasicMaterial({map:poolTex,transparent:true,opacity:0.9,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
+floorPool.rotation.x=-Math.PI/2;floorPool.position.set(0,0.012,-49.1);scene.add(floorPool);
+
+/* the recess: two reveals and a soffit, so the opening has depth instead of being a hole in a plane */
+var revealMat=new THREE.MeshStandardMaterial({color:0x3b2e1d,roughness:0.96,metalness:0});
+var REVEAL=0.9, REV_Z=-50.05;
+[[-(portalW/2+0.09),0],[(portalW/2+0.09),0]].forEach(function (r) {
+  var m=new THREE.Mesh(new THREE.BoxGeometry(0.18,portalH+0.18,REVEAL),revealMat);
+  m.position.set(r[0],portalH/2,REV_Z); m.receiveShadow=true; scene.add(m);
+});
+var soffit=new THREE.Mesh(new THREE.BoxGeometry(portalW+0.36,0.18,REVEAL),revealMat);
+soffit.position.set(0,portalH+0.09,REV_Z); soffit.receiveShadow=true; scene.add(soffit);
+
+/* the architrave: a stone frame that stands proud of the wall, with a shadow under it */
+var archMat=new THREE.MeshStandardMaterial({color:0x8a6f47,roughness:0.88,metalness:0});
+[[-(portalW/2+0.26),portalH/2+0.1,0.5,portalH+0.2],[(portalW/2+0.26),portalH/2+0.1,0.5,portalH+0.2]].forEach(function (a) {
+  var m=new THREE.Mesh(new THREE.BoxGeometry(a[2],a[3],0.22),archMat);
+  m.position.set(a[0],a[1],-49.56); m.castShadow=true; m.receiveShadow=true; scene.add(m);
+});
+
+/* two leaves of dark wood, meeting on a seam */
+function woodTexture() {
+  var c=document.createElement('canvas'); c.width=192; c.height=512;
+  var g=c.getContext('2d');
+  g.fillStyle='#3d2b1a'; g.fillRect(0,0,192,512);
+  var rnd=9137;
+  function r(){rnd=(rnd*16807)%2147483647;return rnd/2147483647;}
+  for (var i=0;i<190;i++) {
+    var x=r()*192, w=0.6+r()*2.4, a=0.05+r()*0.16;
+    g.strokeStyle='rgba('+(96+Math.floor(r()*70))+','+(68+Math.floor(r()*46))+','+(40+Math.floor(r()*30))+','+a.toFixed(3)+')';
+    g.lineWidth=w; g.beginPath(); g.moveTo(x,0);
+    for (var y=0;y<=512;y+=32) g.lineTo(x+Math.sin((y/512)*6.2+r()*0.6)*2.2,y);
+    g.stroke();
+  }
+  for (var k=0;k<26;k++) {
+    g.strokeStyle='rgba(12,8,5,'+(0.10+r()*0.22).toFixed(3)+')'; g.lineWidth=0.8+r()*1.4;
+    var xx=r()*192; g.beginPath(); g.moveTo(xx,0); g.lineTo(xx+(r()-0.5)*10,512); g.stroke();
+  }
+  var t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace;
+  t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(1,1); return t;
+}
+var woodTex=woodTexture();
+var leafMat=new THREE.MeshStandardMaterial({map:woodTex,color:0xffffff,roughness:0.86,metalness:0});
+var bronze=new THREE.MeshStandardMaterial({color:0xc9a24b,roughness:0.36,metalness:0.85,emissive:0x1d1408,emissiveIntensity:1});
+
+var LEAF_W=(portalW-0.42)/2, LEAF_H=portalH-0.42, LEAF_Z=-50.12, SEAM=0.07;
+[-1,1].forEach(function (side) {
+  var x=side*(LEAF_W/2+SEAM/2);
+  var leaf=new THREE.Mesh(new THREE.BoxGeometry(LEAF_W,LEAF_H,0.12),leafMat);
+  leaf.position.set(x,LEAF_H/2+0.12,LEAF_Z);
+  leaf.castShadow=true; leaf.receiveShadow=true; scene.add(leaf);
+
+  /* raised panels, two per leaf, so the face is not a flat board */
+  [[0.30,0.30,LEAF_W*0.62,LEAF_H*0.34],[0.30,0.68,LEAF_W*0.62,LEAF_H*0.34]].forEach(function (q) {
+    var panel=new THREE.Mesh(new THREE.BoxGeometry(q[2],q[3],0.05),leafMat);
+    panel.position.set(x,LEAF_H*q[1]+0.12,LEAF_Z+0.085);
+    panel.castShadow=true; scene.add(panel);
+  });
+
+  /* bronze studs down the seam side, and three hinges on the outer edge */
+  for (var i=0;i<5;i++) {
+    var stud=new THREE.Mesh(new THREE.SphereGeometry(0.045,12,10),bronze);
+    stud.position.set(x-side*(LEAF_W/2-0.13), 0.9+i*0.62, LEAF_Z+0.075);
+    scene.add(stud);
+  }
+  for (var j=0;j<3;j++) {
+    var hinge=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.1,0.07),bronze);
+    hinge.position.set(x+side*(LEAF_W/2-0.05), 0.75+j*1.55, LEAF_Z+0.075);
+    scene.add(hinge);
+  }
+});
+
+/* a ring handle on the right leaf, beside the seam */
+var ring=new THREE.Mesh(new THREE.TorusGeometry(0.1,0.017,10,26),bronze);
+ring.position.set(LEAF_W/2+SEAM/2-0.22,1.42,LEAF_Z+0.1); scene.add(ring);
+
+/* the threshold: a step you cross, with the door's shadow falling in front of it */
+var step=new THREE.Mesh(new THREE.BoxGeometry(portalW+0.5,0.17,0.62),
+  new THREE.MeshStandardMaterial({color:0x7d6440,roughness:0.95,metalness:0}));
+step.position.set(0,0.085,-49.5); step.castShadow=true; step.receiveShadow=true; scene.add(step);
+
+/* a thin warm kicker on the leaves only, so the panels read without lighting the seam */
+var doorKick=new THREE.PointLight(0xffc98a,7,6,2);doorKick.position.set(0,2.2,-48.4);scene.add(doorKick);
 var portalSoft=new THREE.Mesh(new THREE.PlaneGeometry(11,10),
-  new THREE.MeshBasicMaterial({map:glowTex,color:0xffc98a,transparent:true,opacity:0.2,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
-portalSoft.position.set(0,3.4,-50.4);scene.add(portalSoft);
-var portalPt=new THREE.PointLight(0xffcf96,60,60,2);
-portalPt.position.set(0,2.6,-47);scene.add(portalPt);
-var jambFar=new THREE.Mesh(new THREE.BoxGeometry(0.3,portalH+0.5,0.9),jambMat);
-jambFar.position.set(-(portalW/2+0.1),portalH/2,-49.7);scene.add(jambFar);
-var jambFar2=jambFar.clone();jambFar2.position.x=portalW/2+0.1;scene.add(jambFar2);
+  new THREE.MeshBasicMaterial({map:glowTex,color:0xffc98a,transparent:true,opacity:0.13,blending:THREE.AdditiveBlending,depthWrite:false,fog:false}));
+portalSoft.position.set(0,3.4,-49.60);scene.add(portalSoft);
+var portalPt=new THREE.PointLight(0xffcf96,20,34,2);
+portalPt.position.set(0,1.5,-48.6);scene.add(portalPt);
 
 
 
@@ -402,13 +517,18 @@ window.addEventListener('pointermove',function(e){
 
 var docH=1;
 function measure(){docH=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);}
-measure();window.addEventListener('resize',measure);
+measure();
+/* the mobile address bar changes only the height; re-measuring on that makes the walk jump */
+var lastW=window.innerWidth;
+function remeasure(){lastW=window.innerWidth;measure();}
+window.addEventListener('resize',function(){if(window.innerWidth!==lastW)remeasure();});
+window.addEventListener('orientationchange',remeasure);
 var gate=document.getElementById('gate'),hint=document.getElementById('hint');
-var prog=0,progT=0;
+var prog=0,progT=0,focusSmooth=-1;
 function onScroll(){
   progT=Math.min(1,Math.max(0,window.scrollY/docH));
   if(gate)gate.style.opacity=String(Math.max(0,1-progT*4));
-  if(hint)hint.style.opacity=String(Math.max(0,1-progT*6));
+  if(hint){hint.style.opacity=String(Math.max(0,1-progT*6));hint.style.display=progT>0.12?'none':'';}
 }
 window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 
@@ -447,6 +567,7 @@ var postMat=new THREE.ShaderMaterial({
   ' coc=pow(coc,1.25);',
   ' vec3 acc=c;float w=1.0;',
   '#if TAPS > 0',
+  ' if(coc>0.004){',
   ' for(int i=0;i<TAPS;i++){',
   '   float fi=float(i);',
   '   float ang=fi*2.39996+0.7;',
@@ -454,6 +575,7 @@ var postMat=new THREE.ShaderMaterial({
   '   vec2 off=vec2(cos(ang),sin(ang))*rr*coc*uMaxBlur*(uRes.y/uRes.x*1.6);',
   '   vec3 s=texture2D(tColor,uv+off).rgb;',
   '   acc+=s;w+=1.0;',
+  ' }',
   ' }',
   '#endif',
   ' vec3 col=acc/w;',
@@ -501,12 +623,21 @@ window.__jumpScroll=function(){prog=progT=Math.min(1,Math.max(0,window.scrollY/d
 
 /* ---------- directed camera: a shot, not a translation ---------- */
 function easeInOut(x){return x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}
-function shotZ(p){
-  var s=easeInOut(Math.min(1,Math.max(0,p)));
-  var dwell=0.55*Math.min(1,Math.max(0,p/0.18));
-  s=s*(0.72+0.28*dwell);
-  return 8.8-52.6*s;
+/* one constant speed for the whole walk, then a calculated dwell into the door: the last
+   stretch of the scroll covers a few metres at a third of the speed, so you arrive at the
+   door instead of being stopped by it. No easing curve and no slow start. */
+var WALK_Z0=8.8,WALK_Z1=-39.5,WALK_D=WALK_Z0-WALK_Z1;
+var DWELL_FROM=0.86,DWELL_V=0.28;
+var DWELL_AREA=(1-DWELL_FROM)*(1+DWELL_V)/2;
+var WALK_TOTAL=DWELL_FROM+DWELL_AREA;
+function walkCurve(p){
+  p=Math.min(1,Math.max(0,p));
+  if(p<=DWELL_FROM)return p/WALK_TOTAL;
+  var q=(p-DWELL_FROM)/(1-DWELL_FROM);
+  var f=DWELL_V*q+(1-DWELL_V)*(q-q*q*q+q*q*q*q/2);
+  return (DWELL_FROM+(1-DWELL_FROM)*f)/WALK_TOTAL;
 }
+function shotZ(p){return WALK_Z0-WALK_D*walkCurve(p);}
 var focusNear=1.2;
 var STILL=null;
 try{var mS=/[?&]still=([a-z]+)/.exec(location.search);if(mS)STILL=mS[1];}catch(e){}
@@ -517,6 +648,44 @@ var STILLS={
   col2:[[0.6,1.7,-13.6],[3.05,2.6,-19.9]]
 };
 var clock=new THREE.Clock();
+
+/* ---------- ?fps=1: a small frame-rate readout, for measuring only ---------- */
+var FPSBOX=null,fpsLast=0,fpsWin=0,fpsFrames=0,fpsWorst=0;
+try{
+  if(/[?&]fps=1(&|$)/.test(location.search)){
+    FPSBOX=document.createElement('div');
+    FPSBOX.id='fps-readout';
+    FPSBOX.style.cssText='position:fixed;left:10px;bottom:10px;z-index:60;pointer-events:none;'+
+      'font:600 15px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#F6EFDF;'+
+      'background:rgba(7,5,10,.74);border:1px solid rgba(201,162,75,.55);border-radius:6px;'+
+      'padding:7px 10px;white-space:pre;text-align:left;direction:ltr';
+    FPSBOX.textContent='fps …';
+    (document.body||document.documentElement).appendChild(FPSBOX);
+    fpsWin=performance.now();
+  }
+}catch(e){}
+function fpsTick(){
+  if(!FPSBOX)return;
+  var n=performance.now();
+  if(!fpsLast){fpsLast=n;return;}
+  var d=n-fpsLast;fpsLast=n;fpsFrames++;
+  if(d>fpsWorst)fpsWorst=d;
+  if(n-fpsWin>=600){
+    var span=n-fpsWin,f=fpsFrames*1000/span;
+    FPSBOX.textContent='fps '+Math.round(f)+'   '+Math.round(span/fpsFrames)+' ms\n'+
+      'worst '+Math.round(fpsWorst)+' ms   tier '+(window.__tierNow===undefined?1:window.__tierNow);
+    fpsWin=n;fpsFrames=0;fpsWorst=0;
+  }
+}
+/* one call that answers "how heavy is this frame": render cost, draw calls, triangles */
+window.__stats=function(){
+  var i=renderer.info.render,lc=0;
+  scene.traverse(function(o){if(o.isLight)lc++;});
+  return {bench_ms:window.__bench(8),calls:i.calls,tris:i.triangles,lights:lc,
+    pr:renderer.getPixelRatio(),rt:[rt.width,rt.height],
+    tier:window.__tierNow===undefined?1:window.__tierNow,
+    shadowAuto:renderer.shadowMap.autoUpdate};
+};
 var fpsAcc=0,fpsN=0,tierChecked=0;
 window.__bench=function(n){
   n=n||10;var gl=renderer.getContext();
@@ -530,6 +699,7 @@ window.__bench=function(n){
 window.__lights=function(){var c=0;scene.traverse(function(o){if(o.isLight)c++;});return c;};
 function frame(){
   var dt=Math.min(0.05,clock.getDelta()),t=clock.elapsedTime;
+  if(shadowWarm<4){shadowWarm++;renderer.shadowMap.needsUpdate=true;}
   if(STILL){
     if(gate)gate.style.display='none';
     if(!window.__lamp){window.__lamp=new THREE.PointLight(0xffd8a8,26,9,2);scene.add(window.__lamp);}
@@ -544,22 +714,33 @@ function frame(){
     postUni.uTime.value=t;
     renderer.setRenderTarget(rt);renderer.render(scene,camera);renderer.setRenderTarget(null);
     renderer.render(postScene,postCam);
+    fpsTick();
     requestAnimationFrame(frame);return;
   }
-  prog+=(progT-prog)*Math.min(1,dt*2.6);
+  var pk=1-Math.exp(-dt*6.5);
+  prog+=(progT-prog)*pk;
+  if(Math.abs(progT-prog)<0.0002)prog=progT;
   var cz=shotZ(prog);
   /* hand-held drift, always alive */
   var hx=Math.sin(t*0.63)*0.013+Math.sin(t*1.47+1.7)*0.006;
   var hy=Math.sin(t*0.51+0.9)*0.009+Math.sin(t*1.11+2.3)*0.004;
   var rise=0.14*Math.min(1,Math.max(0,(prog-0.02)/0.16));
   camera.position.z=cz;
+  /* the dwell ends with a slow lens push, so the door grows without the camera
+     walking into it: 50 deg to 41 deg over the last stretch */
+  var dq=Math.min(1,Math.max(0,(prog-DWELL_FROM)/(1-DWELL_FROM)));
+  var fovNow=50-9*(dq*dq*(3-2*dq));
+  if(Math.abs(camera.fov-fovNow)>0.01){camera.fov=fovNow;camera.updateProjectionMatrix();}
   camera.position.x=THREE.MathUtils.lerp(mouse.x*0.22,0,0.0)+hx;
   camera.position.y=1.62+rise+mouse.y*-0.06+hy;
   camera.lookAt(mouse.x*0.45,2.02-rise*0.4-mouse.y*0.12,cz-6);
   camera.rotation.z+=Math.sin(t*0.37+2.1)*0.0045;
   /* focus pull: the portal sharpens as you walk to it */
   var distPortal=Math.abs(cz+50);
-  postUni.uFocus.value=Math.min(distPortal,60.0);
+  var fTarget=window.__focusFor?window.__focusFor(cz):Math.min(distPortal,60.0);
+  if(focusSmooth<0)focusSmooth=fTarget;
+  focusSmooth+=(fTarget-focusSmooth)*(1-Math.exp(-dt*4.5));
+  postUni.uFocus.value=focusSmooth;
   postUni.uRange.value=THREE.MathUtils.lerp(16.0,30.0,Math.min(1,prog*1.4));
   postUni.uAp.value=THREE.MathUtils.lerp(0.42,0.30,Math.min(1,prog));
   postUni.uTime.value=t;
@@ -578,6 +759,7 @@ function frame(){
   renderer.render(scene,camera);
   renderer.setRenderTarget(null);
   renderer.render(postScene,postCam);
+  fpsTick();
   if(!window.__perf)window.__perf={n:0,ms:0,min:1e9,max:0};
   var _p=window.__perf;_p.n++;_p.ms+=dt*1000;if(dt*1000<_p.min)_p.min=dt*1000;if(dt*1000>_p.max)_p.max=dt*1000;
   window.__ri=renderer.info.render;
