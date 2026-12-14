@@ -1,0 +1,315 @@
+{
+  "name": "Content Radar - daily content brief from industry feeds",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Content Radar (demo)\n**What it does:** every morning it reads the client's industry feeds, keeps only the stories that match the client's topics, drops anything already sent, and posts a ranked content brief to the team's channel.\n\n**To run it for a client:**\n1. Edit **Client Brief**: client name, keywords, feed URLs, delivery webhook.\n2. Run once manually and check the output.\n3. Activate.\n\nNo paid API key needed.",
+        "height": 420,
+        "width": 420,
+        "color": 4
+      },
+      "id": "note-1",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Client-specific settings\nEverything that changes per client lives in **Client Brief**: keywords, feed URLs, and the delivery webhook (Slack, Discord, Telegram, or a sheet).\n\nThis demo delivers to a test endpoint so the payload can be inspected without wiring anyone's account.",
+        "height": 220,
+        "width": 360,
+        "color": 5
+      },
+      "id": "note-2",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "n1",
+      "name": "Every Morning 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -60,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "client",
+              "value": "Demo Brand",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "maxIdeas",
+              "value": 5,
+              "type": "number"
+            },
+            {
+              "id": "a3",
+              "name": "keywords",
+              "value": "[\"marketing\",\"content\",\"social media\",\"brand\",\"audience\",\"campaign\"]",
+              "type": "array"
+            },
+            {
+              "id": "a4",
+              "name": "feeds",
+              "value": "[\"https://techcrunch.com/feed/\",\"https://blog.hubspot.com/marketing/rss.xml\",\"https://feeds.feedburner.com/entrepreneur/latest\"]",
+              "type": "array"
+            },
+            {
+              "id": "a5",
+              "name": "deliveryWebhook",
+              "value": "https://httpbin.org/post",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "n2",
+      "name": "Client Brief",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        180,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "feeds",
+        "include": "noOtherFields",
+        "options": {}
+      },
+      "id": "n3",
+      "name": "Split Out Feeds",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        420,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.feeds }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "id": "n4",
+      "name": "Fetch Feed",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        120
+      ],
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "mode": "xmlToJson",
+        "dataPropertyName": "data",
+        "options": {}
+      },
+      "id": "n5",
+      "name": "Parse XML",
+      "type": "n8n-nodes-base.xml",
+      "typeVersion": 1,
+      "position": [
+        900,
+        120
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "rss.channel.item",
+        "include": "noOtherFields",
+        "options": {}
+      },
+      "id": "n6",
+      "name": "Split Out Articles",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        1140,
+        120
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Score each article against the client's topic keywords, drop anything already sent.\nconst brief = $('Client Brief').first().json;\nconst keywords = (brief.keywords || []).map((k) => String(k).toLowerCase());\nconst staticData = $getWorkflowStaticData('global');\nstaticData.seenLinks = staticData.seenLinks || [];\nconst seen = new Set(staticData.seenLinks);\n\nconst strip = (s) =>\n  String(s || '')\n    .replace(/<[^>]+>/g, ' ')\n    .replace(/&[a-z]+;/gi, ' ')\n    .replace(/\\s+/g, ' ')\n    .trim();\n\nconst scored = [];\nfor (const item of $input.all()) {\n  const j = item.json || {};\n  const title = strip(j.title);\n  const link = typeof j.link === 'string' ? j.link : (j.guid && (j.guid._ || j.guid)) || '';\n  const body = strip(j['content:encoded'] || j.description || '');\n  if (!title || !link || seen.has(link)) continue;\n\n  const haystack = (title + ' ' + body).toLowerCase();\n  const hits = keywords.filter((k) => k && haystack.includes(k));\n  if (hits.length === 0) continue;\n\n  const published = Date.parse(j.pubDate || j.isoDate || '') || 0;\n  scored.push({\n    json: {\n      title,\n      link,\n      publishedAt: published ? new Date(published).toISOString().slice(0, 10) : '',\n      matched: hits,\n      score: hits.length,\n      excerpt: body.slice(0, 200),\n    },\n  });\n}\n\nscored.sort((a, b) => (b.json.score - a.json.score) || String(b.json.publishedAt).localeCompare(String(a.json.publishedAt)));\n\n// Keep the brief varied: at most 2 stories from the same site.\nconst perSource = {};\nconst top = [];\nfor (const item of scored) {\n  const host = String(item.json.link).replace(/^https?:\\/\\//, '').split('/')[0];\n  perSource[host] = perSource[host] || 0;\n  if (perSource[host] >= 2) continue;\n  perSource[host] += 1;\n  top.push(item);\n  if (top.length >= (brief.maxIdeas || 5)) break;\n}\nfor (const item of top) staticData.seenLinks.push(item.json.link);\nstaticData.seenLinks = staticData.seenLinks.slice(-500);\nreturn top;",
+        "options": {}
+      },
+      "id": "n7",
+      "name": "Score and Dedupe",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1380,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Turn the top articles into a content brief the client's team can write from.\nconst brief = $('Client Brief').first().json;\nconst articles = $input.all().map((i) => i.json);\n\nconst formatFor = (score) => (score >= 3 ? 'carousel (5-7 slides)' : score === 2 ? 'short reel script' : 'single static post');\n\nconst ideas = articles.map((a, idx) => ({\n  rank: idx + 1,\n  headline: a.title,\n  why_now: 'Matches the brief on: ' + a.matched.join(', '),\n  suggested_format: formatFor(a.score),\n  suggested_cta: 'Ask the audience one question about ' + (a.matched[0] || 'this topic'),\n  source: a.link,\n  published: a.publishedAt,\n}));\n\nreturn [\n  {\n    json: {\n      client: brief.client,\n      generated_at: new Date().toISOString(),\n      articles_scanned: $('Split Out Articles').all().length,\n      ideas_found: ideas.length,\n      ideas,\n      deliveryWebhook: brief.deliveryWebhook,\n      slack_text: ideas.length\n        ? brief.client + ' content brief: ' + ideas.length + ' ideas from today. Top pick: ' + ideas[0].headline\n        : brief.client + ' content brief: no new articles matched the brief today.',\n    },\n  },\n];",
+        "options": {}
+      },
+      "id": "n8",
+      "name": "Write Content Brief",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1620,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.deliveryWebhook }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.slack_text, ideas: $json.ideas }) }}",
+        "options": {}
+      },
+      "id": "n9",
+      "name": "Deliver to Team Channel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1860,
+        120
+      ]
+    }
+  ],
+  "connections": {
+    "Every Morning 08:00": {
+      "main": [
+        [
+          {
+            "node": "Client Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Client Brief": {
+      "main": [
+        [
+          {
+            "node": "Split Out Feeds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out Feeds": {
+      "main": [
+        [
+          {
+            "node": "Fetch Feed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Feed": {
+      "main": [
+        [
+          {
+            "node": "Parse XML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse XML": {
+      "main": [
+        [
+          {
+            "node": "Split Out Articles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out Articles": {
+      "main": [
+        [
+          {
+            "node": "Score and Dedupe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score and Dedupe": {
+      "main": [
+        [
+          {
+            "node": "Write Content Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Content Brief": {
+      "main": [
+        [
+          {
+            "node": "Deliver to Team Channel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": {}
+}
