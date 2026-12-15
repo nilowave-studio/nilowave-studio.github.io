@@ -1,0 +1,26 @@
+@import url('../_shared/tracker.css');
+
+/* Invoice tracker: the state of an invoice is the first thing read, so it gets a chip. */
+.chip{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.chip.open{color:var(--mute)}
+.chip.late{color:var(--out);border-color:color-mix(in srgb,var(--out) 45%,var(--line));background:color-mix(in srgb,var(--out) 10%,transparent)}
+.chip.partial{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,var(--line))}
+.chip.paid{color:var(--in);border-color:color-mix(in srgb,var(--in) 45%,var(--line))}
+.e-main .line2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px}
+.e-main .line2 small{font-size:12.5px}
+.entry{grid-template-columns:14px 1fr auto auto}
+@media (max-width:640px){
+  .entry{grid-template-columns:14px 1fr;grid-template-areas:"dot main" ". amt" ". act"}
+  .e-amt{grid-area:amt;justify-self:start;padding-inline-start:22px}
+  .e-act{grid-area:act;justify-content:flex-end}
+}
+.e-dot.late{background:var(--out)}
+.e-dot.partial{background:var(--warn)}
+.e-dot.open{background:var(--mute)}
+.e-amt.neg{color:var(--out)}
+.e-amt.warn{color:var(--warn)}
+.e-amt.pos{color:var(--in)}
+.e-dot.paid{background:var(--in)}
+.late-txt{color:var(--out);font-weight:700}
+
+.e-act .btn{white-space:nowrap}

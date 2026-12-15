@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark light">
+<title>حاسبة السعر وعرض السعر — Nilowave</title>
+<link rel="stylesheet" href="rate.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="https://nilowave.pages.dev/" id="back" aria-label="رجوع للموقع">
+    <span class="mark" aria-hidden="true"></span>
+    <b>Nilowave</b>
+  </a>
+  <span class="grow"></span>
+  <span class="pill local" id="status">—</span>
+  <button class="btn small ghost" id="lang" type="button">EN</button>
+</header>
+
+<main class="wrap">
+  <div class="page-h">
+    <div>
+      <h1 data-i18n="title">حاسبة السعر وعرض السعر</h1>
+      <p class="muted" data-i18n="sub">ابدأ من المبلغ اللي عايزه، وبعدها زوّد العمولة والضرايب</p>
+    </div>
+    <div class="row">
+      <button class="btn ghost" id="export" type="button" data-i18n="export">صدّر CSV</button>
+    </div>
+  </div>
+
+  <section class="card rate-card">
+    <div class="card-h"><h2 data-i18n="rateHead">السعر اللي محتاجه</h2><small class="muted" id="rateHint"></small></div>
+    <div class="grid">
+      <label><span data-i18n="target">صافي الشهر المطلوب</span><input id="target" type="text" inputmode="decimal" autocomplete="off"></label>
+      <label><span data-i18n="hours">ساعات قابلة للبيع في الشهر</span><input id="hours" type="text" inputmode="numeric" autocomplete="off"></label>
+      <label><span data-i18n="taxPct">ضريبة الدخل ٪</span><input id="taxPct" type="text" inputmode="decimal" autocomplete="off"></label>
+      <label><span data-i18n="currency">العملة</span><input id="currency" type="text" maxlength="3" size="3" value="EGP"></label>
+    </div>
+    <div class="rate-out" id="rateOut" aria-live="polite"></div>
+  </section>
+
+  <section class="totals" id="totals" aria-live="polite"></section>
+
+  <section class="card">
+    <form id="form" data-add="أضف عرض" data-add-en="Add quote" class="grid" autocomplete="off">
+      <input type="hidden" id="editId">
+      <label><span data-i18n="client">العميل</span><input id="client" type="text" maxlength="80" required></label>
+      <label><span data-i18n="project">المشروع</span><input id="project" type="text" maxlength="80"></label>
+      <label><span data-i18n="date">التاريخ</span>
+        <span class="dwrap"><input id="date" type="date" required><span class="dtext" id="dateText"></span></span></label>
+      <label><span data-i18n="amount">قيمة العرض</span><input id="amount" type="text" inputmode="decimal" autocomplete="off" required></label>
+      <label><span data-i18n="cur">عملة العرض</span><input id="qcur" type="text" maxlength="3" size="3" value="EGP"></label>
+      <label><span data-i18n="feePct">عمولة المنصة ٪</span><input id="feePct" type="text" inputmode="decimal" autocomplete="off" value="0"></label>
+      <label><span data-i18n="qTaxPct">ضريبة ٪</span><input id="qTaxPct" type="text" inputmode="decimal" autocomplete="off" value="0"></label>
+      <label><span data-i18n="fx">فرق الصرف</span><input id="fx" type="text" inputmode="decimal" autocomplete="off" value="0"></label>
+      <label><span data-i18n="statusLabel">الحالة</span>
+        <select id="statusSel">
+          <option value="draft" data-i18n="sDraft">مسودة</option>
+          <option value="sent" data-i18n="sSent">مرسلة</option>
+          <option value="accepted" data-i18n="sAccepted">مقبولة</option>
+        </select>
+      </label>
+      <div class="row wide">
+        <button class="btn primary" type="submit" data-i18n="save">احفظ</button>
+        <button class="btn ghost" type="button" id="cancel" data-i18n="cancel">إلغاء</button>
+        <span class="grow"></span>
+        <small class="muted" id="preview"></small>
+      </div>
+    </form>
+  </section>
+
+  <section class="card list-card">
+    <ul id="list" class="list" aria-live="polite"></ul>
+  </section>
+
+  <p class="foot"><small>Nilowave · <span data-i18n="foot">الملف بيشتغل على جهازك، والبيانات تفضل لك.</span></small></p>
+</main>
+
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+/* Nilowave trackers — «دفتر الحساب»
+   ملف واحد للسبعة. الفكرة: الصفحة ورقة دفتر مسطّرة، والهامش حبر كحلي، وكل رقم قاعد على سطره.
+   الباليت هي باليت الموقع: حبر كحلي على ورقة كريمي، أكسنت دهبي. مفيش أحمر ومفيش أخضر ومفيش أزرق.
+   الخطوط خطوط الموقع نفسه: IBM Plex Sans Arabic للعربي، Inter للأرقام والواجهة. */
+
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:400;font-display:swap;src:url('/assets/fonts/ibmplexsansarabic-400-arabic.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:500;font-display:swap;src:url('/assets/fonts/ibmplexsansarabic-500-arabic.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:600;font-display:swap;src:url('/assets/fonts/ibmplexsansarabic-600-arabic.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:700;font-display:swap;src:url('/assets/fonts/ibmplexsansarabic-700-arabic.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:100 900;font-display:swap;src:url('/assets/fonts/inter-400-latin.woff2') format('woff2')}
+
+:root{
+  --paper:#F7F2E6; --paper-2:#FBF7EC; --ink:#132039; --ink-2:#3D4A63; --ink-3:#7B8397;
+  --rule:#D9CFB8; --rule-2:#EBE4D3; --gold:#A87C22; --gold-bright:#C9A24B; --gold-pale:#E0BD68;
+  /* semantic states mapped into the same palette: no third hue */
+  --in:var(--gold); --warn:var(--ink-2); --out:var(--ink-3);
+  --lh:32px; --r:2px; --wrap:1120px;
+  --ar:'IBM Plex Sans Arabic',sans-serif; --sans:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#0B1220; --paper-2:#0F1830; --ink:#F4EDDD; --ink-2:#C9D0DD; --ink-3:#93A1B8;
+    --rule:#1F2B46; --rule-2:#16203A; --gold:#E0BD68; --gold-bright:#C9A24B; --gold-pale:#F1E6CB;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--paper); color:var(--ink); font-family:var(--ar); font-size:16px; line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--lh) - 1px),var(--rule-2) calc(var(--lh) - 1px) var(--lh));
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.grow{flex:1}
+a{color:inherit}
+
+/* الهيدر */
+.top{display:flex;align-items:center;gap:14px;max-width:var(--wrap);margin:0 auto;padding:20px 28px;border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--sans);font-weight:600;font-size:17px;letter-spacing:.02em}
+.mark{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--gold-bright);background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--gold-bright) 55%,transparent) 0 40%,transparent 42%)}
+.pill{font-size:12px;font-weight:600;color:var(--ink-2);border:1px solid var(--rule);padding:4px 10px;border-radius:var(--r)}
+.pill.local{border-color:color-mix(in srgb,var(--gold) 55%,transparent);color:var(--gold)}
+.pill.ok{border-color:color-mix(in srgb,var(--gold) 55%,transparent);color:var(--gold)}
+.pill.off{border-color:var(--ink-3);color:var(--ink-3)}
+
+/* الأزرار */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;font:inherit;font-size:14px;font-weight:600;
+  border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:var(--r);cursor:pointer;transition:opacity .15s ease}
+.btn:hover{opacity:.85}
+.btn.primary{background:var(--gold-bright);border-color:var(--gold-bright);color:#132039}
+.btn.ghost{border-color:color-mix(in srgb,var(--ink) 38%,transparent);color:var(--ink)}
+.btn.small{height:32px;min-width:56px;padding:0 10px;font-size:13px}
+.btn.danger{border-color:var(--rule);color:var(--ink-3)}
+.btn.danger:hover{color:var(--ink)}
+/* primary row action: gold frame + gold text. Everything else on a row stays ink. */
+.e-act .btn.settle{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,var(--rule))}
+
+/* الصفحة */
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px 40px;position:relative}
+.page-h{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:34px 0 10px;border-bottom:2px solid var(--ink)}
+.page-h h1{font-size:34px;line-height:1.25;font-weight:700;margin:0}
+.muted{color:var(--ink-3);font-size:14px;margin:6px 0 0}
+.row{display:flex;align-items:center;gap:10px;padding-bottom:10px}
+.sel{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:var(--r);padding:8px 10px}
+
+/* الرقم الكبير */
+#hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:30px 0 20px;border-bottom:1px solid var(--rule)}
+#hero .lab{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--gold)}
+#hero .val{font-family:var(--sans);font-size:64px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:6px}
+#hero .sub{font-size:14px;color:var(--ink-3);margin-top:8px}
+#hero .delta{font-family:var(--sans);font-size:14px;font-variant-numeric:tabular-nums;color:var(--gold);border-bottom:1.5px solid var(--gold-bright);padding-bottom:2px}
+
+/* الجراف: أعمدة دهبي مخططة على ورق مسطّر */
+#chart{display:flex;align-items:flex-end;gap:20px;height:160px;padding:22px 0 0;border-bottom:2px solid var(--ink);margin-bottom:22px}
+#chart .bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%;min-width:0}
+#chart .bar i{display:block;width:100%;max-width:52px;background:var(--gold-bright);border-radius:1px 1px 0 0}
+#chart .bar.zero i{height:2px!important;background:var(--rule)}
+#chart .bar b{font-family:var(--sans);font-size:11px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+#chart .bar span{font-size:12px;color:var(--ink-3);white-space:nowrap}
+#chart .bar.now span{color:var(--ink);font-weight:600}
+#chart small{font-size:12px;color:var(--ink-3)}
+
+/* الإجماليات: صفوف بسطور، مش كروت */
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 40px;margin:0 0 8px}
+.tcur{border-top:1px solid var(--rule);padding:14px 0}
+.tcur-h{font-family:var(--sans);font-size:11px;letter-spacing:.14em;color:var(--gold);margin-bottom:6px}
+.trow{display:flex;align-items:baseline;gap:10px;padding:5px 0}
+.trow span{color:var(--ink-3);font-size:14px}
+.trow span::after{content:"";display:inline-block}
+.trow b{font-family:var(--sans);font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;margin-inline-start:auto}
+.trow.net{border-top:1px solid var(--rule-2);margin-top:6px;padding-top:8px}
+.trow.net b{font-size:22px}
+
+/* الفورم: خطوط مش صناديق */
+.card{border-top:2px solid var(--ink);margin-top:26px;padding:18px 0 0}
+/* the form opens on purpose — a ledger first, a place to write second */
+.card.form-card{padding:0;overflow:hidden}
+.form-card #form{display:none;padding:2px 18px 20px}
+.form-card[data-open="true"] #form{display:grid}
+.form-toggle{display:flex;align-items:center;gap:10px;width:100%;padding:16px 18px;background:none;border:0;color:var(--gold);font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-align:start}
+.form-toggle .plus{font-family:var(--sans);font-size:19px;line-height:1;font-weight:500}
+.form-card[data-open="true"] .form-toggle{border-bottom:1px solid var(--rule-2)}
+.form-card .grid label input,.form-card .grid label select{background:var(--paper-2);border:1px solid var(--rule);border-radius:4px;padding:9px 10px}
+.form-card .grid label input:focus,.form-card .grid label select:focus{border-color:var(--gold-bright)}
+.form-card .dtext{top:12px;inset-inline-start:11px}
+.card form{max-width:900px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 22px;grid-auto-flow:dense}
+.grid label{display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:600;color:var(--ink-3)}
+.grid .wide{grid-column:span 2}
+input,select,.sel{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink-3);border-radius:0;padding:6px 0;width:100%;outline:none}
+input:focus,select:focus{border-bottom-color:var(--gold-bright)}
+.grid .row{gap:12px;padding:14px 0 0;align-items:center}
+#conflicts{color:var(--ink-3);font-size:12px}
+.dwrap{position:relative;display:block}
+.dwrap input[type=date]{color:transparent}
+.dwrap input[type=date]::-webkit-datetime-edit{color:transparent}
+.dtext{position:absolute;inset-inline-start:0;top:8px;pointer-events:none;font-family:var(--sans);font-size:15px}
+
+/* القايمة: بنود الدفتر */
+.list-card{margin-top:30px}
+ul.list{list-style:none;margin:0;padding:0}
+.entry{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"dot main amt act" "dot meta amt act";align-items:center;gap:2px 14px;padding:13px 0;border-bottom:1px solid var(--rule)}
+.e-dot{grid-area:dot}.e-main{grid-area:main}.e-amt{grid-area:amt}.e-act{grid-area:act}
+.e-meta{grid-area:meta;color:var(--ink-3);font-size:12.5px;line-height:1.5;min-width:0}
+.e-meta .d{font-family:var(--sans);font-variant-numeric:tabular-nums;unicode-bidi:isolate}
+.e-dot{width:7px;height:7px;border-radius:50%;background:var(--ink-3);flex:none}
+.e-dot.pos{background:var(--gold-bright)}
+.e-main{min-width:0}
+.e-main b{font-weight:600;font-size:16px}
+.e-bar{display:block;height:2px;background:color-mix(in srgb,var(--gold-bright) 55%,transparent);margin-top:7px;max-width:190px}
+.e-main small,.line2 small{color:var(--ink-3);font-size:12.5px}
+.e-main small{display:block;color:var(--ink-3);font-size:12.5px}
+.line2 small{unicode-bidi:isolate}
+.line2{display:flex;align-items:center;gap:10px;margin-top:3px;flex-wrap:wrap;min-width:0}
+.line2 .chip{flex:none}
+.chip{font-size:11px;letter-spacing:.06em;color:var(--ink-2);border:1px solid color-mix(in srgb,var(--ink-2) 30%,transparent);padding:1px 8px;border-radius:var(--r)}
+.chip.pos{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+.e-amt{font-family:var(--sans);font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.e-amt.pos{color:var(--gold)}
+.e-amt.neg{color:var(--ink-2)}
+.e-act{display:flex;align-items:center;gap:4px}
+.empty-state{list-style:none;padding:44px 0 40px;text-align:center;border-bottom:1px solid var(--rule)}
+.empty-state h2{font-size:20px;margin:0 0 6px}
+.empty-state p{margin:0;color:var(--ink-3);font-size:14px}
+
+/* التذييل والتوست */
+.foot{max-width:var(--wrap);margin:0 auto;padding:22px 28px 40px;border-top:1px solid var(--rule);color:var(--ink-3);font-size:13px}
+.toast{position:fixed;inset-block-end:24px;inset-inline-start:50%;transform:translateX(-50%) translateY(16px);opacity:0;pointer-events:none;
+  background:var(--ink);color:var(--paper);border:1px solid var(--gold-bright);padding:10px 16px;font-size:14px;border-radius:var(--r);transition:.22s ease;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:860px){
+  .page-h{flex-direction:column;align-items:flex-start;gap:8px;padding-top:22px}
+  .page-h h1{font-size:26px}
+  #hero{flex-direction:column;align-items:flex-start;gap:6px;padding:20px 0 14px}
+  #hero .val{font-size:42px}
+  #chart{gap:12px;height:120px}
+  .totals{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .grid .wide{grid-column:1/-1}
+  .entry{grid-template-columns:auto 1fr auto;grid-template-areas:"main main main" "meta meta meta" "dot amt act";gap:2px 10px;padding:11px 0}
+  .e-meta{font-size:12px}
+  .e-amt{justify-self:start}
+  .e-act{justify-self:end}
+  .e-dot{justify-self:center}
+  .e-act{flex:none}
+  .btn.small{min-width:48px;padding:0 8px}
+  .e-amt{font-size:17px}
+  .top{padding:16px 18px}
+  .wrap{padding:0 18px 30px}
+}

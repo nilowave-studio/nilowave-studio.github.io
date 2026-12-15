@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark light">
+<title>دخل قناة يوتيوب — Nilowave</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="https://nilowave.pages.dev/" id="back" aria-label="رجوع للموقع">
+    <span class="mark" aria-hidden="true"></span><b>Nilowave</b>
+  </a>
+  <span class="grow"></span>
+  <span class="pill local" id="status">—</span>
+  <button class="btn small ghost" id="lang" type="button">EN</button>
+</header>
+<main class="wrap">
+  <div class="page-h">
+    <div><h1 data-i18n="title">دخل قناة يوتيوب</h1><p class="muted" data-i18n="sub">كل مصدر دخل وكل رعاية، وما كسبته القناة</p></div>
+    <div class="row">
+      <label class="sr" for="month" data-i18n="month">الشهر</label>
+      <select id="month" class="sel"></select>
+      <button class="btn ghost" id="export" type="button" data-i18n="export">صدّر CSV</button>
+    </div>
+  </div>
+  <section class="hero-fig" id="hero" aria-live="polite"></section>
+  <section class="chart-panel" style="margin-bottom:26px">
+    <h2 data-i18n="chartHead">آخر 6 شهور</h2>
+    <div class="chart" id="chart" role="img" aria-label="monthly"></div>
+  </section>
+  <section class="totals" id="totals" aria-live="polite"></section>
+  <section class="card"><form id="form" data-add="أضف دخل" data-add-en="Add income" class="grid" autocomplete="off"></form></section>
+  <section class="card list-card"><ul id="list" class="list" aria-live="polite"></ul></section>
+  <p class="foot"><small>Nilowave · <span data-i18n="foot">الملف بيشتغل على جهازك، والبيانات تفضل لك.</span></small></p>
+</main>
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
