@@ -287,3 +287,10 @@ html[lang="ar"] h1,html[lang="ar"] h2{text-wrap:balance}
   header.nv .nv-links a.cta{padding:.45rem .95rem!important}
   header.nv .nv-links a.nw-inst{padding:.45rem .7rem!important;font-size:.82rem!important}
 }
+
+/* theme switch as a sheet row on phones (the cord is hidden below 820px) */
+body.nvbot-on .nvbot-sheet .nvbot-theme{display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+  width:100%;padding:.95rem 1.15rem;background:none;border:0;border-top:1px solid rgba(201,162,75,.28);
+  color:var(--kt-f4efe2,#f4efe2);font-family:'Cormorant Garamond',serif;font-size:1.32rem;font-weight:600;
+  letter-spacing:.01em;text-align:start;cursor:pointer;min-height:0}
+body.nvbot-on .nvbot-sheet .nvbot-theme:active{background:rgba(201,162,75,.08)}

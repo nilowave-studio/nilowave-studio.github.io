@@ -44,3 +44,7 @@ html[data-theme=light] #map-feature .mf-lede{color:var(--mute)}
 html[data-theme=light] #map-feature .mf-cta{background:#c9a24b;color:#16213a}
 html[data-theme=light] #map-feature .mf-cta:hover{background:#d8b465}
 @media(max-width:820px){html[data-theme=light] #map-feature .mf-body{padding:12px 16px 20px}html[data-theme=light] #map-feature .mf-body:not(:has(img))::before{margin-bottom:16px}}
+
+/* the cord is the light/dark switch on desktop; on a phone it dangles over the
+   content, so the switch lives in the burger menu instead (assets/nav/nav.js) */
+@media(max-width:820px){.nw-cord{display:none}}

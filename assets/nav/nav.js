@@ -93,7 +93,14 @@ var nvsIdx=0;
   sheet.appendChild(c);
 });
 var langRow=sheet.querySelector("a.nvbot-lang");
+var themeRow=document.createElement("button");themeRow.type="button";themeRow.className="nvbot-theme";
+themeRow.setAttribute("aria-label",isAr?"تبديل الوضع":"Switch theme");
+themeRow.addEventListener("click",function(){if(window.__nwThemeToggle)window.__nwThemeToggle();});
 if(langRow)sheet.appendChild(langRow);
+/* keep the theme row in view: it goes right under the brand row, before the
+   numbered links, so later scripts appending to the sheet cannot bury it */
+var firstRow=sheet.children[0];
+if(firstRow)sheet.insertBefore(themeRow,firstRow);else sheet.appendChild(themeRow);
 var menuLabel=isAr?"القائمة":"Menu",closeLabel=isAr?"إغلاق":"Close";
 var pill=null;
 if(!skipPill){
