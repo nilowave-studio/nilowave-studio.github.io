@@ -292,6 +292,12 @@
   .btn-gold:active,.btn-ghost:active{transform:translateY(1px);filter:brightness(.95)}
   .card:active,.pcard:active,.store:active,.tool:active{transform:translateY(1px)}
   @media (prefers-reduced-motion:reduce){.btn-gold:active,.btn-ghost:active,.card:active,.pcard:active,.store:active,.tool:active{transform:none}}
+
+.plate-video{margin:26px 0 0}
+.plate-video video{width:100%;height:auto;display:block;border-radius:14px;background:#000}
+.plate-video figcaption{margin-top:10px;font-size:.86rem;color:var(--mist,#93a1b8);text-align:center}
+.plate-video video::-webkit-media-controls-mute-button,
+.plate-video video::-webkit-media-controls-volume-slider{display:none}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <link rel="stylesheet" href="/assets/nav/nav.css?v=22">
@@ -406,14 +412,7 @@
 <h3>Vertical set (16 plates)</h3>
 <p>Sixteen of the same scenes rendered in 9:16 at 1080x1920 for reels, Shorts, TikTok and stories.</p>
 
-<div class="frames">
-  <img src="/assets/covers/egyptian-scene-plates/frame-01.jpg" alt="Temple at dawn" loading="lazy" width="960" height="540">
-  <img src="/assets/covers/egyptian-scene-plates/frame-02.jpg" alt="A scribe's table with papyrus and ink" loading="lazy" width="960" height="540">
-  <img src="/assets/covers/egyptian-scene-plates/frame-03.jpg" alt="A star ceiling in a tomb" loading="lazy" width="960" height="540">
-  <img src="/assets/covers/egyptian-scene-plates/frame-04.jpg" alt="The Nile at dawn" loading="lazy" width="960" height="540">
-  <img src="/assets/covers/egyptian-scene-plates/frame-05.jpg" alt="A relief wall in raking light" loading="lazy" width="960" height="540">
-  <img src="/assets/covers/egyptian-scene-plates/frame-06.jpg" alt="A terraced temple at dusk" loading="lazy" width="960" height="540">
-</div>
+<figure class="plate-video"><video controls playsinline preload="none" muted poster="/assets/video/poster-egyptian-scene-plates.jpg" width="1920" height="1080"><source src="/assets/video/egyptian-scene-plates-preview-1080p.mp4" type="video/mp4"></video><figcaption>Preview · 37 seconds · no audio</figcaption></figure>
 
 <h2>Specs</h2>
 <table class="specs">
