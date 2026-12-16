@@ -26,6 +26,17 @@ try {
 } catch {}
 const isRedirected = (url) => redirected.has(url.slice(base.length).replace(/\/+$/, ''));
 
+// A URL belongs in the sitemap only when the page names itself as canonical.
+// An alias, a preview page or a template points somewhere else, and listing it
+// makes Search Console report "Duplicate, submitted URL not selected as canonical".
+const normUrl = (u) => u.replace(/^https?:\/\/[^/]+/i, '').replace(/\/+$/, '').replace(/\/index\.html$/i, '');
+function canonicalOf(html) {
+  const m = html.match(/<link[^>]+rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)
+         || html.match(/<link[^>]+href=["']([^"']+)["'][^>]*rel=["']canonical["']/i);
+  return m ? m[1] : null;
+}
+const namesItself = (html, url) => { const c = canonicalOf(html); return c !== null && normUrl(c) === normUrl(url); };
+
 // lastmod: the file's last commit date; files changed in the working tree count as today.
 function lastmod(file) {
   const rel = relative(root, file).split('\\').join('/');
@@ -78,16 +89,18 @@ for (const file of files) {
   } else {
     url = base + '/' + rel.replace(/\.html$/, '');
   }
-  if (!isRedirected(url)) urls.set(url, file);
+  if (isRedirected(url)) continue;
+  if (!namesItself(html, url)) continue;
+  urls.set(url, file);
 }
 
-const APP_SHELLS = ['nilo-cars/index.html', 'nilo-courses/index.html', 'nilo-finishes/index.html', 'nilo-freelance/index.html', 'en/nilo-cars/index.html', 'en/nilo-courses/index.html'];
+const APP_SHELLS = ['nilo-cars/index.html', 'nilo-courses/index.html', 'nilo-finishes/index.html', 'nilo-freelance/index.html', 'en/nilo-cars/index.html', 'en/nilo-courses/index.html', 'ar/nilo-cars/index.html', 'ar/nilo-courses/index.html', 'ar/nilo-finishes/index.html', 'ar/nilo-freelance/index.html'];
 for (const rel of APP_SHELLS) {
   try {
     const html = readFileSync(join(root, rel), 'utf8');
     if (!/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(html)) {
       const u = base + '/' + rel.replace(/index\.html$/, '');
-      if (!isRedirected(u)) urls.set(u, join(root, rel));
+      if (!isRedirected(u) && namesItself(html, u)) urls.set(u, join(root, rel));
     }
   } catch {}
 }
