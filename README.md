@@ -29,6 +29,13 @@ Static HTML, CSS and JavaScript with no build step. GitHub Pages serves this rep
 - Payhip: https://payhip.com/Nilowave
 - Ko-fi: https://ko-fi.com/nilowave
 
+## Before you push
+
+`.githooks/pre-push` runs the app's own checks when a push touches `nilo-freelance/`, and says
+so when `nilo-freelance/node_modules` is not installed. Enable it once in your clone:
+
+    git config core.hooksPath .githooks
+
 ## Licence
 
 Nilowave Studio Licence 1.0: free to use; no modification or redistribution without written permission. See [LICENSE](LICENSE).

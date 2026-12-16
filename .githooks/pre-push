@@ -1,0 +1,25 @@
+#!/bin/sh
+# Before a push that touches the app, run the app's own checks.
+# Enable with: git config core.hooksPath .githooks
+# Skipped with a note when nilo-freelance/node_modules is not installed here.
+touches=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ -z "$local_sha" ] && continue
+  case "$local_sha" in 0000000000000000000000000000000000000000) continue ;; esac
+  case "$remote_sha" in
+    0000000000000000000000000000000000000000) touches=1 ;;
+    *) git diff --name-only "$remote_sha" "$local_sha" | grep -q '^nilo-freelance/' && touches=1 ;;
+  esac
+done
+[ "$touches" = "1" ] || exit 0
+cd nilo-freelance 2>/dev/null || exit 0
+if [ ! -d node_modules ]; then
+  echo "app checks skipped: no node_modules in nilo-freelance/"
+  exit 0
+fi
+node scripts/preflight.mjs || { echo "push blocked: app preflight failed"; exit 1; }
+node test/core.test.js || { echo "push blocked: core tests failed"; exit 1; }
+node test/seal.test.js || { echo "push blocked: vault tests failed"; exit 1; }
+if [ -x /usr/bin/google-chrome ]; then
+  node test/smoke.mjs || { echo "push blocked: smoke check failed"; exit 1; }
+fi
