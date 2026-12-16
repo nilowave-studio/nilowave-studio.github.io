@@ -1,6 +1,5 @@
 #!/bin/sh
-# Blocks a push that would publish a build the preflight rejects.
-node scripts/preflight.mjs || {
-  echo "push blocked: run npm run build and fix what it reports"
-  exit 1
-}
+# Runs before a push: the preflight and the live test suite, so nothing that fails a check
+# leaves this machine. Enable with: git config core.hooksPath .githooks
+node scripts/preflight.mjs || { echo "push blocked: run npm run build and fix what it reports"; exit 1; }
+npm run --silent test:all || { echo "push blocked: tests failed"; exit 1; }

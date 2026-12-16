@@ -18,8 +18,4 @@ if [ ! -d node_modules ]; then
   exit 0
 fi
 node scripts/preflight.mjs || { echo "push blocked: app preflight failed"; exit 1; }
-node test/core.test.js || { echo "push blocked: core tests failed"; exit 1; }
-node test/seal.test.js || { echo "push blocked: vault tests failed"; exit 1; }
-if [ -x /usr/bin/google-chrome ]; then
-  node test/smoke.mjs || { echo "push blocked: smoke check failed"; exit 1; }
-fi
+npm run --silent test:all || { echo "push blocked: app tests failed"; exit 1; }
