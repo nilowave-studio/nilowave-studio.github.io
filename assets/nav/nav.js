@@ -65,6 +65,9 @@ addEventListener("scroll",soon,{passive:true});addEventListener("resize",soon);a
 (function(){
 if(window.__nvbotBuilt)return;window.__nvbotBuilt=1;
 var skipPill=NV_SKIP;
+/* 901-1279px: the top bar keeps a burger instead of a floating pill, since the
+   inline row no longer fits twelve items there */
+if(!skipPill&&window.matchMedia&&matchMedia("(min-width:901px) and (max-width:1279px)").matches)skipPill=true;
 var h=document.querySelector("header.nv");if(!h)return;
 var nav=h.querySelector(".nv-links");if(!nav)return;
 if(document.querySelector(".nvbot"))return;
@@ -93,7 +96,14 @@ var nvsIdx=0;
   sheet.appendChild(c);
 });
 var langRow=sheet.querySelector("a.nvbot-lang");
+var themeRow=document.createElement("button");themeRow.type="button";themeRow.className="nvbot-theme";
+themeRow.setAttribute("aria-label",isAr?"تبديل الوضع":"Switch theme");
+themeRow.addEventListener("click",function(){if(window.__nwThemeToggle)window.__nwThemeToggle();});
 if(langRow)sheet.appendChild(langRow);
+/* keep the theme row in view: it goes right under the brand row, before the
+   numbered links, so later scripts appending to the sheet cannot bury it */
+var firstRow=sheet.children[0];
+if(firstRow)sheet.insertBefore(themeRow,firstRow);else sheet.appendChild(themeRow);
 var menuLabel=isAr?"القائمة":"Menu",closeLabel=isAr?"إغلاق":"Close";
 var pill=null;
 if(!skipPill){
@@ -141,13 +151,13 @@ document.addEventListener("keydown",function(e){
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
 });
-addEventListener("resize",function(){if(innerWidth>900&&document.body.classList.contains("nvbot-open"))set(false)});
+addEventListener("resize",function(){if(innerWidth>1279&&document.body.classList.contains("nvbot-open"))set(false)});
 })();
 
 /* phones: the sheet is the only menu, so the old hidden links list leaves the
    DOM instead of sitting in every page at 574px with nine unreachable links */
 (function(){
-if(!window.matchMedia||!matchMedia("(max-width:900px)").matches)return;
+if(!window.matchMedia||!matchMedia("(max-width:1279px)").matches)return;
 var n=document.querySelector("header.nv .nv-links");
 if(n&&n.parentNode)n.parentNode.removeChild(n);
 })();
