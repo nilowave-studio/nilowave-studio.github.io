@@ -50,6 +50,7 @@ jobs:
       - name: Tool versions
         run: |
           set -euo pipefail
+          echo "JOB_START=$(date +%s)" >> "$GITHUB_ENV"
           ffmpeg -version | head -3
           nproc
           free -g | head -2
@@ -105,6 +106,11 @@ jobs:
           SRC: ${{ inputs.source }}
         run: |
           set -euo pipefail
+          echo "JOB_SECONDS=$(( $(date +%s) - JOB_START ))" >> "$GITHUB_ENV"
+          ARTIFACT_NAME="render-${RUN_ID}"
+          ARTIFACT_BYTES=$(du -cb work/render.* work/frame.png | tail -1 | cut -f1)
+          export ARTIFACT_NAME ARTIFACT_BYTES
+          echo "job wall time: ${JOB_SECONDS}s  artifact: ${ARTIFACT_NAME} ${ARTIFACT_BYTES} bytes"
           python3 - <<'PY' > work/summary.json
           import json, os
           w = "work/"
@@ -116,6 +122,9 @@ jobs:
               "preset": os.environ["PRESET"],
               "source": os.environ["SRC"],
               "encode_seconds": int(os.environ["ENCODE_SECONDS"]),
+              "job_seconds": int(os.environ["JOB_SECONDS"]),
+              "artifact_name": os.environ["ARTIFACT_NAME"],
+              "artifact_bytes": int(os.environ["ARTIFACT_BYTES"]),
               "source_probe": src,
               "output_probe": out,
               "output_bytes": os.path.getsize(os.environ["OUT"]),
