@@ -1,3 +1,6 @@
+# the starter kit page moved from the preview path to its product path
+/preview/app-starter/ /products/app-starter-kit/ 301
+/preview/app-starter /products/app-starter-kit/ 301
 # stories: the old build linked to /stories/stories/<slug> (a folder inside the folder)
 /stories/stories/hatshepsut.html /stories/hatshepsut/ 301
 /stories/hatshepsut-punt/ /stories/hatshepsut/ 301
