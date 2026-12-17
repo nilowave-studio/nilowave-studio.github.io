@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <link rel="preload" href="/assets/fonts/cormorantgaramond-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<meta name="build" content="0f8948f5d">
+<meta name="build" content="91465ca86">
 <script src="/assets/js/host-redirect.js"></script>
 <script>try{if(localStorage.getItem("nw-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <script src="/assets/js/pages/catalog.1.js"></script>
@@ -744,6 +744,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* content must never start hidden: no boot curtain, no reveal fade gating the first paint */
 html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity:1!important;transform:none!important;transition:none!important}
 </style>
+<style>
+.pcard .pbody h3 a{color:inherit;text-decoration:none}
+.pcard .langs{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--kt-93a1b8,#93a1b8);margin-top:.2rem}
+.pcard .langs a{color:var(--kt-c9a24b,#c9a24b);border-bottom:1px solid rgba(201,162,75,.45);padding-bottom:1px;text-transform:none;letter-spacing:.02em}
+.pcard .langs a:hover{color:#e6c778}
+</style>
 </head>
 <body>
 <h1 class="sr-only">Nilowave catalog: digital products and free tools</h1>
@@ -888,23 +894,16 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
         <span class="price">$9</span>
       </span>
     </a>
-    <a class="card pcard reveal" href="/products/claude-workbook/">
-      <span class="pimg"><img src="/assets/covers/claude-workbook-600.webp" srcset="/assets/covers/claude-workbook-320.webp 320w, /assets/covers/claude-workbook-600.webp 600w" sizes="(max-width:640px) 92vw, 300px" width="600" height="600" alt="The Freelancer's Workbook: Free Workbook cover" decoding="async" loading="lazy"></span>
-      <span class="pbody">
+    <div class="card pcard reveal">
+      <a class="pimg" href="/products/claude-workbook/"><img src="/assets/covers/claude-workbook-600.webp" srcset="/assets/covers/claude-workbook-320.webp 320w, /assets/covers/claude-workbook-600.webp 600w" sizes="(max-width:640px) 92vw, 300px" width="600" height="600" alt="The Freelancer's Workbook: Free Workbook cover" decoding="async" loading="lazy"></a>
+      <div class="pbody">
         <span class="cat">Free</span>
-        <h3>The Freelancer's Workbook: Free Workbook</h3>
-        <p>The full course workbook plus a ready-made proposal Skill. Free.</p>
+        <h3><a href="/products/claude-workbook/">The Freelancer's Workbook: Free Workbook</a></h3>
+        <p>The full course workbook plus a ready-made proposal Skill. Free. In English and Arabic.</p>
         <span class="price">Free</span>
-      </span>
-    </a>        <a class="card pcard reveal" href="/products/nile-motifs/">
-      <span class="pimg"><img src="/assets/covers/nile-motifs-600.webp" srcset="/assets/covers/nile-motifs-320.webp 320w, /assets/covers/nile-motifs-600.webp 600w" sizes="(max-width:640px) 92vw, 300px" width="600" height="600" alt="Nile Motifs: 22 Original Egyptian Ornaments and 6 Seamless Patterns cover" decoding="async" loading="lazy"></span>
-      <span class="pbody">
-        <span class="cat">Design</span>
-        <h3>Nile Motifs: 22 Original Egyptian Ornaments and 6 Seamless Patterns</h3>
-        <p>Original ornaments drawn from the line language of the Nile, as clean SVG and 2048 px PNG, with a commercial licence.</p>
-        <span class="price">$12</span>
-      </span>
-    </a>
+        <span class="langs"><span>Read it in</span><a href="/products/claude-workbook/" hreflang="en" lang="en">English</a><a href="/ar/products/claude-workbook/" hreflang="ar" lang="ar">العربية</a></span>
+      </div>
+    </div>
     <a class="card pcard reveal d1" href="/products/games-of-the-pharaohs/">
       <span class="pimg"><img src="/assets/covers/games-of-the-pharaohs-600.webp" srcset="/assets/covers/games-of-the-pharaohs-320.webp 320w, /assets/covers/games-of-the-pharaohs-600.webp 600w" sizes="(max-width:640px) 92vw, 300px" width="600" height="600" alt="Games of the Pharaohs: Four Ancient Egyptian Games to Print cover" decoding="async" loading="lazy"></span>
       <span class="pbody">
