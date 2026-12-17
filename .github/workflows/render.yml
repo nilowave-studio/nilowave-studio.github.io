@@ -227,6 +227,7 @@ jobs:
           light.data.size = 3
           bpy.ops.object.camera_add(location=(0, -6.2, 2.2), rotation=(math.radians(75), 0, 0))
           sc.camera = bpy.context.object
+          bpy.ops.render.render(write_still=True)
           PY
           head -5 work/scene.py
 
