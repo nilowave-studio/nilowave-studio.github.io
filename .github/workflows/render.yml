@@ -1,0 +1,243 @@
+name: Render (free GitHub runner)
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Input video: repo path or https URL"
+        required: true
+        default: "assets/video/nilo-freelance-demo-master-en.mp4"
+      start:
+        description: "Start second (0 = from beginning)"
+        required: false
+        default: "0"
+      duration:
+        description: "Seconds to render (0 = whole file)"
+        required: false
+        default: "15"
+      preset:
+        description: "master1080 | reel1080 | prores422"
+        required: false
+        default: "master1080"
+      blender_frames:
+        description: "Blender test render: 0 = skip, 1 = render one frame"
+        required: false
+        default: "0"
+      blend_path:
+        description: "Optional .blend path in repo (empty = procedural test scene)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  ffmpeg:
+    name: ffmpeg render
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Tool versions
+        run: |
+          ffmpeg -version | head -3
+          nproc
+          free -g | head -2
+          df -h / | tail -1
+
+      - name: Resolve input
+        env:
+          SRC: ${{ inputs.source }}
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          if [[ "$SRC" == http* ]]; then
+            curl -L --retry 3 -o work/input.media "$SRC"
+          else
+            cp "$SRC" work/input.media
+          fi
+          ls -l work/input.media
+          ffprobe -v error -show_entries format=duration,size,bit_rate -show_entries stream=codec_name,width,height,r_frame_rate -of json work/input.media > work/source-probe.json
+          cat work/source-probe.json
+
+      - name: Encode (timed)
+        env:
+          START: ${{ inputs.start }}
+          DUR: ${{ inputs.duration }}
+          PRESET: ${{ inputs.preset }}
+        run: |
+          set -euo pipefail
+          case "$PRESET" in
+            master1080) VF="scale=-2:1080:flags=lanczos"; VENC="-c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -profile:v high -level 4.2"; EXT=mp4 ;;
+            reel1080)   VF="scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30"; VENC="-c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -profile:v high"; EXT=mp4 ;;
+            prores422)  VF="scale=-2:1080:flags=lanczos"; VENC="-c:v prores_ks -profile:v 3 -pix_fmt yuv422p10le"; EXT=mov ;;
+            *) echo "unknown preset: $PRESET" >&2; exit 1 ;;
+          esac
+          SEEK=""; if [ "$START" != "0" ]; then SEEK="-ss $START"; fi
+          LIMIT=""; if [ "$DUR" != "0" ]; then LIMIT="-t $DUR"; fi
+          OUT="work/render.$EXT"
+          T0=$(date +%s)
+          ffmpeg -nostdin -hide_banner -y $SEEK $LIMIT -i work/input.media \
+            -vf "$VF" $VENC -c:a aac -b:a 320k -movflags +faststart \
+            -map_metadata -1 "$OUT"
+          T1=$(date +%s)
+          echo "ENCODE_SECONDS=$((T1-T0))" >> "$GITHUB_ENV"
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+          ffprobe -v error -show_entries format=duration,size,bit_rate -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames -of json "$OUT" | tee work/output-probe.json
+          ffmpeg -nostdin -hide_banner -v error -y -ss 5 -i "$OUT" -frames:v 1 work/frame.png
+          ls -l "$OUT" work/frame.png
+
+      - name: Write summary
+        env:
+          RUN_ID: ${{ github.run_id }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PRESET: ${{ inputs.preset }}
+          SRC: ${{ inputs.source }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' > work/summary.json
+          import json, os
+          w = "work/"
+          src = json.load(open(w + "source-probe.json"))
+          out = json.load(open(w + "output-probe.json"))
+          data = {
+              "run_id": os.environ["RUN_ID"],
+              "run_url": os.environ["RUN_URL"],
+              "preset": os.environ["PRESET"],
+              "source": os.environ["SRC"],
+              "encode_seconds": int(os.environ["ENCODE_SECONDS"]),
+              "source_probe": src,
+              "output_probe": out,
+              "output_bytes": os.path.getsize(os.environ["OUT"]),
+          }
+          print(json.dumps(data, indent=2))
+          PY
+          cat work/summary.json
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ github.run_id }}
+          path: |
+            work/render.*
+            work/frame.png
+            work/summary.json
+          retention-days: 7
+
+      - name: Publish summary and frame to render-out branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          mkdir -p pub && cd pub
+          cp ../work/summary.json ../work/frame.png .
+          {
+            echo "# Latest render"
+            echo
+            echo "Run: $RUN_URL"
+            echo
+            echo '```json'
+            cat summary.json
+            echo '```'
+          } > README.md
+          git init -q
+          git config user.name "render-bot"
+          git config user.email "render-bot@users.noreply.github.com"
+          git add -A
+          git commit -qm "render run ${{ github.run_id }}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${REPO}" HEAD:render-out
+
+  blender:
+    name: blender render
+    if: inputs.blender_frames != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install Blender
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          if sudo apt-get install -y -qq blender; then
+            BLENDER=/usr/bin/blender
+          else
+            curl -L -o /tmp/blender.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.1-linux-x64.tar.xz
+            mkdir -p /opt/blender && tar -xf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
+            BLENDER=/opt/blender/blender
+          fi
+          echo "BLENDER=$BLENDER" >> "$GITHUB_ENV"
+          "$BLENDER" --version | head -2
+
+      - name: Write scene script
+        run: |
+          mkdir -p work/blender
+          cat > work/scene.py <<'PY'
+          import bpy, math
+          bpy.ops.wm.read_factory_settings(use_empty=True)
+          sc = bpy.context.scene
+          sc.render.engine = "CYCLES"
+          sc.cycles.device = "CPU"
+          sc.cycles.samples = 64
+          sc.render.resolution_x = 1920
+          sc.render.resolution_y = 1080
+          sc.render.resolution_percentage = 100
+          sc.render.image_settings.file_format = "PNG"
+          sc.render.filepath = "//blender/frame_0001"
+          world = bpy.data.worlds.new("W")
+          sc.world = world
+          world.use_nodes = True
+          world.node_tree.nodes["Background"].inputs[0].default_value = (0.02, 0.05, 0.15, 1)
+          bpy.ops.mesh.primitive_torus_knot_add(location=(0, 0, 0.35))
+          knot = bpy.context.object
+          mat = bpy.data.materials.new("gold")
+          mat.use_nodes = True
+          bsdf = mat.node_tree.nodes["Principled BSDF"]
+          bsdf.inputs["Base Color"].default_value = (0.85, 0.65, 0.22, 1)
+          bsdf.inputs["Metallic"].default_value = 1.0
+          bsdf.inputs["Roughness"].default_value = 0.22
+          knot.data.materials.append(mat)
+          bpy.ops.mesh.primitive_plane_add(size=12)
+          floor = bpy.context.object
+          fmat = bpy.data.materials.new("navy")
+          fmat.use_nodes = True
+          fmat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.01, 0.03, 0.09, 1)
+          floor.data.materials.append(fmat)
+          bpy.ops.object.light_add(type="AREA", location=(2.5, -3, 4))
+          light = bpy.context.object
+          light.data.energy = 900
+          light.data.size = 3
+          bpy.ops.object.camera_add(location=(0, -6.2, 2.2), rotation=(math.radians(75), 0, 0))
+          sc.camera = bpy.context.object
+          PY
+          head -5 work/scene.py
+
+      - name: Render frame (timed)
+        env:
+          BLEND: ${{ inputs.blend_path }}
+        run: |
+          set -euo pipefail
+          T0=$(date +%s)
+          if [ -n "$BLEND" ]; then
+            "$BLENDER" -b "$BLEND" -o "//work/blender/frame_####" -F PNG -f 1
+          else
+            "$BLENDER" -b --factory-startup --python work/scene.py
+          fi
+          T1=$(date +%s)
+          echo "BLENDER_SECONDS=$((T1-T0))" >> "$GITHUB_ENV"
+          echo "Blender wall time: $((T1-T0))s"
+          find work/blender -name '*.png' -exec ls -l {} \;
+
+      - name: Upload Blender frame
+        uses: actions/upload-artifact@v4
+        with:
+          name: blender-${{ github.run_id }}
+          path: work/blender/*.png
+          retention-days: 7
