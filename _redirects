@@ -42,3 +42,6 @@
 # The Club opened to the public on Dec 15 2026.
 /preview/club/  /club/  301
 /preview/club/ar/  /ar/club/  301
+# the plates product has no /en/ page: English products live at the root
+/en/products/egyptian-scene-plates/ /products/egyptian-scene-plates/ 301
+/en/products/egyptian-scene-plates/index.html /products/egyptian-scene-plates/ 301
