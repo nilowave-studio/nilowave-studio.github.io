@@ -197,7 +197,8 @@ jobs:
           sc.render.resolution_y = 1080
           sc.render.resolution_percentage = 100
           sc.render.image_settings.file_format = "PNG"
-          sc.render.filepath = "//blender/frame_0001"
+          import os
+          sc.render.filepath = os.path.abspath("work/blender/frame_0001")
           world = bpy.data.worlds.new("W")
           sc.world = world
           world.use_nodes = True
@@ -233,7 +234,7 @@ jobs:
           set -euo pipefail
           T0=$(date +%s)
           if [ -n "$BLEND" ]; then
-            "$BLENDER" -b "$BLEND" -o "//work/blender/frame_####" -F PNG -f 1
+            "$BLENDER" -b "$BLEND" -o "$PWD/work/blender/frame_####" -F PNG -f 1
           else
             "$BLENDER" -b --factory-startup --python work/scene.py
           fi
@@ -241,6 +242,7 @@ jobs:
           echo "BLENDER_SECONDS=$((T1-T0))" >> "$GITHUB_ENV"
           echo "Blender wall time: $((T1-T0))s"
           find work/blender -name '*.png' -exec ls -l {} \;
+          test -n "$(find work/blender -name '*.png' -print -quit)" || { echo "no PNG produced" >&2; exit 1; }
 
       - name: Upload Blender frame
         uses: actions/upload-artifact@v4
@@ -248,3 +250,25 @@ jobs:
           name: blender-${{ github.run_id }}
           path: work/blender/*.png
           retention-days: 7
+
+      - name: Publish Blender frame to render-out-blender branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          mkdir -p pub && cd pub
+          cp ../work/blender/*.png frame.png
+          {
+            echo "# Latest Blender render"
+            echo
+            echo "Run: $RUN_URL"
+            echo "Wall time: ${BLENDER_SECONDS}s"
+          } > README.md
+          git init -q
+          git config user.name "render-bot"
+          git config user.email "render-bot@users.noreply.github.com"
+          git add -A
+          git commit -qm "blender render run ${{ github.run_id }}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${REPO}" HEAD:render-out-blender
