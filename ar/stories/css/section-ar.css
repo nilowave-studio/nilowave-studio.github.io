@@ -153,7 +153,7 @@ main{position:relative;z-index:2}
   text-wrap:balance;
 }
 .story .en{
-  margin:12px 0 0;font-size:clamp(11px,1.6vw,13px);letter-spacing:.26em;color:var(--gold);
+  margin:12px 0 0;font-size:clamp(12px,1.6vw,13px);letter-spacing:.26em;color:var(--gold);
   direction:ltr;text-align:right;text-transform:uppercase;line-height:1.7;
 }
 .story p.desc{
