@@ -75,7 +75,7 @@ a{color:inherit}
 #chart .bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%;min-width:0}
 #chart .bar i{display:block;width:100%;max-width:52px;background:var(--gold-bright);border-radius:1px 1px 0 0}
 #chart .bar.zero i{height:2px!important;background:var(--rule)}
-#chart .bar b{font-family:var(--sans);font-size:11px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+#chart .bar b{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums;letter-spacing:.01em}
 #chart .bar span{font-size:12px;color:var(--ink-3);white-space:nowrap}
 #chart .bar.now span{color:var(--ink);font-weight:600}
 #chart small{font-size:12px;color:var(--ink-3)}
@@ -83,7 +83,7 @@ a{color:inherit}
 /* الإجماليات: صفوف بسطور، مش كروت */
 .totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 40px;margin:0 0 8px}
 .tcur{border-top:1px solid var(--rule);padding:14px 0}
-.tcur-h{font-family:var(--sans);font-size:11px;letter-spacing:.14em;color:var(--gold);margin-bottom:6px}
+.tcur-h{font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:var(--gold);margin-bottom:6px}
 .trow{display:flex;align-items:baseline;gap:10px;padding:5px 0}
 .trow span{color:var(--ink-3);font-size:14px}
 .trow span::after{content:"";display:inline-block}
@@ -133,7 +133,7 @@ ul.list{list-style:none;margin:0;padding:0}
 .line2 small{unicode-bidi:isolate}
 .line2{display:flex;align-items:center;gap:10px;margin-top:3px;flex-wrap:wrap;min-width:0}
 .line2 .chip{flex:none}
-.chip{font-size:11px;letter-spacing:.06em;color:var(--ink-2);border:1px solid color-mix(in srgb,var(--ink-2) 30%,transparent);padding:1px 8px;border-radius:var(--r)}
+.chip{font-size:12px;letter-spacing:.06em;color:var(--ink-2);border:1px solid color-mix(in srgb,var(--ink-2) 30%,transparent);padding:1px 8px;border-radius:var(--r)}
 .chip.pos{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
 .e-amt{font-family:var(--sans);font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .e-amt.pos{color:var(--gold)}

@@ -44,7 +44,7 @@
   color:var(--kt-f4efe2,#f4efe2);
   letter-spacing:.01em;
 }
-.nvc-suffix{font-size:.72em;letter-spacing:.06em;color:#c9a24b}
+.nvc-suffix{font-size:max(12px,.72em);letter-spacing:.06em;color:#c9a24b}
 .nvc-date,.nvc-coptic{
   margin:.15rem 0 0;
   font-size:.78rem;
