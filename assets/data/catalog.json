@@ -7,39 +7,14 @@
     "paid": 27,
     "free": 12,
     "coming_soon": 1,
-    "other": 0
+    "other": 0,
+    "by_section": {
+      "freelancers": 25,
+      "architects": 7,
+      "egypt": 8
+    }
   },
   "entries": [
-    {
-      "slug": "/products/eid-pack",
-      "href_en": "/products/eid-pack/",
-      "href_ar": "/ar/products/eid-pack/",
-      "title_en": "The Eid Pack: 36 Print-Ready A4 Pages",
-      "title_ar": "هدية العيد: ٣٦ صفحة A4 جاهزة للطباعة",
-      "category_en": "Print",
-      "category_ar": "طباعة",
-      "price": "$7"
-    },
-    {
-      "slug": "/products/egyptian-scene-plates",
-      "href_en": "/products/egyptian-scene-plates/",
-      "href_ar": "/ar/products/egyptian-scene-plates/",
-      "title_en": "Egyptian Scene Plates",
-      "title_ar": "لوحات مشاهد مصرية: ٤٠ لوحة و٥٦ مقطعًا",
-      "category_en": "Scene plates",
-      "category_ar": "فيديو",
-      "price": "$39"
-    },
-    {
-      "slug": "/products/arabic-business-set",
-      "href_en": "/products/arabic-business-set/",
-      "href_ar": "/ar/products/arabic-business-set/",
-      "title_en": "Arabic Business Set: Social Media and Presentations",
-      "title_ar": "باقة الأعمال العربية: تواصل اجتماعي وعروض تقديمية",
-      "category_en": "Bundle",
-      "category_ar": "حزمة",
-      "price": "$15"
-    },
     {
       "slug": "/products/video-creator-set",
       "href_en": "/products/video-creator-set/",
@@ -48,7 +23,8 @@
       "title_ar": "حزمة صانع الفيديو: مكتبة المهارات وحزمة الأدوات",
       "category_en": "Bundle",
       "category_ar": "حزمة",
-      "price": "$18"
+      "price": "$18",
+      "section": "freelancers"
     },
     {
       "slug": "/products/creator-channel-set",
@@ -58,7 +34,8 @@
       "title_ar": "باقة قناة المحتوى: نظام صانع المحتوى ومتتبع الدخل",
       "category_en": "Bundle",
       "category_ar": "حزمة",
-      "price": "$9"
+      "price": "$9",
+      "section": "freelancers"
     },
     {
       "slug": "/products/claude-skills-kit",
@@ -68,7 +45,8 @@
       "title_ar": "حزمة مهارات الفريلانسر",
       "category_en": "Skills",
       "category_ar": "مهارات",
-      "price": "$19"
+      "price": "$19",
+      "section": "freelancers"
     },
     {
       "slug": "/products/etsy-seller-profit-tracker",
@@ -78,7 +56,8 @@
       "title_ar": "متتبع أرباح بائع Etsy",
       "category_en": "Trackers",
       "category_ar": "متتبعات",
-      "price": "$8"
+      "price": "$8",
+      "section": "freelancers"
     },
     {
       "slug": "/products/youtube-creator-income-tracker",
@@ -88,7 +67,8 @@
       "title_ar": "متتبع دخل ومصروفات صانع المحتوى",
       "category_en": "Creators",
       "category_ar": "صنّاع المحتوى",
-      "price": "$7"
+      "price": "$7",
+      "section": "freelancers"
     },
     {
       "slug": "/products/rideshare-driver-tracker",
@@ -98,7 +78,8 @@
       "title_ar": "متتبع دخل ومصروفات سائق التطبيقات",
       "category_en": "Trackers",
       "category_ar": "متتبعات",
-      "price": "$6"
+      "price": "$6",
+      "section": "freelancers"
     },
     {
       "slug": "/products/cv-cover-letter-pack",
@@ -108,27 +89,8 @@
       "title_ar": "حزمة السيرة الذاتية وخطاب التقديم",
       "category_en": "Career",
       "category_ar": "توظيف",
-      "price": "$5"
-    },
-    {
-      "slug": "/products/wedding-budget-planner",
-      "href_en": "/products/wedding-budget-planner/",
-      "href_ar": "/ar/products/wedding-budget-planner/",
-      "title_en": "Wedding Budget & Guest Planner",
-      "title_ar": "مخطط ميزانية الفرح والمعازيم",
-      "category_en": "Planning",
-      "category_ar": "تخطيط",
-      "price": "$9"
-    },
-    {
-      "slug": "/products/arabic-social-media-kit",
-      "href_en": "/products/arabic-social-media-kit/",
-      "href_ar": "/ar/products/arabic-social-media-kit/",
-      "title_en": "Arabic Social Media Kit",
-      "title_ar": "حزمة التواصل الاجتماعي العربية",
-      "category_en": "Social Media",
-      "category_ar": "وسائل التواصل",
-      "price": "$9"
+      "price": "$5",
+      "section": "freelancers"
     },
     {
       "slug": "/products/claude-workbook",
@@ -138,27 +100,8 @@
       "title_ar": "كتاب عمل الفريلانسر: كتاب العمل المجاني",
       "category_en": "Free",
       "category_ar": "مجاني",
-      "price": "Free"
-    },
-    {
-      "slug": "/products/games-of-the-pharaohs",
-      "href_en": "/products/games-of-the-pharaohs/",
-      "href_ar": "/ar/products/games-of-the-pharaohs/",
-      "title_en": "Games of the Pharaohs: Four Ancient Egyptian Games to Print",
-      "title_ar": "ألعاب الفراعنة: أربع ألعاب مصرية قديمة للطباعة",
-      "category_en": "Games",
-      "category_ar": "ألعاب",
-      "price": "$9"
-    },
-    {
-      "slug": "/products/nile-motifs",
-      "href_en": "/products/nile-motifs/",
-      "href_ar": "/ar/products/nile-motifs/",
-      "title_en": "Nile Motifs: 22 Original Egyptian Ornaments and 6 Seamless Patterns",
-      "title_ar": "زخارف النيل: ٢٢ زخرفة مصرية أصلية و٦ أنماط متكررة",
-      "category_en": "Design",
-      "category_ar": "تصميم",
-      "price": "$12"
+      "price": "Free",
+      "section": "freelancers"
     },
     {
       "slug": "/products/arabic-rtl-starter",
@@ -168,7 +111,8 @@
       "title_ar": "قالب عربي RTL: بداية Next.js وTailwind",
       "category_en": "Developers",
       "category_ar": "للمطورين",
-      "price": "Free"
+      "price": "Free",
+      "section": "freelancers"
     },
     {
       "slug": "/products/arabic-claude-skills",
@@ -178,37 +122,8 @@
       "title_ar": "مكتبة مهارات كلود بالعربية: ست مهارات جاهزة",
       "category_en": "Claude Skills",
       "category_ar": "مهارات Claude",
-      "price": "Free"
-    },
-    {
-      "slug": "/products/architect-bundle",
-      "href_en": "/products/architect-bundle/",
-      "href_ar": "/ar/products/architect-bundle/",
-      "title_en": "Nilowave Architect Bundle: Calculator and Claude Toolkit",
-      "title_ar": "باقة المعماري من نايلو ويف: الحاسبة وعدة Claude",
-      "category_en": "Architecture",
-      "category_ar": "عمارة",
-      "price": "$17"
-    },
-    {
-      "slug": "/products/architect-toolkit-for-claude",
-      "href_en": "/products/architect-toolkit-for-claude/",
-      "href_ar": "/ar/products/architect-toolkit-for-claude/",
-      "title_en": "Nilowave Architect Toolkit for Claude: 3 Skills and Templates",
-      "title_ar": "عدة المعماري من نايلو ويف لـ Claude: ٣ مهارات وقوالب",
-      "category_en": "Architecture",
-      "category_ar": "عمارة",
-      "price": "$12"
-    },
-    {
-      "slug": "/products/nilowave-architect-calculator",
-      "href_en": "/products/nilowave-architect-calculator/",
-      "href_ar": "/ar/products/nilowave-architect-calculator/",
-      "title_en": "Nilowave Architect Calculator: Space Program, Finishing and Takeoff",
-      "title_ar": "حاسبة المعماري من نايلو ويف: المساحات والتشطيب والحصر",
-      "category_en": "Architecture",
-      "category_ar": "عمارة",
-      "price": "$9"
+      "price": "Free",
+      "section": "freelancers"
     },
     {
       "slug": "/products/app-starter-kit",
@@ -218,7 +133,8 @@
       "title_ar": "عدة بدء التطبيق من نايلو ويف",
       "category_en": "Starter kit",
       "category_ar": "عدة بدء",
-      "price": "Coming soon"
+      "price": "Coming soon",
+      "section": "freelancers"
     },
     {
       "slug": "/products/video-editor-asset-pack",
@@ -228,7 +144,8 @@
       "title_ar": "حزمة أدوات المونتاج: ١٢ LUT و٣٠ مؤثرًا صوتيًا و٦ انتقالات ألفا",
       "category_en": "Video",
       "category_ar": "فيديو",
-      "price": "$12"
+      "price": "$12",
+      "section": "freelancers"
     },
     {
       "slug": "/products/budget-pricing-kit",
@@ -238,17 +155,8 @@
       "title_ar": "حزمة الميزانية والتسعير للأعمال الصغيرة (جوجل شيتس وإكسل)",
       "category_en": "Small business",
       "category_ar": "أعمال صغيرة",
-      "price": "$7"
-    },
-    {
-      "slug": "/products/arabic-presentation-templates",
-      "href_en": "/products/arabic-presentation-templates/",
-      "href_ar": "/ar/products/arabic-presentation-templates/",
-      "title_en": "Arabic Presentation Templates: Sales Deck, Report Deck and Company Profile (PowerPoint, RTL)",
-      "title_ar": "قوالب عروض عربية: عرض مبيعات وتقرير وملف تعريف شركة (PowerPoint، RTL)",
-      "category_en": "Presentations",
-      "category_ar": "عروض تقديمية",
-      "price": "$10"
+      "price": "$7",
+      "section": "freelancers"
     },
     {
       "slug": "/products/creator-content-os",
@@ -258,7 +166,8 @@
       "title_ar": "نظام صانع المحتوى: تقويم محتوى ومسار فيديو وتتبع الإيراد",
       "category_en": "Creators",
       "category_ar": "صنّاع المحتوى",
-      "price": "$5"
+      "price": "$5",
+      "section": "freelancers"
     },
     {
       "slug": "/products/video-skills-library-sample-ar",
@@ -268,7 +177,8 @@
       "title_ar": "مكتبة مهارات إنتاج الفيديو: العينة المجانية",
       "category_en": "Video",
       "category_ar": "فيديو",
-      "price": "Free"
+      "price": "Free",
+      "section": "freelancers"
     },
     {
       "slug": "/products/video-skills-library-sample-en",
@@ -278,7 +188,8 @@
       "title_ar": "مكتبة مهارات إنتاج الفيديو: العينة المجانية (إنجليزي)",
       "category_en": "Video",
       "category_ar": "فيديو",
-      "price": "Free"
+      "price": "Free",
+      "section": "freelancers"
     },
     {
       "slug": "/products/video-skills-library-ar",
@@ -288,7 +199,8 @@
       "title_ar": "مكتبة مهارات إنتاج الفيديو: المستوى السينمائي (عربي)",
       "category_en": "Video",
       "category_ar": "فيديو",
-      "price": "$6"
+      "price": "$6",
+      "section": "freelancers"
     },
     {
       "slug": "/products/video-skills-library-en",
@@ -298,7 +210,8 @@
       "title_ar": "مكتبة مهارات إنتاج الفيديو: المستوى السينمائي (إنجليزي)",
       "category_en": "Video",
       "category_ar": "فيديو",
-      "price": "$12"
+      "price": "$12",
+      "section": "freelancers"
     },
     {
       "slug": "/products/freelancer-starter-pack",
@@ -308,7 +221,8 @@
       "title_ar": "حزمة بداية الفريلانسر: ٣ قوالب إكسل وجوجل شيتس",
       "category_en": "Freelancers",
       "category_ar": "فريلانسر",
-      "price": "$12"
+      "price": "$12",
+      "section": "freelancers"
     },
     {
       "slug": "/products/freelance-rate-quote-calculator",
@@ -318,7 +232,8 @@
       "title_ar": "حاسبة سعر الفريلانسر وعروض الأسعار: بعد رسوم المنصة وسعر الصرف والضريبة",
       "category_en": "Freelancers",
       "category_ar": "فريلانسر",
-      "price": "$7"
+      "price": "$7",
+      "section": "freelancers"
     },
     {
       "slug": "/products/freelancer-invoice-payment-tracker",
@@ -328,7 +243,8 @@
       "title_ar": "متتبع فواتير ومدفوعات الفريلانسر: التأخر والرسوم وأسعار الصرف",
       "category_en": "Freelancers",
       "category_ar": "فريلانسر",
-      "price": "$6"
+      "price": "$6",
+      "section": "freelancers"
     },
     {
       "slug": "/products/global-freelancer-money-tracker",
@@ -338,27 +254,8 @@
       "title_ar": "متتبع مال الفريلانسر العالمي (إكسل وجوجل شيتس)",
       "category_en": "Freelancers",
       "category_ar": "فريلانسر",
-      "price": "$5"
-    },
-    {
-      "slug": "/tools/hieroglyph-name",
-      "href_en": "/tools/hieroglyph-name/",
-      "href_ar": "/ar/tools/hieroglyph-name/",
-      "title_en": "Write your name in hieroglyphs",
-      "title_ar": "اكتب اسمك بالهيروغليفي",
-      "category_en": "Free tool",
-      "category_ar": "أداة مجانية",
-      "price": "Free"
-    },
-    {
-      "slug": "/tools/egypt-map",
-      "href_en": "/tools/egypt-map/en/",
-      "href_ar": "/ar/tools/egypt-map/",
-      "title_en": "Egypt Through the Ages",
-      "title_ar": "مصر عبر العصور",
-      "category_en": "Free tool",
-      "category_ar": "أداة مجانية",
-      "price": "Free"
+      "price": "$5",
+      "section": "freelancers"
     },
     {
       "slug": "/course",
@@ -368,17 +265,8 @@
       "title_ar": "دورة الفريلانسر: ثمانية دروس مجانية",
       "category_en": "Course",
       "category_ar": "دورة",
-      "price": "Free"
-    },
-    {
-      "slug": "/nilo-cars",
-      "href_en": "/nilo-cars/",
-      "href_ar": "/ar/nilo-cars/",
-      "title_en": "Nilo Cars",
-      "title_ar": "Nilo Cars",
-      "category_en": "Free tool",
-      "category_ar": "أداة مجانية",
-      "price": "Free"
+      "price": "Free",
+      "section": "freelancers"
     },
     {
       "slug": "/nilo-courses",
@@ -388,17 +276,8 @@
       "title_ar": "Nilo Courses",
       "category_en": "Free tool",
       "category_ar": "أداة مجانية",
-      "price": "Free"
-    },
-    {
-      "slug": "/nilo-finishes",
-      "href_en": "https://nilowave.pages.dev/ar/nilo-finishes/",
-      "href_ar": "https://nilowave.pages.dev/ar/nilo-finishes/",
-      "title_en": "Nilo Finishes",
-      "title_ar": "Nilo Finishes",
-      "category_en": "Free tool",
-      "category_ar": "أداة مجانية",
-      "price": "Free"
+      "price": "Free",
+      "section": "freelancers"
     },
     {
       "slug": "/nilo-freelance",
@@ -408,7 +287,173 @@
       "title_ar": "Nilo Freelance",
       "category_en": "Free tool",
       "category_ar": "أداة مجانية",
-      "price": "Free"
+      "price": "Free",
+      "section": "freelancers"
+    },
+    {
+      "slug": "/products/arabic-business-set",
+      "href_en": "/products/arabic-business-set/",
+      "href_ar": "/ar/products/arabic-business-set/",
+      "title_en": "Arabic Business Set: Social Media and Presentations",
+      "title_ar": "باقة الأعمال العربية: تواصل اجتماعي وعروض تقديمية",
+      "category_en": "Bundle",
+      "category_ar": "حزمة",
+      "price": "$15",
+      "section": "architects"
+    },
+    {
+      "slug": "/products/arabic-social-media-kit",
+      "href_en": "/products/arabic-social-media-kit/",
+      "href_ar": "/ar/products/arabic-social-media-kit/",
+      "title_en": "Arabic Social Media Kit",
+      "title_ar": "حزمة التواصل الاجتماعي العربية",
+      "category_en": "Social Media",
+      "category_ar": "وسائل التواصل",
+      "price": "$9",
+      "section": "architects"
+    },
+    {
+      "slug": "/products/architect-bundle",
+      "href_en": "/products/architect-bundle/",
+      "href_ar": "/ar/products/architect-bundle/",
+      "title_en": "Nilowave Architect Bundle: Calculator and Claude Toolkit",
+      "title_ar": "باقة المعماري من نايلو ويف: الحاسبة وعدة Claude",
+      "category_en": "Architecture",
+      "category_ar": "عمارة",
+      "price": "$17",
+      "section": "architects"
+    },
+    {
+      "slug": "/products/architect-toolkit-for-claude",
+      "href_en": "/products/architect-toolkit-for-claude/",
+      "href_ar": "/ar/products/architect-toolkit-for-claude/",
+      "title_en": "Nilowave Architect Toolkit for Claude: 3 Skills and Templates",
+      "title_ar": "عدة المعماري من نايلو ويف لـ Claude: ٣ مهارات وقوالب",
+      "category_en": "Architecture",
+      "category_ar": "عمارة",
+      "price": "$12",
+      "section": "architects"
+    },
+    {
+      "slug": "/products/nilowave-architect-calculator",
+      "href_en": "/products/nilowave-architect-calculator/",
+      "href_ar": "/ar/products/nilowave-architect-calculator/",
+      "title_en": "Nilowave Architect Calculator: Space Program, Finishing and Takeoff",
+      "title_ar": "حاسبة المعماري من نايلو ويف: المساحات والتشطيب والحصر",
+      "category_en": "Architecture",
+      "category_ar": "عمارة",
+      "price": "$9",
+      "section": "architects"
+    },
+    {
+      "slug": "/products/arabic-presentation-templates",
+      "href_en": "/products/arabic-presentation-templates/",
+      "href_ar": "/ar/products/arabic-presentation-templates/",
+      "title_en": "Arabic Presentation Templates: Sales Deck, Report Deck and Company Profile (PowerPoint, RTL)",
+      "title_ar": "قوالب عروض عربية: عرض مبيعات وتقرير وملف تعريف شركة (PowerPoint، RTL)",
+      "category_en": "Presentations",
+      "category_ar": "عروض تقديمية",
+      "price": "$10",
+      "section": "architects"
+    },
+    {
+      "slug": "/nilo-finishes",
+      "href_en": "https://nilowave.pages.dev/ar/nilo-finishes/",
+      "href_ar": "https://nilowave.pages.dev/ar/nilo-finishes/",
+      "title_en": "Nilo Finishes",
+      "title_ar": "Nilo Finishes",
+      "category_en": "Free tool",
+      "category_ar": "أداة مجانية",
+      "price": "Free",
+      "section": "architects"
+    },
+    {
+      "slug": "/products/eid-pack",
+      "href_en": "/products/eid-pack/",
+      "href_ar": "/ar/products/eid-pack/",
+      "title_en": "The Eid Pack: 36 Print-Ready A4 Pages",
+      "title_ar": "هدية العيد: ٣٦ صفحة A4 جاهزة للطباعة",
+      "category_en": "Print",
+      "category_ar": "طباعة",
+      "price": "$7",
+      "section": "egypt"
+    },
+    {
+      "slug": "/products/egyptian-scene-plates",
+      "href_en": "/products/egyptian-scene-plates/",
+      "href_ar": "/ar/products/egyptian-scene-plates/",
+      "title_en": "Egyptian Scene Plates",
+      "title_ar": "لوحات مشاهد مصرية: ٤٠ لوحة و٥٦ مقطعًا",
+      "category_en": "Scene plates",
+      "category_ar": "فيديو",
+      "price": "$39",
+      "section": "egypt"
+    },
+    {
+      "slug": "/products/wedding-budget-planner",
+      "href_en": "/products/wedding-budget-planner/",
+      "href_ar": "/ar/products/wedding-budget-planner/",
+      "title_en": "Wedding Budget & Guest Planner",
+      "title_ar": "مخطط ميزانية الفرح والمعازيم",
+      "category_en": "Planning",
+      "category_ar": "تخطيط",
+      "price": "$9",
+      "section": "egypt"
+    },
+    {
+      "slug": "/products/games-of-the-pharaohs",
+      "href_en": "/products/games-of-the-pharaohs/",
+      "href_ar": "/ar/products/games-of-the-pharaohs/",
+      "title_en": "Games of the Pharaohs: Four Ancient Egyptian Games to Print",
+      "title_ar": "ألعاب الفراعنة: أربع ألعاب مصرية قديمة للطباعة",
+      "category_en": "Games",
+      "category_ar": "ألعاب",
+      "price": "$9",
+      "section": "egypt"
+    },
+    {
+      "slug": "/products/nile-motifs",
+      "href_en": "/products/nile-motifs/",
+      "href_ar": "/ar/products/nile-motifs/",
+      "title_en": "Nile Motifs: 22 Original Egyptian Ornaments and 6 Seamless Patterns",
+      "title_ar": "زخارف النيل: ٢٢ زخرفة مصرية أصلية و٦ أنماط متكررة",
+      "category_en": "Design",
+      "category_ar": "تصميم",
+      "price": "$12",
+      "section": "egypt"
+    },
+    {
+      "slug": "/tools/hieroglyph-name",
+      "href_en": "/tools/hieroglyph-name/",
+      "href_ar": "/ar/tools/hieroglyph-name/",
+      "title_en": "Write your name in hieroglyphs",
+      "title_ar": "اكتب اسمك بالهيروغليفي",
+      "category_en": "Free tool",
+      "category_ar": "أداة مجانية",
+      "price": "Free",
+      "section": "egypt"
+    },
+    {
+      "slug": "/tools/egypt-map",
+      "href_en": "/tools/egypt-map/en/",
+      "href_ar": "/ar/tools/egypt-map/",
+      "title_en": "Egypt Through the Ages",
+      "title_ar": "مصر عبر العصور",
+      "category_en": "Free tool",
+      "category_ar": "أداة مجانية",
+      "price": "Free",
+      "section": "egypt"
+    },
+    {
+      "slug": "/nilo-cars",
+      "href_en": "/nilo-cars/",
+      "href_ar": "/ar/nilo-cars/",
+      "title_en": "Nilo Cars",
+      "title_ar": "Nilo Cars",
+      "category_en": "Free tool",
+      "category_ar": "أداة مجانية",
+      "price": "Free",
+      "section": "egypt"
     }
   ]
 }

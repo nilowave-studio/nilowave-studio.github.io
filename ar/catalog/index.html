@@ -807,12 +807,28 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
 <main id="main" tabindex="-1">
 
 <div class="updates-wrap" style="padding-top:2.6rem">
+<style>
+.cat-jump{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.4rem 0 .4rem}
+.cat-jump a{font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:#e8d5a3;border:1px solid rgba(201,162,75,.45);border-radius:999px;padding:.42rem .9rem;text-decoration:none}
+.cat-jump a:hover{border-color:#c9a24b;background:rgba(201,162,75,.1)}
+.cat-group{margin:2.6rem 0 0;scroll-margin-top:90px}
+.cat-h{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(22px,3.2vw,30px);color:#f4f1e8;margin:0 0 .35rem}
+.cat-lede{color:#93a1b8;font-size:.95rem;margin:0 0 1.1rem;max-width:52ch}
+</style>
 <section id="products">
   <p class="kicker reveal">الكتالوج</p>
   <h2 class="reveal d1">مصنوعة للاستخدام اليومي.</h2>
   <p class="lede reveal d2">يأتي كل منتج مع دليل استخدام PDF واضح. تنزيل فوري، وملكية دائمة.</p>
-  <div class="grid reveal d2">
-        <a class="card pcard reveal d1" href="/ar/products/app-starter-kit/">
+<nav class="cat-jump reveal d2" aria-label="Catalog sections">
+  <a href="#freelancers">فريلانسرز وصنّاع محتوى (<span data-section-count="freelancers">25</span>)</a>
+  <a href="#architects">معماريين ومصممين (<span data-section-count="architects">7</span>)</a>
+  <a href="#egypt">أدوات وثقافة مصرية (<span data-section-count="egypt">8</span>)</a>
+</nav>
+<section class="cat-group" id="freelancers">
+  <h3 class="cat-h reveal">فريلانسرز وصنّاع محتوى</h3>
+  <p class="cat-lede reveal d1">قوالب ومتتبعات ومهارات ودورات للشغل اللي بتقدّمه.</p>
+  <div class="grid reveal d2" data-section="freelancers">
+<a class="card pcard reveal d1" href="/ar/products/app-starter-kit/">
       <span class="pimg"><img src="/assets/covers/app-starter-kit-600.webp" srcset="/assets/covers/app-starter-kit-320.webp 320w, /assets/covers/app-starter-kit-600.webp 600w" sizes="(max-width:640px) 92vw, 300px" width="600" height="600" alt="غلاف عدة بدء التطبيق من نايلو ويف: تطبيق شغّال على ست خدمات مجانية" decoding="async" loading="lazy"></span>
       <span class="pbody">
         <span class="cat">عدة بدء</span>
@@ -821,37 +837,7 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
         <span class="price">قريبًا</span>
       </span>
     </a>
-        <a class="card pcard reveal d1" href="/ar/products/eid-pack/">
-      <span class="pimg"><img src="/assets/covers/eid-pack-ar-600.webp" srcset="/assets/covers/eid-pack-ar-320.webp 320w, /assets/covers/eid-pack-ar-600.webp 600w" sizes="(max-width:640px) 92vw, 300px" width="600" height="600" alt="غلاف هدية العيد" decoding="async" loading="eager" fetchpriority="high"></span>
-      <span class="pbody">
-        <span class="cat">طباعة</span>
-        <h3>هدية العيد: ٣٦ صفحة A4 جاهزة للطباعة</h3>
-        <p>كروت معايدة وفوانيس ورقية وبانرات وبطاقات هدايا. اطبع وقصّ وأهدِ.</p>
-        <span class="langs"><span>PDF · عربي وإنجليزي</span></span>
-        <span class="price">⁦$7⁩</span>
-      </span>
-    </a>
-    <a class="card pcard reveal d2" href="/ar/products/egyptian-scene-plates/">
-      <span class="pimg"><img src="/assets/covers/egyptian-scene-plates-600.webp" srcset="/assets/covers/egyptian-scene-plates-320.webp 320w, /assets/covers/egyptian-scene-plates-600.webp 600w" sizes="(max-width:640px) 92vw, 300px" width="600" height="600" alt="غلاف لوحات مشاهد مصرية" decoding="async" loading="lazy"></span>
-      <span class="pbody">
-        <span class="cat">فيديو</span>
-        <h3>لوحات مشاهد مصرية: ٤٠ لوحة و٥٦ مقطعًا</h3>
-        <p>أربعون مشهدًا سينمائيًا لمصر القديمة بدقة 1080p، في خمسة فصول، مع ترخيص تجاري.</p>
-        <span class="langs"><span>MP4 1080p</span></span>
-        <span class="price">⁦$39⁩</span>
-      </span>
-    </a>
-<a class="card pcard reveal d1" href="/ar/products/arabic-business-set/">
-      <span class="pimg"><img src="/assets/covers/arabic-business-set-ar-600.webp" width="600" height="600" alt="باقة الأعمال العربية: تواصل اجتماعي وعروض تقديمية cover" decoding="async" loading="eager" fetchpriority="high"></span>
-      <span class="pbody">
-        <span class="cat">حزمة</span>
-        <h3>باقة الأعمال العربية: تواصل اجتماعي وعروض تقديمية</h3>
-        <p>عشرون تصميمًا عربيًا جاهزًا للنشر وثلاثة عروض عربية.</p>
-        <span class="langs"><span>PowerPoint + PNG + HTML · عربي</span></span>
-        <span class="price">⁦$15⁩</span>
-      </span>
-    </a>
-    <a class="card pcard reveal d2" href="/ar/products/video-creator-set/">
+<a class="card pcard reveal d2" href="/ar/products/video-creator-set/">
       <span class="pimg"><img src="/assets/covers/video-creator-set-ar-600.webp" srcset="/assets/covers/video-creator-set-ar-320.webp 320w, /assets/covers/video-creator-set-ar-600.webp 600w" sizes="(max-width:640px) 92vw, 300px" width="600" height="600" alt="حزمة صانع الفيديو: مكتبة المهارات وحزمة الأدوات cover" decoding="async" loading="eager" fetchpriority="high"></span>
       <span class="pbody">
         <span class="cat">حزمة</span>
@@ -861,7 +847,7 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
         <span class="price">⁦$15⁩</span>
       </span>
     </a>
-    <a class="card pcard reveal d3" href="/ar/products/creator-channel-set/">
+<a class="card pcard reveal d3" href="/ar/products/creator-channel-set/">
       <span class="pimg"><img src="/assets/covers/creator-channel-set-ar-600.webp" width="600" height="600" alt="باقة قناة المحتوى: نظام صانع المحتوى ومتتبع الدخل cover" decoding="async" loading="eager" fetchpriority="high"></span>
       <span class="pbody">
         <span class="cat">حزمة</span>
@@ -871,7 +857,7 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
         <span class="price">⁦$9⁩</span>
       </span>
     </a>
-    <a class="card pcard reveal d1" href="/ar/products/claude-skills-kit/">
+<a class="card pcard reveal d1" href="/ar/products/claude-skills-kit/">
       <span class="pimg"><img src="/assets/covers/ar-claude-skills-kit-600.webp" srcset="/assets/covers/ar-claude-skills-kit-320.webp 320w, /assets/covers/ar-claude-skills-kit-600.webp 600w" sizes="(max-width:640px) 92vw, 300px" width="600" height="600" alt="غلاف حزمة مهارات الفريلانسر" decoding="async" loading="eager" fetchpriority="high"><span class="myt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.4 8.6h13.4v9.8H4.4z"/><circle cx="8" cy="13.5" r="1.5"/><circle cx="11.8" cy="13.5" r="1.5"/><path d="M16.4 18.4 20.6 6.2"/><path d="M19.9 8.2l1.1.4-.5 1.2"/></svg></span></span>
       <span class="pbody">
         <span class="cat">مهارات</span>
@@ -881,7 +867,7 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
         <span class="price">⁦$19⁩</span>
       </span>
     </a>
-    <a class="card pcard reveal d2" href="/ar/products/etsy-seller-profit-tracker/">
+<a class="card pcard reveal d2" href="/ar/products/etsy-seller-profit-tracker/">
       <span class="pimg"><img src="/assets/covers/ar-etsy-seller-profit-tracker-600.webp" srcset="/assets/covers/ar-etsy-seller-profit-tracker-320.webp 320w, /assets/covers/ar-etsy-seller-profit-tracker-600.webp 600w" sizes="(max-width:640px) 92vw, 300px" width="600" height="600" alt="غلاف متتبع أرباح بائع Etsy" decoding="async" loading="eager"><span class="myt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.4c3.6 2.4 5.4 5.6 5.4 9.1 0 3.3-2.1 5.6-5.4 8.1-3.3-2.5-5.4-4.8-5.4-8.1 0-3.5 1.8-6.7 5.4-9.1Z"/><path d="M12 5.6v13.6"/><path d="M12 9.2l2.6-1.4M12 12.2l3-1.6M12 15.2l2.2-1.2"/><path d="M12 9.2L9.4 7.8M12 12.2l-3-1.6M12 15.2l-2.2-1.2"/></svg></span></span>
       <span class="pbody">
         <span class="cat">متتبعات</span>
@@ -891,7 +877,7 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
         <span class="price">⁦$8⁩</span>
       </span>
     </a>
-    <a class="card pcard reveal d3" href="/ar/products/youtube-creator-income-tracker/">
+<a class="card pcard reveal d3" href="/ar/products/youtube-creator-income-tracker/">
       <span class="pimg"><img src="/assets/covers/ar-youtube-creator-income-tracker-600.webp" srcset="/assets/covers/ar-youtube-creator-income-tracker-320.webp 320w, /assets/covers/ar-youtube-creator-income-tracker-600.webp 600w" sizes="(max-width:640px) 92vw, 300px" width="600" height="600" alt="غلاف متتبع دخل ومصروفات صانع المحتوى" decoding="async" loading="eager"><span class="myt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.00 1.40 L14.00 7.86 L20.29 5.39 L16.48 10.98 L22.33 14.36 L15.60 14.87 L16.60 21.55 L12.00 16.60 L7.40 21.55 L8.40 14.87 L1.67 14.36 L7.52 10.98 L3.71 5.39 L10.00 7.86 Z"/></svg></span></span>
       <span class="pbody">
         <span class="cat">صنّاع المحتوى</span>
@@ -901,7 +887,7 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
         <span class="price">⁦$7⁩</span>
       </span>
     </a>
-    <a class="card pcard reveal" href="/ar/products/rideshare-driver-tracker/">
+<a class="card pcard reveal" href="/ar/products/rideshare-driver-tracker/">
       <span class="pimg"><img src="/assets/covers/ar-rideshare-driver-tracker-600.webp" srcset="/assets/covers/ar-rideshare-driver-tracker-320.webp 320w, /assets/covers/ar-rideshare-driver-tracker-600.webp 600w" sizes="(max-width:640px) 92vw, 300px" width="600" height="600" alt="غلاف متتبع دخل ومصروفات سائق التطبيقات" decoding="async" loading="lazy"><span class="myt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15.6 3.6A9.2 9.2 0 1 0 15.6 20.4 7.4 7.4 0 0 1 15.6 3.6Z"/></svg></span></span>
       <span class="pbody">
         <span class="cat">متتبعات</span>
@@ -911,7 +897,7 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
         <span class="price">⁦$6⁩</span>
       </span>
     </a>
-    <a class="card pcard reveal d1" href="/ar/products/cv-cover-letter-pack/">
+<a class="card pcard reveal d1" href="/ar/products/cv-cover-letter-pack/">
       <span class="pimg"><img src="/assets/covers/ar-cv-cover-letter-pack-600.webp" srcset="/assets/covers/ar-cv-cover-letter-pack-320.webp 320w, /assets/covers/ar-cv-cover-letter-pack-600.webp 600w" sizes="(max-width:640px) 92vw, 300px" width="600" height="600" alt="غلاف حزمة السيرة الذاتية وخطاب التقديم" decoding="async" loading="lazy"><span class="myt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.8h10"/><path d="M8.4 4.8c0 2.2 1.2 3.2 3.6 3.2s3.6-1 3.6-3.2"/><path d="M9.8 8v8.4M14.2 8v8.4"/><path d="M8 16.4h8"/><path d="M6.2 18.4h11.6M5 20.8h14"/></svg></span></span>
       <span class="pbody">
         <span class="cat">توظيف</span>
@@ -921,27 +907,7 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
         <span class="price">⁦$5⁩</span>
       </span>
     </a>
-    <a class="card pcard reveal d2" href="/ar/products/wedding-budget-planner/">
-      <span class="pimg"><img src="/assets/covers/ar-wedding-budget-planner-600.webp" srcset="/assets/covers/ar-wedding-budget-planner-320.webp 320w, /assets/covers/ar-wedding-budget-planner-600.webp 600w" sizes="(max-width:640px) 92vw, 300px" width="600" height="600" alt="غلاف مخطط ميزانية الفرح والمعازيم" decoding="async" loading="lazy"><span class="myt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21.4v-5.6"/><path d="M10.4 21.4h3.2"/><path d="M8.2 15.8V8.4a3.8 3.8 0 0 1 7.6 0v7.4"/><path d="M8.2 9.9h7.6M8.2 12.1h7.6M8.2 14.2h7.6"/><path d="M10.2 4.6h3.6"/></svg></span></span>
-      <span class="pbody">
-        <span class="cat">تخطيط</span>
-        <h3>مخطط ميزانية الفرح والمعازيم</h3>
-        <p>الميزانية وقائمة المدعوين وتوزيع الطاولات والمدفوعات وقائمة المهام في ملف واحد. نسختان: إنجليزية وعربية.</p>
-        <span class="langs"><span>إكسل (.xlsx) + PDF · عربي وإنجليزي</span></span>
-        <span class="price">⁦$9⁩</span>
-      </span>
-    </a>
-    <a class="card pcard reveal d3" href="/ar/products/arabic-social-media-kit/">
-      <span class="pimg"><img src="/assets/covers/ar-arabic-social-media-kit-600.webp" srcset="/assets/covers/ar-arabic-social-media-kit-320.webp 320w, /assets/covers/ar-arabic-social-media-kit-600.webp 600w" sizes="(max-width:640px) 92vw, 300px" width="600" height="600" alt="غلاف حزمة التواصل الاجتماعي العربية" decoding="async" loading="lazy"><span class="myt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.6 3.4C4 8 4 16 7.6 20.6"/><path d="M7.6 3.4v17.2"/><path d="M6.4 12h13.8"/><path d="M17.4 9.6 20.2 12l-2.8 2.4"/><path d="M6.4 12 3.6 10.2M6.4 12 3.6 13.8"/></svg></span></span>
-      <span class="pbody">
-        <span class="cat">وسائل التواصل</span>
-        <h3>حزمة التواصل الاجتماعي العربية</h3>
-        <p>٢٠ تصميمًا عربيًا جاهزًا للنشر على إنستجرام وفيسبوك ولينكدإن، مع محرر يعمل من المتصفح.</p>
-        <span class="langs"><span>PNG + HTML + PDF · عربي</span></span>
-        <span class="price">⁦$9⁩</span>
-      </span>
-    </a>
-    <div class="card pcard reveal">
+<div class="card pcard reveal">
       <a class="pimg" href="/ar/products/claude-workbook/"><img src="/assets/covers/ar-claude-workbook-600.webp" srcset="/assets/covers/ar-claude-workbook-320.webp 320w, /assets/covers/ar-claude-workbook-600.webp 600w" sizes="(max-width:640px) 92vw, 300px" width="600" height="600" alt="غلاف كتاب العمل المجاني" decoding="async" loading="lazy"></a>
       <div class="pbody">
         <span class="cat">مجاني</span>
@@ -952,27 +918,7 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
         <span class="langs"><span>اقرأه بـ</span><a href="/ar/products/claude-workbook/" hreflang="ar" lang="ar">العربية</a><a href="/products/claude-workbook/" hreflang="en" lang="en">English</a></span>
       </div>
     </div>
-    <a class="card pcard reveal d1" href="/ar/products/games-of-the-pharaohs/">
-      <span class="pimg"><img src="/assets/covers/games-of-the-pharaohs-ar-600.webp" width="600" height="600" alt="غلاف ألعاب الفراعنة: أربع ألعاب مصرية قديمة للطباعة" decoding="async" loading="lazy"></span>
-      <span class="pbody">
-        <span class="cat">ألعاب</span>
-        <h3>ألعاب الفراعنة: أربع ألعاب مصرية قديمة للطباعة</h3>
-        <p>أربع ألعاب لعبها المصريون القدماء، أعيد بناؤها لطاولة المطبخ. اطبع وقصّ والعب في نحو عشر دقائق.</p>
-        <span class="langs"><span>PDF · A4 · عربي وإنجليزي</span></span>
-        <span class="price">⁦$9⁩</span>
-      </span>
-    </a>
-    <a class="card pcard reveal d1" href="/ar/products/nile-motifs/">
-      <span class="pimg"><img src="/assets/covers/nile-motifs-ar-600.webp" srcset="/assets/covers/nile-motifs-ar-600.webp 600w" sizes="(max-width:640px) 92vw, 300px" width="600" height="600" alt="غلاف زخارف النيل" decoding="async" loading="lazy"></span>
-      <span class="pbody">
-        <span class="cat">تصميم</span>
-        <h3>زخارف النيل: ٢٢ زخرفة مصرية أصلية و٦ أنماط متكررة</h3>
-        <p>زخارف أصلية مستوحاة من خطوط النيل، بصيغة SVG نظيفة وPNG بدقة 2048 بكسل، مع ترخيص تجاري.</p>
-        <span class="langs"><span>SVG + PNG</span></span>
-        <span class="price">⁦$12⁩</span>
-      </span>
-    </a>
-    <a class="card pcard reveal d2" href="/ar/products/arabic-rtl-starter/">
+<a class="card pcard reveal d2" href="/ar/products/arabic-rtl-starter/">
       <span class="pimg"><img src="/assets/covers/arabic-rtl-starter-ar-600.webp" width="600" height="600" alt="غلاف قالب عربي RTL: بداية Next.js وTailwind" decoding="async" loading="lazy"></span>
       <span class="pbody">
         <span class="cat">للمطورين</span>
@@ -982,7 +928,7 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
         <span class="price">مجاني</span>
       </span>
     </a>
-    <a class="card pcard reveal d3" href="/ar/products/arabic-claude-skills/">
+<a class="card pcard reveal d3" href="/ar/products/arabic-claude-skills/">
       <span class="pimg"><img src="/assets/covers/arabic-claude-skills-ar-600.webp" width="600" height="600" alt="غلاف مكتبة مهارات كلود بالعربية: ست مهارات جاهزة" decoding="async" loading="lazy"></span>
       <span class="pbody">
         <span class="cat">مهارات Claude</span>
@@ -992,37 +938,7 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
         <span class="price">مجاني</span>
       </span>
     </a>
-    <a class="card pcard reveal" href="/ar/products/architect-bundle/">
-      <span class="pimg"><img src="/assets/covers/architect-bundle-ar-600.webp" width="600" height="600" alt="غلاف باقة المعماري من نايلو ويف: الحاسبة وعدة Claude" decoding="async" loading="lazy"></span>
-      <span class="pbody">
-        <span class="cat">عمارة</span>
-        <h3>باقة المعماري من نايلو ويف: الحاسبة وعدة Claude</h3>
-        <p>رتّب أرقام المشروع، ثم نظّم البريف والمراجعة وتحديث العميل. المنتجان معًا بأقل بأربعة دولارات.</p>
-        <span class="langs"><span>ملفات Skill + Markdown + PDF · عربي وإنجليزي</span></span>
-        <span class="price">⁦$17⁩</span>
-      </span>
-    </a>
-    <a class="card pcard reveal d1" href="/ar/products/architect-toolkit-for-claude/">
-      <span class="pimg"><img src="/assets/covers/architect-toolkit-for-claude-ar-600.webp" width="600" height="600" alt="غلاف عدة المعماري من نايلو ويف لـ Claude: ٣ مهارات وقوالب" decoding="async" loading="lazy"></span>
-      <span class="pbody">
-        <span class="cat">عمارة</span>
-        <h3>عدة المعماري من نايلو ويف لـ Claude: ٣ مهارات وقوالب</h3>
-        <p>ثلاث مهام مكتبية متكررة في خطوات واضحة، فلا تبدأ كل مرة من نص فارغ.</p>
-        <span class="langs"><span>ملفات Skill + PDF · عربي وإنجليزي</span></span>
-        <span class="price">⁦$12⁩</span>
-      </span>
-    </a>
-    <a class="card pcard reveal d2" href="/ar/products/nilowave-architect-calculator/">
-      <span class="pimg"><img src="/assets/covers/nilowave-architect-calculator-ar-600.webp" width="600" height="600" alt="غلاف حاسبة المعماري من نايلو ويف: المساحات والتشطيب والحصر" decoding="async" loading="lazy"></span>
-      <span class="pbody">
-        <span class="cat">عمارة</span>
-        <h3>حاسبة المعماري من نايلو ويف: المساحات والتشطيب والحصر</h3>
-        <p>بداية عملية للمعماري وهو يرتب أرقام المشروع المبكرة، بالعربية والإنجليزية.</p>
-        <span class="langs"><span>HTML + PDF · عربي وإنجليزي</span></span>
-        <span class="price">⁦$9⁩</span>
-      </span>
-    </a>
-    <a class="card pcard reveal d3" href="/ar/products/video-editor-asset-pack/">
+<a class="card pcard reveal d3" href="/ar/products/video-editor-asset-pack/">
       <span class="pimg"><img src="/assets/covers/video-editor-asset-pack-ar-600.webp" width="600" height="600" alt="غلاف حزمة أدوات المونتاج: ١٢ LUT و٣٠ مؤثرًا صوتيًا و٦ انتقالات ألفا" decoding="async" loading="lazy"></span>
       <span class="pbody">
         <span class="cat">فيديو</span>
@@ -1032,7 +948,7 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
         <span class="price">⁦$12⁩</span>
       </span>
     </a>
-    <a class="card pcard reveal" href="/ar/products/budget-pricing-kit/">
+<a class="card pcard reveal" href="/ar/products/budget-pricing-kit/">
       <span class="pimg"><img src="/assets/covers/budget-pricing-kit-ar-600.webp" width="600" height="600" alt="غلاف حزمة الميزانية والتسعير للأعمال الصغيرة (جوجل شيتس وإكسل)" decoding="async" loading="lazy"></span>
       <span class="pbody">
         <span class="cat">أعمال صغيرة</span>
@@ -1042,17 +958,7 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
         <span class="price">⁦$7⁩</span>
       </span>
     </a>
-    <a class="card pcard reveal d1" href="/ar/products/arabic-presentation-templates/">
-      <span class="pimg"><img src="/assets/covers/arabic-presentation-templates-ar-600.webp" width="600" height="600" alt="غلاف قوالب عروض عربية: عرض مبيعات وتقرير وملف تعريف شركة (PowerPoint، RTL)" decoding="async" loading="lazy"></span>
-      <span class="pbody">
-        <span class="cat">عروض تقديمية</span>
-        <h3>قوالب عروض عربية: عرض مبيعات وتقرير وملف تعريف شركة (PowerPoint، RTL)</h3>
-        <p>ثلاثة عروض PowerPoint عربية جاهزة، مصممة من اليمين إلى اليسار منذ الشريحة الأولى.</p>
-        <span class="langs"><span>PowerPoint (PPTX) · عربي</span></span>
-        <span class="price">⁦$10⁩</span>
-      </span>
-    </a>
-    <a class="card pcard reveal d2" href="/ar/products/creator-content-os/">
+<a class="card pcard reveal d2" href="/ar/products/creator-content-os/">
       <span class="pimg"><img src="/assets/covers/creator-content-os-ar-600.webp" width="600" height="600" alt="غلاف نظام صانع المحتوى: تقويم محتوى ومسار فيديو وتتبع الإيراد" decoding="async" loading="lazy"></span>
       <span class="pbody">
         <span class="cat">صنّاع المحتوى</span>
@@ -1062,7 +968,7 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
         <span class="price">⁦$5⁩</span>
       </span>
     </a>
-    <a class="card pcard reveal d3" href="/ar/products/video-skills-library-sample-ar/">
+<a class="card pcard reveal d3" href="/ar/products/video-skills-library-sample-ar/">
       <span class="pimg"><img src="/assets/covers/video-skills-library-sample-ar-600.webp" srcset="/assets/covers/video-skills-library-sample-ar-320.webp 320w, /assets/covers/video-skills-library-sample-ar-600.webp 600w" sizes="(max-width:640px) 92vw, 300px" width="600" height="600" alt="غلاف مكتبة مهارات إنتاج الفيديو: العينة المجانية" decoding="async" loading="lazy"></span>
       <span class="pbody">
         <span class="cat">فيديو</span>
@@ -1072,7 +978,7 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
         <span class="price">مجاني</span>
       </span>
     </a>
-    <a class="card pcard reveal" href="/ar/products/video-skills-library-sample-en/">
+<a class="card pcard reveal" href="/ar/products/video-skills-library-sample-en/">
       <span class="pimg"><img src="/assets/covers/video-skills-library-sample-en-ar-600.webp" width="600" height="600" alt="غلاف مكتبة مهارات إنتاج الفيديو: العينة المجانية (إنجليزي)" decoding="async" loading="lazy"></span>
       <span class="pbody">
         <span class="cat">فيديو</span>
@@ -1082,7 +988,7 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
         <span class="price">مجاني</span>
       </span>
     </a>
-    <a class="card pcard reveal d1" href="/ar/products/video-skills-library-ar/">
+<a class="card pcard reveal d1" href="/ar/products/video-skills-library-ar/">
       <span class="pimg"><img src="/assets/covers/video-skills-library-ar-600.webp" srcset="/assets/covers/video-skills-library-ar-320.webp 320w, /assets/covers/video-skills-library-ar-600.webp 600w" sizes="(max-width:640px) 92vw, 300px" width="600" height="600" alt="غلاف مكتبة مهارات إنتاج الفيديو: المستوى السينمائي (عربي)" decoding="async" loading="lazy"></span>
       <span class="pbody">
         <span class="cat">فيديو</span>
@@ -1092,7 +998,7 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
         <span class="price">⁦$6⁩</span>
       </span>
     </a>
-    <a class="card pcard reveal d2" href="/ar/products/video-skills-library-en/">
+<a class="card pcard reveal d2" href="/ar/products/video-skills-library-en/">
       <span class="pimg"><img src="/assets/covers/video-skills-library-en-ar-600.webp" width="600" height="600" alt="غلاف مكتبة مهارات إنتاج الفيديو: المستوى السينمائي (إنجليزي)" decoding="async" loading="lazy"></span>
       <span class="pbody">
         <span class="cat">فيديو</span>
@@ -1102,7 +1008,7 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
         <span class="price">⁦$12⁩</span>
       </span>
     </a>
-    <a class="card pcard reveal d3" href="/ar/products/freelancer-starter-pack/">
+<a class="card pcard reveal d3" href="/ar/products/freelancer-starter-pack/">
       <span class="pimg"><img src="/assets/covers/freelancer-starter-pack-ar-600.webp" width="600" height="600" alt="غلاف حزمة بداية الفريلانسر: ٣ قوالب إكسل وجوجل شيتس" decoding="async" loading="lazy"></span>
       <span class="pbody">
         <span class="cat">فريلانسر</span>
@@ -1112,7 +1018,7 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
         <span class="price">⁦$12⁩</span>
       </span>
     </a>
-    <a class="card pcard reveal" href="/ar/products/freelance-rate-quote-calculator/">
+<a class="card pcard reveal" href="/ar/products/freelance-rate-quote-calculator/">
       <span class="pimg"><img src="/assets/covers/freelance-rate-quote-calculator-ar-600.webp" width="600" height="600" alt="غلاف حاسبة سعر الفريلانسر وعروض الأسعار: بعد رسوم المنصة وسعر الصرف والضريبة" decoding="async" loading="lazy"></span>
       <span class="pbody">
         <span class="cat">فريلانسر</span>
@@ -1122,7 +1028,7 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
         <span class="price">⁦$7⁩</span>
       </span>
     </a>
-    <a class="card pcard reveal d1" href="/ar/products/freelancer-invoice-payment-tracker/">
+<a class="card pcard reveal d1" href="/ar/products/freelancer-invoice-payment-tracker/">
       <span class="pimg"><img src="/assets/covers/freelancer-invoice-payment-tracker-ar-600.webp" width="600" height="600" alt="غلاف متتبع فواتير ومدفوعات الفريلانسر: التأخر والرسوم وأسعار الصرف" decoding="async" loading="lazy"></span>
       <span class="pbody">
         <span class="cat">فريلانسر</span>
@@ -1132,7 +1038,7 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
         <span class="price">⁦$6⁩</span>
       </span>
     </a>
-    <a class="card pcard reveal d2" href="/ar/products/global-freelancer-money-tracker/">
+<a class="card pcard reveal d2" href="/ar/products/global-freelancer-money-tracker/">
       <span class="pimg"><img src="/assets/covers/global-freelancer-money-tracker-ar-600.webp" width="600" height="600" alt="غلاف متتبع مال الفريلانسر العالمي (إكسل وجوجل شيتس)" decoding="async" loading="lazy"></span>
       <span class="pbody">
         <span class="cat">فريلانسر</span>
@@ -1142,25 +1048,7 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
         <span class="price">⁦$5⁩</span>
       </span>
     </a>
-    <a class="card pcard reveal d3" href="/ar/tools/hieroglyph-name/">
-      <span class="pimg"><img width="600" height="600" src="/assets/icons/tool-hieroglyph.svg" alt="أداة الهيروغليفي: شمس ذهبية فوق خرطوش بثلاث علامات" loading="lazy"></span>
-      <span class="pbody">
-        <span class="cat">أداة مجانية</span>
-        <h3>اكتب اسمك بالهيروغليفي</h3>
-        <p>اكتب اسمك وشاهده في خرطوش، علامة بعلامة. مجانية وبلا حساب.</p>
-        <span class="price">مجاني</span>
-      </span>
-    </a>
-      <a class="card pcard reveal d3" href="/ar/tools/egypt-map/">
-      <span class="pimg"><img width="600" height="600" src="/assets/icons/tool-egypt-map.svg" alt="خريطة مصر والنيل بالذهبي على الكحلي" loading="lazy"></span>
-      <span class="pbody">
-        <span class="cat">أداة مجانية</span>
-        <h3>مصر عبر العصور</h3>
-        <p>خريطة تفاعلية لمصر القديمة: ستة عصور وواحد وعشرون موقعًا مع صور ومصادر. بالعربية والإنجليزية. مجانية.</p>
-        <span class="price">مجاني</span>
-      </span>
-    </a>
-    <a class="card pcard reveal d3" href="/ar/course/">
+<a class="card pcard reveal d3" href="/ar/course/">
       <span class="pimg"><img src="/assets/covers/ar-course-claude-freelancer-600.webp" srcset="/assets/covers/ar-course-claude-freelancer-320.webp 320w, /assets/covers/ar-course-claude-freelancer-600.webp 600w" sizes="(max-width:640px) 92vw, 300px" width="600" height="600" alt="غلاف دورة الفريلانسر" decoding="async" loading="lazy"></span>
       <span class="pbody">
         <span class="cat">دورة</span>
@@ -1169,23 +1057,7 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
         <span class="price">مجاني</span>
       </span>
     </a>
-  </div>
-</section>
-
-<section id="free-tools">
-  <p class="kicker reveal">أدوات مجانية</p>
-  <h2 class="reveal d1">أربع أدوات. بلا حساب وبلا دفع.</h2>
-  <p class="lede reveal d2">أدوات عاملة من Nilowave. تفتحها من المتصفح، وتثبّتها إن أردت، بلا مقابل.</p>
-  <div class="grid reveal d2">
-    <a class="card pcard reveal d1" href="/ar/nilo-cars/">
-      <span class="pbody">
-        <span class="cat">أداة مجانية</span>
-        <h3>Nilo Cars</h3>
-        <p>بنزين وصيانة وأعطال ومشاوير عربيتك، مع سعر بيع عادل.</p>
-        <span class="price">مجاني</span>
-      </span>
-    </a>
-    <a class="card pcard reveal d2" href="/ar/nilo-courses/">
+<a class="card pcard reveal d2" href="/ar/nilo-courses/">
       <span class="pbody">
         <span class="cat">أداة مجانية</span>
         <h3>Nilo Courses</h3>
@@ -1193,15 +1065,7 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
         <span class="price">مجاني</span>
       </span>
     </a>
-    <a class="card pcard reveal d3" href="https://nilowave.pages.dev/ar/nilo-finishes/">
-      <span class="pbody">
-        <span class="cat">أداة مجانية</span>
-        <h3>Nilo Finishes</h3>
-        <p>حساب كميات التشطيب وأسعار البنود لمشروعك.</p>
-        <span class="price">مجاني</span>
-      </span>
-    </a>
-    <a class="card pcard reveal d1" href="https://nilowave.pages.dev/ar/nilo-freelance/">
+<a class="card pcard reveal d1" href="https://nilowave.pages.dev/ar/nilo-freelance/">
       <span class="pbody">
         <span class="cat">أداة مجانية</span>
         <h3>Nilo Freelance</h3>
@@ -1210,7 +1074,164 @@ html.js .reveal,html.js .reveal.d1,html.js .reveal.d2,html.js .reveal.d3{opacity
       </span>
     </a>
   </div>
-  <p class="alltools"><a href="/ar/tools/">كل الأدوات المجانية <span aria-hidden="true">←</span></a></p>
+</section>
+<section class="cat-group" id="architects">
+  <h3 class="cat-h reveal">معماريين ومصممين</h3>
+  <p class="cat-lede reveal d1">أرقام وملخصات وعروض للمعمار والديكور.</p>
+  <div class="grid reveal d2" data-section="architects">
+<a class="card pcard reveal d1" href="/ar/products/arabic-business-set/">
+      <span class="pimg"><img src="/assets/covers/arabic-business-set-ar-600.webp" width="600" height="600" alt="باقة الأعمال العربية: تواصل اجتماعي وعروض تقديمية cover" decoding="async" loading="eager" fetchpriority="high"></span>
+      <span class="pbody">
+        <span class="cat">حزمة</span>
+        <h3>باقة الأعمال العربية: تواصل اجتماعي وعروض تقديمية</h3>
+        <p>عشرون تصميمًا عربيًا جاهزًا للنشر وثلاثة عروض عربية.</p>
+        <span class="langs"><span>PowerPoint + PNG + HTML · عربي</span></span>
+        <span class="price">⁦$15⁩</span>
+      </span>
+    </a>
+<a class="card pcard reveal d3" href="/ar/products/arabic-social-media-kit/">
+      <span class="pimg"><img src="/assets/covers/ar-arabic-social-media-kit-600.webp" srcset="/assets/covers/ar-arabic-social-media-kit-320.webp 320w, /assets/covers/ar-arabic-social-media-kit-600.webp 600w" sizes="(max-width:640px) 92vw, 300px" width="600" height="600" alt="غلاف حزمة التواصل الاجتماعي العربية" decoding="async" loading="lazy"><span class="myt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.6 3.4C4 8 4 16 7.6 20.6"/><path d="M7.6 3.4v17.2"/><path d="M6.4 12h13.8"/><path d="M17.4 9.6 20.2 12l-2.8 2.4"/><path d="M6.4 12 3.6 10.2M6.4 12 3.6 13.8"/></svg></span></span>
+      <span class="pbody">
+        <span class="cat">وسائل التواصل</span>
+        <h3>حزمة التواصل الاجتماعي العربية</h3>
+        <p>٢٠ تصميمًا عربيًا جاهزًا للنشر على إنستجرام وفيسبوك ولينكدإن، مع محرر يعمل من المتصفح.</p>
+        <span class="langs"><span>PNG + HTML + PDF · عربي</span></span>
+        <span class="price">⁦$9⁩</span>
+      </span>
+    </a>
+<a class="card pcard reveal" href="/ar/products/architect-bundle/">
+      <span class="pimg"><img src="/assets/covers/architect-bundle-ar-600.webp" width="600" height="600" alt="غلاف باقة المعماري من نايلو ويف: الحاسبة وعدة Claude" decoding="async" loading="lazy"></span>
+      <span class="pbody">
+        <span class="cat">عمارة</span>
+        <h3>باقة المعماري من نايلو ويف: الحاسبة وعدة Claude</h3>
+        <p>رتّب أرقام المشروع، ثم نظّم البريف والمراجعة وتحديث العميل. المنتجان معًا بأقل بأربعة دولارات.</p>
+        <span class="langs"><span>ملفات Skill + Markdown + PDF · عربي وإنجليزي</span></span>
+        <span class="price">⁦$17⁩</span>
+      </span>
+    </a>
+<a class="card pcard reveal d1" href="/ar/products/architect-toolkit-for-claude/">
+      <span class="pimg"><img src="/assets/covers/architect-toolkit-for-claude-ar-600.webp" width="600" height="600" alt="غلاف عدة المعماري من نايلو ويف لـ Claude: ٣ مهارات وقوالب" decoding="async" loading="lazy"></span>
+      <span class="pbody">
+        <span class="cat">عمارة</span>
+        <h3>عدة المعماري من نايلو ويف لـ Claude: ٣ مهارات وقوالب</h3>
+        <p>ثلاث مهام مكتبية متكررة في خطوات واضحة، فلا تبدأ كل مرة من نص فارغ.</p>
+        <span class="langs"><span>ملفات Skill + PDF · عربي وإنجليزي</span></span>
+        <span class="price">⁦$12⁩</span>
+      </span>
+    </a>
+<a class="card pcard reveal d2" href="/ar/products/nilowave-architect-calculator/">
+      <span class="pimg"><img src="/assets/covers/nilowave-architect-calculator-ar-600.webp" width="600" height="600" alt="غلاف حاسبة المعماري من نايلو ويف: المساحات والتشطيب والحصر" decoding="async" loading="lazy"></span>
+      <span class="pbody">
+        <span class="cat">عمارة</span>
+        <h3>حاسبة المعماري من نايلو ويف: المساحات والتشطيب والحصر</h3>
+        <p>بداية عملية للمعماري وهو يرتب أرقام المشروع المبكرة، بالعربية والإنجليزية.</p>
+        <span class="langs"><span>HTML + PDF · عربي وإنجليزي</span></span>
+        <span class="price">⁦$9⁩</span>
+      </span>
+    </a>
+<a class="card pcard reveal d1" href="/ar/products/arabic-presentation-templates/">
+      <span class="pimg"><img src="/assets/covers/arabic-presentation-templates-ar-600.webp" width="600" height="600" alt="غلاف قوالب عروض عربية: عرض مبيعات وتقرير وملف تعريف شركة (PowerPoint، RTL)" decoding="async" loading="lazy"></span>
+      <span class="pbody">
+        <span class="cat">عروض تقديمية</span>
+        <h3>قوالب عروض عربية: عرض مبيعات وتقرير وملف تعريف شركة (PowerPoint، RTL)</h3>
+        <p>ثلاثة عروض PowerPoint عربية جاهزة، مصممة من اليمين إلى اليسار منذ الشريحة الأولى.</p>
+        <span class="langs"><span>PowerPoint (PPTX) · عربي</span></span>
+        <span class="price">⁦$10⁩</span>
+      </span>
+    </a>
+<a class="card pcard reveal d3" href="https://nilowave.pages.dev/ar/nilo-finishes/">
+      <span class="pbody">
+        <span class="cat">أداة مجانية</span>
+        <h3>Nilo Finishes</h3>
+        <p>حساب كميات التشطيب وأسعار البنود لمشروعك.</p>
+        <span class="price">مجاني</span>
+      </span>
+    </a>
+  </div>
+</section>
+<section class="cat-group" id="egypt">
+  <h3 class="cat-h reveal">أدوات وثقافة مصرية</h3>
+  <p class="cat-lede reveal d1">مصنوعة في القاهرة، لكل اللي عايز النيل في شغله.</p>
+  <div class="grid reveal d2" data-section="egypt">
+<a class="card pcard reveal d1" href="/ar/products/eid-pack/">
+      <span class="pimg"><img src="/assets/covers/eid-pack-ar-600.webp" srcset="/assets/covers/eid-pack-ar-320.webp 320w, /assets/covers/eid-pack-ar-600.webp 600w" sizes="(max-width:640px) 92vw, 300px" width="600" height="600" alt="غلاف هدية العيد" decoding="async" loading="eager" fetchpriority="high"></span>
+      <span class="pbody">
+        <span class="cat">طباعة</span>
+        <h3>هدية العيد: ٣٦ صفحة A4 جاهزة للطباعة</h3>
+        <p>كروت معايدة وفوانيس ورقية وبانرات وبطاقات هدايا. اطبع وقصّ وأهدِ.</p>
+        <span class="langs"><span>PDF · عربي وإنجليزي</span></span>
+        <span class="price">⁦$7⁩</span>
+      </span>
+    </a>
+<a class="card pcard reveal d2" href="/ar/products/egyptian-scene-plates/">
+      <span class="pimg"><img src="/assets/covers/egyptian-scene-plates-600.webp" srcset="/assets/covers/egyptian-scene-plates-320.webp 320w, /assets/covers/egyptian-scene-plates-600.webp 600w" sizes="(max-width:640px) 92vw, 300px" width="600" height="600" alt="غلاف لوحات مشاهد مصرية" decoding="async" loading="lazy"></span>
+      <span class="pbody">
+        <span class="cat">فيديو</span>
+        <h3>لوحات مشاهد مصرية: ٤٠ لوحة و٥٦ مقطعًا</h3>
+        <p>أربعون مشهدًا سينمائيًا لمصر القديمة بدقة 1080p، في خمسة فصول، مع ترخيص تجاري.</p>
+        <span class="langs"><span>MP4 1080p</span></span>
+        <span class="price">⁦$39⁩</span>
+      </span>
+    </a>
+<a class="card pcard reveal d2" href="/ar/products/wedding-budget-planner/">
+      <span class="pimg"><img src="/assets/covers/ar-wedding-budget-planner-600.webp" srcset="/assets/covers/ar-wedding-budget-planner-320.webp 320w, /assets/covers/ar-wedding-budget-planner-600.webp 600w" sizes="(max-width:640px) 92vw, 300px" width="600" height="600" alt="غلاف مخطط ميزانية الفرح والمعازيم" decoding="async" loading="lazy"><span class="myt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21.4v-5.6"/><path d="M10.4 21.4h3.2"/><path d="M8.2 15.8V8.4a3.8 3.8 0 0 1 7.6 0v7.4"/><path d="M8.2 9.9h7.6M8.2 12.1h7.6M8.2 14.2h7.6"/><path d="M10.2 4.6h3.6"/></svg></span></span>
+      <span class="pbody">
+        <span class="cat">تخطيط</span>
+        <h3>مخطط ميزانية الفرح والمعازيم</h3>
+        <p>الميزانية وقائمة المدعوين وتوزيع الطاولات والمدفوعات وقائمة المهام في ملف واحد. نسختان: إنجليزية وعربية.</p>
+        <span class="langs"><span>إكسل (.xlsx) + PDF · عربي وإنجليزي</span></span>
+        <span class="price">⁦$9⁩</span>
+      </span>
+    </a>
+<a class="card pcard reveal d1" href="/ar/products/games-of-the-pharaohs/">
+      <span class="pimg"><img src="/assets/covers/games-of-the-pharaohs-ar-600.webp" width="600" height="600" alt="غلاف ألعاب الفراعنة: أربع ألعاب مصرية قديمة للطباعة" decoding="async" loading="lazy"></span>
+      <span class="pbody">
+        <span class="cat">ألعاب</span>
+        <h3>ألعاب الفراعنة: أربع ألعاب مصرية قديمة للطباعة</h3>
+        <p>أربع ألعاب لعبها المصريون القدماء، أعيد بناؤها لطاولة المطبخ. اطبع وقصّ والعب في نحو عشر دقائق.</p>
+        <span class="langs"><span>PDF · A4 · عربي وإنجليزي</span></span>
+        <span class="price">⁦$9⁩</span>
+      </span>
+    </a>
+<a class="card pcard reveal d1" href="/ar/products/nile-motifs/">
+      <span class="pimg"><img src="/assets/covers/nile-motifs-ar-600.webp" srcset="/assets/covers/nile-motifs-ar-600.webp 600w" sizes="(max-width:640px) 92vw, 300px" width="600" height="600" alt="غلاف زخارف النيل" decoding="async" loading="lazy"></span>
+      <span class="pbody">
+        <span class="cat">تصميم</span>
+        <h3>زخارف النيل: ٢٢ زخرفة مصرية أصلية و٦ أنماط متكررة</h3>
+        <p>زخارف أصلية مستوحاة من خطوط النيل، بصيغة SVG نظيفة وPNG بدقة 2048 بكسل، مع ترخيص تجاري.</p>
+        <span class="langs"><span>SVG + PNG</span></span>
+        <span class="price">⁦$12⁩</span>
+      </span>
+    </a>
+<a class="card pcard reveal d3" href="/ar/tools/hieroglyph-name/">
+      <span class="pimg"><img width="600" height="600" src="/assets/icons/tool-hieroglyph.svg" alt="أداة الهيروغليفي: شمس ذهبية فوق خرطوش بثلاث علامات" loading="lazy"></span>
+      <span class="pbody">
+        <span class="cat">أداة مجانية</span>
+        <h3>اكتب اسمك بالهيروغليفي</h3>
+        <p>اكتب اسمك وشاهده في خرطوش، علامة بعلامة. مجانية وبلا حساب.</p>
+        <span class="price">مجاني</span>
+      </span>
+    </a>
+<a class="card pcard reveal d3" href="/ar/tools/egypt-map/">
+      <span class="pimg"><img width="600" height="600" src="/assets/icons/tool-egypt-map.svg" alt="خريطة مصر والنيل بالذهبي على الكحلي" loading="lazy"></span>
+      <span class="pbody">
+        <span class="cat">أداة مجانية</span>
+        <h3>مصر عبر العصور</h3>
+        <p>خريطة تفاعلية لمصر القديمة: ستة عصور وواحد وعشرون موقعًا مع صور ومصادر. بالعربية والإنجليزية. مجانية.</p>
+        <span class="price">مجاني</span>
+      </span>
+    </a>
+<a class="card pcard reveal d1" href="/ar/nilo-cars/">
+      <span class="pbody">
+        <span class="cat">أداة مجانية</span>
+        <h3>Nilo Cars</h3>
+        <p>بنزين وصيانة وأعطال ومشاوير عربيتك، مع سعر بيع عادل.</p>
+        <span class="price">مجاني</span>
+      </span>
+    </a>
+  </div>
+</section>
+<p class="alltools"><a href="/ar/tools/">كل الأدوات المجانية <span aria-hidden="true">←</span></a></p>
 </section>
 <section class="fba-sec" id="fba" aria-labelledby="fba-h">
   <h2 class="fba-h" id="fba-h">من ورقة سادة إلى ملف جاهز</h2>

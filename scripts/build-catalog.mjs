@@ -28,9 +28,13 @@ const strip = (h) => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 function cards(html) {
   // every card starts with either an <a class="card pcard"> or a <div class="card pcard">
+  const marks = [...html.matchAll(/<(?:a|div) class="card pcard/g)].map((m) => m.index);
+  const secs = [...html.matchAll(/data-section="([a-z]+)"/g)].map((m) => ({ at: m.index, id: m[1] }));
   const parts = html.split(/(?=<(?:a|div) class="card pcard)/).slice(1);
   const out = [];
-  for (const p of parts) {
+  for (const [i, p] of parts.entries()) {
+    let section = null;
+    for (const s2 of secs) if (s2.at < marks[i]) section = s2.id;
     const head = p.match(/^<(a|div) class="card pcard[^"]*"(?: href="([^"]+)")?/);
     if (!head) continue;
     const inner = p.match(/href="([^"]+)"/);
@@ -42,6 +46,7 @@ function cards(html) {
       category: cat ? strip(cat[1]) : '',
       title: h3 ? strip(h3[1]) : '',
       price: price ? strip(price[1]).replace(/[\u2066\u2069\u200e\u200f]/g, '') : '',
+      section,
     });
   }
   return out;
@@ -82,6 +87,7 @@ const entries = [...byslug.values()].map((r) => ({
   category_en: r.en ? r.en.category : null,
   category_ar: r.ar ? r.ar.category : null,
   price: r.en ? r.en.price : r.ar ? r.ar.price : null,
+  section: (r.en && r.en.section) || (r.ar && r.ar.section) || null,
 }));
 
 const isSoon = (p) => /^(قريبًا|coming soon)$/i.test(p || '');
@@ -101,6 +107,11 @@ const data = {
     free: free.length,
     coming_soon: soon.length,
     other: other.length,
+    by_section: entries.reduce((a, e) => {
+      const k = e.section || 'unassigned';
+      a[k] = (a[k] || 0) + 1;
+      return a;
+    }, {}),
   },
   entries,
 };
@@ -112,6 +123,16 @@ if (check) {
   if (read(OUT) !== json) problems.push(`${OUT} is out of date`);
 } else {
   write(OUT, json);
+}
+
+// stamp the per-section counts in the catalog pages
+for (const page of Object.values(PAGES)) {
+  let html = read(page);
+  const before = html;
+  html = html.replace(/(<span data-section-count="([a-z]+)">)(\d+)(<\/span>)/g, (m, a, key, n, b) =>
+    a + (data.counts.by_section[key] || 0) + b);
+  if (check) { if (html !== before) problems.push(`${page} states a stale section count`); }
+  else if (html !== before) write(page, html);
 }
 
 // stamp the count into every page that states it
