@@ -37,14 +37,14 @@ a.sf-link:hover{border-color:var(--gold);box-shadow:0 2px 12px rgba(201,162,75,.
 a.sf-link .ic{width:18px;height:18px;color:var(--gold);flex-shrink:0}
 a.sf-link b{display:block;font-size:13px;line-height:1.35}
 a.sf-link small{display:block;font-size:11px;color:var(--mute)}
-.sf-brand{margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);text-align:center;font-size:11.5px;line-height:1.8}
+.sf-brand{margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);text-align:center;font-size:12px;line-height:1.8}
 .sf-tag{display:block;color:var(--gold2);font-style:italic}
 .main{flex:1;min-width:0;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .top{display:flex;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}
 .brand-m{display:flex;align-items:center;gap:8px}.brand-m b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.4rem;letter-spacing:.04em}
 .content{padding:18px 16px;max-width:1000px;margin:0 auto}
 .tabbar{position:fixed;inset-inline:0;bottom:0;display:flex;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:10}
-.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;color:var(--mute);font-size:11.5px;font-weight:600}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;color:var(--mute);font-size:12px;font-weight:600}
 .tab.active{color:var(--gold)}
 .tab-home .ic{position:relative;top:-16px;width:46px;height:46px;padding:11px;box-sizing:border-box;border-radius:50%;background:var(--gold);color:#0B1220;border:2px solid var(--panel);box-shadow:0 6px 14px rgba(0,0,0,.4)}
 .tab-home span{margin-top:-12px}
@@ -251,7 +251,7 @@ body.is-print #toast{display:none}
 body:has(.upd-banner) #app{padding-top:46px}
 
 /* v5 navigation bar + drawer + global search */
-.nav-grp{margin:14px 8px 4px;font-size:11.5px;font-weight:700;letter-spacing:.05em;color:var(--mute)}
+.nav-grp{margin:14px 8px 4px;font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--mute)}
 .iconbtn{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font-size:18px;flex:none}
 .iconbtn:hover{color:var(--gold)}
 .top{gap:8px}
