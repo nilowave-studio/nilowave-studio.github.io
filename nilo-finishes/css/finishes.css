@@ -230,9 +230,9 @@ textarea{font:inherit;color:var(--text);background:var(--panel2);border:1px soli
 .afoot .af-body{padding:14px 16px 4px}
 .afoot .af-brand{display:inline-flex;align-items:center;gap:8px}
 .afoot .af-brand b{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;letter-spacing:.04em;color:var(--white-v,#f5f7fb)}
-.afoot .af-brand small{color:var(--mist-v,#93a1b8);font-size:.72rem}
-.afoot .af-tag{margin:4px 0 8px;color:var(--gold-v,#c9a24b);font-size:.66rem;letter-spacing:.2em}
-.afoot .af-by{margin:0;font-size:.72rem}
+.afoot .af-brand small{color:var(--mist-v,#93a1b8);font-size:max(12px,.72rem)}
+.afoot .af-tag{margin:4px 0 8px;color:var(--gold-v,#c9a24b);font-size:max(12px,.66rem);letter-spacing:.2em}
+.afoot .af-by{margin:0;font-size:max(12px,.72rem)}
 .afoot .af-by a{color:var(--gold-v,#c9a24b);text-decoration:none}
 
 /* v1.25.8 — wet paint: strokes that follow the finger or cursor, then dry and fade */
