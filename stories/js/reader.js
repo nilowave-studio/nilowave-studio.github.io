@@ -55,7 +55,7 @@
       /* the copy of the page on screen has to be taken before the new one is drawn */
       var leaving = (current && window.NwMotion) ? NwMotion.snap(canvas) : null;
       current = res.canvas;
-      label = "nilowave · " + (res.session.sid || "") + " · " + (res.session.clock || "");
+      label = [(res.session.sid || ""), (res.session.clock || "")].filter(Boolean).join(" · ");
       say("");
       if (lamp) lamp.hide();
       render();
