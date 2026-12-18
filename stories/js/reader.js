@@ -1,5 +1,5 @@
-/* Story reader. Pages arrive as signed tile fragments, are composited on canvas with a
-   per-session watermark, and the canvas is wiped whenever the tab loses focus. */
+/* Story reader. Pages arrive as tile fragments, are composited on canvas with a
+   session id on the element, and the canvas is wiped whenever the tab loses focus. */
 (function () {
   "use strict";
   var EP = document.body.getAttribute("data-ep") || "";
@@ -11,7 +11,7 @@
   var btnNext = document.getElementById("rd-next");
   var countEl = document.getElementById("rd-count");
   var total = parseInt(document.body.getAttribute("data-pages") || "0", 10);
-  var page = 1, current = null, busy = false, label = "";
+  var page = 1, current = null, busy = false;
   var lamp = window.NwMotion ? NwMotion.lamp(stage) : null;
 
   function say(t) {
@@ -36,7 +36,7 @@
 
   function render() {
     if (!current || blank.classList.contains("on")) return;
-    NwTiles.paint(canvas, current, { label: label });
+    NwTiles.paint(canvas, current);
   }
 
   function show(n) {
@@ -55,7 +55,8 @@
       /* the copy of the page on screen has to be taken before the new one is drawn */
       var leaving = (current && window.NwMotion) ? NwMotion.snap(canvas) : null;
       current = res.canvas;
-      label = [(res.session.sid || ""), (res.session.clock || "")].filter(Boolean).join(" · ");
+      /* the session id stays on the element for support, never on the page */
+      if (canvas.dataset) { canvas.dataset.session = res.session.sid || ""; canvas.dataset.clock = res.session.clock || ""; }
       say("");
       if (lamp) lamp.hide();
       render();

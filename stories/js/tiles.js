@@ -77,21 +77,6 @@
     return job;
   }
 
-  function watermark(ctx, x, y, w, h, label) {
-    /* The artwork already carries the brand, so this corner holds the reader's
-       session identity instead of a second stamp. */
-    if (!label) return;
-    ctx.save();
-    ctx.globalAlpha = 0.12;
-    ctx.fillStyle = "#ffffff";
-    ctx.textAlign = "right";
-    ctx.textBaseline = "bottom";
-    ctx.font = "600 " + Math.max(9, Math.round(w / 78)) + 'px Inter, system-ui, sans-serif';
-    if (ctx.letterSpacing !== undefined) ctx.letterSpacing = "1px";
-    ctx.fillText(label, x + w - Math.round(w * 0.022), y + h - Math.round(h * 0.016));
-    ctx.restore();
-  }
-
   function paint(canvas, pageCanvas, opts) {
     opts = opts || {};
     var dpr = Math.min(2, global.devicePixelRatio || 1);
@@ -107,7 +92,6 @@
     var dx = Math.round((canvas.width - w) / 2), dy = Math.round((canvas.height - h) / 2);
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(pageCanvas, dx, dy, w, h);
-    if (opts.label) watermark(ctx, dx, dy, w, h, opts.label);
     return { x: dx, y: dy, w: w, h: h };
   }
 
