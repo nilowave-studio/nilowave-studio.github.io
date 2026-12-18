@@ -77,8 +77,10 @@
     return job;
   }
 
-  function watermark(ctx, x, y, w, h) {
-    /* one quiet mark in the corner: the page itself is the product, not the stamp */
+  function watermark(ctx, x, y, w, h, label) {
+    /* The artwork already carries the brand, so this corner holds the reader's
+       session identity instead of a second stamp. */
+    if (!label) return;
     ctx.save();
     ctx.globalAlpha = 0.12;
     ctx.fillStyle = "#ffffff";
@@ -86,7 +88,7 @@
     ctx.textBaseline = "bottom";
     ctx.font = "600 " + Math.max(9, Math.round(w / 78)) + 'px Inter, system-ui, sans-serif';
     if (ctx.letterSpacing !== undefined) ctx.letterSpacing = "1px";
-    ctx.fillText("NILOWAVE", x + w - Math.round(w * 0.022), y + h - Math.round(h * 0.016));
+    ctx.fillText(label, x + w - Math.round(w * 0.022), y + h - Math.round(h * 0.016));
     ctx.restore();
   }
 
