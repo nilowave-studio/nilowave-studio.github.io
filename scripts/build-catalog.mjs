@@ -41,12 +41,15 @@ function cards(html) {
     const cat = p.match(/class="cat">([\s\S]*?)</);
     const h3 = p.match(/<h3[^>]*>([\s\S]*?)<\/h3>/);
     const price = p.match(/class="(?:price|badge)">([\s\S]*?)</);
+    const specs = [...p.matchAll(/<span class="langs"><span>([\s\S]*?)<\/span>/g)].map((m) => strip(m[1]));
+    const spec = specs.find((t) => t && !/^(Read it in|اقرأه بـ)$/i.test(t)) || null;
     out.push({
       href: head[2] || (inner ? inner[1] : null),
       category: cat ? strip(cat[1]) : '',
       title: h3 ? strip(h3[1]) : '',
       price: price ? strip(price[1]).replace(/[\u2066\u2069\u200e\u200f]/g, '') : '',
       section,
+      spec,
     });
   }
   return out;
@@ -88,6 +91,8 @@ const entries = [...byslug.values()].map((r) => ({
   category_ar: r.ar ? r.ar.category : null,
   price: r.en ? r.en.price : r.ar ? r.ar.price : null,
   section: (r.en && r.en.section) || (r.ar && r.ar.section) || null,
+  spec_en: r.en ? r.en.spec : null,
+  spec_ar: r.ar ? r.ar.spec : null,
 }));
 
 const isSoon = (p) => /^(قريبًا|coming soon)$/i.test(p || '');

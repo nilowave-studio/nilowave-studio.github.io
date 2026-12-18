@@ -24,7 +24,9 @@
       "category_en": "Bundle",
       "category_ar": "حزمة",
       "price": "$18",
-      "section": "freelancers"
+      "section": "freelancers",
+      "spec_en": "PDF + Skill ZIPs · AR",
+      "spec_ar": "PDF + ملفات Skill · عربي"
     },
     {
       "slug": "/products/creator-channel-set",
@@ -35,7 +37,9 @@
       "category_en": "Bundle",
       "category_ar": "حزمة",
       "price": "$9",
-      "section": "freelancers"
+      "section": "freelancers",
+      "spec_en": "Excel + Google Sheets",
+      "spec_ar": "إكسل + جوجل شيتس"
     },
     {
       "slug": "/products/claude-skills-kit",
@@ -46,7 +50,9 @@
       "category_en": "Skills",
       "category_ar": "مهارات",
       "price": "$19",
-      "section": "freelancers"
+      "section": "freelancers",
+      "spec_en": "Skill ZIPs + PDF",
+      "spec_ar": "ملفات Skill + PDF"
     },
     {
       "slug": "/products/etsy-seller-profit-tracker",
@@ -57,7 +63,9 @@
       "category_en": "Trackers",
       "category_ar": "متتبعات",
       "price": "$8",
-      "section": "freelancers"
+      "section": "freelancers",
+      "spec_en": "Excel + Google Sheets",
+      "spec_ar": "إكسل + جوجل شيتس"
     },
     {
       "slug": "/products/youtube-creator-income-tracker",
@@ -68,7 +76,9 @@
       "category_en": "Creators",
       "category_ar": "صنّاع المحتوى",
       "price": "$7",
-      "section": "freelancers"
+      "section": "freelancers",
+      "spec_en": "Excel + Google Sheets",
+      "spec_ar": "إكسل + جوجل شيتس"
     },
     {
       "slug": "/products/rideshare-driver-tracker",
@@ -79,7 +89,9 @@
       "category_en": "Trackers",
       "category_ar": "متتبعات",
       "price": "$6",
-      "section": "freelancers"
+      "section": "freelancers",
+      "spec_en": "Excel + Google Sheets",
+      "spec_ar": "إكسل + جوجل شيتس"
     },
     {
       "slug": "/products/cv-cover-letter-pack",
@@ -90,7 +102,9 @@
       "category_en": "Career",
       "category_ar": "توظيف",
       "price": "$5",
-      "section": "freelancers"
+      "section": "freelancers",
+      "spec_en": "Word + Google Docs + PDF · EN + AR",
+      "spec_ar": "Word + Google Docs + PDF · عربي وإنجليزي"
     },
     {
       "slug": "/products/claude-workbook",
@@ -101,7 +115,9 @@
       "category_en": "Free",
       "category_ar": "مجاني",
       "price": "Free",
-      "section": "freelancers"
+      "section": "freelancers",
+      "spec_en": "PDF + Skill file",
+      "spec_ar": "PDF + ملف Skill"
     },
     {
       "slug": "/products/arabic-rtl-starter",
@@ -112,7 +128,9 @@
       "category_en": "Developers",
       "category_ar": "للمطورين",
       "price": "Free",
-      "section": "freelancers"
+      "section": "freelancers",
+      "spec_en": "Next.js project + PDF · AR",
+      "spec_ar": "مشروع Next.js + PDF · عربي"
     },
     {
       "slug": "/products/arabic-claude-skills",
@@ -123,7 +141,9 @@
       "category_en": "Claude Skills",
       "category_ar": "مهارات Claude",
       "price": "Free",
-      "section": "freelancers"
+      "section": "freelancers",
+      "spec_en": "Skill ZIPs + PDF · AR",
+      "spec_ar": "ملفات Skill + PDF · عربي"
     },
     {
       "slug": "/products/app-starter-kit",
@@ -134,7 +154,9 @@
       "category_en": "Starter kit",
       "category_ar": "عدة بدء",
       "price": "Coming soon",
-      "section": "freelancers"
+      "section": "freelancers",
+      "spec_en": null,
+      "spec_ar": null
     },
     {
       "slug": "/products/video-editor-asset-pack",
@@ -145,7 +167,9 @@
       "category_en": "Video",
       "category_ar": "فيديو",
       "price": "$12",
-      "section": "freelancers"
+      "section": "freelancers",
+      "spec_en": "LUTs + SFX + PNG",
+      "spec_ar": "LUT + مؤثرات صوتية + PNG"
     },
     {
       "slug": "/products/budget-pricing-kit",
@@ -156,7 +180,9 @@
       "category_en": "Small business",
       "category_ar": "أعمال صغيرة",
       "price": "$7",
-      "section": "freelancers"
+      "section": "freelancers",
+      "spec_en": "Excel + Google Sheets + PDF",
+      "spec_ar": "إكسل + جوجل شيتس + PDF"
     },
     {
       "slug": "/products/creator-content-os",
@@ -167,7 +193,9 @@
       "category_en": "Creators",
       "category_ar": "صنّاع المحتوى",
       "price": "$5",
-      "section": "freelancers"
+      "section": "freelancers",
+      "spec_en": "Excel + Google Sheets + PDF",
+      "spec_ar": "إكسل + جوجل شيتس + PDF"
     },
     {
       "slug": "/products/video-skills-library-sample-ar",
@@ -178,7 +206,9 @@
       "category_en": "Video",
       "category_ar": "فيديو",
       "price": "Free",
-      "section": "freelancers"
+      "section": "freelancers",
+      "spec_en": "PDF · AR",
+      "spec_ar": "PDF · عربي"
     },
     {
       "slug": "/products/video-skills-library-sample-en",
@@ -189,7 +219,9 @@
       "category_en": "Video",
       "category_ar": "فيديو",
       "price": "Free",
-      "section": "freelancers"
+      "section": "freelancers",
+      "spec_en": "PDF · EN",
+      "spec_ar": "PDF · إنجليزي"
     },
     {
       "slug": "/products/video-skills-library-ar",
@@ -200,7 +232,9 @@
       "category_en": "Video",
       "category_ar": "فيديو",
       "price": "$6",
-      "section": "freelancers"
+      "section": "freelancers",
+      "spec_en": "PDF · AR",
+      "spec_ar": "PDF · عربي"
     },
     {
       "slug": "/products/video-skills-library-en",
@@ -211,7 +245,9 @@
       "category_en": "Video",
       "category_ar": "فيديو",
       "price": "$12",
-      "section": "freelancers"
+      "section": "freelancers",
+      "spec_en": "PDF · EN",
+      "spec_ar": "PDF · إنجليزي"
     },
     {
       "slug": "/products/freelancer-starter-pack",
@@ -222,7 +258,9 @@
       "category_en": "Freelancers",
       "category_ar": "فريلانسر",
       "price": "$12",
-      "section": "freelancers"
+      "section": "freelancers",
+      "spec_en": "Excel + Google Sheets + PDF",
+      "spec_ar": "إكسل + جوجل شيتس + PDF"
     },
     {
       "slug": "/products/freelance-rate-quote-calculator",
@@ -233,7 +271,9 @@
       "category_en": "Freelancers",
       "category_ar": "فريلانسر",
       "price": "$7",
-      "section": "freelancers"
+      "section": "freelancers",
+      "spec_en": "Excel + Google Sheets + PDF",
+      "spec_ar": "إكسل + جوجل شيتس + PDF"
     },
     {
       "slug": "/products/freelancer-invoice-payment-tracker",
@@ -244,7 +284,9 @@
       "category_en": "Freelancers",
       "category_ar": "فريلانسر",
       "price": "$6",
-      "section": "freelancers"
+      "section": "freelancers",
+      "spec_en": "Excel + Google Sheets + PDF",
+      "spec_ar": "إكسل + جوجل شيتس + PDF"
     },
     {
       "slug": "/products/global-freelancer-money-tracker",
@@ -255,7 +297,9 @@
       "category_en": "Freelancers",
       "category_ar": "فريلانسر",
       "price": "$5",
-      "section": "freelancers"
+      "section": "freelancers",
+      "spec_en": "Excel + Google Sheets + PDF",
+      "spec_ar": "إكسل + جوجل شيتس + PDF"
     },
     {
       "slug": "/course",
@@ -266,7 +310,9 @@
       "category_en": "Course",
       "category_ar": "دورة",
       "price": "Free",
-      "section": "freelancers"
+      "section": "freelancers",
+      "spec_en": null,
+      "spec_ar": null
     },
     {
       "slug": "/nilo-courses",
@@ -277,7 +323,9 @@
       "category_en": "Free tool",
       "category_ar": "أداة مجانية",
       "price": "Free",
-      "section": "freelancers"
+      "section": "freelancers",
+      "spec_en": null,
+      "spec_ar": null
     },
     {
       "slug": "/nilo-freelance",
@@ -288,7 +336,9 @@
       "category_en": "Free tool",
       "category_ar": "أداة مجانية",
       "price": "Free",
-      "section": "freelancers"
+      "section": "freelancers",
+      "spec_en": null,
+      "spec_ar": null
     },
     {
       "slug": "/products/arabic-business-set",
@@ -299,7 +349,9 @@
       "category_en": "Bundle",
       "category_ar": "حزمة",
       "price": "$15",
-      "section": "architects"
+      "section": "architects",
+      "spec_en": "PowerPoint + PNG + HTML · AR",
+      "spec_ar": "PowerPoint + PNG + HTML · عربي"
     },
     {
       "slug": "/products/arabic-social-media-kit",
@@ -310,7 +362,9 @@
       "category_en": "Social Media",
       "category_ar": "وسائل التواصل",
       "price": "$9",
-      "section": "architects"
+      "section": "architects",
+      "spec_en": "PNG + HTML + PDF · AR",
+      "spec_ar": "PNG + HTML + PDF · عربي"
     },
     {
       "slug": "/products/architect-bundle",
@@ -321,7 +375,9 @@
       "category_en": "Architecture",
       "category_ar": "عمارة",
       "price": "$17",
-      "section": "architects"
+      "section": "architects",
+      "spec_en": "Skill ZIPs + Markdown + PDF · EN + AR",
+      "spec_ar": "ملفات Skill + Markdown + PDF · عربي وإنجليزي"
     },
     {
       "slug": "/products/architect-toolkit-for-claude",
@@ -332,7 +388,9 @@
       "category_en": "Architecture",
       "category_ar": "عمارة",
       "price": "$12",
-      "section": "architects"
+      "section": "architects",
+      "spec_en": "Skill ZIPs + PDF · EN + AR",
+      "spec_ar": "ملفات Skill + PDF · عربي وإنجليزي"
     },
     {
       "slug": "/products/nilowave-architect-calculator",
@@ -343,7 +401,9 @@
       "category_en": "Architecture",
       "category_ar": "عمارة",
       "price": "$9",
-      "section": "architects"
+      "section": "architects",
+      "spec_en": "HTML + PDF · EN + AR",
+      "spec_ar": "HTML + PDF · عربي وإنجليزي"
     },
     {
       "slug": "/products/arabic-presentation-templates",
@@ -354,7 +414,9 @@
       "category_en": "Presentations",
       "category_ar": "عروض تقديمية",
       "price": "$10",
-      "section": "architects"
+      "section": "architects",
+      "spec_en": "PowerPoint (PPTX) · AR",
+      "spec_ar": "PowerPoint (PPTX) · عربي"
     },
     {
       "slug": "/nilo-finishes",
@@ -365,7 +427,9 @@
       "category_en": "Free tool",
       "category_ar": "أداة مجانية",
       "price": "Free",
-      "section": "architects"
+      "section": "architects",
+      "spec_en": null,
+      "spec_ar": null
     },
     {
       "slug": "/products/eid-pack",
@@ -376,7 +440,9 @@
       "category_en": "Print",
       "category_ar": "طباعة",
       "price": "$7",
-      "section": "egypt"
+      "section": "egypt",
+      "spec_en": "PDF · EN + AR",
+      "spec_ar": "PDF · عربي وإنجليزي"
     },
     {
       "slug": "/products/egyptian-scene-plates",
@@ -387,7 +453,9 @@
       "category_en": "Scene plates",
       "category_ar": "فيديو",
       "price": "$39",
-      "section": "egypt"
+      "section": "egypt",
+      "spec_en": "MP4 1080p",
+      "spec_ar": "MP4 1080p"
     },
     {
       "slug": "/products/wedding-budget-planner",
@@ -398,7 +466,9 @@
       "category_en": "Planning",
       "category_ar": "تخطيط",
       "price": "$9",
-      "section": "egypt"
+      "section": "egypt",
+      "spec_en": "Excel (.xlsx) + PDF · EN + AR",
+      "spec_ar": "إكسل (.xlsx) + PDF · عربي وإنجليزي"
     },
     {
       "slug": "/products/games-of-the-pharaohs",
@@ -409,7 +479,9 @@
       "category_en": "Games",
       "category_ar": "ألعاب",
       "price": "$9",
-      "section": "egypt"
+      "section": "egypt",
+      "spec_en": "PDF · A4 · EN + AR",
+      "spec_ar": "PDF · A4 · عربي وإنجليزي"
     },
     {
       "slug": "/products/nile-motifs",
@@ -420,7 +492,9 @@
       "category_en": "Design",
       "category_ar": "تصميم",
       "price": "$12",
-      "section": "egypt"
+      "section": "egypt",
+      "spec_en": "SVG + PNG",
+      "spec_ar": "SVG + PNG"
     },
     {
       "slug": "/tools/hieroglyph-name",
@@ -431,7 +505,9 @@
       "category_en": "Free tool",
       "category_ar": "أداة مجانية",
       "price": "Free",
-      "section": "egypt"
+      "section": "egypt",
+      "spec_en": null,
+      "spec_ar": null
     },
     {
       "slug": "/tools/egypt-map",
@@ -442,7 +518,9 @@
       "category_en": "Free tool",
       "category_ar": "أداة مجانية",
       "price": "Free",
-      "section": "egypt"
+      "section": "egypt",
+      "spec_en": null,
+      "spec_ar": null
     },
     {
       "slug": "/nilo-cars",
@@ -453,7 +531,9 @@
       "category_en": "Free tool",
       "category_ar": "أداة مجانية",
       "price": "Free",
-      "section": "egypt"
+      "section": "egypt",
+      "spec_en": null,
+      "spec_ar": null
     }
   ]
 }
