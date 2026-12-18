@@ -1,6 +1,7 @@
-/* NwTiles — draws a story page from short-lived, signed tiles onto a canvas.
-   No <img> of a whole page exists anywhere: the reader only ever holds fragments,
-   and every fragment URL dies with its session token. */
+/* NwTiles — draws a story page from tiles onto a canvas.
+   No <img> of a whole page exists anywhere: the reader only ever holds fragments.
+   The tiles are public static files; the session token marks the reader's session
+   only and is not enforced on the images. */
 (function (global) {
   "use strict";
   var sessions = {};
@@ -23,7 +24,7 @@
   }
 
   function tileUrl(s, page, r, c) {
-    return s.prefix + "/" + page + "-" + r + "-" + c + ".webp?e=" + s.exp + "&t=" + s.t;
+    return s.prefix + "/" + page + "-" + r + "-" + c + ".webp?e=" + s.exp;
   }
 
   function loadImage(url) {
