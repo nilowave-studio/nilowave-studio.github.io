@@ -22,7 +22,7 @@ body{min-height:100vh;overflow-x:hidden}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block}
 #track{position:relative;z-index:2;height:800vh;pointer-events:none}
 .gate{position:fixed;inset:0;z-index:3;display:flex;align-items:flex-end;justify-content:flex-start;pointer-events:none;opacity:1;transition:opacity .6s}
-.gate .in{position:relative;max-width:min(29rem,86vw);margin:0 0 clamp(2.2rem,8vh,5.5rem) clamp(1.5rem,5vw,5rem);padding:1.2rem 1.5rem 1.3rem;text-align:left}
+.gate .in{position:relative;max-width:min(29rem,86vw);margin:0 0 clamp(2.2rem,8vh,5.5rem) clamp(1.5rem,5vw,5rem);padding:1.2rem 1.5rem 1.3rem;text-align:start}
 .gate .k{font-size:.75rem;letter-spacing:.52em;text-transform:uppercase;color:#C9A24B;margin-bottom:1.15rem}
 .gate h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(2.05rem,4.5vw,3.8rem);line-height:1.03;letter-spacing:.005em;text-shadow:0 2px 34px rgba(0,0,0,.7)}
 .gate p{color:rgba(243,236,220,.9);font-size:1rem;line-height:1.65;max-width:30ch;margin:.95rem 0 0;text-shadow:0 1px 16px rgba(0,0,0,.8)}
@@ -55,7 +55,7 @@ body.locked{overflow:hidden}
 
 /* product card: what the cover you are pointing at actually is */
 #pw-card{position:fixed;z-index:5;right:clamp(1.5rem,5vw,4rem);bottom:clamp(4.5rem,12vh,7rem);width:min(23rem,84vw);
-  padding:1.15rem 1.35rem 1.25rem;text-align:left;background:linear-gradient(180deg,rgba(11,9,13,.95),rgba(8,7,11,.97));
+  padding:1.15rem 1.35rem 1.25rem;text-align:start;background:linear-gradient(180deg,rgba(11,9,13,.95),rgba(8,7,11,.97));
   border:1px solid rgba(201,162,75,.4);box-shadow:0 20px 60px rgba(0,0,0,.6);
   opacity:0;transform:translateY(8px);transition:opacity .28s ease,transform .28s ease;pointer-events:none}
 #pw-card.on{opacity:1;transform:none;pointer-events:auto}
@@ -72,12 +72,12 @@ body.locked{overflow:hidden}
 
 /* Arabic page: right-to-left, and no letter-spacing (it breaks joined script) */
 .gate{justify-content:flex-end}
-.gate .in{text-align:right;margin:0 clamp(1.5rem,5vw,5rem) clamp(2.2rem,8vh,5.5rem) 0}
+.gate .in{text-align:end;margin:0 clamp(1.5rem,5vw,5rem) clamp(2.2rem,8vh,5.5rem) 0}
 .gate .k,.entry-sub,.go-k,.hint,.pw-k,.pw-a,.pw-hint{letter-spacing:normal}
 .hint{right:auto;left:clamp(1.5rem,5vw,5rem);font-size:.75rem}
 .entry-sub{font-size:.92rem;margin:1.1rem 0 2.6rem}
 .entry-name,.gate h1,#gate-open a,#pw-card .pw-n{font-family:'Cormorant Garamond','IBM Plex Sans Arabic',Georgia,serif}
-#pw-card{right:auto;left:clamp(1.5rem,5vw,4rem);text-align:right}
+#pw-card{right:auto;left:clamp(1.5rem,5vw,4rem);text-align:end}
 </style><style>.entry-lang{display:inline-block;margin-top:14px;font-size:12px;letter-spacing:.14em;color:#c9a24b;text-decoration:none;opacity:.85}.entry-lang:hover{opacity:1}</style></head><body class="locked">
 <canvas id="gl"></canvas>
 <div style="position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 88% 74% at 50% 48%,rgba(0,0,0,0) 46%,rgba(0,0,0,.3) 82%,rgba(0,0,0,.55) 100%)"></div>

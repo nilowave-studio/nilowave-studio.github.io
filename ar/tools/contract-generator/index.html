@@ -41,7 +41,7 @@ footer{margin-top:34px;text-align:center;font-size:12px;color:var(--kt-6c768a)}
 @media(max-width:560px){.row.stack{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:380px){.row{grid-template-columns:1fr}h1{font-size:32px}}
 
-.tbl{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}.tbl th,.tbl td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}.tbl th{color:var(--mute);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.08em}.tbl td:last-child,.tbl th:last-child{text-align:right}.tbl tr.best td{color:var(--gold);font-weight:600}
+.tbl{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}.tbl th,.tbl td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:start}.tbl th{color:var(--mute);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.08em}.tbl td:last-child,.tbl th:last-child{text-align:end}.tbl tr.best td{color:var(--gold);font-weight:600}
 textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit;font-size:16px;padding:12px}
 .btn{display:inline-block;margin-top:12px;background:var(--gold);color:#0B1220;border:0;border-radius:999px;padding:11px 22px;font:inherit;font-weight:600;cursor:pointer}
 .box{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;white-space:pre-wrap;word-break:break-word}
@@ -105,7 +105,7 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
 <link rel="stylesheet" href="/assets/clock/clock.css?v=1">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/pwa/icon.svg" type="image/svg+xml">
-<style>body{font-family:'IBM Plex Sans Arabic',Inter,system-ui,sans-serif}h1,h2,h3,.big,.lab,.brand span{font-family:'IBM Plex Sans Arabic','Cormorant Garamond',serif}h1{line-height:1.35}html[dir=rtl] .brand span{font-family:'Cormorant Garamond',serif}input[type=url],input[type=email],input[type=number],input[type=date]{direction:ltr;text-align:right}html[dir=rtl] ol,html[dir=rtl] ul{padding-left:0;padding-right:20px}</style>
+<style>body{font-family:'IBM Plex Sans Arabic',Inter,system-ui,sans-serif}h1,h2,h3,.big,.lab,.brand span{font-family:'IBM Plex Sans Arabic','Cormorant Garamond',serif}h1{line-height:1.35}html[dir=rtl] .brand span{font-family:'Cormorant Garamond',serif}input[type=url],input[type=email],input[type=number],input[type=date]{direction:ltr;text-align:end}html[dir=rtl] ol,html[dir=rtl] ul{padding-left:0;padding-right:20px}</style>
 </head>
 
 <body class="nv-pad"><div class="wrap">
@@ -138,7 +138,7 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
 <button class="btn" id="pr_btn">طباعة / حفظ PDF</button>
 <div id="doc" class="box" style="background:#fff;color:#222;white-space:normal"></div>
 <p class="note">قالب مبدئي للأعمال الحرة المعتادة، وليس نصيحة قانونية ولا بديلًا عن المحامي. راجعه على القوانين التي تسري عليك وعلى العميل قبل أن يوقّع أي طرف. تختلف أحكام العقود والضرائب والملكية الفكرية من بلد إلى آخر.</p>
-<style>@media print{body *{visibility:hidden}#doc,#doc *{visibility:visible}#doc{position:absolute;left:0;top:0;width:100%;border:0}}.cl{display:grid;grid-template-columns:1fr 1fr;gap:24px}.cl ol{padding-right:0;padding-left:18px;margin:6px 0}.cl .ar ol{padding-left:0;padding-right:18px}.cl h3{margin:0 0 6px}.ar{direction:rtl;text-align:right;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif}.en{direction:ltr;text-align:left;font-family:Inter,system-ui,sans-serif}@media(max-width:600px){.cl{grid-template-columns:1fr}}</style>
+<style>@media print{body *{visibility:hidden}#doc,#doc *{visibility:visible}#doc{position:absolute;left:0;top:0;width:100%;border:0}}.cl{display:grid;grid-template-columns:1fr 1fr;gap:24px}.cl ol{padding-right:0;padding-left:18px;margin:6px 0}.cl .ar ol{padding-left:0;padding-right:18px}.cl h3{margin:0 0 6px}.ar{direction:rtl;text-align:end;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif}.en{direction:ltr;text-align:start;font-family:Inter,system-ui,sans-serif}@media(max-width:600px){.cl{grid-template-columns:1fr}}</style>
 <p class="cta">مزيد من الأدوات المجانية: <a href="/ar/tools/">كل أدوات Nilowave</a></p>
 </div>
 <footer>
