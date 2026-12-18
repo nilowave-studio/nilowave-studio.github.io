@@ -58,14 +58,14 @@
     '@keyframes nvnWave{from{transform:translateX(0)}to{transform:translateX(16px)}}' +
     '@media(prefers-reduced-motion:reduce){.nvn-wave{animation:none}}' +
     '.nvn-mark{stroke:currentColor;stroke-width:1.6;opacity:.9}' +
-    '.nvn-k{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;opacity:.8;margin:0 0 .25rem}' +
+    '.nvn-k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.8;margin:0 0 .25rem}' +
     '.nvn-big{font-family:"Noto Sans Arabic","Cormorant Garamond",Georgia,serif;font-size:1.9rem;line-height:1;margin:0;color:#E8C876}' +
     
-    '.nvn-sub{font-size:.74rem;line-height:1.5;margin:.3rem 0 0;opacity:.85}' +
-    '.nvn-src{font-size:.6rem;line-height:1.45;margin:.55rem 0 0;opacity:.66;max-width:19rem}' +
+    '.nvn-sub{font-size:12px;line-height:1.5;margin:.3rem 0 0;opacity:.85}' +
+    '.nvn-src{font-size:12px;line-height:1.45;margin:.55rem 0 0;opacity:.66;max-width:19rem}' +
     '.nvn-src a{color:inherit;text-decoration:underline;text-decoration-color:rgba(201,162,75,.45);text-underline-offset:2px}' +
     '.nvn-src a:hover{opacity:.9}' +
-    '.nvn-more{font-size:.64rem;margin:.35rem 0 0}' +
+    '.nvn-more{font-size:12px;margin:.35rem 0 0}' +
     '.nvn-more a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(201,162,75,.45);padding-bottom:1px}' +
     '.nvn-more a:hover{border-bottom-color:currentColor}' +
     '[data-theme="light"] .nv-nilo{color:#8a6a28}' +

@@ -1,7 +1,7 @@
 /* Nilowave - /studio/ page (item 6). One static SVG composition, one calm animation. */
 #main{padding-top:86px}
 .st-hero{max-width:1180px;margin:0 auto;padding:56px 24px 8px;text-align:center}
-.st-kicker{font-family:'Inter',system-ui,sans-serif;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold,#c9a24b);margin:0 0 14px}
+.st-kicker{font-family:'Inter',system-ui,sans-serif;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold,#c9a24b);margin:0 0 14px}
 .st-hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.12;color:var(--white,#f4f1e8);margin:0 0 14px}
 .st-hero p{max-width:640px;margin:0 auto;color:var(--mist,#93a1b8);font-size:1.02rem;line-height:1.75}
 .st-stage{position:relative;max-width:1180px;margin:0 auto;padding:0 24px 40px}
@@ -21,7 +21,7 @@
   background:#101a30;border:1px solid rgba(201,162,75,.28);border-radius:14px;padding:18px 18px 16px;
   transition:border-color .3s,transform .3s,background .3s;backdrop-filter:blur(2px)}
 .st-node:hover,.st-node:focus-visible{border-color:rgba(201,162,75,.85);transform:translateY(-3px);background:#16223c}
-.st-node .st-app{display:block;font-family:'Inter',system-ui,sans-serif;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#c9a24b;margin-bottom:8px}
+.st-node .st-app{display:block;font-family:'Inter',system-ui,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#c9a24b;margin-bottom:8px}
 .st-node b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:1.5rem;line-height:1.2;color:#f4f1e8;margin-bottom:6px}
 .st-node span.st-desc{display:block;color:#93a1b8;font-size:.9rem;line-height:1.6}
 .st-node .st-go{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:#c9a24b;font-size:.82rem;letter-spacing:.04em}
