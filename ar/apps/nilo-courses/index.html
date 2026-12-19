@@ -253,6 +253,38 @@ footer .f-cop{font-size:12px}
 [data-theme="light"] footer .f-dt{color:#6b5a3a;text-shadow:none}
 footer{padding-bottom:var(--footer-cta-clearance,145px)}
 </style>
+<style>
+.htx{margin:2.4rem 0 0}
+.htx h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(22px,4.6vw,30px);color:#f4f1e8;margin:0 0 .5rem}
+.htx .htx-sub{color:#93a1b8;font-size:.95rem;line-height:1.7;margin:0 0 1.1rem;max-width:52ch}
+.htx-vid{position:relative;max-width:260px;margin:0 auto;border:1px solid rgba(201,162,75,.45);border-radius:16px;overflow:hidden;background:#0B1220;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.htx-vid video,.htx-vid img{display:block;width:100%;height:auto;background:#0B1220}
+.htx-cap{color:#93a1b8;font-size:.82rem;line-height:1.6;margin:.9rem 0 0;text-align:center}
+.htx ol{margin:1.2rem 0 0;padding-inline-start:1.3rem;display:grid;gap:.6rem;line-height:1.65;color:#dbe3ee}
+.htx ol li::marker{color:#c9a24b;font-weight:700}
+[data-theme="light"] .htx h2{color:#0b1220}
+[data-theme="light"] .htx .htx-sub,[data-theme="light"] .htx-cap{color:#4a5568}
+[data-theme="light"] .htx ol{color:#1a2433}
+.htx-play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:1px solid rgba(201,162,75,.7);background:rgba(11,18,32,.72);color:#c9a24b;display:grid;place-items:center;cursor:pointer;transition:transform .18s,background .18s}
+.htx-play:hover{transform:scale(1.05);background:rgba(11,18,32,.92)}
+.htx-play svg{width:26px;height:26px;fill:currentColor;margin-inline-start:3px}
+.htx-play[hidden]{display:none}
+</style>
+<section class="htx" dir="rtl">
+<h2>كيفية الاستخدام</h2>
+<p class="htx-sub">فيديو قصير وأربع خطوات تغطي التطبيق كله.</p>
+<div class="htx-vid"><video id="htx-v" muted playsinline preload="none" poster="/nilo-courses/media/howto-ar.jpg" width="540" height="1168"><source src="/nilo-courses/media/howto-ar.mp4" type="video/mp4">متصفحك لا يستطيع تشغيل الفيديو.</video><button class="htx-play" type="button" aria-label="شغّل الفيديو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
+<p class="htx-cap">فيديو قصير مسجّل من التطبيق نفسه، بلا صوت.</p>
+<ol><li>افتح «الدورات» واختار دورة. كلها مجانية ومفيش حساب.</li><li>كل درس فيه فيديو قصير وملخص وخطوات. اقرأ الخطوات، وبعدها علّم «خلصت الدرس ده».</li><li>تقدمك بيتحفظ على الجهاز ده بس: الحلقة على كارت الدورة بتكمل كل ما تتقدم.</li><li>الشهادة بتتفتح لما تخلص كل الدروس، وتقدر تطبعها أو تحفظها PDF.</li></ol>
+</section>
+<script>
+(function(){var v=document.getElementById('htx-v'),b=document.querySelector('.htx .htx-play');if(!v||!b)return;
+b.addEventListener('click',function(){v.play();});
+v.addEventListener('play',function(){b.hidden=true;});
+v.addEventListener('ended',function(){b.hidden=false;v.currentTime=0;});
+})();
+</script>
+
 <footer>
   <div class="f-pylon" role="group" aria-label="Cairo time and the Coptic date">
     <div class="f-sun" aria-hidden="true"></div>
