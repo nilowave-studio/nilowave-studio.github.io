@@ -280,14 +280,7 @@ footer{padding-bottom:var(--footer-cta-clearance,145px)}
 <p class="htx-cap">فيديو قصير مسجّل من التطبيق نفسه، بلا صوت.</p>
 <ol><li>افتح «الدورات» واختار دورة. كلها مجانية ومفيش حساب.</li><li>كل درس فيه فيديو قصير وملخص وخطوات. اقرأ الخطوات، وبعدها علّم «خلصت الدرس ده».</li><li>تقدمك بيتحفظ على الجهاز ده بس: الحلقة على كارت الدورة بتكمل كل ما تتقدم.</li><li>الشهادة بتتفتح لما تخلص كل الدروس، وتقدر تطبعها أو تحفظها PDF.</li></ol>
 </section>
-<script>
-(function(){var v=document.getElementById('htx-v'),b=document.querySelector('.htx .htx-play');if(!v||!b)return;
-var box=v.parentElement;
-b.addEventListener('click',function(){v.play();});
-v.addEventListener('play',function(){box.classList.add('is-playing');b.hidden=true;});
-v.addEventListener('ended',function(){box.classList.remove('is-playing');b.hidden=false;v.currentTime=0;});
-})();
-</script>
+<script src="/nilo-courses/media/howto-ar.js" defer></script>
 
 <footer>
   <div class="f-pylon" role="group" aria-label="Cairo time and the Coptic date">
