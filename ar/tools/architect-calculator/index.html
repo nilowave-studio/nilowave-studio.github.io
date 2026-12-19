@@ -42,6 +42,70 @@ html.nw-app-open body{overflow:hidden}
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/pwa/icon.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"حاسبة المعماري: برنامج المساحات وتكلفة التشطيب | Nilowave","description":"","url":"https://nilowave.pages.dev/ar/tools/architect-calculator/","inLanguage":"ar","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nilowave","url":"https://nilowave.pages.dev/","@id":"https://nilowave.pages.dev/#organization","logo":"https://nilowave.pages.dev/assets/pwa/icon-512.png","sameAs":["https://nilowave.gumroad.com/","https://payhip.com/Nilowave","https://www.youtube.com/@Nilowave","https://www.instagram.com/nilowave.studio/","https://www.tiktok.com/@nilowave.studio","https://www.pinterest.com/nilowave/"]},"isPartOf":{"@type":"WebSite","name":"Nilowave","url":"https://nilowave.pages.dev/"}}</script>
+<style>
+
+
+  footer{
+    padding:3rem 6vw;text-align:center;color:var(--mist);font-size:.85rem;
+    border-top:1px solid rgba(var(--rgb-201-162-75),.14);
+  }
+  footer .social-icons{display:flex;justify-content:center;gap:.9rem;margin-bottom:1.6rem}
+  footer .social-icons a{
+    width:2.6rem;height:2.6rem;margin:0;border:1px solid rgba(var(--rgb-147-161-184),.25);border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;color:var(--mist);
+    transition:color .25s,border-color .25s,transform .25s;
+  }@media (hover:hover) and (pointer:fine){
+footer .social-icons a:hover{color:var(--gold);border-color:var(--gold);transform:translateY(-2px)}}
+
+  footer .social-icons svg{width:1.05rem;height:1.05rem;fill:currentColor}
+  footer .store-links{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-bottom:1.6rem}
+  footer .store-links a{
+    display:inline-flex;align-items:center;gap:.55rem;margin:0;
+    padding:.55rem 1.2rem;border:1px solid rgba(var(--rgb-201-162-75),.35);border-radius:2rem;
+    color:var(--papyrus);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+    transition:color .25s,border-color .25s,transform .25s,background .25s;
+  }@media (hover:hover) and (pointer:fine){
+footer .store-links a:hover{color:var(--ink);background:var(--gold);border-color:var(--gold);transform:translateY(-2px)}}
+
+  footer .store-links svg{width:.95rem;height:.95rem;fill:currentColor}
+  footer a{color:var(--gold);text-decoration:none;margin:0 .8rem}
+  footer .store-links a{margin:0}
+  footer a:hover{color:var(--papyrus)}
+  footer .store-links a:hover{color:var(--ink)}
+
+  footer{--gold:#c9a24b;--papyrus:#e8d5a3;--mist:#93a1b8;--ink:var(--kb-0b1220);padding:0;text-align:center;color:var(--mist);font-size:.85rem;background:var(--kb-0b1220);position:relative}
+  footer .f-art{line-height:0}
+  footer .f-art svg{display:block;width:100%;height:120px}
+  footer .f-body{padding:1.4rem 6vw 2.8rem}
+  footer a{color:var(--gold);text-decoration:none;margin:0 .8rem}
+  footer a:hover{color:var(--papyrus)}
+  footer .f-brand{display:inline-flex;align-items:center;gap:.7rem;margin:0 0 .5rem}
+  footer .f-brand svg{height:44px;width:auto}
+  footer .f-brand span{font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:600;letter-spacing:.05em;color:var(--kt-f5f7fb)}
+  footer .f-tag{margin:0 0 1.7rem;color:var(--gold);font-size:.75rem;letter-spacing:.3em;text-transform:uppercase}
+  footer .social-icons{display:flex;justify-content:center;gap:.9rem;margin-bottom:1.5rem}
+  footer .social-icons a{
+    width:2.6rem;height:2.6rem;margin:0;border:1px solid rgba(var(--rgb-147-161-184),.25);border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;color:var(--mist);
+    transition:color .25s,border-color .25s,transform .25s;
+  }@media (hover:hover) and (pointer:fine){
+footer .social-icons a:hover{color:var(--gold);border-color:var(--gold);transform:translateY(-2px)}}
+
+  footer .social-icons svg{width:1.05rem;height:1.05rem;fill:currentColor}
+  footer .store-links{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-bottom:0}
+  footer .store-links a{
+    display:inline-flex;align-items:center;gap:.55rem;margin:0;
+    padding:.55rem 1.2rem;border:1px solid rgba(var(--rgb-201-162-75),.35);border-radius:2rem;
+    color:var(--papyrus);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+    transition:color .25s,border-color .25s,transform .25s,background .25s;
+  }@media (hover:hover) and (pointer:fine){
+footer .store-links a:hover{color:var(--ink);background:var(--gold);border-color:var(--gold);transform:translateY(-2px)}}
+
+  footer .store-links svg{width:.95rem;height:.95rem;fill:currentColor}
+  footer .f-copy{margin:1.8rem 0 0;padding-top:1.3rem;border-top:1px solid rgba(var(--rgb-201-162-75),.16);font-size:.8rem;color:var(--mist)}@media(max-width:600px){
+footer .f-art svg{height:86px}footer .f-brand span{font-size:1.7rem}footer .f-tag{letter-spacing:.18em}}
+
+</style>
 </head><body class="nv-pad"><div class="wrap">
 <header class="nv">
   <a class="brand" href="/ar/"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="10" fill="#C9A24B"/><path d="M6 40c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round"/></svg><span>Nilowave</span></a>
