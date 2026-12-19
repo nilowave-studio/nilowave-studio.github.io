@@ -128,11 +128,103 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
 <p class="note" style="margin-top:18px;color:var(--kt-9aa3b5)">مجاني. بدون حساب. بيعمل دون إنترنت بعد أول زيارة، وكل حاجة بتحفظها بتفضل في المتصفح على جهازك.</p>
 <p class="cta">متاح كذلك بالإنجليزي: <a href="/apps/nilo-cars/" hreflang="en">English edition</a></p>
 </div>
-<footer>
-  <style>
+<style data-nilowave-footer="1">
+footer{--gold:#c9a24b;--ink:var(--kb-0b1220);--kb-0b1220:#0b1220;--kt-93a1b8:#93a1b8;--kt-c9a24b:#c9a24b;--kt-e8c876:#e8c876;--kt-f5f7fb:#f5f7fb;--mist:#93a1b8;--papyrus:#e8d5a3;--rgb-147-161-184:147,161,184;--rgb-201-162-75:201,162,75;}
+[data-theme="light"] footer{--gold:#755a12;--ink:#f6f1e6;--kb-0b1220:#f6f1e6;--kt-93a1b8:#566077;--kt-c9a24b:#755a12;--kt-e8c876:#755a12;--kt-f5f7fb:#1c2742;--mist:#566077;--papyrus:#5a4310;--rgb-147-161-184:86,96,119;--rgb-201-162-75:150,115,35;}
+.f-legal a,
+.f-body a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:rgba(201,162,75,.65)}
+[data-theme="light"] .f-legal a{text-decoration-color:rgba(107,83,32,.5)}
+footer nav.f-policy{display:flex;flex-wrap:wrap;gap:.15rem .55rem}
+footer nav.f-policy a{display:inline-block;padding:.35rem .1rem;min-height:24px}
+
+footer{padding:0;text-align:center;color:var(--mist);font-size:.85rem;background:var(--kb-0b1220);position:relative}
+footer .f-art{line-height:0}
+footer .f-art svg{display:block;width:100%;height:120px}
+footer .f-body{padding:1.4rem 6vw 2.8rem}
+footer a{color:var(--gold);text-decoration:none;margin:0 .8rem}
+footer a:hover{color:var(--papyrus)}
+footer .f-brand{display:inline-flex;align-items:center;gap:.7rem;margin:0 0 .5rem}
+footer .f-brand svg{height:44px;width:auto}
+footer .f-brand span{font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:600;letter-spacing:.05em;color:var(--kt-f5f7fb)}
+footer .f-tag{margin:0 0 1.7rem;color:var(--gold);font-size:.85rem;letter-spacing:0}
+footer .social-icons{display:flex;justify-content:center;gap:.9rem;margin-bottom:1.5rem}
+footer .social-icons a{
+    width:2.6rem;height:2.6rem;margin:0;border:1px solid rgba(var(--rgb-147-161-184),.25);border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;color:var(--mist);
+    transition:color .25s,border-color .25s,transform .25s;
+  }
+@media (hover:hover) and (pointer:fine){
+footer .social-icons a:hover{color:var(--gold);border-color:var(--gold);transform:translateY(-2px)}
+}
+footer .social-icons svg{width:1.05rem;height:1.05rem;fill:currentColor}
+footer .store-links{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-bottom:0}
+footer .store-links a{
+    display:inline-flex;align-items:center;gap:.55rem;margin:0;
+    padding:.55rem 1.2rem;border:1px solid rgba(var(--rgb-201-162-75),.35);border-radius:2rem;
+    color:var(--papyrus);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+    transition:color .25s,border-color .25s,transform .25s,background .25s;
+  }
+@media (hover:hover) and (pointer:fine){
+footer .store-links a:hover{color:var(--ink);background:var(--gold);border-color:var(--gold);transform:translateY(-2px)}
+}
+footer .store-links svg{width:.95rem;height:.95rem;fill:currentColor}
+footer .f-copy{margin:1.8rem 0 0;padding-top:1.3rem;border-top:1px solid rgba(var(--rgb-201-162-75),.16);font-size:.8rem;color:var(--mist)}
+@media(max-width:600px){
+footer .f-art svg{height:86px}
+footer .f-brand span{font-size:1.7rem}
+}
+.f-policy .f-key{color:var(--gold)}
+.f-key{display:inline-flex;align-items:center;margin-inline-start:7px;color:var(--gold);opacity:.5;transition:opacity .2s ease}
+.f-key:hover,
+.f-key:focus-visible{opacity:1}
+footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
+
+footer{padding:0;text-align:center;color:var(--mist);font-size:.85rem;background:var(--kb-0b1220);position:relative}
+footer .f-art{line-height:0}
+footer .f-art svg{display:block;width:100%;height:120px}
+footer .f-body{padding:1.4rem 6vw 2.8rem}
+footer a{color:var(--gold);text-decoration:none;margin:0 .8rem}
+footer a:hover{color:var(--papyrus)}
+footer .f-brand{display:inline-flex;align-items:center;gap:.7rem;margin:0 0 .5rem}
+footer .f-brand svg{height:44px;width:auto}
+footer .f-brand span{font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:600;letter-spacing:.05em;color:var(--kt-f5f7fb)}
+footer .f-tag{margin:0 0 1.7rem;color:var(--gold);font-size:.85rem;letter-spacing:0}
+footer .social-icons{display:flex;justify-content:center;gap:.9rem;margin-bottom:1.5rem}
+footer .social-icons a{
+    width:2.6rem;height:2.6rem;margin:0;border:1px solid rgba(var(--rgb-147-161-184),.25);border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;color:var(--mist);
+    transition:color .25s,border-color .25s,transform .25s;
+  }
+@media (hover:hover) and (pointer:fine){
+footer .social-icons a:hover{color:var(--gold);border-color:var(--gold);transform:translateY(-2px)}
+}
+footer .social-icons svg{width:1.05rem;height:1.05rem;fill:currentColor}
+footer .store-links{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-bottom:0}
+footer .store-links a{
+    display:inline-flex;align-items:center;gap:.55rem;margin:0;
+    padding:.55rem 1.2rem;border:1px solid rgba(var(--rgb-201-162-75),.35);border-radius:2rem;
+    color:var(--papyrus);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+    transition:color .25s,border-color .25s,transform .25s,background .25s;
+  }
+@media (hover:hover) and (pointer:fine){
+footer .store-links a:hover{color:var(--ink);background:var(--gold);border-color:var(--gold);transform:translateY(-2px)}
+}
+footer .store-links svg{width:.95rem;height:.95rem;fill:currentColor}
+footer .f-copy{margin:1.8rem 0 0;padding-top:1.3rem;border-top:1px solid rgba(var(--rgb-201-162-75),.16);font-size:.8rem;color:var(--mist)}
+@media(max-width:600px){
+footer .f-art svg{height:86px}
+footer .f-brand span{font-size:1.7rem}
+}
+
+.f-legal{color:var(--kt-93a1b8);font-size:.82rem;line-height:1.7;margin-top:1.1rem}
+.f-legal a{color:var(--kt-c9a24b)}
+.f-policy{display:flex;flex-wrap:wrap;gap:.4rem 1rem;justify-content:center;margin-top:.6rem}
+.f-policy a{color:var(--kt-93a1b8);font-size:.82rem;letter-spacing:.03em}
+.f-policy a:hover{color:var(--kt-e8c876)}
 
 footer .f-pylon{position:relative;height:280px;overflow:hidden;background:#0b1220;line-height:0}
-footer .f-pylon .f-py,footer .f-pylon .f-py-l{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+footer .f-pylon .f-py,
+footer .f-pylon .f-py-l{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
 footer .f-pylon .f-py-l{display:none}
 footer .f-sun{position:absolute;left:53.8%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
   background:radial-gradient(closest-side,rgba(226,158,66,.16) 0%,rgba(226,158,66,.07) 45%,rgba(226,158,66,0) 100%)}
@@ -143,30 +235,35 @@ footer .f-dt{display:block;margin-top:.5rem;font-size:12px;letter-spacing:.14em;
 footer .f-cop{display:block;margin-top:.25rem;font-size:12px;letter-spacing:.14em;color:#c9a961;text-shadow:0 1px 3px rgba(11,18,32,.85)}
 html[lang="ar"] footer .f-hm{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:300;font-size:27px}
 html[lang="ar"] footer .f-mer{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:13px}
-html[lang="ar"] footer .f-dt,html[lang="ar"] footer .f-cop{font-family:'IBM Plex Sans Arabic',sans-serif;letter-spacing:.02em;font-size:12px}
+html[lang="ar"] footer .f-dt,
+html[lang="ar"] footer .f-cop{font-family:'IBM Plex Sans Arabic',sans-serif;letter-spacing:.02em;font-size:12px}
 @media(min-width:601px){
-  footer .f-pylon{height:384px}
-  footer .f-clk{top:9%}
-  footer .f-hm{font-size:44px}
-  footer .f-mer{font-size:20px}
-  footer .f-dt,footer .f-cop{font-size:12px}
+footer .f-pylon{height:384px}
+footer .f-clk{top:9%}
+footer .f-hm{font-size:44px}
+footer .f-mer{font-size:20px}
+footer .f-dt,
+footer .f-cop{font-size:12px}
 }
 [data-theme="light"] footer .f-pylon{background:#f1ece0}
 [data-theme="light"] footer .f-pylon .f-py{display:none}
 [data-theme="light"] footer .f-pylon .f-py-l{display:block}
 [data-theme="light"] footer .f-sun{background:radial-gradient(closest-side,rgba(107,83,32,.13) 0%,rgba(107,83,32,.055) 45%,rgba(107,83,32,0) 100%)}
 [data-theme="light"] footer .f-hm{color:#0b1220}
-[data-theme="light"] footer .f-mer,[data-theme="light"] footer .f-cop{color:#8a6a28;text-shadow:none}
+[data-theme="light"] footer .f-mer,
+[data-theme="light"] footer .f-cop{color:#8a6a28;text-shadow:none}
 [data-theme="light"] footer .f-dt{color:#6b5a3a;text-shadow:none}
+footer{padding-bottom:var(--footer-cta-clearance,145px)}
 </style>
-<div class="f-pylon" role="group" aria-label="Cairo time and the Coptic date">
-    <img width="2560" height="768" class="f-py" src="/assets/footer/pylon-1280.webp?v=5" srcset="/assets/footer/pylon-390.webp?v=5 1170w, /assets/footer/pylon-1280.webp?v=5 2560w" sizes="100vw" alt="The pylon of Luxor, photographed frontally, in the colours of the footer" decoding="async">
-    <img width="2560" height="768" class="f-py-l" src="/assets/footer/pylon-light-1280.webp?v=5" srcset="/assets/footer/pylon-light-390.webp?v=5 1170w, /assets/footer/pylon-light-1280.webp?v=5 2560w" sizes="100vw" alt="" aria-hidden="true" decoding="async">
+<footer>
+  <div class="f-pylon" role="group" aria-label="Cairo time and the Coptic date">
+    <img width="2560" height="768" class="f-py" src="/assets/footer/pylon-1280.webp?v=5" loading="lazy" decoding="async" srcset="/assets/footer/pylon-390.webp?v=5 1170w, /assets/footer/pylon-1280.webp?v=5 2560w" sizes="100vw" alt="بوابة معبد الأقصر، مصوّرة أماميًا، بألوان التذييل" decoding="async">
+    <img width="2560" height="768" class="f-py-l" src="/assets/footer/pylon-light-1280.webp?v=5" loading="lazy" decoding="async" srcset="/assets/footer/pylon-light-390.webp?v=5 1170w, /assets/footer/pylon-light-1280.webp?v=5 2560w" sizes="100vw" alt="" aria-hidden="true" decoding="async">
     <div class="f-sun" aria-hidden="true"></div>
     <div class="f-clk"><span class="f-hm">--:--</span><span class="f-mer"></span><span class="f-dt"></span><span class="f-cop"></span></div>
   </div>
   <div class="f-body">
-    <a class="f-brand" href="/">
+    <a class="f-brand" href="/ar/">
       <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <circle cx="24" cy="20" r="9" fill="#c9a24b"/>
         <path d="M4 34c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/>
@@ -186,15 +283,15 @@ html[lang="ar"] footer .f-dt,html[lang="ar"] footer .f-cop{font-family:'IBM Plex
     <a href="https://payhip.com/Nilowave" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M3.695 0A3.696 3.696 0 0 0 0 3.695v12.92A7.384 7.384 0 0 0 7.385 24h12.92A3.696 3.696 0 0 0 24 20.305V0H3.695zm11.653 5.604a3.88 3.88 0 0 1 .166 0 3.88 3.88 0 0 1 2.677 1.132 3.88 3.88 0 0 1 0 5.48l-.36.356c-1.826-1.825-3.648-3.656-5.476-5.482l.358-.354a3.88 3.88 0 0 1 2.635-1.132zm-6.627.125a3.88 3.88 0 0 1 2.566 1c2.068 2.062 4.127 4.133 6.192 6.199l-5.481 5.482-6.19-6.203C3.549 9.7 5.346 5.702 8.722 5.729zm-1.744 1.71a.464.464 0 0 0-.465.465v1.817c0 .256.208.463.465.463h1.816a.464.464 0 0 0 .463-.463l.008-1.817A.464.464 0 0 0 8.8 7.44H6.977z"/></svg>Payhip</a>
     
   </div>
-    <p class="f-copy">© ٢٠٢٦ نايلو ويف · استوديو منتجات رقمية</p>
+    <p class="f-copy"><span class="f-mark" style="display:inline-block;line-height:0;margin-inline-end:8px"><svg class="twm" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="علامة ٥" focusable="false" style="vertical-align:-3px"><defs><mask id="m5"><rect width="24" height="24" fill="#fff"/><g fill="none" stroke="#000" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5.6H12.4"/><path d="M9.2 5.6V15"/></g><text x="19" y="21.3" text-anchor="middle" font-family="'IBM Plex Sans Arabic',Inter,system-ui,sans-serif" font-size="6.6" font-weight="700" fill="#000">٥</text></mask></defs><g fill="#C9A24B" mask="url(#m5)"><rect x="4.4" y="1.6" width="9.2" height="19.2" rx="1"/><rect x="2.2" y="3.4" width="2.2" height="2.2" rx="0.6"/><rect x="13.6" y="3.4" width="2.2" height="2.2" rx="0.6"/><rect x="15" y="15" width="8" height="8" rx="2"/></g></svg></span>© ٢٠٢٦ نايلو ويف · استوديو منتجات رقمية</p>
 <div class="f-badges" aria-label="Where Nilowave is listed">
-  <span class="f-badges-lbl">Listed on</span>
+  <span class="f-badges-lbl">موجود على</span>
   <a href="https://curlship.com/l/15704" target="_blank" rel="noopener"><img class="f-badge-sm" src="/assets/badges/curlship.svg" alt="Listed on CurlShip" height="22"></a>
   <a href="https://www.tinylaunch.com/launch/40113-nilowave" target="_blank" rel="noopener"><img class="f-badge-sm" src="/assets/badges/tinylaunch.svg" alt="Listed on TinyLaunch" height="22"></a>
 </div>
 <style>
 .f-badges{display:flex;align-items:center;justify-content:center;gap:.7rem;flex-wrap:wrap;padding:1.1rem 1rem .3rem;max-width:min(1100px,92vw);margin:0 auto}
-.f-badges-lbl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#c9a24b;opacity:.85}
+.f-badges-lbl{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:#c9a24b;opacity:.85}
 .f-badges img{height:34px;width:auto;display:block;border-radius:6px}
 .f-badges img.f-badge-sm{height:22px;border-radius:3px}
 .f-badges a{opacity:.92;line-height:0}
@@ -207,6 +304,9 @@ html[lang="ar"] footer .f-dt,html[lang="ar"] footer .f-cop{font-family:'IBM Plex
 </style>
 
   </div>
+  <nav class="f-apps f-policy" aria-label="تطبيقات نايلو ويف"><a href="/ar/room/">الغرفة</a><a href="/ar/apps/nilo-cars/">Nilo Cars</a><a href="/ar/apps/nilo-courses/">Nilo Courses</a><a href="/ar/nilo-finishes/">Nilo Finishes</a><a href="/ar/nilo-freelance/">Nilo Freelance</a><a href="/products/nilo-freelance/">دليل فيديو Nilo Freelance</a></nav>
+  <p class="f-legal">نايلو ويف استوديو مستقل يديره محمد عبد الرحيم، القاهرة، مصر · <a href="mailto:nilowave.studio@outlook.com">⁦nilowave.studio@outlook.com⁩</a></p>
+  <nav class="f-policy" aria-label="قانوني"><a href="/ar/privacy/">الخصوصية</a><a href="/ar/terms/">الشروط</a><a href="/ar/refunds/">الاسترداد</a><a href="/ar/cookies/">ملفات تعريف الارتباط</a><a href="/ar/licence/">الرخصة</a><a class="f-key" href="/key/" aria-label="the key" title=""><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="4"/><path d="M11 11l8 8M16.5 15.5l2-2M14.5 13.5l2-2"/></svg></a></nav>
 </footer>
 <script src="/assets/nav/nav.js?v=15" defer></script>
 <script src="/assets/pwa/install.js?v=11" defer></script>
@@ -216,4 +316,5 @@ html[lang="ar"] footer .f-dt,html[lang="ar"] footer .f-cop{font-family:'IBM Plex
 <script src="/assets/theme/theme.js?v=6" defer></script>
 <script src="/assets/js/footer-pylon.js?v=2" defer></script>
 <script src="/assets/js/footer-nilometer.js?v=5" defer></script>
+<script src="/assets/js/footer-cta-spacer.js" defer></script>
 </body></html>
