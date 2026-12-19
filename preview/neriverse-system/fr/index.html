@@ -478,6 +478,11 @@ html.dark .lang button[aria-pressed=true]{background:var(--cream);color:var(--in
 .ctas .btn.ghost:active{background:var(--ink);color:var(--cream)}
 </style>
 <link rel="preload" href="/preview/neriverse-system/fonts/HTxqL289NzCGg4MzN6KJ7eW6CYyF_g.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* phones: the wordmark was 9.6px. The header has 70px of free space between the
+   brand and the tools, so it grows without touching anything else (Dec 19). */
+@media (max-width:430px){.brand b{font-size:11px;letter-spacing:.04em}}
+</style>
 </head>
 <body data-lang="fr">
 

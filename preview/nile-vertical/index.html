@@ -1037,6 +1037,10 @@ html[lang="ar"] footer .f-dt,html[lang="ar"] footer .f-cop{font-family:'IBM Plex
 [data-theme="light"] footer .f-hm{color:#0b1220}
 [data-theme="light"] footer .f-mer,[data-theme="light"] footer .f-cop{color:#8a6a28;text-shadow:none}
 [data-theme="light"] footer .f-dt{color:#6b5a3a;text-shadow:none}
+
+/* phones: the sky is 88vw wide inside a column padded by 23.4px + a 30px body gutter,
+   so it ran 6px past the screen and sat right of centre. Same block the home page uses. */
+@media(max-width:640px){.hero{margin-left:-30px;padding-left:calc(2vw + 30px);padding-right:calc(2vw + 30px)}.hero .sky{width:100%;max-width:min(560px,88vw)}.hero .waves{width:100%;max-width:min(720px,90vw)}}
 </style>
 <footer>
   <div class="f-pylon" role="group" aria-label="Cairo time and the Coptic date">
