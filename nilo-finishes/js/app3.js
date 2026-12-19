@@ -452,8 +452,7 @@ const SOCIALS = [
   { k: 'instagram', n: 'إنستجرام', s: 'حساب Nilowave', u: 'https://www.instagram.com/nilowave.studio/' },
   { k: 'tiktok', n: 'تيك توك', s: 'حساب Nilowave', u: 'https://www.tiktok.com/@nilowave.studio' },
   { k: 'gumroad', n: 'Gumroad', s: 'متجر Nilowave', u: 'https://nilowave.gumroad.com/' },
-  { k: 'payhip', n: 'Payhip', s: 'متجر Nilowave', u: 'https://payhip.com/Nilowave' },
-  { k: 'kofi', n: 'Ko-fi', s: 'دعم Nilowave', u: 'https://ko-fi.com/nilowave' }
+  { k: 'payhip', n: 'Payhip', s: 'متجر Nilowave', u: 'https://payhip.com/Nilowave' }
 ];
 const NILO_SURFACES = [
   { n: 'Nilo Freelance', d: 'تطبيق مجاني للفريلانسر يعمل على جهازك.', u: 'https://nilowave.pages.dev/nilo-freelance/', ic: 'folder' },
