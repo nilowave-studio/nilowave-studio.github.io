@@ -102,9 +102,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #C9A24B;outline-offset:3p
 </div>
 <style>
 
-/* the pylon of Luxor, photographed frontally, in the colours of the footer. Was two <img>s;
-   now a CSS background so only the active theme's file is ever downloaded. */
-.f-pylon{position:relative;height:280px;overflow:hidden;background:#0b1220 url(/assets/footer/pylon-1280.webp?v=5) 50% 0/cover no-repeat;line-height:0}
+.f-pylon{position:relative;height:280px;overflow:hidden;background:#0b1220 url(/assets/footer/pylon-1440.webp) 50% 0/cover no-repeat;line-height:0}
+.f-pylon{background-image:image-set(url("/assets/footer/pylon-1440.avif") type("image/avif"), url("/assets/footer/pylon-1440.webp") type("image/webp"))}
 .f-sun{position:absolute;left:53.8%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
   background:radial-gradient(closest-side,rgba(226,158,66,.16) 0%,rgba(226,158,66,.07) 45%,rgba(226,158,66,0) 100%)}
 .f-clk{position:absolute;left:53.8%;top:7%;transform:translateX(-50%);width:80%;text-align:center;line-height:1;z-index:2}
@@ -122,8 +121,9 @@ html[lang="ar"] .f-dt,html[lang="ar"] .f-cop{font-family:'IBM Plex Sans Arabic',
   .f-mer{font-size:20px}
   .f-dt,.f-cop{font-size:12px}
 }
-[data-theme="light"] .f-pylon{background:#f1ece0 url(/assets/footer/pylon-light-1280.webp?v=5) 50% 0/cover no-repeat}
-@media (max-width:1169px){.f-pylon{background-image:url(/assets/footer/pylon-390.webp?v=5)}[data-theme="light"] .f-pylon{background-image:url(/assets/footer/pylon-light-390.webp?v=5)}}
+[data-theme="light"] .f-pylon{background:#f1ece0 url(/assets/footer/pylon-light-1440.webp) 50% 0/cover no-repeat}
+[data-theme="light"] .f-pylon{background-image:image-set(url("/assets/footer/pylon-light-1440.avif") type("image/avif"), url("/assets/footer/pylon-light-1440.webp") type("image/webp"))}
+@media (max-width:1169px){.f-pylon{background-image:image-set(url("/assets/footer/pylon-780.avif") type("image/avif"), url("/assets/footer/pylon-780.webp") type("image/webp"))}[data-theme="light"] .f-pylon{background-image:image-set(url("/assets/footer/pylon-light-780.avif") type("image/avif"), url("/assets/footer/pylon-light-780.webp") type("image/webp"))}}
 [data-theme="light"] .f-sun{background:radial-gradient(closest-side,rgba(107,83,32,.13) 0%,rgba(107,83,32,.055) 45%,rgba(107,83,32,0) 100%)}
 [data-theme="light"] .f-hm{color:#0b1220}
 [data-theme="light"] .f-mer,[data-theme="light"] .f-cop{color:#8a6a28;text-shadow:none}

@@ -413,10 +413,9 @@ html[data-theme="light"] #map-feature .mf-shot { border-color: var(--line); back
 
 @font-face { font-family: "Noto Sans Egyptian Hieroglyphs"; src: url("/assets/fonts/hiero-subset.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 
-/* the pylon of Luxor, photographed frontally, in the colours of the footer. Was two <img>s;
-   now a CSS background so only the active theme's file is ever downloaded. */
-footer .f-pylon { position: relative; height: 280px; overflow: hidden; background: rgb(11, 18, 32) url(/assets/footer/pylon-1280.webp?v=5) 50% 0/cover no-repeat; line-height: 0; }
-@media (max-width:1169px){footer .f-pylon{background-image:url(/assets/footer/pylon-390.webp?v=5)}[data-theme="light"] footer .f-pylon{background-image:url(/assets/footer/pylon-light-390.webp?v=5)}}
+footer .f-pylon { position: relative; height: 280px; overflow: hidden; background: rgb(11, 18, 32) url(/assets/footer/pylon-1440.webp) 50% 0/cover no-repeat; line-height: 0; }
+@media (max-width:1169px){footer .f-pylon{background-image:image-set(url("/assets/footer/pylon-780.avif") type("image/avif"), url("/assets/footer/pylon-780.webp") type("image/webp"))}[data-theme="light"] footer .f-pylon{background-image:image-set(url("/assets/footer/pylon-light-780.avif") type("image/avif"), url("/assets/footer/pylon-light-780.webp") type("image/webp"))}}
+footer .f-pylon{background-image:image-set(url("/assets/footer/pylon-1440.avif") type("image/avif"), url("/assets/footer/pylon-1440.webp") type("image/webp"))}
 footer .f-sun { position: absolute; left: 53.8%; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(226, 158, 66, 0.16) 0%, rgba(226, 158, 66, 0.07) 45%, rgba(226, 158, 66, 0) 100%); }
 footer .f-clk { position: absolute; left: 53.8%; top: 7%; transform: translateX(-50%); width: 80%; text-align: center; line-height: 1; z-index: 2; }
 footer .f-hm { font-family: "Cormorant Garamond", Georgia, serif; font-size: 30px; color: rgb(247, 241, 228); letter-spacing: 0.02em; }
