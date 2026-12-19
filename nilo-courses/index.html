@@ -147,14 +147,7 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
 <p class="htx-cap">A short video recorded from the app itself, no sound.</p>
 <ol><li>Open Courses and pick a course. Everything is free and there is no account.</li><li>Each lesson has a short video, a summary and the key steps. Read the steps, then tick "I finished this lesson".</li><li>Your progress is saved on this device only: the ring on the course card fills as you go.</li><li>The certificate unlocks when every lesson is done, and you can print it or save it as a PDF.</li></ol>
 </section>
-<script>
-(function(){var v=document.getElementById('htx-v'),b=document.querySelector('.htx .htx-play');if(!v||!b)return;
-var box=v.parentElement;
-b.addEventListener('click',function(){v.play();});
-v.addEventListener('play',function(){box.classList.add('is-playing');b.hidden=true;});
-v.addEventListener('ended',function(){box.classList.remove('is-playing');b.hidden=false;v.currentTime=0;});
-})();
-</script>
+<script src="media/howto-en.js" defer></script>
 <div id="faq"><details class="box" style="white-space:normal" open><summary style="cursor:pointer;font-weight:600">A short video for every lesson</summary><p style="margin:10px 0 0;color:var(--kt-9aa3b5)">Each lesson is a few minutes, with the key steps written below it.</p></details><details class="box" style="white-space:normal" open><summary style="cursor:pointer;font-weight:600">Tick off your progress</summary><p style="margin:10px 0 0;color:var(--kt-9aa3b5)">Mark each step as you finish it. Your progress is saved on your device.</p></details><details class="box" style="white-space:normal" open><summary style="cursor:pointer;font-weight:600">A completion certificate</summary><p style="margin:10px 0 0;color:var(--kt-9aa3b5)">When you finish a course, print your completion page.</p></details><details class="box" style="white-space:normal" open><summary style="cursor:pointer;font-weight:600">No account, no payment</summary><p style="margin:10px 0 0;color:var(--kt-9aa3b5)">Open it and start. Nothing to sign up for.</p></details><details class="box" style="white-space:normal" open><summary style="cursor:pointer;font-weight:600">Works offline</summary><p style="margin:10px 0 0;color:var(--kt-9aa3b5)">The app shell loads from your device after the first visit. Videos stream from YouTube and need a connection.</p></details></div>
 <p class="note" style="margin-top:18px;color:var(--kt-9aa3b5)">Free. No account. Your progress stays in your browser on your own device.</p>
 <p class="cta">Also available in Arabic: <a href="/ar/apps/nilo-courses/" hreflang="ar">النسخة العربية</a></p>
