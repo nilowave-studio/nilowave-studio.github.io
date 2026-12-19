@@ -407,7 +407,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 /* Phones: the install hint sits at the end of the page instead of hovering over the copy */
 @media(max-width:900px){
-  #install-banner{position:static;left:auto;right:auto;bottom:auto;top:auto;margin:12px 12px 0;max-width:none}
+  /* static on phones, so it must also clear the fixed bottom nav or its buttons sit under it */
+  #install-banner{position:static;left:auto;right:auto;bottom:auto;top:auto;margin:12px 12px calc(79px + env(safe-area-inset-bottom,0px));max-width:none}
   .has-install-banner .wrap{padding-bottom:0}
 }
 
