@@ -980,3 +980,12 @@ html[lang="es"] .midcta h3{font-family:var(--en-display);font-weight:400;letter-
 @media(max-width:900px){
   html[lang="es"] .hero h1.kinetic{font-size:clamp(28px,8vw,34px);line-height:1.14;letter-spacing:-.045em}
 }
+
+/* a11y tap targets: footer link columns and the language row answer a thumb (Dec 19) */
+footer .ft-col a,footer .ft-lang a{padding-block:12px;margin-block:-12px}
+/* phones: the header row ran 19px past the screen and clipped the menu button (Dec 19) */
+@media(max-width:480px){
+  .top{padding-inline:14px}
+  .top-tools{gap:10px}
+  .top .lang button{min-width:34px}
+}

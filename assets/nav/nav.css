@@ -300,3 +300,18 @@ body.nvbot-on .nvbot-sheet .nvbot-theme:active{background:rgba(201,162,75,.08)}
    over the button; the switch lives in the menu instead (nav.js adds the row).
    This lives here because every page loads nav.css, not every page loads theme.css. */
 @media(max-width:1279px){.nw-cord{display:none}}
+
+/* Mobile tap targets. Footer and policy links were 16-27px tall on a phone,
+   well under the 44px guideline, so they were easy to miss with a thumb.
+   Vertical padding on an inline element grows the clickable box without
+   touching the line box, so nothing moves on screen. */
+footer a,.nws-note a{padding-block:12px}
+
+/* Same treatment for the two controls that were still under a thumb: the
+   language pair in the page body (22px tall) and the "check for updates"
+   button in the version row (19px). Padding grows the box, the matching
+   negative margin puts the layout back exactly where it was. */
+.langs a{padding-block:11px;margin-block:-11px}
+/* install.js injects its own .nw-ver style block after this file, so the
+   selector needs the extra weight to win */
+footer .nw-ver button{padding-block:12px;margin-block:-12px}

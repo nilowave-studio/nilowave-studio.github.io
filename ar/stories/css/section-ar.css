@@ -381,3 +381,6 @@ html.js [data-reveal]{opacity:0;transform:translateY(28px)}
   html.js [data-reveal]{opacity:1;transform:none}
   .scroll-hint .bar{animation:none}
 }
+
+/* a11y tap targets: header and footer links answer a thumb, not a cursor (Dec 19) */
+.nav .brand,.nav nav a,footer.site .links a{padding-block:12px;margin-block:-12px}
