@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.25.26+97b75f5';
+  var VERSION = '1.25.28+b90caa4';
 
   /* What's new: per-version Arabic changelog shown in the Updates card. */
   var UPDATES_LOG = [
@@ -246,7 +246,7 @@
       if (el.dataset.anim) return; el.dataset.anim = '1';
       var text = el.textContent, finals = [], orig = [];
       if (/\d{4}-\d{1,2}-\d{1,2}/.test(text)) { el.dataset.anim = '1'; return; } /* dates are not counters */
-      if (/[\u0600-\u06FF]/.test(text)) return; /* Arabic-month dates such as '3 ديسمبر 2026' are not counters */
+      if (/[A-Za-z\u0600-\u06FF]/.test(text)) return; /* names, codes and Arabic-month dates are not counters */
       text.replace(/[\d,]+(\.\d+)?/g, function (m) { orig.push(m); finals.push(parseFloat(m.replace(/,/g, ''))); });
       if (!finals.length) return;
       var start = null, dur = 850;
