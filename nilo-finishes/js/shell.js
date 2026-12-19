@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.25.29+4a9438e';
+  var VERSION = '1.25.30+b48947a';
 
   /* What's new: per-version Arabic changelog shown in the Updates card. */
   var UPDATES_LOG = [
@@ -196,8 +196,12 @@
       '<div class="ib-text"><b>ثبّت Nilo Finishes</b><small>مجانًا، يعمل دون اتصال، ولا يحتاج حسابًا.</small></div>' +
       '<button type="button" class="btn primary small" id="ib-now">تثبيت</button>' +
       '<button type="button" class="ib-x" id="ib-x" aria-label="إغلاق">×</button>';
-    document.body.appendChild(b);
-    gateBanner(b);
+    /* In-flow at the top of the page: a fixed banner sat over the content and over the
+       sidebar on short windows, whatever the bottom reserve was. */
+    b.className = 'install-banner ib-inline';
+    var host = document.querySelector('.content') || document.body;
+    host.insertBefore(b, host.firstChild);
+    document.body.classList.remove('ib-on');
     document.getElementById('ib-x').addEventListener('click', function () {
       try { localStorage.setItem(DISMISS_KEY, '1'); } catch (e) {}
       hideInstallBanner();
