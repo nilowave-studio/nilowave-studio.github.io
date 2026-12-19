@@ -253,6 +253,34 @@ footer .f-cop{font-size:12px}
 [data-theme="light"] footer .f-dt{color:#6b5a3a;text-shadow:none}
 footer{padding-bottom:var(--footer-cta-clearance,145px)}
 </style>
+<style>
+.htx{margin:2.4rem auto 0;max-width:560px;padding-inline:20px}
+.htx h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(22px,4.6vw,30px);color:#f4f1e8;margin:0 0 .5rem}
+.htx .htx-sub{color:#93a1b8;font-size:.95rem;line-height:1.7;margin:0 0 1.1rem;max-width:52ch}
+.htx-vid{position:relative;max-width:260px;margin:0 auto;border:1px solid rgba(201,162,75,.45);border-radius:16px;overflow:hidden;background:#0B1220;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.htx-vid img.htx-poster{display:block;width:100%;height:auto;background:#0B1220}
+.htx-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0B1220}
+.htx-vid:not(.is-playing) video{opacity:0;pointer-events:none}
+.htx-vid.is-playing .htx-poster{opacity:0}
+.htx-play{position:absolute;left:50%;top:21.5%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;border:1px solid rgba(201,162,75,.7);background:rgba(11,18,32,.72);color:#c9a24b;display:grid;place-items:center;cursor:pointer;transition:transform .18s,background .18s}
+.htx-play:hover{transform:translate(-50%,-50%) scale(1.05);background:rgba(11,18,32,.92)}
+.htx-play svg{width:26px;height:26px;fill:currentColor;margin-inline-start:3px}
+.htx-play[hidden]{display:none}
+.htx-cap{color:#93a1b8;font-size:.86rem;line-height:1.6;margin:.8rem 0 0;text-align:center}
+.htx ol{margin:1.2rem 0 0;padding-inline-start:1.3rem;display:grid;gap:.6rem;line-height:1.65;color:#dbe3ee}
+.htx ol li::marker{color:#c9a24b;font-weight:700}
+[data-theme="light"] .htx h2{color:#0b1220}
+[data-theme="light"] .htx .htx-sub,[data-theme="light"] .htx-cap{color:#4a5568}
+[data-theme="light"] .htx ol{color:#1a2433}
+</style>
+<section class="htx" dir="rtl">
+<h2>كيفية الاستخدام</h2>
+<p class="htx-sub">فيديو قصير وأربع خطوات تغطي التطبيق كله.</p>
+<div class="htx-vid"><img class="htx-poster" src="/nilo-cars/media/howto-ar.jpg" alt="شاشة تطبيق Nilo Cars" width="540" height="1168"><video id="htx-v" muted playsinline preload="none" width="540" height="1168"><source src="/nilo-cars/media/howto-ar.mp4" type="video/mp4">متصفحك لا يستطيع تشغيل الفيديو.</video><button class="htx-play" type="button" aria-label="شغّل الفيديو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
+<p class="htx-cap">فيديو قصير مسجّل من التطبيق نفسه، بلا صوت.</p>
+<ol><li>أضف سيارتك مرة واحدة: الاسم، النمرة، سنة الصنع، وقراءة العداد الحالية.</li><li>سجّل كل صيانة وتفويلة ومصروف أول ما يحصل، من الشاشة الرئيسية أو من «السجل».</li><li>التطبيق يحسب موعد الصيانة الجاية بالتاريخ والكيلومتر من سجلاتك، ويوريك استهلاك الوقود وإجمالي الإنفاق.</li><li>افتح «أدوات» للقوايم والحاسبات والتقارير. كل حاجة تبقى على جهازك.</li></ol>
+</section>
+<script src="/nilo-cars/media/howto-ar.js" defer></script>
 <footer>
   <div class="f-pylon" role="group" aria-label="Cairo time and the Coptic date">
     <div class="f-sun" aria-hidden="true"></div>
