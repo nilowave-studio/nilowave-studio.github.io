@@ -98,9 +98,37 @@
     });
   }
 
+  function headlights() {
+    var h1 = document.querySelector('h1');
+    if (!h1) return;
+    var wrap = h1.closest('.wrap') || h1.parentElement;
+    if (!wrap || wrap.dataset.nfx) return; wrap.dataset.nfx = '1';
+    if (getComputedStyle(wrap).position === 'static') wrap.style.position = 'relative';
+    wrap.style.overflow = 'hidden';
+    var d = layer(wrap, 'nfx-cars');
+    var beam = document.createElement('div'); beam.className = 'nfx-beam'; d.appendChild(beam);
+    var glow = document.createElement('div'); glow.className = 'nfx-glow'; d.appendChild(glow);
+    var probe = h1, r = h1.getBoundingClientRect();
+    if (r.height < 40) {
+      probe = null;
+      var kids = wrap.querySelectorAll('h1,h2,p,section,div');
+      for (var i = 0; i < kids.length; i++) {
+        var kr = kids[i].getBoundingClientRect();
+        if (kr.height > 60 && kr.width > 100) { probe = kids[i]; break; }
+      }
+    }
+    var base = probe || wrap;
+    var top = base.offsetTop - 26;
+    var bottom = base.offsetTop + base.offsetHeight + 130;
+    d.style.top = top + 'px';
+    d.style.height = (bottom - top) + 'px';
+    whenPainted(base, d);
+  }
+
   function apply(fx) {
     if (fx === 'finishes') shimmer();
     else if (fx === 'freelance') sparks();
+    else if (fx === 'cars') headlights();
   }
 
   function keep(fx) {
@@ -115,7 +143,7 @@
 
   function start() {
     var fx = document.body.getAttribute('data-fx');
-    if (fx === 'finishes' || fx === 'freelance') { apply(fx); keep(fx); }
+    if (fx === 'finishes' || fx === 'freelance' || fx === 'cars') { apply(fx); keep(fx); }
     else if (fx === 'courses') reveal();
   }
   if (document.readyState !== 'loading') start();
