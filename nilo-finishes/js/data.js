@@ -1,5 +1,5 @@
 // App version (also in sw.js CACHE and js/shell.js VERSION)
-window.NF_VERSION = '1.25.35+836ca48';
+window.NF_VERSION = '1.25.36+836ca48';
 /* Nilo Finishes - materials database
    Prices are indicative EGP ranges collected from published Egyptian sources,
    each item carries its own review date. Sources are named per item. */
