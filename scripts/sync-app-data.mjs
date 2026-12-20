@@ -11,6 +11,12 @@
  *   js/data2.js - PRICE_INDEX: general, asOf, cats
  *   sw.js       - the cache revision, so an installed client drops the old data
  *
+ * Not synced, on purpose: every other file in the copy (app*.js, css, media,
+ * index.html beyond its version token). The site copy carries its own edits
+ * there - text inputs with an inputmode instead of number inputs, pages.dev
+ * links, the 12px type floor - so a copy change in those files is ported by
+ * hand, not overwritten.
+ *
  * Everything else is a shape difference: same item count, same item order, same
  * fields, same lines. When the app adds, removes or restructures an item, this
  * script stops with exit 2 and says which line it choked on. It never guesses.
