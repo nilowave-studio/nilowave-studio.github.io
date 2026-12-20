@@ -1,0 +1,51 @@
+name: Sync Nilo Finishes price data
+
+# The site keeps its own copy of the app under nilo-finishes/ and is served from
+# a second host. The app repo owns the prices; this job carries them across so
+# the two hosts can never show different numbers again.
+#
+# Daily, just after the Monday price review lands: the review runs Monday ~09:00
+# Cairo, this fires 10:15 Cairo. A failed run means the app changed shape and a
+# human has to look - it fails loudly on purpose and commits nothing.
+
+on:
+  schedule:
+    - cron: '15 8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-finishes-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Carry prices from nilo-finishes into the site copy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Sync data from the app repo
+        run: node scripts/sync-app-data.mjs
+
+      - name: Commit and push when the numbers moved
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- nilo-finishes; then
+            echo "no data change - the site copy already carries the app's prices"
+            exit 0
+          fi
+          git config user.name "Nilowave Studio"
+          git config user.email "nilowave.studio@outlook.com"
+          git add nilo-finishes/js/data.js nilo-finishes/js/data2.js nilo-finishes/sw.js
+          git commit -m "nilo-finishes: sync price data from the app repo"
+          git push
