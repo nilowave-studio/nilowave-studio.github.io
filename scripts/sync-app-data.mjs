@@ -132,41 +132,67 @@ function mergeDataFile(name, appText, siteText) {
   return { text: out.join('\n'), changed };
 }
 
-function mergeIndex(appText, siteText) {
-  const al = appText.split('\n');
-  const sl = siteText.split('\n');
-  if (al.length !== sl.length) fail(`js/data2.js: line count changed (${al.length} app vs ${sl.length} site). Resolve by hand.`);
-  const out = [...sl];
-  const changed = [];
-  for (let i = 0; i < al.length; i++) {
-    if (al[i] === sl[i]) continue;
-    if (!/^const PRICE_INDEX = \{/.test(al[i]) || !/^const PRICE_INDEX = \{/.test(sl[i])) {
-      fail(`js/data2.js:${i + 1}: a line outside PRICE_INDEX changed.\n  app : ${al[i].trim().slice(0, 120)}\n  site: ${sl[i].trim().slice(0, 120)}`);
-    }
-    const grab = (line, key) => {
-      const m = line.match(new RegExp(key + ":\\s*([^,}]+)"));
-      return m ? m[1].trim() : null;
-    };
-    for (const key of ['general', 'asOf', 'cats']) {
-      const a = grab(al[i], key);
-      const s = grab(sl[i], key);
-      if (a === null) fail(`js/data2.js:${i + 1}: PRICE_INDEX has no "${key}" in the app`);
-      if (a !== s) {
-        out[i] = out[i].replace(new RegExp('(' + key + ':\\s*)[^,}]+'), `$1${a}`);
-        changed.push(`js/data2.js:${i + 1} ${key}: ${s} -> ${a}`);
-      }
-    }
-  }
-  return { text: out.join('\n'), changed };
+/* The price index is one block, not a set of fields: it carries the base
+   snapshot (BASE) the numbers are computed from. The app owns the block
+   between its markers; the site copy gets it whole. Before the markers
+   existed the site copy held the old hand-typed one-liner, so that shape is
+   replaced once, automatically. */
+const MARK = /\/\* ==== PRICE_INDEX START[\s\S]*?==== PRICE_INDEX END ==== \*\//;
+function priceRegion(text, who) {
+  const m = text.match(MARK);
+  if (m) return { start: m.index, end: m.index + m[0].length, block: m[0], marked: true };
+  const s = text.indexOf('const PRICE_INDEX = {');
+  if (s < 0) return null;
+  const e = text.indexOf('};', s);
+  if (e < 0) fail(`${who}: PRICE_INDEX starts but never closes`);
+  /* The legacy block carried its own comment lines above the const; they belong
+     to the block, or replacing it leaves them stranded. */
+  const before = text.slice(0, s);
+  const lastOpen = before.lastIndexOf('/*');
+  const lastClose = before.lastIndexOf('*/');
+  const start = lastClose > lastOpen && before.slice(lastClose + 2).trim() === '' ? lastOpen : s;
+  return { start, end: e + 3, block: text.slice(start, e + 3), marked: false };
 }
 
-function bumpCache(siteText) {
+function mergeIndex(appText, siteText) {
+  const ar = priceRegion(appText, 'app js/data2.js');
+  const sr = priceRegion(siteText, 'site js/data2.js');
+  if (!ar) fail('app js/data2.js has no PRICE_INDEX block');
+  if (!sr) fail('site js/data2.js has no PRICE_INDEX block');
+  if (!ar.marked) fail('app js/data2.js PRICE_INDEX is missing its START/END markers - add them before syncing');
+
+  const changed = [];
+  let outText = siteText;
+  if (ar.block !== sr.block) {
+    outText = siteText.slice(0, sr.start) + ar.block + siteText.slice(sr.end);
+    changed.push(`js/data2.js: PRICE_INDEX block replaced (${sr.marked ? 'marked block' : 'legacy hand-typed block'} -> base ${(ar.block.match(/baseDate: '([^']+)'/) || [])[1] || '?'})`);
+  }
+
+  /* Everything outside the block must still match line for line. */
+  const lines = (t) => t.split('\n').map((l) => l.trim()).filter(Boolean);
+  const appRest = lines(appText.slice(0, ar.start) + appText.slice(ar.end));
+  const siteRest = lines(outText.slice(0, sr.start) + outText.slice(sr.end + (ar.block.length - (sr.end - sr.start))));
+  if (appRest.length !== siteRest.length) {
+    fail(`js/data2.js: the file changed outside PRICE_INDEX (${appRest.length} vs ${siteRest.length} content lines). Resolve by hand.`);
+  }
+  for (let i = 0; i < appRest.length; i++) {
+    if (appRest[i] !== siteRest[i]) {
+      fail(`js/data2.js: line outside PRICE_INDEX differs.\n  app : ${appRest[i].trim().slice(0, 120)}\n  site: ${siteRest[i].trim().slice(0, 120)}`);
+    }
+  }
+  return { text: outText, changed };
+}
+
+function bumpCache(siteText, version) {
   const m = siteText.match(/const CACHE = '([^']+)';/);
   if (!m) fail('sw.js: no CACHE constant');
   const current = m[1];
-  const next = /-r\d+$/.test(current)
-    ? current.replace(/-r(\d+)$/, (_, n) => `-r${Number(n) + 1}`)
-    : `${current}-r2`;
+  const rev = /-r(\d+)$/.exec(current);
+  const nextRev = rev ? `-r${Number(rev[1]) + 1}` : '-r2';
+  /* The version in the cache name follows the app's version, the -rN revision
+     is the site's own build counter. Either way the name must change. */
+  const next = `nilo-finishes-v${version}${nextRev}`;
+  if (next === current) fail('sw.js: the cache name would not change');
   return { text: siteText.replace(m[0], `const CACHE = '${next}';`), from: current, to: next };
 }
 
@@ -193,10 +219,26 @@ if (check) {
   process.exit(1);
 }
 
-const sw = bumpCache(siteSw);
+const appVersion = (appData.match(/window\.NF_VERSION = '([^']+)'/) || [])[1];
+if (!appVersion) fail('js/data.js: no NF_VERSION in the app');
+const sw = bumpCache(siteSw, appVersion.split('+')[0]);
 console.log(`  sw.js cache: ${sw.from} -> ${sw.to}`);
 writeFileSync(`${SITE}/js/data.js`, d1.text);
 writeFileSync(`${SITE}/js/data2.js`, d2.text);
 writeFileSync(`${SITE}/sw.js`, sw.text);
+
+/* The page's asset busters carry the app version, so a browser holding the old
+   data.js asks for a new URL. Only that exact version token is replaced - the
+   page's other query strings (a site-side css revision, for one) stay as they are. */
+{
+  const pagePath = `${SITE}/index.html`;
+  const page = readFileSync(pagePath, 'utf8');
+  const siteVer = (siteData.match(/window\.NF_VERSION = '([^']+)'/) || [])[1];
+  const nextVer = (d1.text.match(/window\.NF_VERSION = '([^']+)'/) || [])[1];
+  if (siteVer && nextVer && siteVer !== nextVer && page.includes(siteVer)) {
+    writeFileSync(pagePath, page.split(siteVer).join(nextVer));
+    console.log(`  index.html: asset version ${siteVer} -> ${nextVer}`);
+  }
+}
 
 console.log('sync-app-data: written. Review the diff before committing.');
