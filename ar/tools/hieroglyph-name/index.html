@@ -35,7 +35,7 @@ html[lang=ar] body{font-family:'IBM Plex Sans Arabic','Inter',system-ui,sans-ser
 header{display:flex;align-items:center;gap:14px}
 .brand{display:inline-flex;align-items:center;gap:8px}
 .brand svg{width:26px;height:26px;flex:0 0 auto}
-.brand{font-weight:600;letter-spacing:.22em;color:var(--gold);font-size:14px;font-family:'Inter',sans-serif}
+.brand{font-weight:600;letter-spacing:.22em;color:var(--gold);font-size:14px;font-family:'Inter',sans-serif;text-decoration:none}
 .langseg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:.9rem;overflow:hidden;box-shadow:var(--shadow)}
 .langseg button{background:none;border:0;color:var(--muted2);padding:8px 14px;cursor:pointer;font:inherit;font-size:13px;line-height:1.2}
 .langseg button[data-l=en]{font-family:'Inter',sans-serif}
@@ -82,7 +82,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #C9A24B;outline-offset:3p
 </head>
 <body>
 <div class="wrap">
-<header><span class="brand"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="20" r="9" fill="#c9a24b"/><path d="M4 34c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/><path d="M4 41c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#c9a24b" stroke-width="3" stroke-linecap="round" opacity=".65"/></svg><span>NILOWAVE</span></span><div class="langseg" id="langSeg"><button data-l="ar">العربية</button><button data-l="en">English</button></div></header>
+<header><a class="brand" href="/ar/"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="20" r="9" fill="#c9a24b"/><path d="M4 34c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/><path d="M4 41c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#c9a24b" stroke-width="3" stroke-linecap="round" opacity=".65"/></svg><span>NILOWAVE</span</a>><div class="langseg" id="langSeg"><button data-l="ar">العربية</button><button data-l="en">English</button></div></header>
 <h1 id="h1">اكتب اسمك بالهيروغليفي</h1>
 <p class="sub" id="sub"></p>
 <div class="card">
