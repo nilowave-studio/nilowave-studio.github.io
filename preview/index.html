@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Motion preview — Nilowave</title>
+<meta name="description" content="Two small motions for review: the Nile measure on the right edge, and the sun going down in the footer.">
+<style>
+  :root{
+    --ink:#0b1220; --ink-2:#101a30; --gold:#c9a24b; --gold-soft:#a8863c;
+    --papyrus:#e8d5a3; --nile:#3f7d8c; --mist:#93a1b8; --white:#f4f1e8;
+    --deep:#03070f;
+    --bar-w:3px;
+    --ease:cubic-bezier(.4,0,.2,1);
+    --t:240ms;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--deep); color:var(--white);
+    font:16px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2{font-family:"Space Grotesk","Inter",sans-serif;letter-spacing:-.01em;margin:0}
+  a{color:inherit}
+
+  /* ---------- 1. the Nile measure: a thin gold column on the right edge ---------- */
+  .measure{
+    position:fixed; top:0; right:0; bottom:0; width:var(--bar-w);
+    background:rgba(147,161,184,.14);
+    z-index:60; pointer-events:none;
+  }
+  .measure-fill{
+    position:absolute; inset:0;
+    background:linear-gradient(180deg,var(--gold) 0%,var(--gold-soft) 100%);
+    transform-origin:top center;
+    transform:scaleY(0);
+    will-change:transform;
+  }
+  .measure-head{
+    position:absolute; right:-2px; width:7px; height:7px; border-radius:50%;
+    background:var(--gold); box-shadow:0 0 0 3px rgba(201,162,75,.18);
+    transform:translateY(-50%); opacity:0;
+    will-change:transform,opacity;
+  }
+  .ticks{position:fixed; top:0; right:0; bottom:0; width:22px; z-index:61}
+  .tick{
+    position:absolute; right:0; width:22px; height:24px; padding:0; border:0;
+    background:none; cursor:pointer; transform:translateY(-50%);
+  }
+  .tick::before{
+    content:""; position:absolute; right:1px; top:50%; width:8px; height:1px;
+    background:var(--mist); opacity:.45; transform:translateY(-50%);
+    transition:opacity var(--t) var(--ease), transform var(--t) var(--ease);
+  }
+  .tick:hover::before,.tick:focus-visible::before{opacity:1; transform:translateY(-50%) scaleX(2.1); background:var(--gold)}
+  .tick-label{
+    position:absolute; right:26px; top:50%; transform:translateY(-50%) translateX(6px);
+    white-space:nowrap; font-size:12px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--papyrus); background:rgba(11,18,32,.92); border:1px solid rgba(201,162,75,.35);
+    padding:5px 9px; border-radius:999px; opacity:0; pointer-events:none;
+    transition:opacity var(--t) var(--ease), transform var(--t) var(--ease);
+  }
+  .tick:hover .tick-label,.tick:focus-visible .tick-label{opacity:1; transform:translateY(-50%) translateX(0)}
+
+  /* ---------- page ---------- */
+  header.top{
+    position:sticky; top:0; z-index:40;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:18px 26px; background:rgba(3,7,15,.86); backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(147,161,184,.12);
+  }
+  .brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-weight:600; letter-spacing:.02em}
+  .brand svg{width:26px;height:26px}
+  .pill{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,162,75,.35);padding:4px 10px;border-radius:999px}
+
+  main{max-width:760px;margin:0 auto;padding:0 26px}
+  section{padding:96px 0;border-bottom:1px solid rgba(147,161,184,.10)}
+  section:last-of-type{border-bottom:0}
+  h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin-bottom:18px}
+  h2{font-size:clamp(22px,3vw,30px);margin-bottom:14px}
+  p{color:var(--mist);margin:0 0 14px}
+  .lead{color:var(--white);font-size:18px}
+  .num{font-family:"Space Grotesk",sans-serif;color:var(--gold);font-size:12px;letter-spacing:.2em}
+
+  /* ---------- 2. sunset in the footer ---------- */
+  footer.sunset{
+    position:relative; min-height:88vh; margin-top:40px;
+    display:flex; flex-direction:column; justify-content:flex-end;
+    overflow:hidden;
+    background:var(--ink);
+    --p:0;
+  }
+  .veil{
+    position:absolute; inset:0; background:var(--deep);
+    opacity:calc(var(--p) * .55); pointer-events:none;
+    will-change:opacity;
+  }
+  .scene{position:relative;height:52vh;min-height:320px}
+  .sun{
+    position:absolute; left:50%; bottom:34%;
+    width:120px;height:120px;margin-left:-60px;border-radius:50%;
+    background:radial-gradient(circle at 40% 35%, #f0cf86, var(--gold) 62%, var(--gold-soft) 100%);
+    box-shadow:0 0 60px rgba(201,162,75,.35);
+    transform:translateY(calc(var(--p) * 74px)) scale(calc(1 - var(--p) * .08));
+    will-change:transform;
+  }
+  .waves{position:absolute;left:0;right:0;bottom:26%;height:90px;width:100%}
+  .waves path{fill:none;stroke-linecap:round;stroke-width:3}
+  .footer-body{position:relative;padding:0 26px 44px;text-align:center}
+  .footer-body .tag{color:var(--papyrus);letter-spacing:.04em;margin:0 0 8px}
+  .footer-body .small{color:var(--mist);font-size:13px;margin:0}
+
+  /* ---------- reduced motion: the motions stop, the page reads the same ---------- */
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; animation:none !important}
+    .measure-fill{transition:none}
+    .sun{transform:none}
+    .veil{opacity:.55}
+  }
+  /* ---------- touch: no hover, so no labels ---------- */
+  @media (hover: none) and (pointer: coarse){
+    .tick-label{display:none}
+    .tick:hover::before{transform:translateY(-50%); opacity:.45; background:var(--mist)}
+  }
+  @media (max-width:520px){
+    header.top{padding:14px 18px}
+    main{padding:0 18px}
+    section{padding:72px 0}
+    .sun{width:92px;height:92px;margin-left:-46px}
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. the Nile measure -->
+<div class="measure" aria-hidden="true">
+  <div class="measure-fill" id="fill"></div>
+  <div class="measure-head" id="head"></div>
+</div>
+<nav class="ticks" id="ticks" aria-label="Sections"></nav>
+
+<header class="top">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <circle cx="24" cy="20" r="9" fill="#c9a24b"/>
+      <path d="M4 34c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/>
+      <path d="M4 41c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#c9a24b" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+    </svg>
+    <span>Nilowave</span>
+  </a>
+  <span class="pill">Preview</span>
+</header>
+
+<main>
+  <section id="top" data-label="Top">
+    <p class="num">01</p>
+    <h1>The measure on the edge, and the sun in the footer.</h1>
+    <p class="lead">Scroll. The gold column on the right grows with the page; every notch is a section, and resting on one writes its name.</p>
+    <p>Nothing moves over the text, and nothing waits for an animation before it can be read.</p>
+  </section>
+
+  <section id="museum" data-label="Museum">
+    <p class="num">02</p>
+    <h2>Museum</h2>
+    <p>A collection of ten plates, built from real objects in museum collections. The notch on the right sits at this section, and its name appears when the pointer rests on it.</p>
+  </section>
+
+  <section id="room" data-label="The Room">
+    <p class="num">03</p>
+    <h2>The Room</h2>
+    <p>A page inside the studio, one object at a time. The measure keeps counting while you read.</p>
+  </section>
+
+  <section id="map" data-label="The Map">
+    <p class="num">04</p>
+    <h2>The Map</h2>
+    <p>Places, in order, on one map. Sections are marked, not numbered twice: the column is the only progress on the page.</p>
+  </section>
+
+  <section id="about" data-label="About">
+    <p class="num">05</p>
+    <h2>About</h2>
+    <p>Two makers, one studio, and the same palette as the rest of the site: ink, gold, nile.</p>
+  </section>
+
+  <section id="stores" data-label="Stores">
+    <p class="num">06</p>
+    <h2>Stores</h2>
+    <p>Keep going. The last screen is the footer, where the sun goes down behind the wave line and the ground darkens one step.</p>
+  </section>
+</main>
+
+<!-- 2. sunset -->
+<footer class="sunset" id="sunset">
+  <div class="veil"></div>
+  <div class="scene" aria-hidden="true">
+    <div class="sun" id="sun"></div>
+    <svg class="waves" viewBox="0 0 1200 90" preserveAspectRatio="none">
+      <path d="M0 46c60-22 110-22 170 0s110 22 170 0 110-22 170 0 110 22 170 0 110-22 170 0 110 22 170 0" stroke="#3f7d8c"/>
+      <path d="M0 66c60-22 110-22 170 0s110 22 170 0 110-22 170 0 110 22 170 0 110-22 170 0 110 22 170 0" stroke="#c9a24b" opacity=".65"/>
+    </svg>
+  </div>
+  <div class="footer-body">
+    <p class="tag">From the land of the Nile to the world</p>
+    <p class="small">Preview · two motions for review</p>
+  </div>
+</footer>
+
+<script src="./nile-motion.js" defer></script>
+</body>
+</html>
