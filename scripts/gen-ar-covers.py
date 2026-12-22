@@ -47,12 +47,12 @@ html,body{{width:827px;height:1170px;overflow:hidden;background:#0B1220}}
   <img class="art" src="/stories/assets/covers/{slug}.jpg" alt="">
   <div class="veil"></div>
   <div class="panel">
-    <p class="kicker">قصص مصرية · سلسلة من نيلوويف</p>
+    <p class="kicker">قصص مصرية · سلسلة من نايلو ويف</p>
     <p class="title" style="font-size:{tsize}px">{title}</p>
     <p class="sub" style="font-size:{ssize}px">{sub}</p>
     <p class="ep">{ep}</p>
     <div class="rule"></div>
-    <p class="foot"><span>نيلوويف</span><span>قصص مصرية</span></p>
+    <p class="foot"><span>نايلو ويف</span><span>قصص مصرية</span></p>
   </div>
 </div>
 </body></html>"""
