@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Preview — Nilo Freelance: four blocks between the hero and the accordions</title>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=3">
+<style>
+  :root{
+    --ink:#0b1220; --panel:#111a2e; --panel-2:#141d33;
+    --gold:#c9a24b; --gold-light:#e8c876; --gold-deep:#9a7b2e;
+    --teal:#3f7d8c; --teal-soft:#8fb9c4;
+    --text:#eae6da; --muted:#93a1b8; --muted-2:#a9b5c9;
+    --line:#243049; --line-soft:rgba(255,255,255,.08);
+    --display:'Cormorant Garamond',Georgia,serif;
+    --ui:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+    --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
+    --r-sm:10px; --r-md:14px; --r-lg:20px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--text);font-family:var(--ui);line-height:1.5;-webkit-text-size-adjust:100%}
+  .wrap{max-width:560px;margin:0 auto;padding:28px 20px 56px}
+  .pv-tag{display:inline-block;margin:0 0 14px;padding:4px 10px;border:1px dashed var(--gold-deep);border-radius:999px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  h1{font-family:var(--display);font-weight:600;font-size:38px;line-height:1.1;margin:0 0 10px;color:#fff}
+  .lede{margin:0;color:var(--muted-2);font-size:15px}
+  .btn{display:inline-block;margin-top:12px;background:var(--gold);color:#0b1220;border:0;border-radius:999px;padding:11px 22px;font:inherit;font-weight:600;text-decoration:none}
+  .anchor{margin:26px 0 6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:center}
+  .anchor b{color:var(--gold);font-weight:600}
+
+  /* ---------- 1. facts bar ---------- */
+  .facts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:26px 0 0}
+  .fact{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 6px;text-align:center}
+  .fact b{display:block;font-family:var(--display);font-size:20px;line-height:1.1;color:var(--gold-light);font-weight:600}
+  .fact span{display:block;margin-top:3px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+
+  /* ---------- 2. feature cards ---------- */
+  .cards{display:grid;grid-template-columns:1fr;gap:10px;margin:22px 0 0}
+  .card{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:14px}
+  .card .ic{flex:0 0 34px;height:34px;border-radius:9px;background:var(--panel-2);border:1px solid var(--line);display:grid;place-items:center;color:var(--gold)}
+  .card h3{margin:0 0 3px;font-size:14.5px;font-weight:600;color:#fff}
+  .card p{margin:0;font-size:13px;color:var(--muted-2);line-height:1.45}
+
+  /* ---------- 3. privacy block ---------- */
+  .privacy{margin:22px 0 0;background:var(--panel-2);border:1px solid var(--gold-deep);border-radius:var(--r-lg);padding:18px}
+  .privacy .k{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .privacy h3{margin:6px 0 8px;font-family:var(--display);font-size:23px;font-weight:600;color:#fff}
+  .privacy p{margin:0;font-size:13.5px;color:var(--muted-2)}
+  .privacy p + p{margin-top:8px}
+  .privacy .only{margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft);font-size:12.5px;color:var(--muted)}
+
+  /* ---------- 4. install steps ---------- */
+  .steps{margin:22px 0 0}
+  .steps h3{margin:0 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .step{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .step:first-of-type{border-top:0}
+  .step .n{flex:0 0 26px;height:26px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:12.5px;font-weight:600}
+  .step b{display:block;font-size:13.5px;color:#fff;font-weight:600}
+  .step span{font-size:12.5px;color:var(--muted-2)}
+
+  @media (max-width:420px){
+    .facts{grid-template-columns:repeat(2,1fr)}
+    .fact:last-child{grid-column:span 2}
+    h1{font-size:31px}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="pv-tag">Preview · not published</p>
+
+  <!-- the hero as it is on the live page, for context -->
+  <h1>Nilo Freelance: the whole freelance job in one app</h1>
+  <p class="lede">Clients, projects, quotes and invoices, hours and money in one place. Free, works offline, no account, and your data stays on your device.</p>
+  <a class="btn" href="#">Open Nilo Freelance</a>
+
+  <p class="anchor">▼ <b>the four new blocks go here</b> — between the hero and the six accordions ▼</p>
+
+  <!-- 1. facts bar -->
+  <section class="facts" aria-label="Nilo Freelance at a glance">
+    <div class="fact"><b>$0</b><span>Free</span></div>
+    <div class="fact"><b>12</b><span>Languages</span></div>
+    <div class="fact"><b>40+</b><span>Currencies</span></div>
+    <div class="fact"><b>0</b><span>Accounts</span></div>
+    <div class="fact"><b>Offline</b><span>After first visit</span></div>
+  </section>
+
+  <!-- 2. feature cards -->
+  <section class="cards" aria-label="What it does">
+    <div class="card">
+      <div class="ic" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><path d="M16 5.5h4.5M16 9h3M16 12.5h4.5"/></svg>
+      </div>
+      <div><h3>Clients and projects</h3><p>One list with each client's currency, hourly rate and budget, and a project for every job you take on.</p></div>
+    </div>
+    <div class="card">
+      <div class="ic" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3.5h10l4 4V20.5H5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/></svg>
+      </div>
+      <div><h3>Quotes and invoices</h3><p>Line items, discount, tax and partial payments with automatic numbering. Print a PDF or send a read-only link.</p></div>
+    </div>
+    <div class="card">
+      <div class="ic" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+      </div>
+      <div><h3>Hours and money</h3><p>Start a timer or add hours by hand, put the unbilled ones on an invoice in one tap, and see income, expenses and a tax estimate.</p></div>
+    </div>
+  </section>
+
+  <!-- 3. privacy block -->
+  <section class="privacy">
+    <p class="k">The vault</p>
+    <h3>Your client work stays on your device</h3>
+    <p>Set a passphrase and the app keeps everything behind it: no account, no sync, nothing to sign up for.</p>
+    <p class="only">The only thing the app sends is the optional rate check when you tap “Update rates online”. Clients, invoices and hours never leave the browser.</p>
+  </section>
+
+  <!-- 4. install steps -->
+  <section class="steps" aria-label="How to install it">
+    <h3>Install it in three steps</h3>
+    <div class="step"><div class="n">1</div><div><b>Open the app</b><span>No sign-up — it opens straight into your own workspace.</span></div></div>
+    <div class="step"><div class="n">2</div><div><b>Add it to your device</b><span>Tap “Install app” in the menu, or your browser's “Add to Home Screen”.</span></div></div>
+    <div class="step"><div class="n">3</div><div><b>Work offline from then on</b><span>It opens like any other app, and keeps working with no connection.</span></div></div>
+  </section>
+
+  <p class="anchor">▼ <b>then the six accordions, unchanged</b> ▼</p>
+</main>
+</body>
+</html>
