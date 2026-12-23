@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>The Loom — Nilowave</title>
+<meta name="description" content="Drag along a band of dark stone and a Nile frieze is carved under your finger: lotus, papyrus, water, the sun. Cut in relief, lit from the side, and yours to keep as a picture.">
+<link rel="stylesheet" href="./vendor/fonts/fonts.css">
+<style>
+  :root{--navy:#0c1522;--gold:#c9a24b;--gold-hi:#e0bd68;--cream:#eadfcb;--mute:#93a1b8;--line:rgba(201,162,75,.28)}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{background:var(--navy);color:var(--cream);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;overflow:hidden}
+  #gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:none;cursor:crosshair}
+  .brand{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:.7rem;
+    padding:clamp(1rem,2.2vw,1.6rem) clamp(1rem,3vw,2.2rem);pointer-events:none}
+  .brand a{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--cream);pointer-events:auto}
+  .brand svg{width:26px;height:26px}
+  .brand .wm{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.22rem}
+  .brand .pv{font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;color:rgba(201,162,75,.75);
+    border:1px solid var(--line);padding:.3rem .55rem;border-radius:2px}
+  .scrim{position:fixed;z-index:4;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse 60% 46% at 0% 0%,rgba(6,10,17,.86) 0%,rgba(6,10,17,.55) 45%,rgba(6,10,17,0) 72%)}
+  .head{position:fixed;z-index:5;left:clamp(1rem,3vw,2.4rem);top:clamp(4rem,10vh,6rem);
+    max-width:min(27rem,74vw);pointer-events:none}
+  /* the copy sits on its own quiet ground: the stone keeps its joints, the paragraph keeps its line */
+  .head::before{content:"";position:absolute;z-index:-1;left:-2.1rem;right:-2.4rem;top:-1.7rem;bottom:-1.9rem;
+    border-radius:16px;filter:blur(22px);
+    background:radial-gradient(ellipse at 32% 42%,rgba(6,10,17,.95) 0%,rgba(6,10,17,.93) 62%,rgba(6,10,17,.72) 84%,rgba(6,10,17,0) 100%)}
+  .kicker{font-size:.66rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem}
+  .head h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(2rem,3.4vw,3rem);
+    line-height:1.06;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+  .head p{margin-top:.8rem;color:rgba(234,223,203,.85);font-size:.94rem;line-height:1.6;max-width:32ch}
+  .dock{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:clamp(1rem,3vh,2.2rem);
+    width:min(36rem,calc(100vw - 1.6rem));text-align:center}
+  .hint{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(147,161,184,.9);margin-bottom:.8rem}
+  .btns{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
+  button{appearance:none;font-family:inherit;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--cream);background:rgba(12,21,34,.6);border:1px solid var(--line);padding:.72rem 1rem;border-radius:2px;
+    cursor:pointer;transition:background .25s,border-color .25s,color .25s;backdrop-filter:blur(6px)}
+  button:hover{background:rgba(201,162,75,.16);border-color:rgba(201,162,75,.6)}
+  button.primary{background:rgba(201,162,75,.18);border-color:var(--gold);color:#fff7e4}
+  .foot{margin-top:.8rem;font-size:.66rem;line-height:1.5;color:rgba(147,161,184,.8)}
+  .foot a{color:rgba(201,162,75,.9);text-decoration:none;border-bottom:1px solid rgba(201,162,75,.35)}
+  .count{position:fixed;z-index:5;right:clamp(1rem,3vw,2.4rem);top:clamp(4rem,10vh,6rem);text-align:right;
+    font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(147,161,184,.9);pointer-events:none}
+  .count b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.9rem;letter-spacing:.02em;
+    color:var(--gold-hi);font-weight:400;margin-top:.2rem}
+  @media (max-width:760px){
+    .head{top:3.5rem;max-width:calc(100vw - 2.2rem)}
+    .head::before{left:-1.5rem;right:-1.5rem;top:-1.2rem;bottom:-1.4rem;filter:blur(17px)}
+    .head h1{font-size:clamp(1.5rem,6.4vw,2rem)}
+    .head p{font-size:.8rem;line-height:1.5;max-width:34ch}
+    .kicker{font-size:.58rem;margin-bottom:.55rem}
+    .dock{bottom:.6rem;width:calc(100vw - 1.2rem)}
+    .hint{font-size:.55rem;letter-spacing:.22em;margin-bottom:.55rem}
+    .btns button{font-size:.58rem;padding:.68rem .7rem;letter-spacing:.14em}
+    .foot{display:none}
+    .brand .pv{display:none}
+    .count{top:3.4rem}
+    .count b{font-size:1.4rem}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-label="A band of dark stone. Drag along it to carve a Nile frieze in relief."></canvas>
+
+<div class="brand">
+  <a href="/" aria-label="Nilowave home">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="14" r="6.2" fill="#c9a24b"/>
+      <circle cx="20" cy="14" r="9.4" fill="none" stroke="#c9a24b" stroke-opacity=".45" stroke-width="1"/>
+      <path d="M4 25c4-3.4 8-3.4 12 0s8 3.4 12 0" fill="none" stroke="#c9a24b" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M4 31c4-3.4 8-3.4 12 0s8 3.4 12 0" fill="none" stroke="#c9a24b" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+    <span class="wm">Nilowave</span>
+  </a>
+  <span class="pv">Preview</span>
+</div>
+
+<div class="scrim"></div>
+<div class="head">
+  <div class="kicker">The Loom</div>
+  <h1>Draw, and the stone takes it.</h1>
+  <p>Drag along the wall. Lotus, papyrus, water and sun come up under your finger, cut in relief and lit from the side, the way a temple wall was carved.</p>
+</div>
+
+<div class="count">Carved<b id="n">0</b></div>
+
+<div class="dock">
+  <div class="hint">Drag along the stone · or press Carve a row</div>
+  <div class="btns">
+    <button id="b-row" class="primary">Carve a row</button>
+    <button id="b-clear">Clear the wall</button>
+    <button id="b-keep">Keep it</button>
+  </div>
+  <p class="foot">The relief is cut as a height map and lit in the browser. Nothing is a picture of a carving. <a href="/preview/">More previews</a></p>
+</div>
+
+<script type="module" src="./loom.js"></script>
+</body>
+</html>
