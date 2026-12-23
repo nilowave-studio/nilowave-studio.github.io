@@ -1,3 +1,7 @@
+# the Egyptian Line preview became a real product page (Dec 23)
+/preview/egyptian-line/ /products/egyptian-line/ 301
+/preview/egyptian-line /products/egyptian-line/ 301
+/preview/egyptian-line/index.html /products/egyptian-line/ 301
 # the starter kit page moved from the preview path to its product path
 /preview/app-starter/ /products/app-starter-kit/ 301
 /preview/app-starter /products/app-starter-kit/ 301
