@@ -442,23 +442,61 @@ scene.add(tipGlow);
 /* ------------------------------------------------------------------- camera */
 
 const cam = { az: -0.38, el: 0, azT: -0.38, elT: 0, drag: false, lastX: 0, lastY: 0, idle: 0 };
+let fitK = 1, fitShift = 0;
 function placeCamera() {
   const portrait = camera.aspect < 1;
-  const dist = portrait ? 20 : 18.6;
+  // portrait: the header copy sits above and the panel below, so the obelisk is
+  // framed to the space between them (see fitPortrait) instead of running behind
+  // the last line of the paragraph.
+  const dist = portrait ? 21.7 * fitK : 18.6;
   const baseEl = portrait ? 0.40 : 0.42;
   const el = baseEl + cam.el;
   const x = Math.sin(cam.az) * Math.cos(el) * dist;
   const z = Math.cos(cam.az) * Math.cos(el) * dist;
   const y = Math.sin(el) * dist + 0.4;
   camera.position.set(x, y, z);
-  const look = portrait ? new THREE.Vector3(0, 2.6, 0) : new THREE.Vector3(-0.4, 3.2, 0);
+  const look = portrait ? new THREE.Vector3(0, 3.05 + fitShift, 0) : new THREE.Vector3(-0.4, 3.2, 0);
   camera.lookAt(look);
+}
+
+// Portrait only: fit the obelisk into the band between the header copy and the
+// panel, so the tip never sits behind the paragraph and the plinth never sits
+// under the controls, whatever the phone's height.
+function fitPortrait() {
+  if (camera.aspect >= 1) { fitK = 1; fitShift = 0; return; }
+  const head = document.querySelector('.head p') || document.querySelector('.head');
+  const dock = document.querySelector('.panel') || document.querySelector('.dock');
+  if (!head || !dock) return;
+  const bandTop = head.getBoundingClientRect().bottom + 10;
+  const bandBottom = dock.getBoundingClientRect().top - 10;
+  const band = bandBottom - bandTop;
+  if (band < 120) return;
+  const box = new THREE.Box3().setFromObject(obelisk);
+  const c = box.getCenter(new THREE.Vector3());
+  const tip = new THREE.Vector3(c.x, box.max.y, c.z);
+  const foot = new THREE.Vector3(c.x, box.min.y, c.z);
+  const h = window.innerHeight;
+  fitK = 1; fitShift = 0;
+  for (let i = 0; i < 8; i++) {
+    placeCamera();
+    camera.updateMatrixWorld();
+    const a = tip.clone().project(camera), b = foot.clone().project(camera);
+    const px = Math.abs(a.y - b.y) * 0.5 * h;
+    const midPx = (1 - (a.y + b.y) / 2) * 0.5 * h;
+    const wantMid = (bandTop + bandBottom) / 2;
+    if (Math.abs(px - band) < 3 && Math.abs(midPx - wantMid) < 3) break;
+    fitK *= px / band;
+    const worldPerPx = (2 * 21.7 * fitK * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / h;
+    fitShift -= (midPx - wantMid) * worldPerPx;
+  }
+  placeCamera();
 }
 function resize() {
   const w = window.innerWidth, h = window.innerHeight;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
+  fitPortrait();
   placeCamera();
 }
 window.addEventListener('resize', resize);
