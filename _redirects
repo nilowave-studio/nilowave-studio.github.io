@@ -1,5 +1,8 @@
 # the Egyptian Line preview became a real product page (Dec 23)
 /ar/egyptian-line/*  /ar/products/egyptian-line/  301
+/ar/products/egyptian-line/egyptian-line  /ar/products/egyptian-line/  301
+/ar/products/egyptian-line/egyptian-line.html  /ar/products/egyptian-line/  301
+/ar/products/egyptian-line/index.html/  /ar/products/egyptian-line/  301
 /preview/egyptian-line/ /products/egyptian-line/ 301
 /preview/egyptian-line /products/egyptian-line/ 301
 /preview/egyptian-line/index.html /products/egyptian-line/ 301
