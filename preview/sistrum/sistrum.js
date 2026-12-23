@@ -347,8 +347,12 @@ function resize() {
   camera.fov = portrait ? 40 : 34;
   camera.updateProjectionMatrix();
   const dist = portrait ? 13.0 : 9.9;
-  camera.position.set(0, portrait ? 2.55 : 2.6, dist);
-  camera.lookAt(0, portrait ? 2.45 : 2.35, 0);
+  // on wide screens the dock sits at the bottom edge, so frame the instrument a
+  // little higher: the handle ends above the hint line with room to breathe,
+  // the way it already does in portrait.
+  const lift = portrait ? 0 : 0.6;
+  camera.position.set(0, (portrait ? 2.55 : 2.6) - lift, dist);
+  camera.lookAt(0, (portrait ? 2.45 : 2.35) - lift, 0);
 }
 window.addEventListener('resize', resize);
 
