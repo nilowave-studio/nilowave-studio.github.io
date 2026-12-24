@@ -39,14 +39,20 @@ function canonicalOf(html) {
 }
 const namesItself = (html, url) => { const c = canonicalOf(html); return c !== null && normUrl(c) === normUrl(url); };
 
-// lastmod: the file's last commit date; files changed in the working tree count as today.
+// lastmod: the file's last commit time, ISO 8601 with the committer's own offset;
+// files changed in the working tree count as now.
 function lastmod(file) {
   const rel = relative(root, file).split('\\').join('/');
   try {
     if (execSync(`git diff --quiet -- "${rel}" || echo dirty`).toString().includes('dirty')) {
-      return new Date().toISOString().slice(0, 10);
+      const now = new Date();
+      const off = -now.getTimezoneOffset();
+      const pad = (n) => String(Math.floor(Math.abs(n))).padStart(2, '0');
+      const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 19);
+      return `${local}${off >= 0 ? '+' : '-'}${pad(off / 60)}:${pad(off % 60)}`;
     }
-    const d = execSync(`git log -1 --format=%cs -- "${rel}"`).toString().trim();
+    const d = execSync(`git log -1 --format=%cI -- "${rel}"`).toString().trim();
+    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/.test(d)) return d;
     if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
   } catch {}
   return '';
