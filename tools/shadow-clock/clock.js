@@ -644,7 +644,7 @@ function readout(instant, sun, bounds) {
   if (sun.alt > -0.833) {
     $('r-sun').innerHTML = IS_AR
       ? num(sun.alt.toFixed(0) + '°') + ' فوق الأفق · ' + num(sun.az.toFixed(0) + '°') + ' من الشمال'
-      : sun.alt.toFixed(0) + '° up · ' + sun.az.toFixed(0) + '° round';
+      : sun.alt.toFixed(0) + '° up · ' + sun.az.toFixed(0) + '° around';
     const ratio = 1 / Math.tan(Math.max(sun.alt, 0.6) * RAD);
     $('r-shadow').textContent = ratio.toFixed(1) + (IS_AR ? '× المسلة' : '× the obelisk');
     $('r-sun').title = ratio.toFixed(1) + (IS_AR ? '× المسلة' : '× the obelisk');
