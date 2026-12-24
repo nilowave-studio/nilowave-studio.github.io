@@ -87,7 +87,32 @@ body.locked{overflow:hidden}
 <meta name="twitter:title" content="Temple walk — six products on plinths | Nilowave">
 <meta name="twitter:description" content="Scroll to walk a lit temple corridor. Six products stand on stone plinths with their real covers and names on copper plates. The last door opens the map.">
 <link rel="stylesheet" href="/assets/footer/footer.css?v=3">
-</head><body class="locked">
+<link rel="stylesheet" href="/assets/nav/nav.css?v=25">
+</head><body class="locked nv-pad">
+<header class="nv">
+  <a class="brand" href="/">
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <circle cx="24" cy="20" r="9" fill="#c9a24b"/>
+      <path d="M4 34c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/>
+      <path d="M4 41c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#c9a24b" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+    </svg>
+    <span>Nilowave</span>
+  </a>
+  <nav class="nv-links" id="nv-links" aria-label="Main">
+    <a data-k="studio" href="/studio/">Studio</a>
+    <a data-k="products" href="/catalog/">Products</a>
+    <a data-k="tools" href="/tools/">Free tools</a>
+    <a data-k="courses" href="/course/">Courses</a>
+    <a data-k="stories" href="/stories/">Egyptian Stories</a>
+    <a data-k="museum" href="/museum/">Museum</a>
+    <a data-k="room" href="/room/">The Room</a>
+    <a data-k="updates" href="/updates/">Updates</a>
+    <a data-k="founder" href="/#founder">Founder</a>
+    <a class="lang" href="/ar/room/" hreflang="ar">عربي</a>
+    <a class="cta" href="https://nilowave.gumroad.com/" target="_blank" rel="noopener noreferrer">Shop</a>
+  </nav>
+  <button type="button" class="nv-burger" aria-expanded="false" aria-controls="nv-links" aria-label="Menu"><i></i><i></i><i></i></button>
+</header>
 
 <canvas id="gl"></canvas>
 <div style="position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 88% 74% at 50% 48%,rgba(0,0,0,0) 46%,rgba(0,0,0,.3) 82%,rgba(0,0,0,.55) 100%)"></div>
@@ -304,4 +329,5 @@ footer{padding-bottom:var(--footer-cta-clearance,145px)}
 <script src="/assets/js/footer-cta-spacer.js" defer></script>
 <script src="/assets/js/footer-nilometer.js?v=8" defer></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5358fd3168ac44e5862691a6e0671831"}'></script>
+<script src="/assets/nav/nav.js?v=15" defer></script>
 </body></html>

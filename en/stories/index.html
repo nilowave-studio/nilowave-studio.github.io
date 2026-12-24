@@ -31,8 +31,9 @@
 <meta name="twitter:title" content="Egyptian Stories — illustrated episodes | Nilowave">
 <meta name="twitter:description" content="Illustrated episodes about the figures who shaped Egypt, with cinematic art and the full story in English on the page. Every episode is free.">
 <link rel="stylesheet" href="/assets/footer/footer.css?v=3">
+<link rel="stylesheet" href="/assets/nav/nav.css?v=25">
 </head>
-<body>
+<body class="nv-pad">
 <div class="aurora" aria-hidden="true"><div class="glow a"></div><div class="glow b"></div></div>
 <div class="waves" aria-hidden="true">
   <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
@@ -44,13 +45,29 @@
 </div>
 <div class="grain" aria-hidden="true"></div>
 
-<header class="nav">
-  <a class="brand" href="/">NILOWAVE</a>
-  <nav aria-label="Egyptian Stories">
-    <a href="/en/stories/" aria-current="page">Egyptian Stories</a>
-    <a href="/catalog/">Store</a>
-    <a href="/ar/stories/" hreflang="ar" lang="ar">عربي</a>
+<header class="nv">
+  <a class="brand" href="/">
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <circle cx="24" cy="20" r="9" fill="#c9a24b"/>
+      <path d="M4 34c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/>
+      <path d="M4 41c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#c9a24b" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+    </svg>
+    <span>Nilowave</span>
+  </a>
+  <nav class="nv-links" id="nv-links" aria-label="Main">
+    <a data-k="studio" href="/studio/">Studio</a>
+    <a data-k="products" href="/catalog/">Products</a>
+    <a data-k="tools" href="/tools/">Free tools</a>
+    <a data-k="courses" href="/course/">Courses</a>
+    <a data-k="stories" href="/stories/">Egyptian Stories</a>
+    <a data-k="museum" href="/museum/">Museum</a>
+    <a data-k="room" href="/room/">The Room</a>
+    <a data-k="updates" href="/updates/">Updates</a>
+    <a data-k="founder" href="/#founder">Founder</a>
+    <a class="lang" href="/ar/" hreflang="ar">عربي</a>
+    <a class="cta" href="https://nilowave.gumroad.com/" target="_blank" rel="noopener noreferrer">Shop</a>
   </nav>
+  <button type="button" class="nv-burger" aria-expanded="false" aria-controls="nv-links" aria-label="Menu"><i></i><i></i><i></i></button>
 </header>
 
 <main>
@@ -352,5 +369,6 @@ footer{padding-bottom:var(--footer-cta-clearance,145px)}
 <script src="/assets/js/footer-cta-spacer.js" defer></script>
 <script src="/assets/js/footer-nilometer.js?v=8" defer></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5358fd3168ac44e5862691a6e0671831"}'></script>
+<script src="/assets/nav/nav.js?v=15" defer></script>
 </body>
 </html>
