@@ -116,7 +116,6 @@
   body{overflow-y:auto;overflow-x:hidden}
   .head{top:calc(clamp(4.2rem,11vh,6.6rem) + 46px)}
   .sc-spacer{height:100vh}
-  body.sc-scrolled .head,body.sc-scrolled .panel,body.sc-scrolled #night{opacity:0;pointer-events:none;transition:opacity .2s}
   footer{background:#0a111c;color:#93a1b8;font-size:.85rem;text-align:center;position:relative;z-index:7}
   footer .f-body{padding:2rem 6vw 1rem}
   footer .f-brand{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;color:#f7f1e4}
@@ -244,9 +243,6 @@
   <p style="margin:0;color:#93a1b8;font-size:.78rem">© 2026 Nilowave · A digital products studio · Cairo, Egypt</p>
 </footer>
 
-<script>
-addEventListener("scroll",function(){document.body.classList.toggle("sc-scrolled",scrollY>40)},{passive:true});
-</script>
 <script type="module" src="./clock.js"></script>
 <script src="/assets/nav/nav.js" defer></script>
 </body>
