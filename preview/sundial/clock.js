@@ -180,8 +180,10 @@ function dialTexture(azRise, azSet) {
       const [tx, ty] = at((mid + 360) % 360, R * 0.895);
       g.save();
       g.translate(tx, ty);
-      g.fillStyle = 'rgba(234,223,203,.62)';
-      g.font = '600 54px Inter, system-ui, sans-serif';
+      g.shadowColor = 'rgba(8,7,5,.92)';
+      g.shadowBlur = 20;
+      g.fillStyle = 'rgba(243,235,217,.96)';
+      g.font = '700 78px Inter, system-ui, sans-serif';
       g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText(String(k + 1), 0, 0);
       g.restore();
@@ -190,8 +192,8 @@ function dialTexture(azRise, azSet) {
 
   // north mark
   const [nx, ny] = at(0, R * 0.60);
-  g.fillStyle = 'rgba(201,162,75,.5)';
-  g.font = '600 44px Inter, system-ui, sans-serif';
+  g.fillStyle = 'rgba(224,189,104,.8)';
+  g.font = '700 58px Inter, system-ui, sans-serif';
   g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText('N', nx, ny);
 
@@ -363,7 +365,7 @@ stelaBase.castShadow = stelaBase.receiveShadow = true;
 scene.add(stelaBase);
 
 // --- the sun
-const sunLight = new THREE.DirectionalLight(0xffe9c4, 3);
+const sunLight = new THREE.DirectionalLight(0xffe9c4, 3.35);
 sunLight.castShadow = true;
 sunLight.shadow.mapSize.set(2048, 2048);
 sunLight.shadow.camera.left = -26;
@@ -378,7 +380,7 @@ sunLight.shadow.normalBias = 0.03;
 scene.add(sunLight);
 scene.add(sunLight.target);
 
-const hemi = new THREE.HemisphereLight(0x7f97bb, 0x4a4234, 0.62);
+const hemi = new THREE.HemisphereLight(0x7f97bb, 0x4a4234, 0.5);
 scene.add(hemi);
 const fill = new THREE.DirectionalLight(0x9fb6d8, 0.22);
 fill.position.set(9, 6, -8);
@@ -449,7 +451,7 @@ function placeCamera() {
   // framed to the space between them (see fitPortrait) instead of running behind
   // the last line of the paragraph.
   const dist = portrait ? 21.7 * fitK : 18.6;
-  const baseEl = portrait ? 0.40 : 0.42;
+  const baseEl = portrait ? 0.56 : 0.42;
   const el = baseEl + cam.el;
   const x = Math.sin(cam.az) * Math.cos(el) * dist;
   const z = Math.cos(cam.az) * Math.cos(el) * dist;
@@ -469,7 +471,7 @@ function fitPortrait() {
   if (!head || !dock) return;
   const bandTop = head.getBoundingClientRect().bottom + 10;
   const bandBottom = dock.getBoundingClientRect().top - 10;
-  const band = bandBottom - bandTop;
+  const band = (bandBottom - bandTop) * 0.70;   // leave room for the cast shadow
   if (band < 120) return;
   const box = new THREE.Box3().setFromObject(obelisk);
   const c = box.getCenter(new THREE.Vector3());
@@ -494,6 +496,9 @@ function fitPortrait() {
 function resize() {
   const w = window.innerWidth, h = window.innerHeight;
   renderer.setSize(w, h, false);
+  // a phone screen is small and dim next to a desktop: lift the exposure there so
+  // the lit stone and the shadow it casts stay two different values.
+  renderer.toneMappingExposure = (w / h < 1) ? 1.34 : 1.12;
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
   fitPortrait();
