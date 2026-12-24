@@ -18,7 +18,7 @@ function setLang(l){L=l;const t=T[l];document.documentElement.lang=l;document.do
  drawItems();render()}
 function drawItems(){const t=T[L],c=$('items');c.innerHTML='';
  items.forEach((it,i)=>{const d=document.createElement('div');d.className='item';
-  d.innerHTML='<input data-k="d" data-i="'+i+'" placeholder="'+esc(t.itemP)+'" aria-label="'+esc(t.desc)+'" value="'+esc(it.d)+'"><div class="r3"><div><label>'+esc(t.qty)+'</label><input data-k="q" data-i="'+i+'" type="number" inputmode="decimal" min="0" value="'+it.q+'"></div><div><label>'+esc(t.rate)+'</label><input data-k="r" data-i="'+i+'" type="number" inputmode="decimal" min="0" value="'+(it.r||'')+'"></div><div class="amt" id="am'+i+'"></div></div>'+(items.length>1?'<button class="x" type="button" data-rm="'+i+'">'+esc(t.rm)+'</button>':'');
+  d.innerHTML='<input data-k="d" data-i="'+i+'" placeholder="'+esc(t.itemP)+'" aria-label="'+esc(t.desc)+'" value="'+esc(it.d)+'"><div class="r3"><div><label>'+esc(t.qty)+'</label><input data-k="q" data-i="'+i+'" aria-label="'+esc(t.qty)+'" type="number" inputmode="decimal" min="0" value="'+it.q+'"></div><div><label>'+esc(t.rate)+'</label><input data-k="r" data-i="'+i+'" aria-label="'+esc(t.rate)+'" type="number" inputmode="decimal" min="0" value="'+(it.r||'')+'"></div><div class="amt" id="am'+i+'"></div></div>'+(items.length>1?'<button class="x" type="button" data-rm="'+i+'">'+esc(t.rm)+'</button>':'');
   c.appendChild(d)});updAmts()}
 function updAmts(){items.forEach((it,i)=>{const e=$('am'+i);if(e)e.textContent=money((+it.q||0)*(+it.r||0))})}
 function render(){$('paper').className='paper'+(F==='rc'?' rc':F==='a5'?' a5':'');if(F==='rc'){renderRc();updAmts();return}const t=T[L],cur=$('cur').value;

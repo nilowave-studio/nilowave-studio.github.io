@@ -104,7 +104,7 @@ html[dir=rtl] .paper.rc{font-family:Cairo,Inter,sans-serif;font-size:12px}
 @media(max-width:520px){.paper{padding:20px 14px;font-size:12.5px}.paper .parties{grid-template-columns:1fr}.paper h2{font-size:30px}h1{font-size:32px}.row{grid-template-columns:1fr}.item .r3{grid-template-columns:1fr 1fr}.item .amt{grid-column:1/-1;padding:0}}
 @media print{body{background:#fff}.wrap>*:not(.grid),.grid>.fm,.pv .noprint{display:none!important}.wrap{padding:0;max-width:none}.grid{display:block}.pv{position:static}.paper{box-shadow:none;border-radius:0;padding:0;background:#fff;font-size:12.5px}.paper.rc{padding:0;font-size:12px}.paper.rc .rc-sub,.paper.rc .rc-q{font-size:12px}.paper.a5{font-size:12px}}
 </style><style id="pg">@page{size:A4;margin:12mm}</style><link rel="stylesheet" href="/assets/nav/nav.css?v=25">
-<link rel="stylesheet" href="/assets/footer/footer.css?v=1">
+<link rel="stylesheet" href="/assets/footer/footer.css?v=3">
   <link rel="stylesheet" href="/assets/css/vision.css?v=10">
 <link rel="stylesheet" href="/assets/theme/theme.css?v=3">
 <link rel="canonical" href="https://nilowave.pages.dev/ar/quote/">
@@ -175,13 +175,13 @@ html[dir=rtl] .paper.rc{font-family:Cairo,Inter,sans-serif;font-size:12px}
 <div class="f"><label data-t="name" for="fn"></label><input id="fn" autocomplete="name"></div>
 <div class="f"><label data-t="email" for="fe"></label><input id="fe" type="email" inputmode="email"></div>
 <div class="f"><label data-t="addr" for="fa"></label><textarea id="fa" rows="2"></textarea></div>
-<div class="f"><label data-t="logo"></label><div class="logo-r"><input id="lg" type="file" accept="image/*"><img width="48" height="48" id="lgp" alt="" src="/assets/pwa/icon.svg" hidden></div></div></div>
+<div class="f"><label data-t="logo" for="lg"></label><div class="logo-r"><input id="lg" type="file" accept="image/*"><img width="48" height="48" id="lgp" alt="" src="/assets/pwa/icon.svg" hidden></div></div></div>
 <div class="card"><h3 data-t="to"></h3>
 <div class="f"><label data-t="client" for="tn"></label><input id="tn"></div>
 <div class="f"><label data-t="addr" for="ta"></label><textarea id="ta" rows="2"></textarea></div></div>
 <div class="card"><h3 data-t="items"></h3><div id="items"></div><button class="addl" id="add" type="button"></button>
 <div class="row" style="margin-top:14px"><div class="f"><label data-t="tax" for="tx"></label><input id="tx" type="number" inputmode="decimal" min="0" value="0"></div><div class="f"><label data-t="disc" for="dc"></label><input id="dc" type="number" inputmode="decimal" min="0" value="0"></div></div></div>
-<div class="card"><h3 data-t="notes"></h3><div class="f"><textarea id="nt" rows="3"></textarea></div></div>
+<div class="card"><h3 data-t="notes"></h3><div class="f"><textarea id="nt" aria-label="ملاحظات وشروط الدفع" rows="3"></textarea></div></div>
 </div>
 <div class="pv"><div class="fmt noprint" role="group" aria-label="Output format"><button id="fA4" type="button" class="on" data-f="a4"></button><button id="fA5" type="button" data-f="a5"></button><button id="fRc" type="button" data-f="rc"></button></div><div class="paper" id="paper"></div>
 <div class="acts noprint"><button class="btn" id="pdf" type="button"></button></div>
