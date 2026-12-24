@@ -521,6 +521,19 @@
       "section": "egypt",
       "spec_en": null,
       "spec_ar": null
+    },
+    {
+      "slug": "/products/name-cards",
+      "href_en": "/products/name-cards/",
+      "href_ar": "/ar/products/name-cards/",
+      "title_en": "Name Card, Navy Silk, Marble and Gold Leaf",
+      "title_ar": "كروت اسم — حرير كحلي ورخام ورقاقة ذهب",
+      "category_en": "Print",
+      "category_ar": "طباعة",
+      "price": "$15",
+      "section": "egypt",
+      "spec_en": "PDF · A4 · print at home · EN",
+      "spec_ar": "PDF · A4 · اطبع في البيت"
     }
   ]
 }

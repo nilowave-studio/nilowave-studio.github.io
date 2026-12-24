@@ -9,7 +9,9 @@ const root = new URL('..', import.meta.url).pathname;
 const cfg = JSON.parse(readFileSync(join(root, 'seo/site.config.json'), 'utf8'));
 const base = cfg.baseUrl.replace(/\/+$/, '');
 const excluded = new Set(cfg.excludeFromSitemap || []);
-const skipDirs = new Set(['.git', 'node_modules', 'seo', 'nilo-cars', 'nilo-courses', 'assets', 'ar']);
+const skipDirs = new Set(['.git', 'node_modules', 'seo', 'assets', 'ar']);
+// Root-level nilo-cars/ and nilo-courses/ are app source trees, not pages: they are
+// dropped by the rel.startsWith('nilo-') check below, so /apps/nilo-cars/ stays in.
 
 // A URL that _redirects answers with a redirect is not a page: listing it makes
 // Search Console report "Page with redirect". Collect those source paths.
@@ -50,12 +52,12 @@ function lastmod(file) {
   return '';
 }
 
-function walk(dir, out = []) {
+function walk(dir, out = [], depth = 0) {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
     const st = statSync(p);
     if (st.isDirectory()) {
-      if (!skipDirs.has(name)) walk(p, out);
+      if (!skipDirs.has(name)) walk(p, out, depth + 1);
     } else if (name.endsWith('.html')) {
       out.push(p);
     }
