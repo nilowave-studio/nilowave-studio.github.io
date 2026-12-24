@@ -42,6 +42,24 @@ def excluded(rel):
 CHECK = '--check' in sys.argv
 
 def read(p): return p.read_text(encoding='utf-8')
+
+# A link this script writes must not point at a 301: /ar/nilo-cars/ and friends
+# have a stub file that _redirects sends to the real app page.
+REDIRECTS = {}
+try:
+    for line in read(ROOT / '_redirects').splitlines():
+        parts = line.split()
+        if len(parts) >= 3 and parts[2].startswith('3') and '*' not in parts[0]:
+            REDIRECTS[parts[0]] = parts[1]
+except Exception:
+    pass
+
+def follow(u):
+    for _ in range(5):
+        if u not in REDIRECTS:
+            break
+        u = REDIRECTS[u]
+    return u
 def block(t, tag):
     m = re.search(r'<'+tag+r'\b[^>]*>.*?</'+tag+r'>', t, re.S | re.I)
     return m
@@ -59,16 +77,40 @@ def lang_of(rel):
     return 'ar' if rel.startswith('ar/') else 'en'
 
 def url_of(rel):
+    if rel.endswith('404.html'):
+        d = rel[:-len('404.html')]            # a 404 page has no URL of its own: use its language home
+        return '/' + d
+    if rel.endswith('.html') and not rel.endswith('index.html'):
+        return '/' + rel[:-len('.html')]      # Pages serves /ar/404 for ar/404.html
     d = rel.rsplit('/', 1)[0] if rel.endswith('index.html') else rel
     return '/' + (d + '/' if d else '')
 
 def counterpart(rel, lang):
-    """The same page in the other language, or that language's home."""
+    """The other language's version of this page.
+
+    The page's own <link rel="alternate" hreflang> is the source of truth: the
+    switch has to land where the hreflang points, or the two disagree and one of
+    them is wrong. Fall back to the folder rule for pages without one.
+    """
+    other = 'ar' if lang == 'en' else 'en'
+    try:
+        m = re.search(r'<link rel="alternate" hreflang="' + other + r'" href="([^"]+)"', read(ROOT / rel))
+        if m:
+            u = re.sub(r'^https?://[^/]+', '', m.group(1))
+            if u.startswith('/') and 'index.html' not in u:
+                return follow(u)
+    except Exception:
+        pass
     if lang == 'ar':
         cand = rel[3:] if rel.startswith('ar/') else None
-        return url_of(cand) if (cand and (ROOT / cand).exists()) else '/'
+        return follow(url_of(cand)) if (cand and (ROOT / cand).exists()) else '/'
     cand = 'ar/' + rel
-    return '/ar' + url_of(rel) if (ROOT / cand).exists() else '/ar/'
+    if (ROOT / cand).exists():
+        return follow('/ar' + url_of(rel))
+    app = 'ar/apps/' + rel                       # the apps live under ar/apps/, the old path 301s
+    if (ROOT / app).exists():
+        return follow('/ar/apps' + url_of(rel))
+    return '/ar/'
 
 def strip_footer_rules(t):
     """Drop .f-* / footer rules from every inline <style> so the shared sheet decides."""
