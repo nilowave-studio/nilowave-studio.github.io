@@ -101,6 +101,9 @@ ul.rules{list-style:none;padding:0;margin:var(--s4) 0;display:grid;gap:var(--s3)
 ul.rules li{display:grid;grid-template-columns:28px 1fr;gap:var(--s3);align-items:start;border:1px solid rgba(255,255,255,.07);border-radius:var(--r-sm);padding:var(--s3) var(--s4);background:var(--panel)}
 ul.rules li b{color:var(--gold-light);font-size:.82rem;font-weight:600;padding-top:2px}
 ul.rules li p{margin:0;font-size:.92rem;color:var(--ink)}
+ul.rules.rp li{grid-template-columns:96px 1fr}
+ul.rules.rp li b{line-height:1.3}
+@media(max-width:560px){ul.rules.rp li{grid-template-columns:1fr;gap:4px}}
 .wrong{color:#e8a87c}.right{color:#9ed8a8}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin:var(--s3) 0}
 @media(max-width:700px){.pair{grid-template-columns:1fr}}
@@ -168,12 +171,16 @@ footer.ds a{color:var(--muted)}
   <div><p class="tag right">✓ صح · الفلوس جوّه سطر عربي</p><p style="margin:0;font-family:var(--ar);direction:rtl">الفاتورة <span dir="ltr" style="unicode-bidi:isolate">(EGP 1,440.00)</span> متأخرة، والتانية <span dir="ltr" style="unicode-bidi:isolate">4,000.00</span> جنيه</p></div>
 </div>
 
+<h2>مفيش تكرار</h2>
+<p class="note">قبل ما صفحة تتسمى خلصت، نفس الفحص بيتعمل عليها: في حاجة اتقالت مرتين؟ الصفحة اللي بتكرر نفسها بتبان صفحة مش واثقة في قارئها.</p>
+<ul class="rules rp"><li><b>القاعدة</b><p>أي بلوك جديد لازم يقول حاجة الصفحة مش بتقولها. لو بيكرر جملة أو عنوان أو ملخص موجود تحته، شيل البلوك القديم، مش واحد من الاتنين.</p></li><li><b>فحص ١</b><p>نفس الجملة في بلوكين. خد نص الصفحة ودوّر على أي جملة أطول من ٣٠ حرف وعدّها.</p></li><li><b>فحص ٢</b><p>عنوان بيساوي ملخص الأكورديون اللي تحته. نفس الكلام مرتين معناه إن الأكورديون مبقاش عنده حاجة يقولها.</p></li><li><b>فحص ٣</b><p>شبكة كروت محتواها بيغطي اللي الأكورديونات اللي تحتها بتقوله. الكروت تكسب والأكورديونات تمشي، أو العكس، مش الاتنين.</p></li><li><b>فحص ٤</b><p>حقيقة واحدة برقمين. لو سعر أو مدة أو عدد ظهر مرتين بقيمتين مختلفتين، ده عيب قبل ما يبقى سؤال تصميم.</p></li><li><b>ليه</b><p>نسختين من نفس الحقيقة مش تأكيد. ده القارئ يقابل الصفحة مرتين ويثق فيها مرة.</p></li></ul>
+
 <h2>التطبيقات الأربعة</h2>
 <p class="note">التطبيق يخطّط شاشته زي ما يحب. بس ما يخترعش لون ولا انحناء ولا ظل ولا ذهبي تاني. لو التطبيق محتاج حاجة مش في الملف، الملف يكبر الأول، وبعده التطبيق.</p>
 <div class="tw"><table><thead><tr><th>التطبيق</th><th>إيه هو</th><th>لازم ياخد إيه</th></tr></thead><tbody><tr><td data-l="التطبيق"><strong>نايلو فريلانس</strong></td><td data-l="إيه هو">عملاء ومشروعات وعروض أسعار وفواتير وساعات ومال في تطبيق مجاني؛ ١٢ لغة، أوفلاين، بلا حساب.</td><td data-l="لازم ياخد إيه">نفس الألوان والسلّم والشعر والانحناءات، والذهبي هو لون الأكشن الوحيد، ونفس شكل بلوك الخزنة</td></tr><tr><td data-l="التطبيق"><strong>نايلو كارز</strong></td><td data-l="إيه هو">تطبيق لصاحب العربية: صيانة وبنزين ومصروفات ووثائق ومشاوير.</td><td data-l="لازم ياخد إيه">نفس القيم ونفس شكل القائمة ← التفصيلة</td></tr><tr><td data-l="التطبيق"><strong>نايلو فينشز</strong></td><td data-l="إيه هو">مواد تشطيب لمالكي البيوت والمقاولين في مصر، بالعربي بس.</td><td data-l="لازم ياخد إيه">نفس القيم والخط العربي هو الأول</td></tr><tr><td data-l="التطبيق"><strong>نايلو كورسز</strong></td><td data-l="إيه هو">تطبيق الكورسات: دروس وتقدّم في المتصفح.</td><td data-l="لازم ياخد إيه">نفس القيم؛ التقدّم بشريط الخطوات، مش شريط جديد</td></tr></tbody></table></div>
 
 <h2>القيم عايشة فين</h2>
-<p class="note">ملف التصميم بيشاور على الكود، مش بيفرّع نسخة منه. لو قيمة اتغيرت في الستايل شيت، تتغير هنا في نفس الكوميت.</p>
+<p class="note">ملف التصميم بيشاور على الكود، مش بيفرّع نسخة منه. لو قيمة اتغيرت في الستايل شيت، تتغير هنا في نفس الكوميت. دين معروف، مسجّل ومش متصلّح: ٧٬٦١٩ مرجع خام --kb/--kt/--rgb في ١٨٧ ملف لسه عايشين جنب الأسماء. بيتحركوا مع تغيير اللون، مش قبله.</p>
 <div class="tw"><table><tbody>
 <tr><td><code>/assets/theme/theme.css</code></td><td>الألوان والقيم الدلالية، والثيم الفاتح.</td></tr>
 <tr><td><code>/assets/css/vision.css</code></td><td>الشبكة والهوامش والطباعة.</td></tr>
