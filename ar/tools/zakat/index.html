@@ -97,7 +97,7 @@ footer a{color:var(--nile);text-decoration:none}
   @media(max-width:640px){header{padding:.8rem 4vw}.brand svg{height:28px}.brand span{font-size:1.2rem}.sub-toggle{min-width:32px;padding:.35rem .2rem}}
 </style>
 <link rel="stylesheet" href="/assets/nav/nav.css?v=25">
-<link rel="stylesheet" href="/assets/footer/footer.css?v=1">
+<link rel="stylesheet" href="/assets/footer/footer.css?v=3">
   <link rel="stylesheet" href="/assets/css/vision.css?v=10">
 <link rel="stylesheet" href="/assets/theme/theme.css?v=3">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -155,7 +155,7 @@ footer a{color:var(--nile);text-decoration:none}
   <p class="sub">كل قاعدة هنا مستندة إلى فتوى رسمية من دار الإفتاء المصرية (المصادر بالأسفل مع روابطها). النتائج استرشادية ولا تغني عن سؤال أهل الاختصاص؛ للاستفتاء المباشر: دار الإفتاء ١٠٧ من داخل مصر.</p>
 
   <div class="nisab-card">
-    <label>سعر جرام الذهب عيار ٢١ اليوم (جنيه) — يُستخدم لحساب النصاب في كل الحاسبات:</label>
+    <label for="gold-price">سعر جرام الذهب عيار ٢١ اليوم (جنيه) — يُستخدم لحساب النصاب في كل الحاسبات:</label>
     <input type="text" inputmode="decimal" id="gold-price" min="0" step="any" placeholder="مثال: 4900" data-input="updateNisab">
     <p class="note" style="margin-top:8px">النصاب الشرعي = قيمة <strong>٨٥ جرامًا من الذهب عيار ٢١</strong> (فتوى دار الإفتاء). النصاب الحالي: <span class="val" id="nisab-now">أدخل السعر أولاً</span></p>
   </div>
@@ -178,21 +178,21 @@ footer a{color:var(--nile);text-decoration:none}
     <p class="rule">القاعدة (دار الإفتاء): تجب الزكاة في المال إذا بلغ النصاب (قيمة ٨٥ جرامًا ذهبًا عيار ٢١)، ومرّ عليه عام قمري كامل، وكان فائضًا عن حاجتك وحاجة من تعول، وخالصًا من دين يستغرقه أو ينقصه عن النصاب. القدر: ربع العشر ⁦2.5%⁩. المال المستفاد أثناء الحول (مرتب تدّخره، ربح جديد) يُضم إلى مالك ويُزكَّى الجميع معًا باعتبار الحول من أول اكتمال النصاب.</p>
     <div class="row">
       <div>
-        <label>إجمالي النقود والمدخرات (جنيه)</label>
+        <label for="m-cash">إجمالي النقود والمدخرات (جنيه)</label>
         <input type="text" inputmode="decimal" id="m-cash" min="0" step="any" placeholder="نقد + حسابات بنكية + محافظ">
       </div>
       <div>
-        <label>ديون لك عند الغير مرجوة الأداء (جنيه — اختياري)</label>
+        <label for="m-lent">ديون لك عند الغير مرجوة الأداء (جنيه — اختياري)</label>
         <input type="text" inputmode="decimal" id="m-lent" min="0" step="any" placeholder="تُضم إلى مالك وتُزكَّى معه">
       </div>
     </div>
     <div class="row">
       <div>
-        <label>ديون عليك حالة الأداء (جنيه — اختياري)</label>
+        <label for="m-debt">ديون عليك حالة الأداء (جنيه — اختياري)</label>
         <input type="text" inputmode="decimal" id="m-debt" min="0" step="any" placeholder="تُخصم عند جمهور غير الشافعية">
       </div>
       <div>
-        <label>نوع الحول</label>
+        <label for="m-hawltype">نوع الحول</label>
         <select id="m-hawltype">
           <option value="lunar" selected>قمري (هجري) — ⁦2.5%⁩</option>
           <option value="solar">شمسي (ميلادي) — ⁦2.577%⁩ عند تعذر الحساب الهجري</option>
@@ -210,11 +210,11 @@ footer a{color:var(--nile);text-decoration:none}
     <p class="rule">الذهب: نصابه ٨٥ جرامًا من الذهب الخالص (فتوى دار الإفتاء، واعتمدت الدار عيار ٢١ رعايةً لمصلحة الفقير). الفضة: تقوَّم بسعر السوق وتُقارن قيمتها بالنصاب النقدي؛ وقدر الزكاة فيهما ربع العشر ⁦2.5%⁩ بعد الحول.</p>
     <div class="row">
       <div>
-        <label>وزن الذهب (جرام)</label>
+        <label for="mt-gold-g">وزن الذهب (جرام)</label>
         <input type="text" inputmode="decimal" id="mt-gold-g" min="0" step="any" placeholder="0">
       </div>
       <div>
-        <label>عيار الذهب</label>
+        <label for="mt-karat">عيار الذهب</label>
         <select id="mt-karat">
           <option value="24">عيار ٢٤</option>
           <option value="21" selected>عيار ٢١</option>
@@ -225,17 +225,17 @@ footer a{color:var(--nile);text-decoration:none}
     </div>
     <div class="row">
       <div>
-        <label>سعر جرام الذهب بهذا العيار (جنيه)</label>
+        <label for="mt-gold-p">سعر جرام الذهب بهذا العيار (جنيه)</label>
         <input type="text" inputmode="decimal" id="mt-gold-p" min="0" step="any" placeholder="سعر اليوم">
       </div>
       <div>
-        <label>قيمة الفضة التي تملكها بالسوق (جنيه — اختياري)</label>
+        <label for="mt-silver">قيمة الفضة التي تملكها بالسوق (جنيه — اختياري)</label>
         <input type="text" inputmode="decimal" id="mt-silver" min="0" step="any" placeholder="0">
       </div>
     </div>
     <div class="row">
       <div>
-        <label>هل مرّ حول قمري كامل؟</label>
+        <label for="mt-hawl">هل مرّ حول قمري كامل؟</label>
         <select id="mt-hawl"><option value="yes" selected>نعم</option><option value="no">لا</option></select>
       </div>
     </div>
@@ -250,21 +250,21 @@ footer a{color:var(--nile);text-decoration:none}
     <p class="rule">القاعدة (دار الإفتاء): ما أُعدَّ للبيع بقصد الربح يقوَّم بثمن السوق عند تمام الحول، فإن بلغ النصاب أُخرجت زكاته ربع العشر ⁦2.5%⁩، ويجوز خصم أجرة العمال والديون (فتوى زكاة عجول التسمين).</p>
     <div class="row">
       <div>
-        <label>قيمة البضاعة بسعر السوق اليوم (جنيه)</label>
+        <label for="t-goods">قيمة البضاعة بسعر السوق اليوم (جنيه)</label>
         <input type="text" inputmode="decimal" id="t-goods" min="0" step="any" placeholder="مخزون + بضاعة معروضة">
       </div>
       <div>
-        <label>النقدية والأرباح المحتفظ بها للتجارة (جنيه)</label>
+        <label for="t-cash">النقدية والأرباح المحتفظ بها للتجارة (جنيه)</label>
         <input type="text" inputmode="decimal" id="t-cash" min="0" step="any" placeholder="نقد في الخزنة وحسابات">
       </div>
     </div>
     <div class="row">
       <div>
-        <label>ديون وأجور مستحقة على النشاط (جنيه — اختياري)</label>
+        <label for="t-debt">ديون وأجور مستحقة على النشاط (جنيه — اختياري)</label>
         <input type="text" inputmode="decimal" id="t-debt" min="0" step="any" placeholder="موردون، أجور عمال">
       </div>
       <div>
-        <label>نوع الحول</label>
+        <label for="t-hawltype">نوع الحول</label>
         <select id="t-hawltype">
           <option value="lunar" selected>قمري — ⁦2.5%⁩</option>
           <option value="solar">شمسي — ⁦2.577%⁩</option>
@@ -282,7 +282,7 @@ footer a{color:var(--nile);text-decoration:none}
     <p class="rule">القاعدة (فتوى دار الإفتاء «زكاة الأسهم»): أسهم الشركات التجارية تُزكَّى زكاة عروض تجارة: قيمتها السوقية وقت الوجوب + الأرباح − المصاريف، بنسبة ⁦2.5%⁩. أما أسهم الشركات الصناعية والإنتاجية والخدمية، أو أسهم من يحتاج عائدها لنفقته الضرورية: لا زكاة في أصل السهم، وتجب في الربح/العائد فقط بنسبة 10% كلما قبضه.</p>
     <div class="row">
       <div>
-        <label>نوع الاستثمار</label>
+        <label for="s-type">نوع الاستثمار</label>
         <select id="s-type">
           <option value="trading" selected>أسهم بغرض المضاربة/البيع (شركات تجارية)</option>
           <option value="yield">أسهم للاحتفاظ والعائد (شركات صناعية/خدمية)</option>
@@ -292,11 +292,11 @@ footer a{color:var(--nile);text-decoration:none}
     <div id="s-trading-fields">
       <div class="row">
         <div>
-          <label>القيمة السوقية للأسهم اليوم (جنيه)</label>
+          <label for="s-value">القيمة السوقية للأسهم اليوم (جنيه)</label>
           <input type="text" inputmode="decimal" id="s-value" min="0" step="any">
         </div>
         <div>
-          <label>الأرباح المحققة غير المزكاة (جنيه — اختياري)</label>
+          <label for="s-profit">الأرباح المحققة غير المزكاة (جنيه — اختياري)</label>
           <input type="text" inputmode="decimal" id="s-profit" min="0" step="any" placeholder="0">
         </div>
       </div>
@@ -304,7 +304,7 @@ footer a{color:var(--nile);text-decoration:none}
     <div id="s-yield-fields" style="display:none">
       <div class="row">
         <div>
-          <label>العائد/التوزيعات المقبوضة هذا العام (جنيه)</label>
+          <label for="s-yield">العائد/التوزيعات المقبوضة هذا العام (جنيه)</label>
           <input type="text" inputmode="decimal" id="s-yield" min="0" step="any">
         </div>
       </div>
@@ -319,11 +319,11 @@ footer a{color:var(--nile);text-decoration:none}
     <p class="rule">القاعدة (فتوى دار الإفتاء): الأنعام السائمة (التي ترعى وتتكاثر) تُخرج من جنسها. البقر: في كل ٣٠ تبيع (عجل في سنته الثانية)، وفي كل ٤٠ مُسِنّة (أنثى دخلت الثالثة). الغنم والماعز: ٤٠–١٢٠ شاة واحدة، ١٢١–٢٠٠ شاتان، ٢٠١–٣٠٠ ثلاث، ثم في كل مائة شاة. الماشية المعدّة للتجارة (تسمين ثم بيع) زكاتها زكاة عروض تجارة: ⁦2.5%⁩ من القيمة والربح بعد خصم أجرة العمال والديون، إن بلغت النصاب وحال الحول.</p>
     <div class="row">
       <div>
-        <label>عدد البقر/الجاموس (سائمة للتربية)</label>
+        <label for="l-cows">عدد البقر/الجاموس (سائمة للتربية)</label>
         <input type="text" inputmode="decimal" id="l-cows" min="0" step="1" placeholder="0">
       </div>
       <div>
-        <label>عدد الغنم والماعز (سائمة)</label>
+        <label for="l-sheep">عدد الغنم والماعز (سائمة)</label>
         <input type="text" inputmode="decimal" id="l-sheep" min="0" step="1" placeholder="0">
       </div>
     </div>
@@ -338,24 +338,24 @@ footer a{color:var(--nile);text-decoration:none}
     <p class="rule">القاعدة (فتوى دار الإفتاء): تجب فيما يُقتات ويُدَّخر (قمح، شعير، أرز، ذرة ونحوها) إذا بلغ المحصول خمسة أوسق ≈ ٦١٢ كجم. نصف العشر ⁦5%⁩ إن سُقي بكلفة (آلات وطلمبات)، والعشر ⁦10%⁩ إن سُقي بلا كلفة (مطر/نيل غامر). تُخرج يوم الحصاد ولا يُشترط الحول. لا زكاة في الخضروات ولا الفواكه عدا التمر والعنب على المفتى به.</p>
     <div class="row">
       <div>
-        <label>كمية المحصول (كجم)</label>
+        <label for="c-kg">كمية المحصول (كجم)</label>
         <input type="text" inputmode="decimal" id="c-kg" min="0" step="any" placeholder="مثال: 2000">
       </div>
       <div>
-        <label>سعر الكيلو (جنيه) — لحساب القيمة</label>
+        <label for="c-price">سعر الكيلو (جنيه) — لحساب القيمة</label>
         <input type="text" inputmode="decimal" id="c-price" min="0" step="any" placeholder="مثال: 12">
       </div>
     </div>
     <div class="row">
       <div>
-        <label>طريقة السقي</label>
+        <label for="c-water">طريقة السقي</label>
         <select id="c-water">
           <option value="costly" selected>بكلفة (آلات، طلمبات، ري محوري)</option>
           <option value="free">بلا كلفة (مطر أو غمر بلا أدوات)</option>
         </select>
       </div>
       <div>
-        <label>نوع المحصول</label>
+        <label for="c-kind">نوع المحصول</label>
         <select id="c-kind">
           <option value="staple" selected>حبوب تُقتات وتُدَّخر (قمح، شعير، أرز، ذرة...)</option>
           <option value="dates">تمر أو عنب</option>
@@ -373,11 +373,11 @@ footer a{color:var(--nile);text-decoration:none}
     <p class="rule">حددت دار الإفتاء المصرية بالتنسيق مع مجمع البحوث الإسلامية بالأزهر قيمة زكاة الفطر لهذا العام (١٤٤٧هـ - ٢٠٢٦م) بـ <strong>⁦35 جنيهًا⁩ كحد أدنى عن كل فرد</strong>، مع استحباب الزيادة، وأجازت إخراجها نقدًا.</p>
     <div class="row">
       <div>
-        <label>عدد أفراد الأسرة الذين تجب عنهم (بمن فيهم أنت)</label>
+        <label for="f-count">عدد أفراد الأسرة الذين تجب عنهم (بمن فيهم أنت)</label>
         <input type="text" inputmode="decimal" id="f-count" min="1" step="1" placeholder="مثال: 4">
       </div>
       <div>
-        <label>المبلغ عن الفرد (جنيه)</label>
+        <label for="f-per">المبلغ عن الفرد (جنيه)</label>
         <input type="text" inputmode="decimal" id="f-per" min="35" step="any" value="35">
       </div>
     </div>
@@ -392,11 +392,11 @@ footer a{color:var(--nile);text-decoration:none}
     <p class="rule">القاعدة (فتوى دار الإفتاء «زكاة القرض»): الدَّين المرجو أداؤه (المدين موسر ومقرّ) تجب زكاته على الدائن مع زكاة ماله كل حول. الدَّين غير المرجو (معسر أو مماطل أو منكر) لا يُزكَّى حتى يُقبض، فإذا قُبض زُكي عن سنة واحدة عند جمهور الفقهاء. ولا تزدوج الزكاة: لا تجب على الدائن والمدين معًا في المال الواحد.</p>
     <div class="row">
       <div>
-        <label>ديون لك عند موسر مقرّ بها (جنيه)</label>
+        <label for="d-good">ديون لك عند موسر مقرّ بها (جنيه)</label>
         <input type="text" inputmode="decimal" id="d-good" min="0" step="any" placeholder="0">
       </div>
       <div>
-        <label>ديون لك غير مرجوة قبضتها هذا العام (جنيه)</label>
+        <label for="d-bad">ديون لك غير مرجوة قبضتها هذا العام (جنيه)</label>
         <input type="text" inputmode="decimal" id="d-bad" min="0" step="any" placeholder="0">
       </div>
     </div>
@@ -411,11 +411,11 @@ footer a{color:var(--nile);text-decoration:none}
     <p class="rule">القاعدة (فتوى دار الإفتاء): المعتبر الحول القمري (السنة الهجرية) وبعده ⁦2.5%⁩. من تعذّر عليه الحساب الهجري (كمن لا تتضح أمواله إلا بميزانية ميلادية) جاز الحساب بالعام الميلادي بنسبة 2.577%. المال المستفاد أثناء الحول يُضم للأصل ويُزكَّى الجميع باعتبار الحول من أول اكتمال النصاب (فتوى المال المستفاد). المال الموروث يُضم إلى مال الوارث ويأخذ حكمه في الحول والنصاب؛ ومن لم يكن يملك نصابًا قبله بدأ حوله من يوم استلامه.</p>
     <div class="row">
       <div>
-        <label>تاريخ بداية اكتمال النصاب (ميلادي)</label>
+        <label for="h-start">تاريخ بداية اكتمال النصاب (ميلادي)</label>
         <input type="date" id="h-start">
       </div>
       <div>
-        <label>نوع السنة</label>
+        <label for="h-type">نوع السنة</label>
         <select id="h-type">
           <option value="lunar" selected>قمرية (٣٥٤ يومًا تقريبًا)</option>
           <option value="solar">شمسية (٣٦٥ يومًا)</option>
