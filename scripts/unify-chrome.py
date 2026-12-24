@@ -91,6 +91,10 @@ def main():
             else:
                 mh3 = re.search(r'</head>', t, re.I)
                 if mh3: t = t[:mh3.start()] + CSS_LINK + '\n' + t[mh3.start():]
+        # the analytics beacon belongs to the template, not to twenty hand edits
+        if 'data-cf-beacon' not in t:
+            beacon = read(CHROME / 'analytics.html')
+            t = t.replace('</body>', beacon + '</body>', 1)
         if t != orig:
             changed += 1
             if not CHECK: p.write_text(t, encoding='utf-8')
