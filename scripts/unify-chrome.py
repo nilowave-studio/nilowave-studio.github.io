@@ -14,6 +14,31 @@ ROOT = pathlib.Path('.')
 CHROME = ROOT / '_chrome'
 CSS_LINK = '<link rel="stylesheet" href="/assets/footer/footer.css?v=3">'
 SKIP = ('preview/', 'node_modules/', '_chrome/', '.git/')
+
+# Pages that are deliberately not site pages. The reason is written next to each
+# one, so the number this script prints is real: a page missing the chrome is a
+# bug, an entry on this list is a decision. Add here only with a reason.
+EXCLUDE = {
+    'ar/nilo-cars/':      'app shell: full-screen app with its own bar; a fixed site header would cover the app',
+    'ar/nilo-courses/':   'app shell: full-screen app with its own bar; a fixed site header would cover the app',
+    'nilo-finishes/':     'app shell: full-screen app with its own bar; a fixed site header would cover the app',
+    'nilo-freelance/':    'app shell: full-screen app with its own bar; a fixed site header would cover the app',
+    'trackers/':          'standalone noindex tools, each carrying its own back-to-site header',
+    'design/':            'noindex internal design gallery',
+    'invoice/ar.html':    'standalone invoice generator with its own header',
+    'docs/guides/':       'print and export guides, not site pages',
+    'tools/og/':          'share-image templates, not site pages',
+    'key/nilowave-wedding-budget-lines.src.html': 'source fragment, not a page',
+    'gate-preview.html':  'preview gate, not a site page',
+    'offline.html':       'service-worker offline shell, no navigation on purpose',
+}
+
+def excluded(rel):
+    """The reason this page is not a site page, or None."""
+    for k, why in EXCLUDE.items():
+        if rel == k or rel.startswith(k):
+            return why
+    return None
 CHECK = '--check' in sys.argv
 
 def read(p): return p.read_text(encoding='utf-8')
@@ -74,8 +99,17 @@ def strip_footer_rules(t):
 
 def main():
     comps = {l: (read(CHROME / f'{l}-header.html'), read(CHROME / f'{l}-footer.html')) for l in ('en', 'ar')}
-    pages = [p for p in ROOT.rglob('index.html') if not any(s in str(p).replace('\\', '/') for s in SKIP)]
+    pages = [p for p in ROOT.rglob('*.html') if not any(s in str(p).replace('\\', '/') for s in SKIP)]
     pages += [ROOT / '404.html'] if (ROOT / '404.html').exists() else []
+    pages = sorted(set(pages))
+    kept, dropped = [], {}
+    for p in pages:
+        rel = str(p).replace('\\', '/')
+        if rel.startswith('./'): rel = rel[2:]
+        why = excluded(rel)
+        if why: dropped[rel] = why
+        else: kept.append(p)
+    pages = kept
     changed = 0
     for p in sorted(pages):
         rel = str(p).replace('\\', '/')
@@ -107,6 +141,8 @@ def main():
         if t != orig:
             changed += 1
             if not CHECK: p.write_text(t, encoding='utf-8')
-    print(('would change ' if CHECK else 'changed ') + str(changed) + ' of ' + str(len(pages)) + ' pages')
+    keys = sorted({k for k in EXCLUDE if any(str(d).replace('\\', '/').lstrip('./') == k or str(d).replace('\\', '/').lstrip('./').startswith(k) for d in dropped)})
+    print(('would change ' if CHECK else 'changed ') + str(changed) + ' of ' + str(len(pages))
+          + ' site pages; ' + str(len(dropped)) + ' excluded by name (' + ', '.join(keys) + ')')
 
 main()
