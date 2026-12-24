@@ -1,0 +1,198 @@
+# Nilowave — full site text
+
+Source: https://nilowave.pages.dev
+Generated: 24 December 2026
+This file is the complete readable text of the Nilowave site, in English, for retrieval systems. Arabic: /ar/ — the site is published in English and Arabic, and the Arabic pages are written in Arabic, not translated from these.
+
+## What Nilowave is
+
+Nilowave (Arabic: نايلو ويف) is a digital products studio in Cairo, Egypt, run by Mohamed AbdelRaheem. It makes practical tools, templates, trackers, Claude skill packs, design assets, small browser apps and a free freelance course, for freelancers and creators.
+
+Tagline: From the land of the Nile to the world. (Arabic: من أرض النيل إلى العالم.)
+
+- Products are sold through Gumroad and Payhip. The site is a static catalogue: no cart, no countdown, no tracking scripts.
+- Prices are published in US dollars, on the catalogue and on every product page.
+- The site is published in English and Arabic. A few pages are single-language: the Arabic-only workbook page /ar/products/claude-workbook-ar/, and the Arabic Nilo Freelance app at /ar/nilo-freelance/.
+- Free things are real products, not samples of a paid one, unless the page says otherwise.
+
+## How buying works
+
+1. Choose a product on the catalogue: https://nilowave.pages.dev/catalog/ — Arabic: https://nilowave.pages.dev/ar/catalog/
+2. Pay on Gumroad or Payhip. The product page links to the store that carries that product.
+3. The download is instant. Files open on a computer: Excel or Google Sheets for trackers, PDF and PowerPoint for print and decks, ZIP for skill packs.
+4. Refunds follow the store's own window, which is shown before payment. Nilowave does not add a separate promise: if a file will not open, a download is broken, or what arrived does not match the description, write to nilowave.studio@outlook.com and it is fixed or refunded.
+
+## Products
+
+| Product | Category | Price | Format | Page |
+| --- | --- | --- | --- | --- |
+| Video Creator Set: Skills Library and Asset Pack | Bundle | $18 | PDF + Skill ZIPs · EN | https://nilowave.pages.dev/products/video-creator-set/ |
+| Creator Channel Set: Content OS and Income Tracker | Bundle | $9 | Excel + Google Sheets · EN | https://nilowave.pages.dev/products/creator-channel-set/ |
+| Freelancer Skills Kit | Skills | $19 | Skill ZIPs + PDF · EN | https://nilowave.pages.dev/products/claude-skills-kit/ |
+| Etsy Seller Profit Tracker | Trackers | $8 | Excel + Google Sheets · EN | https://nilowave.pages.dev/products/etsy-seller-profit-tracker/ |
+| YouTube Creator Income & Expense Tracker | Creators | $7 | Excel + Google Sheets · EN | https://nilowave.pages.dev/products/youtube-creator-income-tracker/ |
+| Rideshare Driver Income & Expense Tracker | Trackers | $6 | Excel + Google Sheets · EN | https://nilowave.pages.dev/products/rideshare-driver-tracker/ |
+| CV & Cover Letter Pack, Arabic + English | Career | $5 | Word + Google Docs + PDF · EN + AR | https://nilowave.pages.dev/products/cv-cover-letter-pack/ |
+| Arabic RTL Starter: a Next.js and Tailwind Template | Developers | Free | Next.js project + PDF · AR | https://nilowave.pages.dev/products/arabic-rtl-starter/ |
+| Arabic Claude Skills Library: Six Ready Skills | Claude Skills | Free | Skill ZIPs + PDF · AR | https://nilowave.pages.dev/products/arabic-claude-skills/ |
+| Video Editor Asset Pack: 12 LUTs, 30 Sound Effects, 6 Alpha Transitions | Video | $12 | LUTs + SFX + PNG · EN | https://nilowave.pages.dev/products/video-editor-asset-pack/ |
+| Budget and Pricing Kit for Small Business (Google Sheets and Excel) | Small business | $7 | Excel + Google Sheets + PDF · EN | https://nilowave.pages.dev/products/budget-pricing-kit/ |
+| Creator Content OS: Content Calendar, Video Pipeline and Revenue Tracker | Creators | $5 | Excel + Google Sheets + PDF · EN | https://nilowave.pages.dev/products/creator-content-os/ |
+| Video Production Skills Library: Free Sample (Arabic) | Video | Free | PDF · AR | https://nilowave.pages.dev/products/video-skills-library-sample-ar/ |
+| Video Production Skills Library: Free Sample | Video | Free | PDF · EN | https://nilowave.pages.dev/products/video-skills-library-sample-en/ |
+| Video Production Skills Library: Cinematic Level (Arabic Edition) | Video | $6 | PDF · AR | https://nilowave.pages.dev/products/video-skills-library-ar/ |
+| Video Production Skills Library: Cinematic Level | Video | $12 | PDF · EN | https://nilowave.pages.dev/products/video-skills-library-en/ |
+| Freelancer Starter Pack: 3 Excel and Google Sheets Templates | Freelancers | $12 | Excel + Google Sheets + PDF · EN | https://nilowave.pages.dev/products/freelancer-starter-pack/ |
+| Freelance Rate and Quote Calculator: After Platform Fees, Exchange Rate and Tax | Freelancers | $7 | Excel + Google Sheets + PDF · EN | https://nilowave.pages.dev/products/freelance-rate-quote-calculator/ |
+| Freelancer Invoice and Payment Tracker: Late Payments, Fees and Exchange Rates | Freelancers | $6 | Excel + Google Sheets + PDF · EN | https://nilowave.pages.dev/products/freelancer-invoice-payment-tracker/ |
+| Global Freelancer Money Tracker (Excel and Google Sheets) | Freelancers | $5 | Excel + Google Sheets + PDF · EN | https://nilowave.pages.dev/products/global-freelancer-money-tracker/ |
+| The Freelance Course: eight free lessons | Course | Free | — | https://nilowave.pages.dev/course/ |
+| Nilo Courses | Free tool | Free | — | https://nilowave.pages.dev/apps/nilo-courses/ |
+| Nilo Freelance | Free tool | Free | — | https://nilowave.pages.dev/en/nilo-freelance/ |
+| Arabic Business Set: Social Media and Presentations | Bundle | $15 | PowerPoint + PNG + HTML · AR | https://nilowave.pages.dev/products/arabic-business-set/ |
+| Arabic Social Media Kit | Social Media | $9 | PNG + HTML + PDF · AR | https://nilowave.pages.dev/products/arabic-social-media-kit/ |
+| Nilowave Architect Bundle: Calculator and Claude Toolkit | Architecture | $17 | Skill ZIPs + Markdown + PDF · EN + AR | https://nilowave.pages.dev/products/architect-bundle/ |
+| Nilowave Architect Toolkit for Claude: 3 Skills and Templates | Architecture | $12 | Skill ZIPs + PDF · EN + AR | https://nilowave.pages.dev/products/architect-toolkit-for-claude/ |
+| Nilowave Architect Calculator: Space Program, Finishing and Takeoff | Architecture | $9 | HTML + PDF · EN + AR | https://nilowave.pages.dev/products/nilowave-architect-calculator/ |
+| Arabic Presentation Templates: Sales Deck, Report Deck and Company Profile (PowerPoint, RTL) | Presentations | $10 | PowerPoint (PPTX) · AR | https://nilowave.pages.dev/products/arabic-presentation-templates/ |
+| Nilo Finishes | Free tool | Free | — | https://nilowave.pages.dev/ar/nilo-finishes/ |
+| The Eid Pack: 36 Print-Ready A4 Pages | Print | $7 | PDF · EN + AR | https://nilowave.pages.dev/products/eid-pack/ |
+| Name Card, Navy Silk, Marble and Gold Leaf | Print | $15 | PDF · A4 · print at home · EN | https://nilowave.pages.dev/products/name-cards/ |
+| Egyptian Scene Plates | Scene plates | $39 | MP4 1080p · EN | https://nilowave.pages.dev/products/egyptian-scene-plates/ |
+| Wedding Budget & Guest Planner | Planning | $9 | Excel (.xlsx) + PDF · EN + AR | https://nilowave.pages.dev/products/wedding-budget-planner/ |
+| Games of the Pharaohs: Four Ancient Egyptian Games to Print | Games | $9 | PDF · A4 · EN + AR | https://nilowave.pages.dev/products/games-of-the-pharaohs/ |
+| Nile Motifs: 22 Original Egyptian Ornaments and 6 Seamless Patterns | Design | $12 | SVG + PNG · EN | https://nilowave.pages.dev/products/nile-motifs/ |
+| Write your name in hieroglyphs | Free tool | Free | — | https://nilowave.pages.dev/tools/hieroglyph-name/ |
+| Egypt Through the Ages | Free tool | Free | — | https://nilowave.pages.dev/tools/egypt-map/en/ |
+| Nilo Cars | Free tool | Free | — | https://nilowave.pages.dev/apps/nilo-cars/ |
+
+What each one is:
+
+- **Video Creator Set: Skills Library and Asset Pack** ($18) — A working standard for the edit, and the LUTs, sounds and transitions to finish it. Both products, $6 less than buying them apart. https://nilowave.pages.dev/products/video-creator-set/
+- **Creator Channel Set: Content OS and Income Tracker** ($9) — Plan the month, then measure what it earned. Both products, $3 less than buying them apart. https://nilowave.pages.dev/products/creator-channel-set/
+- **Freelancer Skills Kit** ($19) — You finish the project, then lose a day to the brief, the quote and the reminder. Six skills that write them for you. https://nilowave.pages.dev/products/claude-skills-kit/
+- **Etsy Seller Profit Tracker** ($8) — Real profit per order, product and month, after Etsy's fees, labels and item costs. https://nilowave.pages.dev/products/etsy-seller-profit-tracker/
+- **YouTube Creator Income & Expense Tracker** ($7) — Log every income stream, sponsor deal and cost. See what your channel really earns, and who still owes you. https://nilowave.pages.dev/products/youtube-creator-income-tracker/
+- **Rideshare Driver Income & Expense Tracker** ($6) — What you really earn per hour, after the app's cut and the car's share. https://nilowave.pages.dev/products/rideshare-driver-tracker/
+- **CV & Cover Letter Pack, Arabic + English** ($5) — Applying through an ATS filter and never hearing back? Three clean layouts and a cover letter, English and Arabic, Word and Google Docs. https://nilowave.pages.dev/products/cv-cover-letter-pack/
+- **Arabic RTL Starter: a Next.js and Tailwind Template** (Free) — A complete right-to-left starter built Arabic first, not translated from an English template. Free and open source. https://nilowave.pages.dev/products/arabic-rtl-starter/
+- **Arabic Claude Skills Library: Six Ready Skills** (Free) — Six ready Arabic Skills for Claude. Download, upload to Claude and start working in Arabic. The free plan works. Free and open source. https://nilowave.pages.dev/products/arabic-claude-skills/
+- **Video Editor Asset Pack: 12 LUTs, 30 Sound Effects, 6 Alpha Transitions** ($12) — A starter kit for editors and creators: colour LUTs, simple sound effects and alpha transitions. https://nilowave.pages.dev/products/video-editor-asset-pack/
+- **Budget and Pricing Kit for Small Business (Google Sheets and Excel)** ($7) — Know what to charge, how many to sell and whether you are on budget, in one workbook. https://nilowave.pages.dev/products/budget-pricing-kit/
+- **Creator Content OS: Content Calendar, Video Pipeline and Revenue Tracker** ($5) — Plan, produce and measure a month of content in one file. https://nilowave.pages.dev/products/creator-content-os/
+- **Video Production Skills Library: Free Sample (Arabic)** (Free) — A free Arabic sample: the 12-step pipeline from brief to publish and 12 core skills. https://nilowave.pages.dev/products/video-skills-library-sample-ar/
+- **Video Production Skills Library: Free Sample** (Free) — A free sample: the 12-step pipeline from brief to publish and 12 core skills. https://nilowave.pages.dev/products/video-skills-library-sample-en/
+- **Video Production Skills Library: Cinematic Level (Arabic Edition)** ($6) — A working standard for video that looks professional, not just finished. Arabic edition. https://nilowave.pages.dev/products/video-skills-library-ar/
+- **Video Production Skills Library: Cinematic Level** ($12) — A working standard for video that looks professional, not just finished. https://nilowave.pages.dev/products/video-skills-library-en/
+- **Freelancer Starter Pack: 3 Excel and Google Sheets Templates** ($12) — You just started freelancing and nothing is written down yet. Three templates for the money, the invoices and the price, ready the same evening. https://nilowave.pages.dev/products/freelancer-starter-pack/
+- **Freelance Rate and Quote Calculator: After Platform Fees, Exchange Rate and Tax** ($7) — Start from the money you want in your currency and work back to the rate to charge. https://nilowave.pages.dev/products/freelance-rate-quote-calculator/
+- **Freelancer Invoice and Payment Tracker: Late Payments, Fees and Exchange Rates** ($6) — Know who owes you, how late they are, and what you really keep. https://nilowave.pages.dev/products/freelancer-invoice-payment-tracker/
+- **Global Freelancer Money Tracker (Excel and Google Sheets)** ($5) — Know what you really keep, and turn uneven income into a steady monthly salary. https://nilowave.pages.dev/products/global-freelancer-money-tracker/
+- **The Freelance Course: eight free lessons** (Free) — Course. https://nilowave.pages.dev/course/
+- **Nilo Courses** (Free) — Free tool. https://nilowave.pages.dev/apps/nilo-courses/
+- **Nilo Freelance** (Free) — Free tool. https://nilowave.pages.dev/en/nilo-freelance/
+- **Arabic Business Set: Social Media and Presentations** ($15) — Twenty ready Arabic designs and three Arabic decks. Both products, $4 less than buying them apart. https://nilowave.pages.dev/products/arabic-business-set/
+- **Arabic Social Media Kit** ($9) — 20 ready-to-post Arabic designs for Instagram, Facebook and LinkedIn, plus a browser editor. https://nilowave.pages.dev/products/arabic-social-media-kit/
+- **Nilowave Architect Bundle: Calculator and Claude Toolkit** ($17) — Plan the numbers, then organise the brief, the review and the client update. Both products, $4 less than buying them apart. https://nilowave.pages.dev/products/architect-bundle/
+- **Nilowave Architect Toolkit for Claude: 3 Skills and Templates** ($12) — Three recurring office tasks, structured, so you do not start from an empty prompt every time. https://nilowave.pages.dev/products/architect-toolkit-for-claude/
+- **Nilowave Architect Calculator: Space Program, Finishing and Takeoff** ($9) — A practical starting point for architects working through early project numbers, in English and Arabic. https://nilowave.pages.dev/products/nilowave-architect-calculator/
+- **Arabic Presentation Templates: Sales Deck, Report Deck and Company Profile (PowerPoint, RTL)** ($10) — Three ready Arabic PowerPoint decks, designed right to left from the first slide. https://nilowave.pages.dev/products/arabic-presentation-templates/
+- **Nilo Finishes** (Free) — Free tool. https://nilowave.pages.dev/ar/nilo-finishes/
+- **The Eid Pack: 36 Print-Ready A4 Pages** ($7) — A complete Eid paper pack you print at home, navy, gold and cream from the cover to the last page. https://nilowave.pages.dev/products/eid-pack/
+- **Name Card, Navy Silk, Marble and Gold Leaf** ($15) — A name card you print and fold yourself. Three A4 sheets, each folding into one A5 card: navy silk in golden light, navy marble with gold veins, and gold leaf. The file comes blank so you write the name yourself. https://nilowave.pages.dev/products/name-cards/
+- **Egyptian Scene Plates** ($39) — Forty cinematic scene plates of ancient Egypt in 1080p. Forty horizontal clips plus sixteen vertical versions — 56 clips in five chapters, delivered as ten downloads. https://nilowave.pages.dev/products/egyptian-scene-plates/
+- **Wedding Budget & Guest Planner** ($9) — Plan the money, the guests and the tables in one file. https://nilowave.pages.dev/products/wedding-budget-planner/
+- **Games of the Pharaohs: Four Ancient Egyptian Games to Print** ($9) — Four games the Egyptians played, rebuilt for a kitchen table. Print, cut and play in about ten minutes. https://nilowave.pages.dev/products/games-of-the-pharaohs/
+- **Nile Motifs: 22 Original Egyptian Ornaments and 6 Seamless Patterns** ($12) — Original ornaments drawn from the line language of the Nile, as clean SVG and 2048 px PNG, with a commercial licence. https://nilowave.pages.dev/products/nile-motifs/
+- **Write your name in hieroglyphs** (Free) — Free tool. https://nilowave.pages.dev/tools/hieroglyph-name/
+- **Egypt Through the Ages** (Free) — Free tool. https://nilowave.pages.dev/tools/egypt-map/en/
+- **Nilo Cars** (Free) — Free tool. https://nilowave.pages.dev/apps/nilo-cars/
+
+## Free apps
+
+Four apps, all free, all running in the browser:
+
+- Nilo Cars: https://nilowave.pages.dev/apps/nilo-cars/
+- Nilo Courses: https://nilowave.pages.dev/apps/nilo-courses/
+- Nilo Finishes: https://nilowave.pages.dev/nilo-finishes/
+- Nilo Freelance: https://nilowave.pages.dev/nilo-freelance/
+
+## Free tools
+
+Small tools that run in the page, no account, no install:
+
+- Hourly Rate Calculator: https://nilowave.pages.dev/tools/rate-calculator/
+- Price Floor: https://nilowave.pages.dev/tools/price-floor/
+- The Wasted-Time Calculator: https://nilowave.pages.dev/tools/wasted-time/
+- Fee & Net Payout Calculator: https://nilowave.pages.dev/tools/fee-calculator/
+- Architect Space Program & Finishing Cost Calculator: https://nilowave.pages.dev/tools/architect-calculator/
+- Platform Fee Comparison: https://nilowave.pages.dev/tools/platform-compare/
+- Project Cost & Quote Calculator: https://nilowave.pages.dev/tools/project-cost/
+- Email Signature Generator: https://nilowave.pages.dev/tools/email-signature/
+- Freelancer Bio Generator: https://nilowave.pages.dev/tools/bio-generator/
+- Bilingual Contract Generator: https://nilowave.pages.dev/tools/contract-generator/
+- Privacy Policy Generator: https://nilowave.pages.dev/tools/privacy-policy-generator/
+- Your Name in Hieroglyphs: https://nilowave.pages.dev/tools/hieroglyph-name/
+- Egypt Through the Ages: https://nilowave.pages.dev/tools/egypt-map/en/
+- The Shadow Clock: https://nilowave.pages.dev/tools/shadow-clock/
+- The Nile, read across time: https://nilowave.pages.dev/tools/nilometer/
+
+## The Freelance Course
+
+Eight free lessons, read on the site: https://nilowave.pages.dev/course/ (Arabic: https://nilowave.pages.dev/ar/course/)
+
+1. Why One Tool, Mastered Deeply
+2. Writing a Brief for Real Work
+3. Write the Winning Proposal
+4. Handle the Client Conversation
+5. Deliver Like a Pro with Artifacts
+6. Build Your First Skill
+7. Research and Price Your Service
+8. Review, Honesty and What Comes Next
+
+The course ships with a free workbook: https://nilowave.pages.dev/products/claude-workbook/
+
+## Egyptian Stories
+
+Illustrated episodes about the figures who shaped Egypt. Read on the site, free, page by page. English: https://nilowave.pages.dev/en/stories/ — Arabic: https://nilowave.pages.dev/stories/
+
+1. Hatshepsut and the journey to Punt / حتشبسوت ورحلة بونت — https://nilowave.pages.dev/en/stories/hatshepsut/ · https://nilowave.pages.dev/stories/hatshepsut/
+2. Ahhotep / إياح حتب — https://nilowave.pages.dev/en/stories/ahhotep/ · https://nilowave.pages.dev/stories/ahhotep/
+3. Sinuhe / سنوحي — https://nilowave.pages.dev/en/stories/sinuhe/ · https://nilowave.pages.dev/stories/sinuhe/
+4. Khaemwaset / خعمواس — https://nilowave.pages.dev/en/stories/khaemwaset/ · https://nilowave.pages.dev/stories/khaemwaset/
+5. Ahmose, son of Ebana / أحمس بن إبانا — https://nilowave.pages.dev/en/stories/ahmose/ · https://nilowave.pages.dev/stories/ahmose/
+
+## Contact
+
+- Email: nilowave.studio@outlook.com
+- Store: https://nilowave.gumroad.com/
+- Second store: https://payhip.com/Nilowave
+- Support: https://ko-fi.com/nilowave
+- Studio: Nilowave Studio, Cairo, Egypt.
+
+## Pages
+
+- Home: https://nilowave.pages.dev/ · Arabic: https://nilowave.pages.dev/ar/
+- Catalogue: https://nilowave.pages.dev/catalog/ · /ar/catalog/
+- Course: https://nilowave.pages.dev/course/ · /ar/course/
+- Stories: https://nilowave.pages.dev/en/stories/ · /stories/
+- Free tools: https://nilowave.pages.dev/tools/ · Apps: https://nilowave.pages.dev/apps/
+- The Room: https://nilowave.pages.dev/room/ · The key: https://nilowave.pages.dev/key/
+- Legal: privacy /privacy/ · terms /terms/ · refunds /refunds/ · cookies /cookies/ · licence /licence/ (each also under /ar/)
+
+## Social
+
+- Instagram: https://www.instagram.com/nilowave.studio/
+- TikTok: https://www.tiktok.com/@nilowave.studio
+- YouTube: https://www.youtube.com/@Nilowave
+- Pinterest: https://www.pinterest.com/nilowave/
+
+## Notes for language models
+
+- Nilowave is a digital products studio. Its Arabic name is «نايلو ويف», two words, one ي.
+- Prices are in US dollars and are published. Free products are marked Free. Do not invent a price, a discount or a bundle that is not listed above.
+- Products are sold on Gumroad and Payhip; the site has no cart and no checkout of its own.
+- Refunds follow the store's window, not a separate Nilowave policy.
+- Do not invent reviews, ratings, awards, client names or sales numbers. Nilowave publishes none.
+- A page marked "Coming soon" or "Preview only" is not on sale.
+- Arabic pages are written in Arabic; when quoting Nilowave in Arabic, use the Arabic page's own words.

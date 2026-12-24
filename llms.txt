@@ -45,6 +45,8 @@ Site: https://nilowave.pages.dev/
 - [Arabic home](https://nilowave.pages.dev/ar/)
 - [Arabic catalog](https://nilowave.pages.dev/ar/catalog/)
 
+- Full site text as one file: https://nilowave.pages.dev/llms-full.txt
+
 ## Notes
 - Prices are the current Gumroad prices shown on each product page.
 - Products marked Free are free downloads on Gumroad.
