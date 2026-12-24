@@ -158,8 +158,8 @@ function pngOut(){
 function applyLang(){
   var t=T[st.lang];document.documentElement.lang=st.lang;document.documentElement.dir=st.lang==='ar'?'rtl':'ltr';
   $('h1').textContent=t.h1;$('sub').textContent=t.sub;$('name').placeholder=t.ph;$('fullL').textContent=t.full;
-  $('dlSvgL').textContent=t.svg;$('dlPngL').textContent=t.png;$('rand').textContent=t.rand;$('note').textContent=t.note;var foot=$('foot');if(foot)foot.textContent=t.foot;$('xla').textContent=st.lang==='ar'?'استكشف خريطة مصر عبر العصور ›':'Explore the map: Egypt Through the Ages ›';$('xla').href=st.lang==='ar'?'/ar/tools/egypt-map/':'/tools/egypt-map/en/';
-  [].forEach.call($('langSeg').children,function(b){b.classList.toggle('on',b.dataset.l===st.lang)});
+  $('dlSvgL').textContent=t.svg;$('dlPngL').textContent=t.png;$('rand').textContent=t.rand;$('note').textContent=t.note;var foot=$('foot');if(foot)foot.textContent=t.foot;var xla=$('xla');if(xla){xla.textContent=st.lang==='ar'?'استكشف خريطة مصر عبر العصور ›':'Explore the map: Egypt Through the Ages ›';xla.href=st.lang==='ar'?'/ar/tools/egypt-map/':'/tools/egypt-map/en/';}
+  var lseg=$('langSeg');if(lseg)[].forEach.call(lseg.children,function(b){b.classList.toggle('on',b.dataset.l===st.lang)});
   [['segStyle','style'],['segOri','ori'],['segCol','col']].forEach(function(p){[].forEach.call($(p[0]).children,function(b,i){b.textContent=t[p[1]][i]})});
   if(PACK_URL){$('cta').style.display='block';$('ctaA').href=PACK_URL;$('ctaA').textContent=t.cta}
   render();
@@ -168,7 +168,7 @@ function seg(id,key){$(id).addEventListener('click',function(e){var b=e.target.c
 function mark(){[['segStyle','style'],['segOri','ori'],['segCol','col']].forEach(function(p){[].forEach.call($(p[0]).children,function(b){b.classList.toggle('on',b.dataset.v===st[p[1]])})})}
 seg('segStyle','style');seg('segOri','ori');seg('segCol','col');
 $('name').addEventListener('input',render);$('full').addEventListener('change',function(){st.full=this.checked;render()});
-$('langSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.lang=b.dataset.l;applyLang()});
+var ls=$('langSeg');if(ls)ls.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.lang=b.dataset.l;applyLang()});
 $('dlSvg').addEventListener('click',function(){if(last)download('cartouche-'+slug()+'.svg',new Blob([last],{type:'image/svg+xml'}))});
 $('dlPng').addEventListener('click',pngOut);
 $('rand').addEventListener('click',function(){$('name').value=names[Math.floor(Math.random()*names.length)];render()});
