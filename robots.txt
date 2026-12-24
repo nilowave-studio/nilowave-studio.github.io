@@ -6,42 +6,64 @@ Allow: /
 Disallow: /404.html
 Disallow: /offline.html
 
-# Search engines
 User-agent: Googlebot
 Allow: /
+Disallow: /404.html
+Disallow: /offline.html
 
 User-agent: Bingbot
 Allow: /
+Disallow: /404.html
+Disallow: /offline.html
 
-# Answer engines and AI assistants
 User-agent: GPTBot
 Allow: /
+Disallow: /404.html
+Disallow: /offline.html
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /404.html
+Disallow: /offline.html
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /404.html
+Disallow: /offline.html
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /404.html
+Disallow: /offline.html
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /404.html
+Disallow: /offline.html
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /404.html
+Disallow: /offline.html
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /404.html
+Disallow: /offline.html
 
 User-agent: Applebot
 Allow: /
+Disallow: /404.html
+Disallow: /offline.html
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /404.html
+Disallow: /offline.html
 
 User-agent: CCBot
 Allow: /
+Disallow: /404.html
+Disallow: /offline.html
 
 Sitemap: https://nilowave.pages.dev/sitemap.xml
