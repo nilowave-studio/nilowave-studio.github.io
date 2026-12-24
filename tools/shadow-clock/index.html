@@ -135,6 +135,12 @@
   /* the site wordmark has to stay readable on a phone: 100px+ for the word alone */
   header.nv .brand span{font-size:1.62rem!important;letter-spacing:.03em}
   header.nv .brand svg{height:32px;width:auto}
+
+  /* the copy and the readout belong to the first screen: they scroll away so the
+     footer is not covered by a fixed panel */
+  .head,.panel,#night{position:absolute!important}
+  .head{top:calc(clamp(4.2rem,11vh,6.6rem) + 46px)}
+  .panel{bottom:0!important;top:auto!important}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nilowave">
