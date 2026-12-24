@@ -116,31 +116,6 @@
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
-<link rel="stylesheet" href="/assets/nav/nav.css?v=25">
-<style>
-  /* ---- site chrome on a full-screen canvas page ---- */
-  header.nv{position:fixed}
-  body{overflow-y:auto;overflow-x:hidden}
-  .head{top:calc(clamp(4.2rem,11vh,6.6rem) + 46px)}
-  .sc-spacer{height:100vh}
-  body.sc-scrolled .head,body.sc-scrolled .panel,body.sc-scrolled #night{opacity:0;pointer-events:none;transition:opacity .2s}
-  footer{background:#0a111c;color:#93a1b8;font-size:.85rem;text-align:center;position:relative;z-index:7}
-  footer .f-body{padding:2rem 6vw 1rem}
-  footer .f-brand{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;color:#f7f1e4}
-  footer .f-brand svg{height:40px;width:auto}
-  footer .f-brand span{font-family:'Cormorant Garamond',serif;font-size:1.9rem;letter-spacing:.05em}
-  footer .f-tag{color:#c9a24b;font-size:11px;letter-spacing:.3em;text-transform:uppercase;margin:.6rem 0 1rem}
-  footer .social-icons{display:flex;gap:.9rem;justify-content:center;margin:0 0 1rem}
-  footer .social-icons svg{width:18px;height:18px;fill:#93a1b8}
-  footer .social-icons a:hover svg{fill:#c9a24b}
-  footer a{color:#c9a24b}
-
-  /* the site nav carries the brand: the page's own brand line would double it */
-  .brand{display:none!important}
-  header.nv .brand{display:flex!important}
-  /* nav.js adds a bottom bar on phones; it would sit on top of the readout panel */
-  .nvbot,.nvbot-scrim{display:none!important}
-</style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nilowave">
 <meta property="og:title" content="The Shadow Clock · Nilowave">
@@ -157,31 +132,6 @@
 <meta name="twitter:description" content="An obelisk on a stone court, lit by the sun where you actually are. Move the sun across the day and the shadow writes the hour, in modern time and in the twelve Egyptian hours of daylight.">
 </head>
 <body>
-<header class="nv">
-  <a class="brand" href="#top">
-    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <circle cx="24" cy="20" r="9" fill="#c9a24b"/>
-      <path d="M4 34c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/>
-      <path d="M4 41c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#c9a24b" stroke-width="3" stroke-linecap="round" opacity=".65"/>
-    </svg>
-    <span>Nilowave</span>
-  </a>
-  <nav class="nv-links" id="nv-links" aria-label="Main">
-    <a data-k="studio" href="/studio/">Studio</a>
-    <a data-k="products" href="/catalog/">Products</a>
-    <a data-k="tools" href="/tools/">Free tools</a>
-    <a data-k="courses" href="/course/">Courses</a>
-    <a data-k="stories" href="/stories/">Egyptian Stories</a>
-    <a data-k="museum" href="/museum/">Museum</a>
-    <a data-k="room" href="/room/">The Room</a>
-    <a data-k="updates" href="/updates/">Updates</a>
-    <a data-k="founder" href="/#founder">Founder</a>
-    <a class="lang" href="/ar/tools/shadow-clock/" hreflang="ar">عربي</a>
-    <a class="cta" href="https://nilowave.gumroad.com/" target="_blank" rel="noopener noreferrer">Shop</a>
-  </nav>
-  <button type="button" class="nv-burger" aria-expanded="false" aria-controls="nv-links" aria-label="Menu"><i></i><i></i><i></i></button>
-</header>
-
 <canvas id="gl" aria-label="A three-dimensional stone court with an obelisk casting the shadow of the current sun"></canvas>
 <div class="vignette"></div>
 
@@ -227,26 +177,6 @@
   </div>
 </div>
 
-<div class="sc-spacer" aria-hidden="true"></div>
-<footer style="background:#0a111c;border-top:1px solid rgba(201,162,75,.18);text-align:center;position:relative;z-index:7;padding:2rem 5vw 2.4rem;font-family:Inter,system-ui,sans-serif">
-  <a href="/" style="display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;color:#f7f1e4">
-    <svg viewBox="0 0 48 48" width="34" height="34" fill="none" aria-hidden="true"><circle cx="24" cy="20" r="9" fill="#c9a24b"/><path d="M4 34c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#3f7d8c" stroke-width="3" stroke-linecap="round"/><path d="M4 41c5-6 9-6 14 0s9 6 14 0 9-6 12 0" stroke="#c9a24b" stroke-width="3" stroke-linecap="round" opacity=".65"/></svg>
-    <span style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.7rem;letter-spacing:.04em">Nilowave</span>
-  </a>
-  <p style="margin:.7rem 0 1.2rem;color:#c9a24b;font-size:11px;letter-spacing:.28em;text-transform:uppercase">From the land of the Nile to the world</p>
-  <nav aria-label="Footer" style="display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem 0;margin:0 0 .9rem"><a href="/studio/" style="color:#c9a24b;text-decoration:none;margin:0 .5rem;white-space:nowrap;font-size:.82rem">Studio</a><a href="/catalog/" style="color:#c9a24b;text-decoration:none;margin:0 .5rem;white-space:nowrap;font-size:.82rem">Products</a><a href="/tools/" style="color:#c9a24b;text-decoration:none;margin:0 .5rem;white-space:nowrap;font-size:.82rem">Free tools</a><a href="/course/" style="color:#c9a24b;text-decoration:none;margin:0 .5rem;white-space:nowrap;font-size:.82rem">Courses</a><a href="/museum/" style="color:#c9a24b;text-decoration:none;margin:0 .5rem;white-space:nowrap;font-size:.82rem">Museum</a><a href="/updates/" style="color:#c9a24b;text-decoration:none;margin:0 .5rem;white-space:nowrap;font-size:.82rem">Updates</a></nav>
-  <div style="margin:0 0 .9rem"><a href="/privacy/" style="color:#c9a24b;text-decoration:none;margin:0 .5rem;white-space:nowrap;font-size:.82rem">Privacy</a><a href="/terms/" style="color:#c9a24b;text-decoration:none;margin:0 .5rem;white-space:nowrap;font-size:.82rem">Terms</a><a href="/refunds/" style="color:#c9a24b;text-decoration:none;margin:0 .5rem;white-space:nowrap;font-size:.82rem">Refunds</a><a href="/cookies/" style="color:#c9a24b;text-decoration:none;margin:0 .5rem;white-space:nowrap;font-size:.82rem">Cookies</a><a href="/licence/" style="color:#c9a24b;text-decoration:none;margin:0 .5rem;white-space:nowrap;font-size:.82rem">Licence</a></div>
-  <div style="margin:0 0 1.4rem">
-    <span style="display:block;letter-spacing:.24em;text-transform:uppercase;font-size:.6rem;color:#93a1b8;margin:0 0 .45rem">More from Nilowave</span>
-    <a href="/articles/" style="color:#c9a24b;text-decoration:none;margin:0 .5rem;white-space:nowrap;font-size:.82rem">Articles</a><a href="/downloads/" style="color:#c9a24b;text-decoration:none;margin:0 .5rem;white-space:nowrap;font-size:.82rem">Downloads</a><a href="/apps/" style="color:#c9a24b;text-decoration:none;margin:0 .5rem;white-space:nowrap;font-size:.82rem">Apps</a>
-  </div>
-  <p style="margin:0;color:#93a1b8;font-size:.78rem">© 2026 Nilowave · A digital products studio · Cairo, Egypt</p>
-</footer>
-
-<script>
-addEventListener("scroll",function(){document.body.classList.toggle("sc-scrolled",scrollY>40)},{passive:true});
-</script>
 <script type="module" src="./clock.js"></script>
-<script src="/assets/nav/nav.js" defer></script>
 </body>
 </html>
