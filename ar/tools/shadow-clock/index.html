@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>ساعة الظل · Nilowave</title>
+<meta name="description" content="مسلة على بلاط من حجر، تضيئها الشمس من مكانك أنت. حرّك الشمس على طول اليوم فيكتب الظل الساعة، بالتوقيت الحديث وبالساعات المصرية الاثنتى عشرة من النهار.">
+<link rel="canonical" href="https://nilowave.pages.dev/ar/tools/shadow-clock/">
+<link rel="alternate" hreflang="en" href="https://nilowave.pages.dev/tools/shadow-clock/">
+<link rel="alternate" hreflang="ar" href="https://nilowave.pages.dev/ar/tools/shadow-clock/">
+<link rel="alternate" hreflang="x-default" href="https://nilowave.pages.dev/tools/shadow-clock/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nilowave">
+<meta property="og:title" content="ساعة الظل · Nilowave">
+<meta property="og:description" content="مسلة على بلاط من حجر، تضيئها الشمس من مكانك أنت. حرّك الشمس على طول اليوم فيكتب الظل الساعة، بالتوقيت الحديث وبالساعات المصرية الاثنتى عشرة من النهار.">
+<meta property="og:url" content="https://nilowave.pages.dev/ar/tools/shadow-clock/">
+<meta property="og:image" content="https://nilowave.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nilowave.pages.dev/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230b1220'/%3E%3Ccircle cx='24' cy='18' r='8' fill='%23c9a24b'/%3E%3Cpath d='M6 32c5-6 9-6 14 0s9 6 14 0 9-6 12 0' stroke='%233f7d8c' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M6 39c5-6 9-6 14 0s9 6 14 0 9-6 12 0' stroke='%23c9a24b' stroke-width='3' fill='none' stroke-linecap='round' opacity='.65'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Nilowave", "url": "https://nilowave.pages.dev/", "description": "Nilowave is a digital products studio. Practical, beautifully made tools, templates and courses for freelancers and creators. From the land of the Nile to the world.", "sameAs": ["https://nilowave.gumroad.com/", "https://payhip.com/Nilowave", "https://www.youtube.com/@Nilowave", "https://www.instagram.com/nilowave.studio/", "https://www.tiktok.com/@nilowave.studio", "https://www.pinterest.com/nilowave/"], "@id": "https://nilowave.pages.dev/#organization", "logo": "https://nilowave.pages.dev/assets/pwa/icon-512.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "The Shadow Clock", "url": "https://nilowave.pages.dev/tools/shadow-clock/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "Requires WebGL", "isAccessibleForFree": true, "inLanguage": ["en", "ar"], "description": "An obelisk on a stone court, lit by the sun where you actually are. Move the sun across the day and the shadow writes the hour, in modern time and in the twelve Egyptian hours of daylight.", "publisher": {"@id": "https://nilowave.pages.dev/#organization"}}</script>
+<link rel="stylesheet" href="./vendor/fonts/fonts.css">
+<style>
+  :root{
+    --navy:#0c1522; --navy-2:#0a111c; --gold:#c9a24b; --gold-hi:#e0bd68;
+    --cream:#eadfcb; --mute:#93a1b8; --line:rgba(201,162,75,.28);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    background:var(--navy); color:var(--cream);
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased; overflow:hidden;
+  }
+  #gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:none}
+  .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(ellipse 78% 68% at 50% 42%,transparent 40%,rgba(4,8,14,.55) 100%)}
+
+  /* ---------- brand line ---------- */
+  .brand{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:.7rem;
+    padding:clamp(1rem,2.2vw,1.6rem) clamp(1rem,3vw,2.2rem);pointer-events:none}
+  .brand a{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--cream);pointer-events:auto}
+  .brand svg{width:26px;height:26px;flex:none}
+  .brand .wm{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.22rem;letter-spacing:.02em}
+  .brand .pv{margin-left:.2rem;font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;
+    color:rgba(201,162,75,.75);border:1px solid var(--line);padding:.3rem .55rem;border-radius:2px}
+
+  /* ---------- title ---------- */
+  .head{position:fixed;z-index:5;left:clamp(1rem,3vw,2.4rem);top:clamp(4.2rem,11vh,6.6rem);
+    max-width:min(30rem,74vw);pointer-events:none}
+  .kicker{font-size:.66rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem}
+  .head h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;
+    font-size:clamp(2rem,3.6vw,3.1rem);line-height:1.06;letter-spacing:.005em;
+    text-shadow:0 2px 30px rgba(0,0,0,.55)}
+  .head p{margin-top:.85rem;color:rgba(234,223,203,.86);font-size:.95rem;line-height:1.62;max-width:34ch;
+    text-shadow:0 1px 18px rgba(0,0,0,.6)}
+
+  /* ---------- readout + controls ---------- */
+  .panel{position:fixed;z-index:6;right:clamp(1rem,3vw,2.4rem);bottom:clamp(1rem,3vh,2.2rem);
+    width:min(23.5rem,calc(100vw - 2rem));background:linear-gradient(180deg,rgba(12,21,34,.9),rgba(8,14,24,.94));
+    border:1px solid var(--line);border-radius:3px;backdrop-filter:blur(9px);
+    box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .read{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  .read div{padding:.85rem 1.05rem;border-bottom:1px solid rgba(201,162,75,.13)}
+  .read div:nth-child(odd){border-right:1px solid rgba(201,162,75,.13)}
+  .read dt{font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--mute);margin-bottom:.28rem}
+  .read dd{font-size:1rem;color:var(--cream);font-variant-numeric:tabular-nums}
+  .read dd.big{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.3rem;line-height:1.15}
+  .read dd em{font-style:normal;color:var(--gold-hi)}
+  .ctl{padding:.95rem 1.05rem 1.1rem}
+  .row{display:flex;align-items:center;gap:.7rem;margin-bottom:.8rem}
+  .row:last-child{margin-bottom:0}
+  .row label{flex:none;width:3.1rem;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+  input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:2px;background:rgba(201,162,75,.3);
+    border-radius:2px;outline:none;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;
+    background:radial-gradient(circle at 34% 30%,#fff3cf,#e8c876 42%,#c9a24b 72%,#8a6a1f);
+    box-shadow:0 0 0 4px rgba(201,162,75,.16),0 2px 6px rgba(0,0,0,.5);cursor:grab}
+  input[type=range]::-moz-range-thumb{width:15px;height:15px;border:0;border-radius:50%;
+    background:radial-gradient(circle at 34% 30%,#fff3cf,#e8c876 42%,#c9a24b 72%,#8a6a1f);
+    box-shadow:0 0 0 4px rgba(201,162,75,.16),0 2px 6px rgba(0,0,0,.5)}
+  .btns{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
+  .btns button{flex:1 1 auto;min-width:0;padding:.6rem .55rem;letter-spacing:.14em}
+  button{appearance:none;font-family:inherit;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--cream);background:transparent;border:1px solid var(--line);padding:.6rem .8rem;border-radius:2px;
+    cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+  button:hover{background:rgba(201,162,75,.13);border-color:rgba(201,162,75,.6)}
+  button.on{background:rgba(201,162,75,.2);border-color:var(--gold);color:#fff7e4}
+  .note{font-size:.66rem;line-height:1.5;color:rgba(147,161,184,.85);margin-top:.85rem}
+  .note a{color:rgba(201,162,75,.9);text-decoration:none;border-bottom:1px solid rgba(201,162,75,.35)}
+
+  /* night notice */
+  #night{position:fixed;z-index:5;left:clamp(1rem,3vw,2.4rem);bottom:clamp(1rem,3vh,2.2rem);max-width:22rem;
+    pointer-events:none;opacity:0;transition:opacity .6s}
+  #night.on{opacity:1}
+  #night span{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1rem,1.5vw,1.2rem);
+    color:rgba(234,223,203,.72);letter-spacing:.02em;text-shadow:0 2px 20px rgba(0,0,0,.9)}
+
+  @media (max-width:760px){
+    .head{top:3.6rem;max-width:calc(100vw - 2rem)}
+    .head h1{font-size:clamp(1.55rem,6.6vw,2rem);line-height:1.1}
+    .head p{font-size:.8rem;max-width:34ch;margin-top:.5rem;line-height:1.5}
+    .kicker{font-size:.6rem;margin-bottom:.6rem}
+    .panel{left:.5rem;right:.5rem;bottom:.5rem;width:auto}
+    .read{grid-template-columns:1fr 1fr}
+    .read div{padding:.5rem .7rem}
+    .read dt{font-size:.53rem;letter-spacing:.2em;margin-bottom:.15rem}
+    .read dd{font-size:.86rem}
+    .read dd.big{font-size:1.02rem}
+    .read .hide-sm{display:none}
+    .read div.sun{grid-column:1/-1;border-right:0}
+    .ctl{padding:.6rem .7rem .7rem}
+    .row{margin-bottom:.5rem}
+    .row label{width:2.6rem;font-size:.53rem}
+    .btns{gap:.35rem;margin-top:.6rem}
+    .btns button{font-size:.58rem;padding:.5rem .4rem}
+    .note{display:none}
+    #night{bottom:auto;top:calc(3.6rem + 9.6rem);max-width:14.5rem;
+      background:rgba(8,13,21,.9);border:1px solid rgba(201,162,75,.22);border-radius:3px;
+      padding:.65rem .8rem;box-shadow:0 12px 34px rgba(0,0,0,.55)}
+    .brand .pv{font-size:.52rem;letter-spacing:.24em;padding:.24rem .42rem}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+  /* ---- Arabic: mirror the two fixed blocks, keep the canvas full-bleed ---- */
+  .head{left:auto;right:clamp(1rem,3vw,2.4rem);text-align:right}
+  .panel{right:auto;left:clamp(1rem,3vw,2.4rem)}
+  #night{left:auto;right:clamp(1rem,3vw,2.4rem);text-align:right}
+  .brand{direction:rtl}
+  .brand .pv{margin-left:0;margin-right:.2rem}
+  .read div:nth-child(odd){border-right:0;border-left:1px solid rgba(201,162,75,.13)}
+  @media(max-width:819px){
+    .head{right:1rem}
+    .panel{left:1rem;right:1rem}
+  }
+</style>
+</head>
+<body>
+<canvas id="gl" aria-label="بلاط من حجر بتلاثة أبعاد وعليه مسلة بترمى ظل الشمس الحالية"></canvas>
+<div class="vignette"></div>
+
+<div class="brand">
+  <a href="/" aria-label="الصفحة الرئيسية لنايلوويف">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="14" r="6.2" fill="#c9a24b"/>
+      <circle cx="20" cy="14" r="9.4" fill="none" stroke="#c9a24b" stroke-opacity=".45" stroke-width="1"/>
+      <path d="M4 25c4-3.4 8-3.4 12 0s8 3.4 12 0" fill="none" stroke="#c9a24b" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M4 31c4-3.4 8-3.4 12 0s8 3.4 12 0" fill="none" stroke="#c9a24b" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+    <span class="wm">Nilowave</span>
+  </a>
+</div>
+
+<div class="head">
+  <div class="kicker">ساعة الظل</div>
+  <h1>الساعة، كما تكتبها الشمس.</h1>
+  <p>مسلة على بلاط من حجر، تضيئها الشمس من مكانك. حرّك الشمس فيحفظ الظل الوقت، كما كان يفعل على ضفاف النيل.</p>
+</div>
+
+<div id="night"><span>الشمس غاربة هنا. خُد مؤشر الوقت لحد الشروق.</span></div>
+
+<div class="panel">
+  <dl class="read">
+    <div><dt>المكان</dt><dd id="r-place">Cairo, Egypt</dd></div>
+    <div><dt>الوقت المحلى</dt><dd class="big" id="r-time">—</dd></div>
+    <div class="sun"><dt>الشمس</dt><dd id="r-sun">—</dd></div>
+    <div class="hide-sm"><dt>الظل</dt><dd id="r-shadow">—</dd></div>
+    <div style="grid-column:1/-1"><dt>الساعة المصرية</dt><dd class="big" id="r-hour">—</dd></div>
+  </dl>
+  <div class="ctl">
+    <div class="row"><label for="s-time">الوقت</label><input id="s-time" type="range" min="0" max="1439" step="1" value="720" aria-label="ساعة اليوم"></div>
+    <div class="row"><label for="s-date">التاريخ</label><input id="s-date" type="range" min="0" max="364" step="1" value="0" aria-label="يوم السنة"></div>
+    <div class="btns">
+      <button id="b-now" class="on">الآن</button>
+      <button id="b-rise">الشروق</button>
+      <button id="b-noon">الظهر</button>
+      <button id="b-set">الغروب</button>
+      <button id="b-geo">موقعى</button>
+    </div>
+    <p class="note">كل رقم هنا محسوب من موضع الشمس الحقيقي للمكان واللحظة اللى على المؤشرين. مفيش صورة. <a href="/ar/tools/">أدوات مجانية تانية</a></p>
+  </div>
+</div>
+
+<script type="module" src="./clock.js"></script>
+</body>
+</html>

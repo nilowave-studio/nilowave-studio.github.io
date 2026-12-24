@@ -100,6 +100,9 @@ function dateOfDayIndex(y, doy) {
   return { y: dt.getUTCFullYear(), m: dt.getUTCMonth(), d: dt.getUTCDate() };
 }
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+// a number with a degree sign inside Arabic text needs its own direction run
+const num = (v) => IS_AR ? '<bdi dir="ltr">' + v + '</bdi>' : v;
 
 /* ---------------------------------------------------- procedural materials */
 
@@ -621,29 +624,37 @@ function rebuildDial(bounds) {
 
 /* ------------------------------------------------------------------ readout */
 
-const ORD = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
+const LANG = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+const IS_AR = LANG === 'ar';
+const ORD = IS_AR
+  ? ['الأولى', 'التانية', 'التالتة', 'الرابعة', 'الخامسة', 'السادسة', 'السابعة', 'التامنة', 'التاسعة', 'العاشرة', 'الحدية عشر', 'التانية عشر']
+  : ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
 let lastRead = 0;
 
 function readout(instant, sun, bounds) {
   const localMin = state.minutes;
   const hh = Math.floor(localMin / 60), mm = Math.floor(localMin % 60);
   const d = dateOfDayIndex(state.year, state.dayOfYear);
-  $('r-place').textContent = state.place.name;
-  $('r-time').textContent = String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0')
-    + ' · ' + d.d + ' ' + MONTHS[d.m];
+  $('r-place').textContent = IS_AR && state.place.name === 'Cairo, Egypt' ? 'القاهرة، مصر' : state.place.name;
+  const clock = String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
+  $('r-time').innerHTML = IS_AR
+    ? d.d + ' ' + MONTHS_AR[d.m] + ' · <bdi dir="ltr">' + clock + '</bdi>'
+    : clock + ' · ' + d.d + ' ' + MONTHS[d.m];
 
   if (sun.alt > -0.833) {
-    $('r-sun').textContent = sun.alt.toFixed(0) + '° up · ' + sun.az.toFixed(0) + '° round';
+    $('r-sun').innerHTML = IS_AR
+      ? num(sun.alt.toFixed(0) + '°') + ' فوق الأفق · ' + num(sun.az.toFixed(0) + '°') + ' من الشمال'
+      : sun.alt.toFixed(0) + '° up · ' + sun.az.toFixed(0) + '° round';
     const ratio = 1 / Math.tan(Math.max(sun.alt, 0.6) * RAD);
-    $('r-shadow').textContent = ratio.toFixed(1) + '× the obelisk';
-    $('r-sun').title = ratio.toFixed(1) + '× the obelisk';
+    $('r-shadow').textContent = ratio.toFixed(1) + (IS_AR ? '× المسلة' : '× the obelisk');
+    $('r-sun').title = ratio.toFixed(1) + (IS_AR ? '× المسلة' : '× the obelisk');
   } else {
-    $('r-sun').textContent = 'below the horizon';
-    $('r-shadow').textContent = 'none — the court is dark';
+    $('r-sun').textContent = IS_AR ? 'تحت الأفق' : 'below the horizon';
+    $('r-shadow').textContent = IS_AR ? 'مفيش — البلاط مظلم' : 'none — the court is dark';
   }
 
   if (bounds.rise === null || bounds.set === null) {
-    $('r-hour').textContent = 'no daylight today';
+    $('r-hour').textContent = IS_AR ? 'مفيش نهار النهاردة' : 'no daylight today';
     return;
   }
   const daylight = bounds.set - bounds.rise;
@@ -651,13 +662,15 @@ function readout(instant, sun, bounds) {
   if (localMin >= bounds.rise && localMin < bounds.set) {
     const k = clamp(Math.floor((localMin - bounds.rise) / eh), 0, 11);
     const light = Math.round(daylight);
-    $('r-hour').innerHTML = '<em>' + ORD[k] + '</em> hour of the day · ' + Math.floor(light / 60) + 'h ' + String(light % 60).padStart(2, '0') + 'm of light';
+    $('r-hour').innerHTML = IS_AR
+      ? '<em>الساعة ' + ORD[k] + '</em> من النهار · ' + Math.floor(light / 60) + 'س ' + String(light % 60).padStart(2, '0') + 'د من الضوء'
+      : '<em>' + ORD[k] + '</em> hour of the day · ' + Math.floor(light / 60) + 'h ' + String(light % 60).padStart(2, '0') + 'm of light';
   } else {
     const night = 1440 - daylight;
     const nh = night / 12;
     const since = localMin >= bounds.set ? localMin - bounds.set : localMin + 1440 - bounds.set;
     const k = clamp(Math.floor(since / nh), 0, 11);
-    $('r-hour').innerHTML = '<em>' + ORD[k] + '</em> hour of the night';
+    $('r-hour').innerHTML = IS_AR ? '<em>الساعة ' + ORD[k] + '</em> من الليل' : '<em>' + ORD[k] + '</em> hour of the night';
   }
 }
 
