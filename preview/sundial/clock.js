@@ -321,6 +321,9 @@ function reliefTexture(w, h, bands) {
 const stoneMat = new THREE.MeshStandardMaterial({
   map: stoneTexture(1024, '#8a8477', 24, 5),
   color: 0xd9d1c0, roughness: 0.78, metalness: 0.03, flatShading: true,
+  // the face turned away from the sun gets no direct light at all; a little
+  // self-light keeps it reading as dark stone instead of a black hole
+  emissive: 0x2a251d, emissiveIntensity: 0.6,
 });
 stoneMat.map.repeat.set(1, 2.6);
 const shaftMat = stoneMat.clone();
@@ -444,7 +447,7 @@ scene.add(tipGlow);
 /* ------------------------------------------------------------------- camera */
 
 const cam = { az: -0.38, el: 0, azT: -0.38, elT: 0, drag: false, lastX: 0, lastY: 0, idle: 0 };
-let fitK = 1, fitShift = 0;
+let fitK = 1, fitShift = 0, fitShiftX = 0;
 function placeCamera() {
   const portrait = camera.aspect < 1;
   // portrait: the header copy sits above and the panel below, so the obelisk is
@@ -457,7 +460,9 @@ function placeCamera() {
   const z = Math.cos(cam.az) * Math.cos(el) * dist;
   const y = Math.sin(el) * dist + 0.4;
   camera.position.set(x, y, z);
-  const look = portrait ? new THREE.Vector3(0, 3.05 + fitShift, 0) : new THREE.Vector3(-0.4, 3.2, 0);
+  // desktop: the readout sits bottom-right, so the court is framed a little to
+  // the left of centre and the twelfth numeral is not hidden behind the panel
+  const look = portrait ? new THREE.Vector3(fitShiftX, 3.05 + fitShift, 0) : new THREE.Vector3(0.95, 3.2, 0);
   camera.lookAt(look);
 }
 
@@ -465,7 +470,7 @@ function placeCamera() {
 // panel, so the tip never sits behind the paragraph and the plinth never sits
 // under the controls, whatever the phone's height.
 function fitPortrait() {
-  if (camera.aspect >= 1) { fitK = 1; fitShift = 0; return; }
+  if (camera.aspect >= 1) { fitK = 1; fitShift = 0; fitShiftX = 0; return; }
   const head = document.querySelector('.head p') || document.querySelector('.head');
   const dock = document.querySelector('.panel') || document.querySelector('.dock');
   if (!head || !dock) return;
@@ -477,19 +482,49 @@ function fitPortrait() {
   const c = box.getCenter(new THREE.Vector3());
   const tip = new THREE.Vector3(c.x, box.max.y, c.z);
   const foot = new THREE.Vector3(c.x, box.min.y, c.z);
-  const h = window.innerHeight;
-  fitK = 1; fitShift = 0;
-  for (let i = 0; i < 8; i++) {
-    placeCamera();
-    camera.updateMatrixWorld();
-    const a = tip.clone().project(camera), b = foot.clone().project(camera);
-    const px = Math.abs(a.y - b.y) * 0.5 * h;
-    const midPx = (1 - (a.y + b.y) / 2) * 0.5 * h;
-    const wantMid = (bandTop + bandBottom) / 2;
-    if (Math.abs(px - band) < 3 && Math.abs(midPx - wantMid) < 3) break;
-    fitK *= px / band;
-    const worldPerPx = (2 * 21.7 * fitK * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / h;
-    fitShift -= (midPx - wantMid) * worldPerPx;
+  const h = window.innerHeight, w = window.innerWidth;
+  fitK = 1; fitShift = 0; fitShiftX = 0;
+  const worldPerPx = () => (2 * 21.7 * fitK * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / h;
+  const margin = 20;   // the numerals are drawn at the dial edge: keep their glyphs whole
+  for (let pass = 0; pass < 4; pass++) {
+    // 1. the obelisk fills the band between the copy and the readout
+    for (let i = 0; i < 6; i++) {
+      placeCamera();
+      camera.updateMatrixWorld();
+      const a = tip.clone().project(camera), b = foot.clone().project(camera);
+      const px = Math.abs(a.y - b.y) * 0.5 * h;
+      if (Math.abs(px - band) < 2) break;
+      fitK *= px / band;
+    }
+    // 2. the whole dial inside the frame, and centred: a numeral cut by the edge
+    // reads as a bug, so the camera pulls back and slides until all twelve clear
+    if (numeralPts.length === 12) {
+      for (let i = 0; i < 10; i++) {
+        placeCamera();
+        camera.updateMatrixWorld();
+        let minPx = Infinity, maxPx = -Infinity;
+        for (const p of numeralPts) {
+          const x = (p.clone().project(camera).x * 0.5 + 0.5) * w;
+          if (x < minPx) minPx = x;
+          if (x > maxPx) maxPx = x;
+        }
+        const room = w - 2 * margin;
+        if (maxPx - minPx > room + 0.5) { fitK *= (maxPx - minPx) / room; continue; }
+        const dx = (minPx - margin) - (w - margin - maxPx);   // >0: the dial sits too far right
+        if (Math.abs(dx) < 1) break;
+        fitShiftX += dx * 0.5 * worldPerPx();
+      }
+    }
+    // 3. centre the obelisk vertically in the band
+    for (let i = 0; i < 6; i++) {
+      placeCamera();
+      camera.updateMatrixWorld();
+      const a = tip.clone().project(camera), b = foot.clone().project(camera);
+      const midPx = (1 - (a.y + b.y) / 2) * 0.5 * h;
+      const wantMid = (bandTop + bandBottom) / 2;
+      if (Math.abs(midPx - wantMid) < 2) break;
+      fitShift -= (midPx - wantMid) * worldPerPx();
+    }
   }
   placeCamera();
 }
@@ -543,6 +578,22 @@ function dayBounds(instant) {
   return { rise, set };
 }
 
+// where each numeral sits on the court, in world units, so the portrait camera
+// can frame the whole dial instead of cropping the first hours off the edge
+const DIAL_R = 8.6;
+let numeralPts = [];
+function numeralAnchors(azRise, azSet) {
+  const span = ((azSet - azRise + 540) % 360) - 180;
+  const r = DIAL_R * 0.895;
+  const out = [];
+  for (let k = 0; k < 12; k++) {
+    const mid = azRise + span * ((k + 0.5) / 12) + 180;
+    const a = (((mid % 360) + 360) % 360) * RAD;
+    out.push(new THREE.Vector3(r * Math.sin(a), 0.02, -r * Math.cos(a)));
+  }
+  return out;
+}
+
 let dialKey = '';
 let boundsKey = '', boundsCache = null;
 function getBounds() {
@@ -564,6 +615,8 @@ function rebuildDial(bounds) {
   if (dialMat.map) dialMat.map.dispose();
   dialMat.map = dialTexture(azRise, azSet);
   dialMat.needsUpdate = true;
+  numeralPts = numeralAnchors(azRise, azSet);
+  if (typeof fitPortrait === 'function') fitPortrait();
 }
 
 /* ------------------------------------------------------------------ readout */
