@@ -12,7 +12,7 @@ import re, sys, pathlib
 
 ROOT = pathlib.Path('.')
 CHROME = ROOT / '_chrome'
-CSS_LINK = '<link rel="stylesheet" href="/assets/footer/footer.css?v=1">'
+CSS_LINK = '<link rel="stylesheet" href="/assets/footer/footer.css?v=3">'
 SKIP = ('preview/', 'node_modules/', '_chrome/', '.git/')
 CHECK = '--check' in sys.argv
 
@@ -22,6 +22,15 @@ def block(t, tag):
     return m
 
 def lang_of(rel):
+    """The page's own language, not its folder: some Arabic pages sit outside ar/."""
+    try:
+        m = re.search(r'<html[^>]*lang="([a-zA-Z-]+)"', read(ROOT / rel)[:2000])
+        if m and m.group(1).lower().startswith('ar'):
+            return 'ar'
+        if m and m.group(1).lower().startswith('en'):
+            return 'en'
+    except Exception:
+        pass
     return 'ar' if rel.startswith('ar/') else 'en'
 
 def url_of(rel):
@@ -31,8 +40,8 @@ def url_of(rel):
 def counterpart(rel, lang):
     """The same page in the other language, or that language's home."""
     if lang == 'ar':
-        cand = rel[3:]
-        return url_of(cand) if (ROOT / cand).exists() else '/'
+        cand = rel[3:] if rel.startswith('ar/') else None
+        return url_of(cand) if (cand and (ROOT / cand).exists()) else '/'
     cand = 'ar/' + rel
     return '/ar' + url_of(rel) if (ROOT / cand).exists() else '/ar/'
 
