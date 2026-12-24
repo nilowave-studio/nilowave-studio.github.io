@@ -3,181 +3,184 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nilowave design system — one set of rules for the site and the apps</title>
+<title>Nilowave design file — one set of values for the site and the four apps</title>
+<meta name="description" content="Every number here is read from the code that is live today, not chosen for this page: the ink ground, the gold, the hairlines, the type scale, the Ara">
 <style>
 @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;src:url(/assets/fonts/cormorantgaramond-400-latin.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Inter';font-style:normal;font-weight:400;src:url(/assets/fonts/inter-400-latin.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;src:url(/assets/fonts/ibmplexsansarabic-400-arabic.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;src:url(/assets/fonts/ibmplexsansarabic-600-arabic.woff2) format('woff2');font-display:swap}
 :root{
-  /* colour — the values the live site already uses, nothing invented */
-  --navy:#0b1220; --navy-deep:#0d1626; --panel:#101a2f; --panel-2:#141d33;
-  --gold:#c9a24b; --gold-light:#e8c876; --gold-deep:#9a7b2e;
-  --teal:#3f7d8c; --teal-soft:#8fb9c4;
-  --ink:#f6efdf; --ink-2:#eadfcb; --muted:#a9b5c9; --muted-2:#93a1b8;
-  --line:rgba(201,162,75,.22); --line-soft:rgba(255,255,255,.08);
-  /* type */
-  --display:'Cormorant Garamond',Georgia,serif;
-  --ui:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --ar:'IBM Plex Sans Arabic','Inter',system-ui,sans-serif;
-  /* space and shape */
-  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
-  --r-sm:10px; --r-md:16px; --r-lg:22px;
-  --shadow:0 18px 48px rgba(0,0,0,.45);
-  --maxw:1120px;
+ --navy:#0b1220; --navy-deep:#0d1626; --panel:#111a2e; --panel-2:#141d33; --line:#243049;
+ --gold:#c9a24b; --gold-light:#e8c876; --gold-deep:#9a7b2e; --teal:#3f7d8c;
+ --ink:#eae6da; --muted:#9aa3b5; --faint:#6c768a; --paper:#e8d5a3;
+ --display:'Cormorant Garamond',Georgia,serif;
+ --ui:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+ --ar:'IBM Plex Sans Arabic','Inter',system-ui,sans-serif;
+ --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;
+ --r-sm:10px;--r-md:14px;--r-lg:20px;--r-pill:999px;
+ --shadow:0 18px 48px rgba(0,0,0,.45);
+ --maxw:1120px;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--navy);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:inherit}
+html[lang="ar"] body{font-family:var(--ar);line-height:1.7}
+a{color:var(--gold)}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:var(--s7) var(--s5) var(--s8)}
 header.ds{border-bottom:1px solid var(--line);padding-bottom:var(--s5);margin-bottom:var(--s6)}
 .k{font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin:0 0 var(--s3)}
-h1{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,4vw,3rem);line-height:1.1;margin:0 0 var(--s3)}
-.lede{color:var(--muted);max-width:62ch;margin:0}
-h2{font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,2.2vw,1.75rem);margin:var(--s7) 0 var(--s2);padding-top:var(--s4);border-top:1px solid var(--line-soft)}
+html[lang="ar"] .k{letter-spacing:0;font-size:12.5px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.12;margin:0 0 var(--s3)}
+html[lang="ar"] h1{font-family:var(--ar);font-weight:600;font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1.35}
+.lede{color:var(--muted);max-width:64ch;margin:0;font-size:.97rem}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(1.25rem,2.2vw,1.6rem);margin:var(--s7) 0 var(--s2);padding-top:var(--s4);border-top:1px solid rgba(255,255,255,.07)}
+html[lang="ar"] h2{font-family:var(--ar);font-size:1.25rem}
 h2:first-of-type{border-top:0;padding-top:0}
-.note{color:var(--muted-2);font-size:.9rem;margin:0 0 var(--s4);max-width:70ch}
-.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:var(--s3);margin:var(--s4) 0}
-.sw div{border:1px solid var(--line-soft);border-radius:var(--r-sm);overflow:hidden;background:var(--navy-deep)}
-.sw i{display:block;height:62px}
+h3{font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:var(--s5) 0 var(--s2);font-weight:600}
+html[lang="ar"] h3{letter-spacing:0;font-size:.95rem}
+.note{color:var(--faint);font-size:.88rem;margin:0 0 var(--s4);max-width:74ch}
+table{width:100%;border-collapse:collapse;margin:var(--s3) 0 var(--s5);font-size:.88rem}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.06em}
+html[lang="ar"] th{letter-spacing:0;font-size:12.5px}
+td code{font-family:ui-monospace,Menlo,monospace;font-size:.8em;color:var(--paper);direction:ltr;display:inline-block}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.84em;background:rgba(255,255,255,.06);padding:.12em .38em;border-radius:5px;color:var(--gold-light);direction:ltr;display:inline-block}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:var(--s3);margin:var(--s4) 0}
+.sw div{border:1px solid rgba(255,255,255,.07);border-radius:var(--r-sm);overflow:hidden;background:var(--navy-deep)}
+.sw i{display:block;height:58px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
 .sw b{display:block;font-size:.78rem;font-weight:600;padding:var(--s2) var(--s3) 0}
-.sw span{display:block;font-size:12px;color:var(--muted-2);padding:0 var(--s3) var(--s3);font-variant-numeric:tabular-nums}
-.type{border:1px solid var(--line-soft);border-radius:var(--r-md);padding:var(--s4) var(--s5);margin:var(--s4) 0}
-.type p{margin:0 0 var(--s2)}
-.type .lbl{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2);margin-bottom:var(--s2)}
-.t-d1{font-family:var(--display);font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.05}
-.t-d2{font-family:var(--display);font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.15}
-.t-b{font-family:var(--ui);font-size:1rem}
-.t-s{font-family:var(--ui);font-size:.84rem;color:var(--muted)}
-.t-ar{font-family:var(--ar);direction:rtl;text-align:right;font-size:1.1rem;line-height:1.7}
-ul.rules{list-style:none;padding:0;margin:var(--s4) 0;display:grid;gap:var(--s3)}
-ul.rules li{display:grid;grid-template-columns:26px 1fr;gap:var(--s3);align-items:start;border:1px solid var(--line-soft);border-radius:var(--r-sm);padding:var(--s3) var(--s4);background:var(--panel)}
-ul.rules li b{color:var(--gold-light);font-size:.8rem;font-weight:600;padding-top:2px}
-ul.rules li p{margin:0;font-size:.92rem;color:var(--ink-2)}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84em;background:rgba(255,255,255,.06);padding:.12em .38em;border-radius:5px;color:var(--gold-light)}
-.row{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin:var(--s4) 0}
-.btn{font-family:var(--ui);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:.72rem 1.5rem;border-radius:var(--r-sm);border:1px solid var(--gold);background:var(--gold);color:#1a1206;text-decoration:none;font-weight:600}
+.sw span{display:block;font-size:11.5px;color:var(--faint);padding:0 var(--s3) var(--s3)}
+.sw span code{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;direction:ltr;unicode-bidi:isolate}
+.demo{border:1px solid rgba(255,255,255,.07);border-radius:var(--r-md);padding:var(--s5);background:var(--navy-deep);margin:var(--s3) 0}
+.demo .lbl{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin:0 0 var(--s3)}
+html[lang="ar"] .demo .lbl{letter-spacing:0;font-size:12px}
+.row{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.btn{font-family:var(--ui);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:.72rem 1.5rem;border-radius:var(--r-pill);border:1px solid var(--gold);background:var(--gold);color:#0b1220;text-decoration:none;font-weight:600;display:inline-block}
+html[lang="ar"] .btn{font-family:var(--ar);letter-spacing:0;text-transform:none;font-size:.92rem;padding:.62rem 1.5rem}
 .btn.ghost{background:transparent;color:var(--ink);border-color:rgba(201,162,75,.6)}
-.btn.sm{font-size:12px;padding:.5rem 1rem}
-.plate{display:inline-block;background:linear-gradient(180deg,#8d6a33,#6f5024 55%,#553c18);border:1px solid rgba(246,226,186,.45);border-radius:6px;padding:.5rem .9rem;color:#f6e6c6;font-size:.82rem;font-weight:600}
-
-/* ---------- the step bar ---------- */
-.steps{--dot:34px;display:flex;align-items:flex-start;gap:0;margin:var(--s4) 0;padding:var(--s5) var(--s4);border:1px solid var(--line-soft);border-radius:var(--r-md);background:var(--panel);overflow-x:auto}
-.steps .st{position:relative;flex:1 1 0;min-width:132px;display:flex;flex-direction:column;align-items:center;gap:var(--s2);text-align:center}
-.steps .st::before{content:"";position:absolute;top:calc(var(--dot)/2 - 1px);inset-inline-end:50%;width:100%;height:2px;background:var(--line-soft);z-index:0}
+.btn.quiet{background:transparent;color:var(--muted);border-color:var(--line)}
+.chip{display:inline-flex;flex-direction:column;gap:2px;align-items:center;min-width:84px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;text-align:center}
+.chip b{font-family:var(--display);font-size:20px;line-height:1.1;color:var(--gold-light)}
+html[lang="ar"] .chip b{font-family:var(--ar);font-size:18px}
+.chip span{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+html[lang="ar"] .chip span{letter-spacing:0;text-transform:none;font-size:11.5px}
+.card{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:14px}
+.card .ic{flex:0 0 34px;height:34px;border-radius:9px;background:var(--panel-2);border:1px solid var(--line);display:grid;place-items:center;color:var(--gold);font-size:14px}
+.card b{display:block;font-size:14.5px;font-weight:600;color:#fff;margin-bottom:3px}
+.card p{margin:0;font-size:13px;color:var(--muted);line-height:1.45}
+details.acc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;margin:0 0 10px}
+details.acc summary{cursor:pointer;font-weight:600;font-size:14.5px;color:#fff}
+details.acc p{margin:10px 0 0;color:var(--muted);font-size:13.5px}
+.badge{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(201,162,75,.45);color:var(--paper);border-radius:var(--r-pill);padding:3px 10px}
+html[lang="ar"] .badge{letter-spacing:0;text-transform:none;font-size:12px}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.field input{width:100%;background:var(--navy);border:1px solid var(--line);border-radius:var(--r-sm);color:var(--ink);font:inherit;font-size:15px;padding:11px 12px}
+.field.err input{border-color:#e8a87c}
+.field .msg{margin:6px 0 0;font-size:12.5px;color:#e8a87c}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-size:11.5px;color:var(--muted);text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);letter-spacing:.08em;text-transform:uppercase}
+html[lang="ar"] .tbl th{letter-spacing:0;text-transform:none;font-size:12.5px}
+.tbl td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.05)}
+.tbl .num{font-variant-numeric:tabular-nums;direction:ltr;text-align:end}
+.empty{text-align:center;padding:var(--s6) var(--s4);border:1px dashed rgba(201,162,75,.3);border-radius:var(--r-md);color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.steps{--dot:34px;display:flex;align-items:flex-start;margin:var(--s3) 0 0;padding:var(--s5) var(--s4);border:1px solid rgba(255,255,255,.07);border-radius:var(--r-md);background:var(--panel);overflow-x:auto}
+.steps .st{position:relative;flex:1 1 0;min-width:120px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.steps .st::before{content:"";position:absolute;top:calc(var(--dot)/2 - 1px);inset-inline-end:calc(50% + var(--dot)/2);width:calc(100% - var(--dot));height:2px;background:rgba(255,255,255,.08);z-index:0}
 .steps .st:first-child::before{display:none}
 .steps .st.done::before,.steps .st.now::before{background:var(--gold)}
-.steps .dot{position:relative;z-index:1;width:var(--dot);height:var(--dot);border-radius:50%;display:grid;place-items:center;font-size:.82rem;font-weight:600;background:var(--navy-deep);border:1px solid var(--line-soft);color:var(--muted-2);font-variant-numeric:tabular-nums}
-.steps .st.done .dot{background:var(--gold-deep);border-color:var(--gold);color:#1a1206}
-.steps .st.now .dot{background:var(--gold);border-color:var(--gold-light);color:#1a1206;box-shadow:0 0 0 5px rgba(201,162,75,.16)}
-.steps .st b{font-size:.86rem;font-weight:600;color:var(--ink-2)}
-.steps .st.now b{color:var(--ink)}
-.steps .st small{font-size:12px;color:var(--muted-2);line-height:1.35;max-width:18ch}
-.steps.tight .st{min-width:96px}
-[dir="rtl"] .steps .st::before{inset-inline-end:50%;inset-inline-start:auto}
-[dir="rtl"] .steps .st{font-family:var(--ar)}
-[dir="rtl"] .steps .st b{font-size:.9rem}
-@media (max-width:560px){
-  .steps{flex-direction:column;align-items:stretch;gap:var(--s3);padding:var(--s4) var(--s3);overflow:visible}
-  .steps .st,.steps.tight .st{flex:0 0 auto;min-width:0;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;padding-inline-start:0}
-  .steps .st::before{display:none}
-  .steps .st:not(:last-child)::after{content:"";position:absolute;inset-inline-start:calc(var(--dot)/2 - 1px);top:var(--dot);height:calc(100% - var(--dot) + var(--s3) + 4px);width:2px;background:var(--line-soft)}
-  .steps .st.done:not(:last-child)::after,.steps .st.now:not(:last-child)::after{background:var(--gold)}
-  .steps .st small{display:block;max-width:none;text-align:start}
-  .steps .dot{--dot:28px;width:28px;height:28px;font-size:12px}
-  .steps .st b,[dir="rtl"] .steps .st b{font-size:.84rem}
+.steps .dot{position:relative;z-index:1;width:var(--dot);height:var(--dot);border-radius:50%;display:grid;place-items:center;font-size:.82rem;font-weight:600;background:var(--navy-deep);border:1px solid rgba(255,255,255,.1);color:var(--faint);font-variant-numeric:tabular-nums}
+.steps .st.done .dot{background:var(--gold-deep);border-color:var(--gold);color:#0b1220}
+.steps .st.now .dot{background:var(--gold);border-color:var(--gold-light);color:#0b1220;box-shadow:0 0 0 5px rgba(201,162,75,.16)}
+.steps .st b{font-size:.86rem;font-weight:600;color:var(--muted)}
+.steps .st.now b{color:#fff}
+@media(max-width:560px){.steps{flex-direction:column;gap:12px;overflow:visible}.steps .st{flex-direction:row;align-items:center;text-align:start}.steps .st::before{display:none}}
+ul.rules{list-style:none;padding:0;margin:var(--s4) 0;display:grid;gap:var(--s3)}
+ul.rules li{display:grid;grid-template-columns:28px 1fr;gap:var(--s3);align-items:start;border:1px solid rgba(255,255,255,.07);border-radius:var(--r-sm);padding:var(--s3) var(--s4);background:var(--panel)}
+ul.rules li b{color:var(--gold-light);font-size:.82rem;font-weight:600;padding-top:2px}
+ul.rules li p{margin:0;font-size:.92rem;color:var(--ink)}
+.wrong{color:#e8a87c}.right{color:#9ed8a8}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin:var(--s3) 0}
+@media(max-width:700px){.pair{grid-template-columns:1fr}}
+.pair>div{border:1px solid rgba(255,255,255,.07);border-radius:var(--r-sm);padding:var(--s4);background:var(--panel)}
+.pair .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px;font-weight:600}
+html[lang="ar"] .pair .tag{letter-spacing:0;text-transform:none;font-size:12px}
+.ls-bad{letter-spacing:.24em}
+.tw{overflow-x:auto;max-width:100%}
+code{unicode-bidi:isolate;direction:ltr}
+.sw b code{font:inherit}
+@media(max-width:560px){
+ .tw{overflow:visible}
+ table{font-size:.84rem}
+ table thead{display:none}
+ table tr{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+ table td{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:3px 0;border:0;text-align:start}
+ table td::before{content:attr(data-l);color:var(--faint);font-size:.7rem;letter-spacing:.07em;flex:0 0 auto}
+ table td[data-l=""]::before,table td:not([data-l])::before{content:none}
+ table code{overflow-wrap:anywhere}
 }
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
-@media (max-width:760px){.grid2{grid-template-columns:1fr}}
-.box{border:1px solid var(--line-soft);border-radius:var(--r-md);padding:var(--s4);background:var(--navy-deep)}
-.box h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2);margin:0 0 var(--s2);font-weight:600}
-footer.ds{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--line);color:var(--muted-2);font-size:.8rem}
+td,th{overflow-wrap:anywhere}
+footer.ds{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--line);color:var(--faint);font-size:.8rem}
+footer.ds a{color:var(--muted)}
 </style>
-</head>
-<body>
-<div class="wrap">
+</head><body><div class="wrap">
 <header class="ds">
-  <p class="k">Nilowave · design system · v1</p>
-  <h1>One set of rules for the site and the apps</h1>
-  <p class="lede">Every value on this page is read from the live site, not invented: the navy of the gate, the gold of the plinth, the two typefaces and the Arabic face. Anything new should take its values from here, so a page cannot quietly arrive in a different language of shape.</p>
+  <p class="k">Nilowave · design file · v2</p>
+  <h1>One set of values for the site and the four apps</h1>
+  <p class="lede">Every number here is read from the code that is live today, not chosen for this page: the ink ground, the gold, the hairlines, the type scale, the Arabic face. A page or an app that needs a value takes it from here, so nothing arrives in a second language of shape. The rules for artwork live in the craft guide, not here.</p>
 </header>
 
 <h2>Colour</h2>
-<p class="note">Three navies for depth, one gold for anything the reader should act on, one teal for the river. Nothing else.</p>
-<div class="sw">
-  <div><i style="background:#0b1220"></i><b>Navy</b><span>#0b1220 · page</span></div>
-  <div><i style="background:#0d1626"></i><b>Navy deep</b><span>#0d1626 · wells</span></div>
-  <div><i style="background:#101a2f"></i><b>Panel</b><span>#101a2f · cards</span></div>
-  <div><i style="background:#c9a24b"></i><b>Gold</b><span>#c9a24b · action</span></div>
-  <div><i style="background:#e8c876"></i><b>Gold light</b><span>#e8c876 · hover, marks</span></div>
-  <div><i style="background:#9a7b2e"></i><b>Gold deep</b><span>#9a7b2e · done states</span></div>
-  <div><i style="background:#3f7d8c"></i><b>Teal</b><span>#3f7d8c · the river</span></div>
-  <div><i style="background:#f6efdf"></i><b>Ink</b><span>#f6efdf · body text</span></div>
-  <div><i style="background:#a9b5c9"></i><b>Muted</b><span>#a9b5c9 · secondary</span></div>
-</div>
+<p class="note">Eight names carry the palette, declared in vision.css: ink, ink-2, gold, gold-soft, papyrus, nile, mist, white. Four more come from each page's own :root: panel, line, text, mute. A value with no name is used as its raw --kb/--kt token, and that is a gap to close, not a style. Pages counts how many of the 214 HTML pages declare that name themselves.</p>
+<div class="sw"><div><i style="background:#0b1220"></i><b><code dir="ltr">--ink</code></b><span><code dir="ltr">#0b1220</code> · page background</span></div><div><i style="background:#101a30"></i><b><code dir="ltr">--ink-2</code></b><span><code dir="ltr">#101a30</code> · second surface</span></div><div><i style="background:#111a2e"></i><b><code dir="ltr">--panel</code></b><span><code dir="ltr">#111a2e</code> · cards, accordions</span></div><div><i style="background:#141d33"></i><b><code dir="ltr">--kb-141d33</code></b><span><code dir="ltr">#141d33</code> · raised blocks, no name</span></div><div><i style="background:#0d1626"></i><b><code dir="ltr">--kb-0d1626</code></b><span><code dir="ltr">#0d1626</code> · wells, no name</span></div><div><i style="background:#243049"></i><b><code dir="ltr">--line</code></b><span><code dir="ltr">#243049</code> · every 1px hairline</span></div><div><i style="background:#c9a24b"></i><b><code dir="ltr">--gold</code></b><span><code dir="ltr">#c9a24b</code> · the only action colour</span></div><div><i style="background:#a8863c"></i><b><code dir="ltr">--gold-soft</code></b><span><code dir="ltr">#a8863c</code> · quiet gold</span></div><div><i style="background:#e8c876"></i><b><code dir="ltr">--kt-e8c876</code></b><span><code dir="ltr">#e8c876</code> · hover, marks, no name</span></div><div><i style="background:#9a7b2e"></i><b><code dir="ltr">--kt-9a7b2e</code></b><span><code dir="ltr">#9a7b2e</code> · finished steps, no name</span></div><div><i style="background:#3f7d8c"></i><b><code dir="ltr">--nile</code></b><span><code dir="ltr">#3f7d8c</code> · the river</span></div><div><i style="background:#f4f1e8"></i><b><code dir="ltr">--white</code></b><span><code dir="ltr">#f4f1e8</code> · headlines</span></div><div><i style="background:#eae6da"></i><b><code dir="ltr">--text</code></b><span><code dir="ltr">#eae6da</code> · body text</span></div><div><i style="background:#9aa3b5"></i><b><code dir="ltr">--mute</code></b><span><code dir="ltr">#9aa3b5</code> · secondary text</span></div><div><i style="background:#93a1b8"></i><b><code dir="ltr">--mist</code></b><span><code dir="ltr">#93a1b8</code> · tertiary text</span></div><div><i style="background:#6c768a"></i><b><code dir="ltr">--kt-6c768a</code></b><span><code dir="ltr">#6c768a</code> · captions, no name</span></div><div><i style="background:#e8d5a3"></i><b><code dir="ltr">--papyrus</code></b><span><code dir="ltr">#e8d5a3</code> · quotes, notice text</span></div><div><i style="background:#f4ede0"></i><b><code dir="ltr">--cream</code></b><span><code dir="ltr">#f4ede0</code> · rare cream</span></div></div>
+<div class="tw"><table><thead><tr><th>Name</th><th>Value</th><th>Raw token</th><th>Pages</th><th>Used for</th></tr></thead><tbody><tr><td data-l="Name"><code>--ink</code></td><td data-l="Value"><code>#0b1220</code></td><td data-l="Raw token"><code>--kb-0b1220</code></td><td data-l="Pages">199</td><td data-l="Used for">page background</td></tr><tr><td data-l="Name"><code>--ink-2</code></td><td data-l="Value"><code>#101a30</code></td><td data-l="Raw token"><code>--kb-101a30</code></td><td data-l="Pages">141</td><td data-l="Used for">second surface</td></tr><tr><td data-l="Name"><code>--panel</code></td><td data-l="Value"><code>#111a2e</code></td><td data-l="Raw token"><code>--kb-111a2e</code></td><td data-l="Pages">58</td><td data-l="Used for">cards, accordions</td></tr><tr><td data-l="Name"><code>no name</code></td><td data-l="Value"><code>#141d33</code></td><td data-l="Raw token"><code>--kb-141d33</code></td><td data-l="Pages">—</td><td data-l="Used for">icon tiles, raised blocks</td></tr><tr><td data-l="Name"><code>no name</code></td><td data-l="Value"><code>#0d1626</code></td><td data-l="Raw token"><code>--kb-0d1626</code></td><td data-l="Pages">—</td><td data-l="Used for">wells, deep ground</td></tr><tr><td data-l="Name"><code>--line</code></td><td data-l="Value"><code>#243049</code></td><td data-l="Raw token"><code>--kb-243049</code></td><td data-l="Pages">62</td><td data-l="Used for">every 1px hairline</td></tr><tr><td data-l="Name"><code>--gold</code></td><td data-l="Value"><code>#c9a24b</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">205</td><td data-l="Used for">the only action colour</td></tr><tr><td data-l="Name"><code>--gold-soft</code></td><td data-l="Value"><code>#a8863c</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">142</td><td data-l="Used for">quiet gold, borders</td></tr><tr><td data-l="Name"><code>no name</code></td><td data-l="Value"><code>#e8c876</code></td><td data-l="Raw token"><code>--kt-e8c876</code></td><td data-l="Pages">—</td><td data-l="Used for">hover, marks</td></tr><tr><td data-l="Name"><code>no name</code></td><td data-l="Value"><code>#9a7b2e</code></td><td data-l="Raw token"><code>--kt-9a7b2e</code></td><td data-l="Pages">—</td><td data-l="Used for">finished steps</td></tr><tr><td data-l="Name"><code>--nile</code></td><td data-l="Value"><code>#3f7d8c</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">142</td><td data-l="Used for">the river</td></tr><tr><td data-l="Name"><code>--white</code></td><td data-l="Value"><code>#f4f1e8</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">141</td><td data-l="Used for">headlines</td></tr><tr><td data-l="Name"><code>--text</code></td><td data-l="Value"><code>#eae6da</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">58</td><td data-l="Used for">body text</td></tr><tr><td data-l="Name"><code>--mute</code></td><td data-l="Value"><code>#9aa3b5</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">60</td><td data-l="Used for">secondary text</td></tr><tr><td data-l="Name"><code>--mist</code></td><td data-l="Value"><code>#93a1b8</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">143</td><td data-l="Used for">tertiary text</td></tr><tr><td data-l="Name"><code>no name</code></td><td data-l="Value"><code>#6c768a</code></td><td data-l="Raw token"><code>--kt-6c768a</code></td><td data-l="Pages">—</td><td data-l="Used for">captions, notes</td></tr><tr><td data-l="Name"><code>--papyrus</code></td><td data-l="Value"><code>#e8d5a3</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">140</td><td data-l="Used for">quotes, notice text</td></tr><tr><td data-l="Name"><code>--cream</code></td><td data-l="Value"><code>#f4ede0</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">11</td><td data-l="Used for">rare cream</td></tr></tbody></table></div>
 
 <h2>Type</h2>
-<div class="type">
-  <p class="lbl">Cormorant Garamond · display only</p>
-  <p class="t-d1">From the land of the Nile</p>
-  <p class="t-d2">Six products on stone plinths</p>
-  <p class="lbl" style="margin-top:var(--s4)">Inter · everything you read and click</p>
-  <p class="t-b">Clients, projects, quotes and invoices in one place. Set at 16 px, line-height 1.55.</p>
-  <p class="t-s">Secondary line, 0.84 rem, muted.</p>
-  <p class="lbl" style="margin-top:var(--s4)">IBM Plex Sans Arabic · every Arabic line</p>
-  <p class="t-ar">عملاء ومشاريع وعروض أسعار وفواتير وتتبع وقت ومال في مكان واحد هادئ.</p>
-</div>
+<div class="tw"><table><thead><tr><th>Role</th><th>Face</th><th>Size / line-height</th><th>Where</th></tr></thead><tbody><tr><td data-l="Role">Page h1</td><td data-l="Face">Cormorant Garamond 600, then the Arabic face</td><td data-l="Size / line-height"><code>38px / 41.8px</code></td><td data-l="Where">the one h1 on the page</td></tr><tr><td data-l="Role">Section h2</td><td data-l="Face">Cormorant Garamond 600, then the Arabic face</td><td data-l="Size / line-height"><code>25px / 30px</code></td><td data-l="Where">every section title</td></tr><tr><td data-l="Role">Body</td><td data-l="Face">Inter 400, then the Arabic face</td><td data-l="Size / line-height"><code>16px / 24px</code></td><td data-l="Where">everything you read</td></tr><tr><td data-l="Role">Button</td><td data-l="Face">Inter 600</td><td data-l="Size / line-height"><code>16px / 24px</code></td><td data-l="Where">every action</td></tr><tr><td data-l="Role">Footer, small</td><td data-l="Face">Inter 400</td><td data-l="Size / line-height"><code>12px / 18px English · 13.6px / 20.4px Arabic</code></td><td data-l="Where">footer and captions</td></tr></tbody></table></div>
+<div class="demo"><p class="lbl">Cormorant Garamond · display</p><p style="font-family:var(--display);font-size:2rem;margin:0;color:#fff">From the land of the Nile</p></div>
+<div class="demo"><p class="lbl">IBM Plex Sans Arabic · every Arabic line</p><p style="font-family:var(--ar);font-size:1.1rem;direction:rtl;text-align:right;margin:0;color:#fff">Clients, projects, quotes and invoices, hours and money in one quiet place.</p></div>
 
 <h2>Space and shape</h2>
-<div class="row">
-  <span class="plate">4 · 8 · 12 · 16 · 24 · 32 · 48 · 64</span>
-  <span class="plate">radius 10 · 16 · 22</span>
-  <span class="plate">shadow 0 18px 48px rgba(0,0,0,.45)</span>
-  <span class="plate">max width 1120</span>
+<div class="tw"><table><thead><tr><th>Value</th><th>Numbers</th><th>Where it comes from</th></tr></thead><tbody><tr><td data-l="Value">Content width</td><td data-l="Numbers">min(1100px, 92vw)</td><td data-l="Where it comes from">the page and the footer, measured</td></tr><tr><td data-l="Value">Radius</td><td data-l="Numbers">14 · 10 · 9 · 6 · 3 · 2px, 999px pill, 50% dots</td><td data-l="Where it comes from">every radius on the page, measured</td></tr><tr><td data-l="Value">Border</td><td data-l="Numbers">1px #243049 on cards</td><td data-l="Where it comes from">--line</td></tr><tr><td data-l="Value">Gaps</td><td data-l="Numbers">10 · 12 · 14px in card rows</td><td data-l="Where it comes from">measured on the page</td></tr><tr><td data-l="Value">Type floor</td><td data-l="Numbers">nothing under 12px; 13.6px for Arabic small</td><td data-l="Where it comes from">measured</td></tr></tbody></table></div>
+
+<h2>Components</h2>
+<div class="demo"><p class="lbl">Buttons</p><div class="row"><a class="btn" href="#">Open the app</a><a class="btn ghost" href="#">See how it works</a><a class="btn quiet" href="#">Cancel</a></div></div>
+<div class="demo"><p class="lbl">Chips</p><div class="row"><span class="chip"><b>$0</b><span>Free</span></span><span class="chip"><b>12</b><span>Languages</span></span><span class="chip"><b>40+</b><span>Currencies</span></span><span class="chip"><b>0</b><span>Accounts</span></span></div></div>
+<div class="demo"><p class="lbl">Card</p><div class="card"><div class="ic">◆</div><div><b>Clients and projects</b><p>One list with each client's currency, hourly rate and budget.</p></div></div></div>
+<div class="demo"><p class="lbl">Accordion</p><details class="acc" open><summary>More than 40 currencies</summary><p>Every client, project and invoice keeps its own currency.</p></details></div>
+<div class="demo"><p class="lbl">Table</p><div class="tw"><table class="tbl"><thead><tr><th>Invoice</th><th>Client</th><th>Amount</th></tr></thead><tbody><tr><td data-l="Invoice"><code>INV-2026-005</code></td><td data-l="Client">Marie Laurent</td><td data-l="Amount" class="num">EGP 1,440.00</td></tr><tr><td data-l="Invoice"><code>INV-2026-003</code></td><td data-l="Client">Khaled Farouk</td><td data-l="Amount" class="num">EGP 4,000.00</td></tr></tbody></table></div></div>
+<div class="demo"><p class="lbl">Field</p><div class="grid2"><div class="field"><label>Client name</label><input value="Marie Laurent"></div><div class="field err"><label>Hourly rate</label><input value="0"><p class="msg">Needs a number above zero</p></div></div></div>
+<div class="demo"><p class="lbl">Badge</p><div class="row"><span class="badge">Free · no account</span><span class="badge">Works offline</span></div></div>
+<div class="demo"><p class="lbl">Step bar</p><div class="steps"><div class="st done"><span class="dot">1</span><b>Quote</b></div><div class="st done"><span class="dot">2</span><b>Invoice</b></div><div class="st now"><span class="dot">3</span><b>Payment</b></div></div><div class="steps" style="margin-top:14px"><div class="st done"><span class="dot">1</span><b>Scope</b></div><div class="st now"><span class="dot">2</span><b>Materials</b></div><div class="st "><span class="dot">3</span><b>Labour</b></div><div class="st "><span class="dot">4</span><b>Handover</b></div></div></div>
+<div class="demo"><p class="lbl">Empty state</p><div class="empty"><b>No invoices yet</b>The first invoice you write shows up here.</div></div>
+
+<h2>Right-to-left</h2>
+<p class="note">These are the rules that stop an Arabic page from being an English page with Arabic words poured into it. They are not style advice: each one is a defect that has already shipped once.</p>
+<ul class="rules"><li><b>1</b><p><strong>Set the direction on the element, not the stylesheet.</strong> dir="rtl" on the page or the block, with lang="ar" next to it. A stylesheet that assumes one direction breaks the moment a block is reused.</p></li><li><b>2</b><p><strong>Logical properties only.</strong> margin-inline-start, padding-inline, inset-inline-end, text-align:start. Any left/right that survives a flip is a bug waiting for the Arabic page.</p></li><li><b>3</b><p><strong>Mirror what points, not what is.</strong> An arrow, a chevron, a progress bar and a back button flip. A logo, a photograph and a number do not.</p></li><li><b>4</b><p><strong>Numbers.</strong> Prices and money in Latin digits ($12), counts and years in Arabic-Indic (٦ منتجات, ٢٠٢٦). Any Latin amount inside an Arabic line sits in its own isolated span.</p></li><li><b>5</b><p><strong>No Latin word inside an Arabic line.</strong> A brand name keeps its own line or its own element. A glued "لـ" at the end of a Latin word is not a translation.</p></li><li><b>6</b><p><strong>No letter-spacing and no text-transform on Arabic.</strong> Both break the joins between letters. Line-height 1.5–1.7 for Arabic, never the Latin 1.2.</p></li><li><b>7</b><p><strong>The Latin face leads and the Arabic face sits right behind it.</strong> Cormorant Garamond, then IBM Plex Sans Arabic, then Georgia, serif. The Latin brand name keeps its Latin face and every Arabic letter lands on Plex, measured on the live page.</p></li><li><b>8</b><p><strong>The twin ships in the same commit.</strong> An English page that changed without its Arabic twin is unfinished work, not published work.</p></li></ul>
+<div class="pair">
+  <div><p class="tag wrong">✕ Wrong · Letter-spacing on Arabic</p><p style="margin:0;font-family:var(--ar);direction:rtl" class="ls-bad">إعلان تشويقي · ٢٧ ثانية</p></div>
+  <div><p class="tag right">✓ Right · Letter-spacing on Arabic</p><p style="margin:0;font-family:var(--ar);direction:rtl">إعلان تشويقي · ٢٧ ثانية</p></div>
+</div>
+<div class="pair">
+  <div><p class="tag wrong">✕ Wrong · Money inside an Arabic line</p><p style="margin:0;font-family:var(--ar);direction:rtl">الفاتورة (1,440.00 EGP) متأخرة، والتانية ٤٠٠٠ جنيه</p></div>
+  <div><p class="tag right">✓ Right · Money inside an Arabic line</p><p style="margin:0;font-family:var(--ar);direction:rtl">الفاتورة <span dir="ltr" style="unicode-bidi:isolate">(EGP 1,440.00)</span> متأخرة، والتانية <span dir="ltr" style="unicode-bidi:isolate">4,000.00</span> جنيه</p></div>
 </div>
 
-<h2>Right-to-left, written down</h2>
-<p class="note">These are the rules that stop an Arabic page from being an English page with Arabic words poured into it. They are not style advice; each one has already broken a page once.</p>
-<ul class="rules">
-  <li><b>1</b><p><b>Set the direction on the element, not the stylesheet.</b> <code>dir="rtl"</code> on the page or on the block, and <code>lang="ar"</code> beside it. Every page ships as a real twin at <code>/ar/…</code>, never as a toggle that rewrites text in place.</p></li>
-  <li><b>2</b><p><b>Logical properties only.</b> <code>margin-inline-start</code>, <code>padding-inline</code>, <code>inset-inline-end</code>, <code>text-align:start</code>. A <code>margin-left</code> in a shared stylesheet is a bug waiting for the Arabic page.</p></li>
-  <li><b>3</b><p><b>Mirror what points, not what is.</b> An arrow, a chevron, a progress bar and a back button flip. A logo, a clock face and a photograph do not.</p></li>
-  <li><b>4</b><p><b>Numbers.</b> Prices and money in Latin digits (<code>$12</code>), counts and years in Arabic-Indic (<code>٦ منتجات</code>, <code>٢٠٢٦</code>). Wrap any Latin amount inside an Arabic sentence in <code>U+2066 … U+2069</code> so it cannot reorder.</p></li>
-  <li><b>5</b><p><b>No Latin word inside an Arabic line.</b> A brand name keeps its own line or its own element. A trailing <code>لـ</code> glued to a Latin word leaves a stray letter at the wrong end of the sentence.</p></li>
-  <li><b>6</b><p><b>No letter-spacing and no text-transform on Arabic.</b> Both break the joins. Line-height 1.5–1.7 for Arabic against 1.4 for Latin, and never a fixed height on a line of Arabic type.</p></li>
-  <li><b>7</b><p><b>The Arabic face leads.</b> <code>'IBM Plex Sans Arabic','Inter',system-ui</code>. Latin UI never renders an Arabic word, and Cormorant is never used for Arabic.</p></li>
-  <li><b>8</b><p><b>The twin is fixed in the same commit.</b> An English page that changes without its Arabic twin is an unfinished change, not a shipped one.</p></li>
-</ul>
+<h2>The four apps</h2>
+<p class="note">An app may lay out its own screens. It may not invent a colour, a radius, a shadow or a second gold. If an app needs something this file does not have, the file grows first, then the app.</p>
+<div class="tw"><table><thead><tr><th>App</th><th>What it is</th><th>What it must reuse</th></tr></thead><tbody><tr><td data-l="App"><strong>Nilo Freelance</strong></td><td data-l="What it is">Clients, projects, quotes, invoices, hours and money in one free app; 12 languages, offline, no account.</td><td data-l="What it must reuse">palette, type scale, hairlines, radii, the gold as the only action colour, the vault notice pattern</td></tr><tr><td data-l="App"><strong>Nilo Cars</strong></td><td data-l="What it is">A car owner app: service, fuel, expenses, documents and trips.</td><td data-l="What it must reuse">the same tokens and the same list → detail shape</td></tr><tr><td data-l="App"><strong>Nilo Finishes</strong></td><td data-l="What it is">Finishing materials for Egyptian homeowners and contractors, Arabic only.</td><td data-l="What it must reuse">the same tokens with the Arabic face as the first face</td></tr><tr><td data-l="App"><strong>Nilo Courses</strong></td><td data-l="What it is">The courses app: lessons and progress in the browser.</td><td data-l="What it must reuse">the same tokens; progress uses the step bar, not a new bar</td></tr></tbody></table></div>
 
-<h2>The step bar</h2>
-<p class="note">One component for every path that has a beginning, a middle and an end: quote → invoice → payment in Freelance, and the stages in Finishes. Done, now, next. The connector flips with the page direction on its own.</p>
-<div class="steps">
-  <div class="st done"><span class="dot">✓</span><b>Quote</b><small>Sent and accepted</small></div>
-  <div class="st now"><span class="dot">2</span><b>Invoice</b><small>Numbered and issued</small></div>
-  <div class="st"><span class="dot">3</span><b>Payment</b><small>Recorded against it</small></div>
-</div>
-<div class="grid2">
-  <div class="box"><h3>Finishes · four stages</h3>
-    <div class="steps tight">
-      <div class="st done"><span class="dot">✓</span><b>Scope</b></div>
-      <div class="st done"><span class="dot">✓</span><b>Quantities</b></div>
-      <div class="st now"><span class="dot">3</span><b>Pricing</b></div>
-      <div class="st"><span class="dot">4</span><b>Handover</b></div>
-    </div>
-  </div>
-  <div class="box"><h3>Arabic, same component</h3>
-    <div class="steps tight" dir="rtl" lang="ar">
-      <div class="st done"><span class="dot">✓</span><b>عرض سعر</b></div>
-      <div class="st now"><span class="dot">٢</span><b>فاتورة</b></div>
-      <div class="st"><span class="dot">٣</span><b>دفع</b></div>
-    </div>
-  </div>
-</div>
+<h2>Where the values live</h2>
+<p class="note">The design file points at the code; it does not fork it. If a value changes in the stylesheet, it changes here in the same commit.</p>
+<div class="tw"><table><tbody>
+<tr><td><code>/assets/theme/theme.css</code></td><td>the palette and the semantic values, plus the light theme.</td></tr>
+<tr><td><code>/assets/css/vision.css</code></td><td>the grid, the margins and the type.</td></tr>
+<tr><td><code>/assets/nav/nav.css</code></td><td>the header and the menu.</td></tr>
+<tr><td><code>/assets/footer/footer.css</code></td><td>the footer.</td></tr>
+<tr><td><code>/assets/fonts/fonts.css</code></td><td>the three faces and their woff2 files.</td></tr>
+</tbody></table></div>
 
-<h2>Buttons and plates</h2>
-<div class="row"><a class="btn" href="#">Primary action</a><a class="btn ghost" href="#">Secondary</a><a class="btn sm" href="#">Small</a><span class="plate">Copper plate</span></div>
-
-<footer class="ds">Preview copy · noindex · values read from the live site on 11 December 2026 · twin page: <a href="/preview/design-system/ar">العربية</a></footer>
-</div>
-</body></html>
+<footer class="ds">Nilowave · design file v2 · 24 December 2026 · the craft rules for artwork are in <a href="/design/">the craft guide</a></footer>
+</div></body></html>
