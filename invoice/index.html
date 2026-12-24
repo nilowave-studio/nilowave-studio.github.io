@@ -43,8 +43,8 @@ html[dir=rtl] h1{font-size:34px;line-height:1.35}
 .sub{color:var(--mute);margin:0 0 22px;max-width:620px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
 @media(min-width:960px){.grid{grid-template-columns:minmax(0,440px) minmax(0,1fr)}.pv{position:sticky;top:16px;align-self:start}}
-.card h3{font-size:22px;margin-bottom:12px}
-html[dir=rtl] .card h3{font-size:19px}
+.card h2{font-size:22px;margin-bottom:12px}
+html[dir=rtl] .card h2{font-size:19px}
 .card+.card{margin-top:14px}
 .item{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px;background:var(--ink)}
 .item input{background:var(--panel)}
@@ -164,21 +164,21 @@ html[dir=rtl] .paper.rc{font-family:Cairo,Inter,sans-serif;font-size:12px}
 <h1 id="h1">Make a clean invoice in a minute.</h1><p class="sub" id="sub"></p>
 <div class="grid">
 <div class="fm">
-<div class="card"><h3 data-t="details"></h3>
+<div class="card"><h2 data-t="details">Invoice details</h2>
 <div class="row"><div class="f"><label data-t="invno" for="no"></label><input id="no" value="INV-001"></div>
 <div class="f"><label data-t="cur" for="cur"></label><select id="cur"><option>USD</option><option selected>EGP</option><option>EUR</option><option>GBP</option><option>SAR</option><option>AED</option><option>KWD</option><option>CAD</option><option>AUD</option></select></div></div>
 <div class="row"><div class="f"><label data-t="issued" for="d1"></label><input id="d1" type="date"></div><div class="f"><label data-t="due" for="d2"></label><input id="d2" type="date"></div></div></div>
-<div class="card"><h3 data-t="from"></h3>
+<div class="card"><h2 data-t="from">From (you)</h2>
 <div class="f"><label data-t="name" for="fn"></label><input id="fn" autocomplete="name"></div>
 <div class="f"><label data-t="email" for="fe"></label><input id="fe" type="email" inputmode="email"></div>
 <div class="f"><label data-t="addr" for="fa"></label><textarea id="fa" rows="2"></textarea></div>
 <div class="f"><label data-t="logo" for="lg"></label><div class="logo-r"><input id="lg" type="file" accept="image/*"><img width="48" height="48" id="lgp" alt="" src="/assets/pwa/icon.svg" hidden></div></div></div>
-<div class="card"><h3 data-t="to"></h3>
+<div class="card"><h2 data-t="to">Bill to</h2>
 <div class="f"><label data-t="client" for="tn"></label><input id="tn"></div>
 <div class="f"><label data-t="addr" for="ta"></label><textarea id="ta" rows="2"></textarea></div></div>
-<div class="card"><h3 data-t="items"></h3><div id="items"></div><button class="addl" id="add" type="button"></button>
+<div class="card"><h2 data-t="items">Items</h2><div id="items"></div><button class="addl" id="add" type="button"></button>
 <div class="row" style="margin-top:14px"><div class="f"><label data-t="tax" for="tx"></label><input id="tx" type="number" inputmode="decimal" min="0" value="0"></div><div class="f"><label data-t="disc" for="dc"></label><input id="dc" type="number" inputmode="decimal" min="0" value="0"></div></div></div>
-<div class="card"><h3 data-t="notes"></h3><div class="f"><textarea id="nt" aria-label="Notes and payment terms" rows="3"></textarea></div></div>
+<div class="card"><h2 data-t="notes">Notes or payment details</h2><div class="f"><textarea id="nt" aria-label="Notes and payment terms" rows="3"></textarea></div></div>
 </div>
 <div class="pv"><div class="fmt noprint" role="group" aria-label="Output format"><button id="fA4" type="button" class="on" data-f="a4"></button><button id="fA5" type="button" data-f="a5"></button><button id="fRc" type="button" data-f="rc"></button></div><div class="paper" id="paper"></div>
 <div class="acts noprint"><button class="btn" id="pdf" type="button"></button></div>
