@@ -122,7 +122,16 @@ const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.s
   + '\n</urlset>\n';
 writeFileSync(join(root, 'sitemap.xml'), xml);
 
-writeFileSync(join(root, 'robots.txt'),
-  'User-agent: *\nAllow: /\nDisallow: /404.html\nDisallow: /offline.html\n\nSitemap: ' + base + '/sitemap.xml\n');
+// robots.txt is hand-maintained (per-bot rules). Only create it when missing; never
+// overwrite it, and make sure it points at the sitemap.
+try {
+  const cur = readFileSync(join(root, 'robots.txt'), 'utf8');
+  if (!/^Sitemap:\s*\S+/mi.test(cur)) {
+    writeFileSync(join(root, 'robots.txt'), cur.replace(/\s*$/, '\n') + '\nSitemap: ' + base + '/sitemap.xml\n');
+  }
+} catch {
+  writeFileSync(join(root, 'robots.txt'),
+    'User-agent: *\nAllow: /\nDisallow: /404.html\nDisallow: /offline.html\n\nSitemap: ' + base + '/sitemap.xml\n');
+}
 
 console.log(JSON.stringify({ urls: list.length, sample: list.slice(0, 3), last: list.slice(-3) }));
