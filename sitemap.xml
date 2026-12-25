@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nilowave.pages.dev/</loc><lastmod>2026-12-19T12:15:54+02:00</lastmod></url>
-  <url><loc>https://nilowave.pages.dev/ar/</loc><lastmod>2026-12-24T16:32:29+02:00</lastmod></url>
+  <url><loc>https://nilowave.pages.dev/</loc><lastmod>2026-12-25T08:12:00+02:00</lastmod></url>
+  <url><loc>https://nilowave.pages.dev/ar/</loc><lastmod>2026-12-25T08:12:00+02:00</lastmod></url>
   <url><loc>https://nilowave.pages.dev/utm/</loc><lastmod>2026-12-24T14:51:26+02:00</lastmod></url>
   <url><loc>https://nilowave.pages.dev/apps/</loc><lastmod>2026-12-24T14:51:26+02:00</lastmod></url>
   <url><loc>https://nilowave.pages.dev/club/</loc><lastmod>2026-12-24T14:51:26+02:00</lastmod></url>
@@ -18,7 +18,7 @@
   <url><loc>https://nilowave.pages.dev/ar/apps/</loc><lastmod>2026-12-24T16:32:29+02:00</lastmod></url>
   <url><loc>https://nilowave.pages.dev/ar/club/</loc><lastmod>2026-12-24T21:37:21+02:00</lastmod></url>
   <url><loc>https://nilowave.pages.dev/ar/room/</loc><lastmod>2026-12-24T18:52:53+02:00</lastmod></url>
-  <url><loc>https://nilowave.pages.dev/catalog/</loc><lastmod>2026-12-24T14:51:27+02:00</lastmod></url>
+  <url><loc>https://nilowave.pages.dev/catalog/</loc><lastmod>2026-12-25T08:12:00+02:00</lastmod></url>
   <url><loc>https://nilowave.pages.dev/cookies/</loc><lastmod>2026-12-24T14:51:26+02:00</lastmod></url>
   <url><loc>https://nilowave.pages.dev/invoice/</loc><lastmod>2026-12-24T14:51:27+02:00</lastmod></url>
   <url><loc>https://nilowave.pages.dev/licence/</loc><lastmod>2026-12-24T14:51:26+02:00</lastmod></url>
@@ -37,7 +37,7 @@
   <url><loc>https://nilowave.pages.dev/ar/studio/</loc><lastmod>2026-12-24T16:32:29+02:00</lastmod></url>
   <url><loc>https://nilowave.pages.dev/downloads/</loc><lastmod>2026-12-24T14:51:26+02:00</lastmod></url>
   <url><loc>https://nilowave.pages.dev/tools/faq/</loc><lastmod>2026-12-24T14:51:26+02:00</lastmod></url>
-  <url><loc>https://nilowave.pages.dev/ar/catalog/</loc><lastmod>2026-12-24T16:32:29+02:00</lastmod></url>
+  <url><loc>https://nilowave.pages.dev/ar/catalog/</loc><lastmod>2026-12-25T08:12:01+02:00</lastmod></url>
   <url><loc>https://nilowave.pages.dev/ar/cookies/</loc><lastmod>2026-12-24T16:32:29+02:00</lastmod></url>
   <url><loc>https://nilowave.pages.dev/ar/invoice/</loc><lastmod>2026-12-24T16:32:29+02:00</lastmod></url>
   <url><loc>https://nilowave.pages.dev/ar/licence/</loc><lastmod>2026-12-24T16:32:29+02:00</lastmod></url>
@@ -79,7 +79,6 @@
   <url><loc>https://nilowave.pages.dev/tools/egypt-map/en/</loc><lastmod>2026-12-24T18:52:53+02:00</lastmod></url>
   <url><loc>https://nilowave.pages.dev/tools/project-cost/</loc><lastmod>2026-12-24T14:51:26+02:00</lastmod></url>
   <url><loc>https://nilowave.pages.dev/tools/shadow-clock/</loc><lastmod>2026-12-24T14:51:26+02:00</lastmod></url>
-  <url><loc>https://nilowave.pages.dev/products/name-cards/</loc><lastmod>2026-12-24T14:51:26+02:00</lastmod></url>
   <url><loc>https://nilowave.pages.dev/tools/bio-generator/</loc><lastmod>2026-12-24T14:51:26+02:00</lastmod></url>
   <url><loc>https://nilowave.pages.dev/ar/apps/nilo-courses/</loc><lastmod>2026-12-24T16:32:29+02:00</lastmod></url>
   <url><loc>https://nilowave.pages.dev/ar/products/eid-pack/</loc><lastmod>2026-12-24T16:32:29+02:00</lastmod></url>
@@ -94,7 +93,6 @@
   <url><loc>https://nilowave.pages.dev/tools/email-signature/</loc><lastmod>2026-12-24T14:51:26+02:00</lastmod></url>
   <url><loc>https://nilowave.pages.dev/tools/hieroglyph-name/</loc><lastmod>2026-12-24T18:52:53+02:00</lastmod></url>
   <url><loc>https://nilowave.pages.dev/tools/rate-calculator/</loc><lastmod>2026-12-24T14:51:26+02:00</lastmod></url>
-  <url><loc>https://nilowave.pages.dev/ar/products/name-cards/</loc><lastmod>2026-12-24T16:32:29+02:00</lastmod></url>
   <url><loc>https://nilowave.pages.dev/ar/tools/bio-generator/</loc><lastmod>2026-12-24T16:32:29+02:00</lastmod></url>
   <url><loc>https://nilowave.pages.dev/articles/platform-fees/</loc><lastmod>2026-12-24T14:51:26+02:00</lastmod></url>
   <url><loc>https://nilowave.pages.dev/articles/project-quote/</loc><lastmod>2026-12-24T14:51:26+02:00</lastmod></url>
