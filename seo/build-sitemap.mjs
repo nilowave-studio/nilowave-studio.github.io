@@ -39,8 +39,42 @@ function canonicalOf(html) {
 }
 const namesItself = (html, url) => { const c = canonicalOf(html); return c !== null && normUrl(c) === normUrl(url); };
 
-// lastmod: the file's last commit time, ISO 8601 with the committer's own offset;
-// files changed in the working tree count as now.
+// lastmod: the file's last commit that changed what a reader sees on the page.
+// Two versions are compared with <head>, <style>, <script>, comments and tags
+// stripped: a commit that leaves the same visible text is a design, metadata or
+// asset change, not a content edit, and it does not count. A file with no content
+// commit since it was created keeps its creation date.
+const blobCache = new Map();
+function blobAt(sha, rel) {
+  const k = sha + ' ' + rel;
+  if (blobCache.has(k)) return blobCache.get(k);
+  let v = null;
+  try { v = execSync(`git show ${sha}:${rel}`, { maxBuffer: 32 * 1024 * 1024 }).toString(); } catch {}
+  blobCache.set(k, v);
+  return v;
+}
+function visibleText(html) {
+  if (html === null) return null;
+  return html.replace(/<head[\s\S]*?<\/head>/i, '')
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+function contentDate(rel) {
+  let list;
+  try { list = execSync(`git log --format=%H%x09%cI -- "${rel}"`).toString().trim().split('\n').filter(Boolean).map(l => l.split('\t')); }
+  catch { return ''; }
+  if (!list.length) return '';
+  for (let i = 0; i < list.length - 1; i++) {
+    if (visibleText(blobAt(list[i][0], rel)) !== visibleText(blobAt(list[i + 1][0], rel))) return list[i][1];
+  }
+  return list[list.length - 1][1]; // never changed since it was created
+}
+
 function lastmod(file) {
   const rel = relative(root, file).split('\\').join('/');
   try {
@@ -51,7 +85,7 @@ function lastmod(file) {
       const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 19);
       return `${local}${off >= 0 ? '+' : '-'}${pad(off / 60)}:${pad(off % 60)}`;
     }
-    const d = execSync(`git log -1 --format=%cI -- "${rel}"`).toString().trim();
+    const d = contentDate(rel);
     if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/.test(d)) return d;
     if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
   } catch {}
