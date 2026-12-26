@@ -13,20 +13,23 @@ body{overflow-x:hidden}
 .nx-k{font-family:Inter,system-ui,sans-serif;font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
 h1{font-weight:300;font-size:clamp(2.2rem,7vw,4.4rem);line-height:1.02;margin:.9rem 0 0}
 .nx-lede{font-size:clamp(1.05rem,2.4vw,1.35rem);line-height:1.6;color:#cfc7b6;max-width:46ch;margin:1.1rem 0 0}
-.nx-scene{min-height:100vh;display:grid;grid-template-columns:1fr;align-content:center;gap:clamp(1rem,3vw,2rem);
-  max-width:1120px;margin:0 auto;padding:clamp(2rem,6vw,4rem) clamp(1.1rem,5vw,2.4rem)}
-.nx-fig{position:relative;overflow:hidden;background:var(--navy2);border:1px solid rgba(201,162,75,.28);justify-self:center;padding:10px}
+.nx-scene{display:grid;grid-template-columns:1fr;align-items:stretch;gap:clamp(1.4rem,3vw,2rem);
+  max-width:1120px;margin:0 auto;padding:clamp(2.6rem,7vh,4.6rem) clamp(1.1rem,5vw,2.4rem)}
+.nx-fig{position:relative;overflow:hidden;background:var(--navy2);border:1px solid rgba(201,162,75,.28);justify-self:start;max-width:305px;padding:10px}
 .nx-fig img{display:block;width:100%;max-width:283px;height:auto;margin:0 auto}
-.nx-cap{display:flex;flex-direction:column;gap:.55rem}
+.nx-cap{display:flex;flex-direction:column;gap:.55rem;justify-content:center;position:relative;padding-bottom:2.6rem;min-height:100%}
 .nx-num{font-family:Inter,system-ui,sans-serif;font-size:11px;letter-spacing:.34em;color:var(--gold)}
 .nx-cap h2{font-weight:300;font-size:clamp(1.5rem,4.2vw,2.5rem);line-height:1.1}
 .nx-cap p{font-size:clamp(1rem,2.2vw,1.15rem);line-height:1.62;color:#cfc7b6;max-width:48ch}
-.nx-src{font-family:Inter,system-ui,sans-serif;font-size:11.5px;line-height:1.5;color:var(--mute);letter-spacing:.02em}
+.nx-cap .nx-src{position:absolute;inset-inline-start:0;bottom:0;max-width:46ch;font-family:Inter,system-ui,sans-serif;font-size:11.5px;line-height:1.5;color:var(--mute);letter-spacing:.02em}
 .nx-src b{color:#b9b09c;font-weight:600}
 .nx-rule{height:1px;background:rgba(201,162,75,.22);border:0}
 @media(min-width:820px){
   .nx-scene{grid-template-columns:minmax(0,1fr) minmax(0,.92fr);align-items:center;gap:clamp(2rem,5vw,4.5rem)}
-  .nx-scene:nth-child(even) .nx-fig{order:2}
+  .nx-scene .nx-fig{justify-self:start}
+  .nx-scene:nth-child(even) .nx-fig{order:2;justify-self:end}
+  .nx-cap{min-height:100%}
+  .nx-scene{min-height:clamp(430px,62vh,620px)}
 }
 /* scroll-driven motion: a slow scale + drift while the scene crosses the viewport */
 @supports (animation-timeline: view()){
@@ -37,6 +40,9 @@ h1{font-weight:300;font-size:clamp(2.2rem,7vw,4.4rem);line-height:1.02;margin:.9
 }
 @keyframes nx-drift{from{transform:scale(1.06) translateY(-1.6%)}to{transform:scale(1) translateY(1.6%)}}
 @keyframes nx-rise{from{opacity:.35;transform:translateY(14px)}to{opacity:1;transform:none}}
+.nx-close-line{margin:2.2rem 0 .7rem;font-size:clamp(1.05rem,2.3vw,1.25rem);line-height:1.6;color:#cfc7b6;max-width:42ch}
+.nx-close-link{display:inline-block;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,162,75,.55);padding:.15rem 0;font-size:1.05rem}
+.nx-close-link:hover,.nx-close-link:focus{color:#e6c982;border-color:#e6c982}
 </style><link rel="alternate" hreflang="ar" href="https://nilowave.pages.dev/preview/nile-scrollytelling/ar/">
 </head>
 <body>
@@ -125,5 +131,7 @@ h1{font-weight:300;font-size:clamp(2.2rem,7vw,4.4rem);line-height:1.02;margin:.9
 <footer class="nx-band">
   <hr class="nx-rule" style="margin-bottom:1.4rem">
   <p class="nx-src">Every image on this page is a photograph of a real object, made by Nilowave studio. No illustration, no render.</p>
+  <p class="nx-close-line">The plates are photographed, catalogued and made by the studio that keeps this page.</p>
+  <a class="nx-close-link" href="/studio/">The studio</a>
 </footer>
 </body></html>
