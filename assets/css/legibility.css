@@ -1,0 +1,4 @@
+/* Small text has to be readable: anything under 14px carries at least weight 400, and nothing
+   goes under 12px. Sizes are not touched, so the type scale Mohamed approved stays as it is. */
+.ns-tag,.nws-k,.nwx-c,.nwx-k,.cat,.fba-tag,.fba-cap,.pspec,.guarantee,.meta,.back,
+.rf-note,.nwx-d,small{font-weight:400!important}
