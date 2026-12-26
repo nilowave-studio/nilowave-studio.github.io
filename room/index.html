@@ -88,7 +88,14 @@ body.locked{overflow:hidden}
 <meta name="twitter:description" content="Scroll to walk a lit temple corridor. Six products stand on stone plinths with their real covers and names on copper plates. The last door opens the map.">
 <link rel="stylesheet" href="/assets/footer/footer.css?v=3">
 <link rel="stylesheet" href="/assets/nav/nav.css?v=25">
-<link rel="stylesheet" href="/assets/css/tap-44.css?v=5"><script src="/assets/js/img-fallback.js?v=1" defer></script></head><body class="locked nv-pad">
+<link rel="stylesheet" href="/assets/css/tap-44.css?v=5"><script src="/assets/js/img-fallback.js?v=1" defer></script><style>
+/* the walk is scroll on a desktop and a thumb on a phone: say the right verb, and keep
+   the hint at AA contrast (4.5:1) on the dark corridor */
+.pw-hint{color:#dcbc72!important}
+.pw-t{display:none}
+@media (hover:none),(pointer:coarse){.pw-c{display:none}.pw-t{display:inline}}
+</style>
+</head><body class="locked nv-pad">
 <header class="nv">
   <a class="brand" href="/">
     <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
@@ -135,7 +142,7 @@ body.locked{overflow:hidden}
   <p class="pw-p"></p>
   <a class="pw-a" href="#" aria-label="Open this product"></a>
 </aside>
-<div class="pw-hint" id="pw-hint">Click a product to open it</div>
+<div class="pw-hint" id="pw-hint"><span class="pw-c">Click</span><span class="pw-t">Tap</span> a product to open it</div>
 <div id="track"></div>
 <section class="room-index" aria-labelledby="ri-h">
   <p class="ri-k">Temple walk</p>
