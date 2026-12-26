@@ -145,8 +145,9 @@ footer .f-badges, footer .f-pylon, footer .f-art { position: relative; z-index: 
   line-height: 1;
 }
 .f-badge-pill .f-badge-listed {
-  border-left: 1px solid rgba(201, 162, 75, .35);
-  padding-left: .5rem;
+  /* logical sides so the divider sits between the name and the word in RTL too */
+  border-inline-start: 1px solid rgba(201, 162, 75, .35);
+  padding-inline-start: .5rem;
   color: #e6d3a3;
 }
 .f-badge-pill:hover { border-color: rgba(201, 162, 75, .8); color: #f3e6c6 }
