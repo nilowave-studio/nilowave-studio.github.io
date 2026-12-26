@@ -54,6 +54,13 @@ Cloudflare Pages move of the mirror is where that happens. Measured behaviour: a
 a same-origin frame, and framing a mirror page ends with the browser refusing the redirect target
 (`nilowave.pages.dev` sends `frame-ancestors 'self'`).
 
+## Outside this repo
+
+Two things about the mirror are not handled from here and need account access:
+booking the domain, and moving `nilowave-studio.github.io` to a host that can send real headers
+(Cloudflare Pages). Until that move, GitHub Pages keeps serving without `frame-ancestors`, and the
+frame-buster above is the only cover the apps have.
+
 ## Licence
 
 Nilowave Studio Licence 1.0: free to use; no modification or redistribution without written permission. See [LICENSE](LICENSE).
