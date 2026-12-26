@@ -25,3 +25,11 @@ form button[type="submit"]{min-height:44px!important}
 .brand a,.more a{min-height:44px!important;display:inline-flex!important;align-items:center!important}
 header a.cta,nav a.cta{min-height:44px!important;display:inline-flex!important;align-items:center!important}
 footer a[aria-label]{min-width:44px!important;min-height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+a.eg-btn,a.eg-btn.p,a.nwx-btn{min-height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+button.nvbot-theme,a.nvbot-lang{min-height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+#b-now,#b-rise,#b-noon,#b-set,#b-geo{min-height:44px!important}
+footer .f-policy a,footer .f-legal a,footer .f-links a,footer nav a,footer .f-apps a,footer .store-links a{min-width:44px!important}
+a:has(> img.f-badge-sm){min-height:44px!important;display:inline-flex!important;align-items:center!important}
+button.nv-sound,a.nw-inst,a.lang,button[data-c]{min-height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+button.nv-sound{min-width:44px!important}
+body.nvbot-on .nvbot-sheet a.nvbot-lang{min-height:44px!important;display:flex!important;align-items:center!important;justify-content:center!important}
