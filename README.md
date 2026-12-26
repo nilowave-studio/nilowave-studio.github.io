@@ -54,6 +54,22 @@ Cloudflare Pages move of the mirror is where that happens. Measured behaviour: a
 a same-origin frame, and framing a mirror page ends with the browser refusing the redirect target
 (`nilowave.pages.dev` sends `frame-ancestors 'self'`).
 
+### Known gap: two app pages on the mirror are still embeddable
+
+`/nilo-freelance/` and `/nilo-finishes/` on `nilowave-studio.github.io` still render inside a
+foreign frame, while the other four app pages escape it. The cause is not the source: at the exact
+deployed commit (`872d684da`) both files in the repository carry the frame-buster, GitHub reports the
+Pages build as `built` with no error, and yet the published copies are the 19 and 20 December
+versions, for the whole directories (`index.html` and `js/*`). Four pushes, one of them empty to force
+a rebuild, refreshed everything else and left those two directories untouched. `POST
+/repos/{owner}/{repo}/pages/builds` with the publishing token returns 403 ("Resource not accessible
+by personal access token"), so the build cannot be forced from here.
+
+Severity, stated plainly: the mirror is temporary, these apps have no sign-in, and all of their data
+is local to the user's device, so a framed copy shows a page rather than a session. It is still a
+real gap on a real surface. The fix is not JavaScript: it is the move to a host that sends
+`frame-ancestors`, which is where this ends.
+
 ## Outside this repo
 
 Two things about the mirror are not handled from here and need account access:
