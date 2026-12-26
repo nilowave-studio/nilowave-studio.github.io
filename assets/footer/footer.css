@@ -78,3 +78,81 @@ html[lang=ar] footer .f-dt,html[lang=ar] footer .f-cop{font-family:IBM Plex Sans
 .f-badges img{height:34px;width:auto;display:block;border-radius:6px}
 .f-badges img.f-badge-sm{height:22px;width:auto;border-radius:3px}
 .f-badges a{opacity:.92;line-height:0}
+/* ---------------------------------------------------------------------------
+   Footer glow + gold directory badges (added 2026-12-26, from the design file)
+   The glow is a CHILD layer, not a background on the footer: the footer already
+   carries a multi-layer pylon background and overriding background-image broke
+   that layering. Each page's head style sets content-visibility:auto on the
+   footer, which stops the child layer painting, so it is switched to visible
+   here (only the footer).
+   ------------------------------------------------------------------------- */
+footer {
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  content-visibility: visible !important;
+}
+
+footer .nf-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle 520px at var(--nf-x, 50%) var(--nf-y, 26%),
+    rgba(201, 162, 75, .34) 0%,
+    rgba(201, 162, 75, .20) 34%,
+    rgba(201, 162, 75, .07) 62%,
+    rgba(201, 162, 75, 0) 84%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 64px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 64px);
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+footer.nf-live .nf-glow { opacity: 1 }
+footer.nf-away .nf-glow { opacity: .3 }
+
+/* keep the footer content above the light */
+footer .f-body, footer .f-apps, footer .f-legal,
+footer .f-badges, footer .f-pylon, footer .f-art { position: relative; z-index: 1 }
+
+/* the pylon art owns the top of the footer on a phone, so the still glow sits
+   on the brand row instead, wider, and without the top fade */
+@media (max-width: 600px) {
+  footer .nf-glow {
+    background: radial-gradient(circle 340px at var(--nf-x, 50%) var(--nf-y, 34%),
+      rgba(201, 162, 75, .34) 0%,
+      rgba(201, 162, 75, .20) 34%,
+      rgba(201, 162, 75, .07) 62%,
+      rgba(201, 162, 75, 0) 84%);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* the two directory badges, in the page's own language instead of phosphor green */
+.f-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .42rem .85rem;
+  border: 1px solid rgba(201, 162, 75, .45);
+  border-radius: 3px;
+  color: #c9a24b;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.f-badge-pill .f-badge-listed {
+  border-left: 1px solid rgba(201, 162, 75, .35);
+  padding-left: .5rem;
+  color: #e6d3a3;
+}
+.f-badge-pill:hover { border-color: rgba(201, 162, 75, .8); color: #f3e6c6 }
+
+/* the footer's own link rules (.f-badges a line-height:0, .f-body a underline)
+   are more specific than .f-badge-pill, so restate these two here */
+.f-badges .f-badge-pill { text-decoration: none; line-height: 1 }
+
+@media (prefers-reduced-motion: reduce) { footer .nf-glow { transition: none } }
