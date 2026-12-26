@@ -1,21 +1,27 @@
-/* 44px tap targets at phone width. Padding / min-height only: no font size, no colour, no new box. */
+/* 44px tap targets. Money and navigation controls get a real 44px box at every width;
+   the phone-only rules below cover the header and hero. No font size, no colour change. */
+footer .store-links a,
+footer .f-apps a,
+footer .f-policy a,
+footer .f-legal a{min-height:44px!important;display:inline-flex!important;align-items:center!important}
+a.f-key{min-width:44px!important;min-height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+a[href$="/trust/"],a[href$="/ar/trust/"]{min-width:44px!important}
+summary{min-height:44px!important;display:flex!important;align-items:center!important}
+input[type="email"],input[type="text"]{min-height:44px!important}
+form button[type="submit"]{min-height:44px!important}
+.nwx-buy,.product-page .back,.alsoon a,.nws-note a{min-height:44px!important;display:inline-flex!important;align-items:center!important}
+/* the 3D court canvas is decorative: it must never swallow a press */
+#gl{pointer-events:none!important}
+
 @media (max-width:767px){
-  header .brand{min-height:44px;display:inline-flex;align-items:center}
+  header .brand{min-height:44px!important;display:inline-flex!important;align-items:center!important}
   .nv-end button,header .nv-sound{min-width:44px;min-height:44px}
   #night-con a{padding:4px 0;min-height:44px;display:inline-block}
   .hs-links a{min-width:44px;min-height:44px}
   .founder-links a{min-height:44px;display:inline-flex;align-items:center}
-  footer .store-links a,footer .f-badges a{min-height:44px;display:inline-flex;align-items:center}
-  footer nav.f-apps a,footer nav.f-policy a{min-height:44px;display:inline-flex;align-items:center}
   .nw-ver button{min-height:44px}
   #nvbot-sheet .nvbot-lang{min-height:44px}
 }
-@media (max-width:767px){
-  a.f-key{min-width:44px!important;min-height:44px!important;display:inline-flex;align-items:center;justify-content:center}
-  footer a[href^="mailto:"]{min-height:44px;display:inline-flex;align-items:center}
-  a[href^="#"]{min-height:44px;display:inline-flex;align-items:center}
-  a[hreflang]{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
-  form input[type="email"],form input[type="text"]{min-height:44px}
-  form button[type="submit"]{min-height:44px}
-  .nv-end a,.nv-end button{min-width:44px;min-height:44px}
-}
+.brand a,.more a{min-height:44px!important;display:inline-flex!important;align-items:center!important}
+header a.cta,nav a.cta{min-height:44px!important;display:inline-flex!important;align-items:center!important}
+footer a[aria-label]{min-width:44px!important;min-height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
