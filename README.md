@@ -36,6 +36,24 @@ so when `nilo-freelance/node_modules` is not installed. Enable it once in your c
 
     git config core.hooksPath .githooks
 
+## Framing: headers vs. the frame-buster
+
+GitHub Pages cannot send `X-Frame-Options` or `frame-ancestors`, so the four apps and their two
+landing pages (`nilo-cars/`, `nilo-courses/`, `nilo-finishes/`, `nilo-freelance/`, `apps/nilo-cars/`,
+`apps/nilo-courses/`) carry `assets/js/frame-buster.js` instead. It is a substitute, not a fix:
+
+- It only runs where JavaScript runs, and it only fires when the page is actually inside a frame.
+- It first tries to move the top window to the page's own URL. If the browser refuses, it replaces
+  the page with one line and a link that opens it outside the frame.
+- It touches no service worker, no manifest and no local storage, so installed apps keep their
+  identity and their saved data.
+
+What it is not: a header. A browser that ignores JavaScript, or a client that renders the response
+without running it, still sees the HTML. The real fix is a host that sends `frame-ancestors`; the
+Cloudflare Pages move of the mirror is where that happens. Measured behaviour: all six pages escape
+a same-origin frame, and framing a mirror page ends with the browser refusing the redirect target
+(`nilowave.pages.dev` sends `frame-ancestors 'self'`).
+
 ## Licence
 
 Nilowave Studio Licence 1.0: free to use; no modification or redistribution without written permission. See [LICENSE](LICENSE).
