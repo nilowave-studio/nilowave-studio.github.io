@@ -423,6 +423,21 @@ body.has-update .content{padding-bottom:70px}
 .af-policy a{color:#93a1b8;font-size:.78rem;text-decoration:none}
 .af-policy a:hover{color:#c9a24b}
 .af-social a:focus-visible,.af-stores a:focus-visible,.af-policy a:focus-visible{outline:2px solid #C9A24B;outline-offset:3px}
+
+/* Tap targets in the footer and the install banner: 44px hit area, visual size unchanged.
+   Same technique as .tf-chip/.tf-more in /assets/css/tap-44.css: the padding grows the box and a
+   negative margin of the same size pulls the layout back, so nothing on screen moves.
+   Measured before (390/768/1280, identical): .af-policy a 19.3 tall, .af-stores a 37.8,
+   #ib-now 58.5x34, #ib-x 23.7x32. After: 44x44 each, outer boxes unchanged. */
+.af-policy a{min-height:44px;min-width:44px;text-align:center;padding-block:12.35px;margin-block:-12.35px}
+.af-stores a{position:relative;isolation:isolate;padding-block:11.1px;margin-block:-3.1px;border-color:transparent}
+.af-stores a::before{content:"";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:37.84px;
+  border:1px solid rgba(147,161,184,.35);border-radius:32px;pointer-events:none;z-index:-1}
+.af-stores a:hover::before{border-color:#c9a24b}
+.install-banner .btn#ib-now{position:relative;isolation:isolate;min-height:44px;margin-block:-5px;background:transparent;border-color:transparent}
+.install-banner .btn#ib-now::before{content:"";position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);height:34px;
+  border:0;border-radius:999px;background:linear-gradient(135deg,#e8d5a3,#c9a24b);box-shadow:rgba(201,162,75,.3) 0 8px 22px;z-index:-1}
+.install-banner .ib-x{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;padding:12px;margin-block:-6px;margin-inline:-10.15px}
 .afoot{padding-bottom:calc(0px + env(safe-area-inset-bottom,0px))}
 
 /* trim the app-level bottom reserve so the footer sits just above the install banner */
