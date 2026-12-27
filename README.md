@@ -54,21 +54,50 @@ Cloudflare Pages move of the mirror is where that happens. Measured behaviour: a
 a same-origin frame, and framing a mirror page ends with the browser refusing the redirect target
 (`nilowave.pages.dev` sends `frame-ancestors 'self'`).
 
-### Known gap: two app pages on the mirror are still embeddable
+### Known gap: the mirror is behind the repo on two app directories
 
-`/nilo-freelance/` and `/nilo-finishes/` on `nilowave-studio.github.io` still render inside a
-foreign frame, while the other four app pages escape it. The cause is not the source: at the exact
-deployed commit (`872d684da`) both files in the repository carry the frame-buster, GitHub reports the
-Pages build as `built` with no error, and yet the published copies are the 19 and 20 December
-versions, for the whole directories (`index.html` and `js/*`). Four pushes, one of them empty to force
-a rebuild, refreshed everything else and left those two directories untouched. `POST
-/repos/{owner}/{repo}/pages/builds` with the publishing token returns 403 ("Resource not accessible
-by personal access token"), so the build cannot be forced from here.
+Measured on 27 December 2026. `/nilo-freelance/` and `/nilo-finishes/` on
+`nilowave-studio.github.io` do not update. They are not a copy of the site and they are not a
+backup: they are old pages that still answer 200.
 
-Severity, stated plainly: the mirror is temporary, these apps have no sign-in, and all of their data
-is local to the user's device, so a framed copy shows a page rather than a session. It is still a
-real gap on a real surface. The fix is not JavaScript: it is the move to a host that sends
-`frame-ancestors`, which is where this ends.
+| path | repo `index.html` | mirror serves | mirror `Last-Modified` |
+| --- | --- | --- | --- |
+| `/nilo-freelance/` | 31,072 bytes | 20,852 bytes | 19 Dec 2026 |
+| `/nilo-finishes/` | 18,581 bytes | 6,350 bytes | 20 Dec 2026 |
+
+Everything else on the mirror deploys normally: after commit `6c9389d5e` the Pages build reported
+`built` for that exact commit and `/`, `/cookies/` and `/nilo-cars/` all came back stamped
+`08:31:08Z`, while those two directories kept their December timestamps. A file added to
+`nilo-finishes/` on 26 December returns 404 on the mirror. Requests with a cache-busting query
+return `x-cache: MISS` with `age: 0`, so the origin itself is old; this is not a cache. Four pushes,
+one of them empty, changed nothing, and neither did re-stamping the two files.
+
+Why it matters more than the headers: the old copies carry no `host-redirect.js`, no `canonical` to
+`nilowave.pages.dev`, no JSON-LD and no `tap-44.css`, so a reader who lands on the mirror sees an
+older Nilowave with nothing on the page saying so. Nothing in the repository links to
+`nilowave-studio.github.io` any more, and the site itself does not either, so the old copies are
+reachable only by someone who types that host.
+
+Headers are not an option on this host: GitHub Pages cannot send response headers, so there is no
+`_headers` file and no `frame-ancestors` for any page on the mirror. The frame-buster is the only
+cover the app pages have there, and it cannot reach these two directories because the files it lives
+in are never published.
+
+Only two levers exist and both need account access: rebuild Pages from the repository dashboard, or
+switch the Pages source to a GitHub Actions deploy. `POST /repos/{owner}/{repo}/pages/builds` with the
+publishing token returns 403 ("Resource not accessible by personal access token"). Deleting the
+directories was considered and refused: a missing page is worse than an old one.
+
+Severity, stated plainly: the apps have no sign-in and all of their data is local to the user's
+device, so a framed or stale copy shows a page rather than a session. The live site is
+`nilowave.pages.dev`, which sends `frame-ancestors 'self'` and `X-Frame-Options: SAMEORIGIN` on every
+path, including these two.
+
+The lag is now checked instead of remembered:
+
+```
+node scripts/check-mirror-drift.mjs      # exit 1 when the mirror is more than a day behind
+```
 
 ## Outside this repo
 
