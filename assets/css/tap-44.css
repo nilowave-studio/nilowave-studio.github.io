@@ -55,3 +55,27 @@ body.nvbot-on .nvbot-sheet a.nvbot-lang{min-height:44px!important;display:flex!i
   /* the header CTA carried a weaker press of its own; the shared press owns it now */
   header.nv .nv-links a.cta:active{transform:none}
 }
+
+/* 44px hit areas without changing how anything looks.
+   Text links take extra padding plus the same amount back as negative margin, so the layout does
+   not move and the hover underline is pinned to where it was. Bordered shapes (the footer pills)
+   keep their visible border on an inset ::before at the original height, and only the invisible
+   box grows. Component level, so every page that renders these parts inherits it. */
+header.nv .nv-links a{padding-block:calc(.45rem + 4px);margin-block:-4px}
+header.nv .nv-links a:not(.cta)::after{bottom:4px}
+header.nv .nv-links a.lang{min-width:44px;justify-content:center}
+header.nv a.brand{padding-block:5px;margin-block:-5px}
+a.nvbot-lang{padding-block:calc(.25rem + 1px);margin-block:-1px}
+footer .f-badge-pill{position:relative;padding-block:calc(.42rem + 8.5px);margin-block:-8.5px;border-color:transparent}
+footer .f-badge-pill::before{content:"";position:absolute;inset-inline:0;top:50%;transform:translateY(-50%);height:calc(100% - 15px);border:1px solid rgba(201,162,75,.45);border-radius:3px;pointer-events:none}
+footer .f-badge-pill:hover::before{border-color:rgba(201,162,75,.8)}
+.cat-jump a{position:relative;padding-block:calc(.42rem + 4px)!important;margin-block:-4px!important;border-color:transparent!important}
+.cat-jump a::before{content:"";position:absolute;inset-inline:0;top:50%;transform:translateY(-50%);height:calc(100% - 6px);border:1px solid rgba(201,162,75,.45);border-radius:999px;pointer-events:none}
+.cat-jump a:hover::before{border-color:#c9a24b}
+/* the per-card language links on the catalog: the box grows upward only, so the text and the
+   underline under it stay exactly where they were, and the row keeps its height. */
+.langs a{position:relative;padding:12.5px 7.5px!important;margin:-12.5px -7.5px!important;border-bottom-color:transparent!important}
+.langs a::before{content:"";position:absolute;left:7.5px;right:7.5px;bottom:12.5px;height:1px;background:rgba(201,162,75,.45)}
+.langs a:hover::before{background:#c9a24b}
+/* the free-sample link on the product pages */
+.sample a{display:inline-block;padding-block:12.5px;margin-block:-12.5px}
