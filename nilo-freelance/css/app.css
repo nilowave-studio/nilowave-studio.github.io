@@ -279,9 +279,6 @@ body:has(.upd-banner) #app{padding-top:46px}
 .about-card .kicker{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
 .about-card .quote{font-size:17px;font-style:italic;color:var(--text);margin-bottom:10px;line-height:1.6}
 .about-card .f-name{font-size:20px;margin-bottom:8px}
-.about-card .advisor{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
-.about-card .advisor b{display:block;font-size:16px}
-.about-card .advisor .a-role{color:var(--gold);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
 
 /* v6: install banner + under-development badge */
 .install-banner{position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:10px;max-width:520px;margin:0 auto;background:var(--panel);border:1px solid rgba(201,162,75,.4);border-radius:16px;padding:12px 14px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
