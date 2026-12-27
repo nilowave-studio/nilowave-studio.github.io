@@ -65,7 +65,7 @@ header.nv .nv-links a{padding-block:calc(.45rem + 4px);margin-block:-4px}
 header.nv .nv-links a:not(.cta)::after{bottom:4px}
 header.nv .nv-links a.lang{min-width:44px;justify-content:center}
 header.nv a.brand{padding-block:5px;margin-block:-5px}
-a.nvbot-lang{padding-block:calc(.25rem + 1px);margin-block:-1px}
+a.nvbot-lang{padding-block:calc(.25rem + 3px);margin-block:-3px}
 footer .f-badge-pill{position:relative;padding-block:calc(.42rem + 8.5px);margin-block:-8.5px;border-color:transparent}
 footer .f-badge-pill::before{content:"";position:absolute;inset-inline:0;top:50%;transform:translateY(-50%);height:calc(100% - 15px);border:1px solid rgba(201,162,75,.45);border-radius:3px;pointer-events:none}
 footer .f-badge-pill:hover::before{border-color:rgba(201,162,75,.8)}
