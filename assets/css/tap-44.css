@@ -33,3 +33,21 @@ a:has(> img.f-badge-sm){min-height:44px!important;display:inline-flex!important;
 button.nv-sound,a.nw-inst,a.lang,button[data-c]{min-height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
 button.nv-sound{min-width:44px!important}
 body.nvbot-on .nvbot-sheet a.nvbot-lang{min-height:44px!important;display:flex!important;align-items:center!important;justify-content:center!important}
+
+/* Press feedback: every button and call to action goes down under the finger and springs back.
+   Uses the individual `scale` property so it composes with each element's own transform
+   (the gold button's hover lift, the chat pill's translate) instead of replacing it.
+   Zero-specificity :where() so a component that already declares its own transition keeps it. */
+@media (prefers-reduced-motion: no-preference){
+  :where(button,.btn,.btn-gold,.btn-ghost,.cta,a.eg-btn,.nwx-btn,.buybtn,[role="button"]){
+    transition:scale 140ms cubic-bezier(.2,.8,.2,1);
+  }
+  :where(button,.btn,.btn-gold,.btn-ghost,.cta,a.eg-btn,.nwx-btn,.buybtn,[role="button"]):active{
+    scale:.96;
+  }
+  /* components that already declare a transition keep it, with scale added to the list */
+  .btn-gold{transition:transform .25s,box-shadow .25s,background .25s,scale 140ms cubic-bezier(.2,.8,.2,1)}
+  header.nv .nv-links a.cta{transition:color .25s,scale 140ms cubic-bezier(.2,.8,.2,1)}
+  /* the header CTA carried a weaker press of its own; the shared press owns it now */
+  header.nv .nv-links a.cta:active{transform:none}
+}
