@@ -5,7 +5,10 @@
 //   node scripts/check-tap-targets.mjs https://nilowave.pages.dev/ /catalog/ /products/nile-field-notebook/
 //
 // Exits 1 when any control is under 44px in either dimension.
-import puppeteer from 'puppeteer-core';
+// puppeteer-core lives in the builder's node_modules, not in this repo; fall back to the
+// absolute path when the bare specifier does not resolve.
+const puppeteer = (await import('puppeteer-core').catch(
+  () => import('/workspace/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js'))).default;
 
 const args = process.argv.slice(2);
 const base = /^https?:/.test(args[0] || '') ? args.shift() : 'http://127.0.0.1:8771';
@@ -25,6 +28,18 @@ for (const path of paths) {
     window.scrollTo(0, 0);
   });
   await new Promise(r => setTimeout(r, 500));
+  // The app-install banner only appears when the browser offers an install prompt, so its two
+  // buttons are invisible to a normal page load. install.js injects their CSS on load, so put the
+  // markup in for the measurement and take it out again.
+  await page.evaluate(() => {
+    if (document.querySelector('.nw-box')) return;
+    const d = document.createElement('div');
+    d.className = 'nw-box nw-slim';
+    d.setAttribute('data-tap-probe', '1');
+    d.innerHTML = '<span class="nw-txt"><b>Install</b></span><span class="nw-row">' +
+      '<button class="nw-g" type="button">\u00d7</button><button class="nw-b" type="button">Install</button></span>';
+    document.body.appendChild(d);
+  });
   const { small, inline } = await page.evaluate((INLINE) => {
     const small = [], inline = [];
     for (const e of document.querySelectorAll('a[href],button,summary,input,select,textarea,[role="button"]')) {
@@ -39,6 +54,7 @@ for (const path of paths) {
     }
     return { small, inline };
   }, INLINE);
+  await page.evaluate(() => { const n = document.querySelector('[data-tap-probe]'); if (n) n.remove(); });
   if (small.length) {
     failures += small.length;
     console.log('FAIL', path, small.length, 'control(s) under 44px');
