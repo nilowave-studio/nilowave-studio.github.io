@@ -79,4 +79,4 @@ footer .f-badge-pill:hover::before{border-color:rgba(201,162,75,.8)}
 .langs a:hover::before{background:#c9a24b}
 /* the free-sample link on the product pages */
 .sample a{display:inline-block;padding-block:12.5px;margin-block:-12.5px}
-body.nvbot-on .nvbot-sheet a.nvbot-lang{min-height:45px!important}
+body.nvbot-on .nvbot-sheet a.nvbot-lang,body.nvbot-on .nvbot-sheet button.nvbot-theme{min-height:45px!important}
