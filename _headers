@@ -13,3 +13,7 @@
   Access-Control-Allow-Origin: https://nilowave.pages.dev
   Cross-Origin-Resource-Policy: same-origin
   Cache-Control: no-store
+
+/.chrome/*
+  X-Robots-Tag: noindex
+  Cache-Control: no-store

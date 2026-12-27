@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Put every page on the one header and the one footer.
 
-The components live in _chrome/: en-header.html, en-footer.html,
+The components live in .chrome/: en-header.html, en-footer.html,
 ar-header.html, ar-footer.html. Each carries {{LANG_SWITCH}}, which this
 script fills with the counterpart page in the other language. The footer's
 rules live in assets/footer/footer.css, linked from every page; the old
@@ -11,9 +11,9 @@ looks. Run from the repository root: python3 scripts/unify-chrome.py [--check]
 import re, sys, pathlib
 
 ROOT = pathlib.Path('.')
-CHROME = ROOT / '_chrome'
+CHROME = ROOT / '.chrome'
 CSS_LINK = '<link rel="stylesheet" href="/assets/footer/footer.css?v=3">'
-SKIP = ('preview/', 'node_modules/', '_chrome/', '.git/')
+SKIP = ('preview/', 'node_modules/', '.chrome/', '.git/')
 
 # Pages that are deliberately not site pages. The reason is written next to each
 # one, so the number this script prints is real: a page missing the chrome is a
