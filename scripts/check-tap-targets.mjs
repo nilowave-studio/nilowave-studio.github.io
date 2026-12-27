@@ -14,6 +14,13 @@ const args = process.argv.slice(2);
 const base = /^https?:/.test(args[0] || '') ? args.shift() : 'http://127.0.0.1:8771';
 const paths = args.length ? args : ['/'];
 const INLINE = 'p, li, .desc, .lede, .pline, .kicker, blockquote';
+// Pages that are knowingly below 44 and must stay visible in the report without failing the build.
+// /room/ is closed by Mohamed's instruction; its own nav links and entry-lang are styled by its
+// own sheet, so they are counted here and shown, not fixed.
+const KNOWN = {
+  '/room/': ['a.entry-lang'],
+  '/ar/room/': ['a.entry-lang'],
+};
 
 const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--hide-scrollbars'] });
 let failures = 0;
@@ -31,7 +38,9 @@ for (const path of paths) {
   // The app-install banner only appears when the browser offers an install prompt, so its two
   // buttons are invisible to a normal page load. install.js injects their CSS on load, so put the
   // markup in for the measurement and take it out again.
-  await page.evaluate(() => {
+  const hasBannerCss = await page.evaluate(() => Array.from(document.querySelectorAll('style'))
+    .some((s) => s.textContent.includes('.nw-box{position:fixed')));
+  if (hasBannerCss) await page.evaluate(() => {
     if (document.querySelector('.nw-box')) return;
     const d = document.createElement('div');
     d.className = 'nw-box nw-slim';
@@ -55,10 +64,16 @@ for (const path of paths) {
     return { small, inline };
   }, INLINE);
   await page.evaluate(() => { const n = document.querySelector('[data-tap-probe]'); if (n) n.remove(); });
-  if (small.length) {
-    failures += small.length;
-    console.log('FAIL', path, small.length, 'control(s) under 44px');
-    for (const s of small) console.log('   ', s.sel, s.w + 'x' + s.h, JSON.stringify(s.text));
+  const allowed = KNOWN[path] || [];
+  const known = small.filter((x) => allowed.some((a) => x.sel.includes(a)));
+  const fresh = small.filter((x) => !known.includes(x));
+  if (fresh.length) {
+    failures += fresh.length;
+    console.log('FAIL', path, fresh.length, 'control(s) under 44px');
+    for (const s of fresh) console.log('   ', s.sel, s.w + 'x' + s.h, JSON.stringify(s.text));
+  } else if (known.length) {
+    console.log('known', path, known.length, 'under 44px, allowed and visible:');
+    for (const s of known) console.log('   ', s.sel, s.w + 'x' + s.h, JSON.stringify(s.text));
   } else {
     console.log('ok  ', path, inline.length ? `(${inline.length} inline text link(s) exempt)` : '');
   }
