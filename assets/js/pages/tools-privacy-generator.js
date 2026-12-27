@@ -47,16 +47,16 @@
     if (ctry) p('We operate from ' + ctry + ', and this policy is written to be read together with the law that applies where you live.');
 
     h('2. What we collect');
-    var collectsSomething = on('pp_acc') || on('pp_news') || on('pp_form') || on('pp_pay') || on('pp_comm') || on('pp_up') || on('pp_ai');
+    var collectsSomething = on('pp_acc') || on('pp_news') || on('pp_contact') || on('pp_pay') || on('pp_comm') || on('pp_up') || on('pp_ai');
     if (collectsSomething) p('We collect what you give us and what the site records to work. This is the full list for this site.');
     if (on('pp_acc')) p('Account details. If you create an account we collect your name, your email address and a password, which we store hashed rather than as you typed it. We also keep what you add to your account.');
     if (on('pp_news')) p('Your email address, if you subscribe to our email list, together with the date you subscribed.');
-    if (on('pp_form')) p('Messages you send us. If you use the contact form we receive your name, your email address and the message itself.');
+    if (on('pp_contact')) p('Messages you send us. If you use the contact form we receive your name, your email address and the message itself.');
     if (on('pp_pay')) p('Order details. Payments are handled by ' + (proc || '[your payment provider]') + '. We receive the order, the amount and the email address you give them. We never see your full card number.');
     if (on('pp_comm')) p('Comments. When you leave a comment we store the name you type, the comment and the time you posted it.');
     if (on('pp_up')) p('Files you upload, which we keep so the service can work with them.');
     if (on('pp_ai')) p('What you type into an AI feature. That text is sent to ' + (third || '[the AI provider you use]') + ' to produce the answer, and we keep [say what you keep, for how long].');
-    if (!on('pp_acc') && !on('pp_news') && !on('pp_form') && !on('pp_pay') && !on('pp_comm') && !on('pp_up') && !on('pp_ai')) {
+    if (!on('pp_acc') && !on('pp_news') && !on('pp_contact') && !on('pp_pay') && !on('pp_comm') && !on('pp_up') && !on('pp_ai')) {
       p('This site does not ask you for any personal details. It has no account, no form and no checkout, and nothing you type is stored.');
     }
     p('We also receive technical information that any web server receives, such as the address a request came from, the page asked for and the time of the request. Our host keeps this in ordinary server logs for delivery and security.');
@@ -65,7 +65,7 @@
     var why = [];
     if (on('pp_acc')) why.push('to create and run your account, which is the contract between us');
     if (on('pp_news')) why.push('to send the emails you asked for, which is consent you can withdraw at any time');
-    if (on('pp_form')) why.push('to answer the message you sent');
+    if (on('pp_contact')) why.push('to answer the message you sent');
     if (on('pp_pay')) why.push('to fulfil the order and keep the records tax law requires');
     if (on('pp_comm')) why.push('to show the comment you chose to post');
     if (on('pp_up')) why.push('to store the files you upload so the service can use them');
