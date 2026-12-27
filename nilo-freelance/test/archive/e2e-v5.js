@@ -155,13 +155,12 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   })).filter(x => x.miss.length));
   assert(langs.length === 0, JSON.stringify(langs)); ok('all 6 v5 strings present in all 8 languages');
 
-  // 13b. About/Founder page: studio, founder, contact links, advisor, social block
+  // 13b. About/Founder page: studio, founder, contact links, social block
   await go(p, '#/about');
   let ab = await p.evaluate(() => {
     const b = document.body.textContent;
     return {
       founder: b.includes('Mohamed AbdelRaheem'),
-      advisor: b.includes('محمد رأفت'),
       wa: !!document.querySelector('a[href="https://wa.me/201098905760"]'),
       ig: !!document.querySelector('a[href="https://www.instagram.com/raheem_universe/"]'),
       li: !!document.querySelector('a[href="https://www.linkedin.com/in/mohamed-abdel-raheem-6b4094292/"]'),
@@ -173,9 +172,9 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
       studio: b.includes('الستوديو')
     };
   });
-  assert(Object.keys(ab).every(k => ab[k]), JSON.stringify(ab)); ok('about page has studio, founder, WhatsApp/Instagram/LinkedIn contacts, advisor and 5 studio socials');
+  assert(Object.keys(ab).every(k => ab[k]), JSON.stringify(ab)); ok('about page has studio, founder, WhatsApp/Instagram/LinkedIn contacts and 5 studio socials');
   const abLangs = await p.evaluate(() => ['ar', 'en', 'fr', 'es', 'de', 'tr', 'hi', 'ur'].map(l => ({
-    l, miss: ['theStudio', 'theFounder', 'contact', 'studioQuote', 'studioAbout', 'founderBio', 'advisorName', 'advisorRole', 'advisorDesc', 'followNilowave'].filter(k => NiloI18n.t(k, l) === k)
+    l, miss: ['theStudio', 'theFounder', 'contact', 'studioQuote', 'studioAbout', 'founderBio', 'followNilowave'].filter(k => NiloI18n.t(k, l) === k)
   })).filter(x => x.miss.length));
   assert(abLangs.length === 0, JSON.stringify(abLangs)); ok('about/founder strings present in all 8 languages');
 

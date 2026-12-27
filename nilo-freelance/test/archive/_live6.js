@@ -78,20 +78,20 @@ const click = (p, sel) => p.evaluate(s => { const el = document.querySelector(s)
   await pi.screenshot({ path: '/tmp/shots/live6-steps-ar-390.png' });
   await pi.close();
 
-  // 6. About live: founder, advisor, contacts, socials, badge, v6.0.0
+  // 6. About live: founder, contacts, socials, badge, v6.0.0
   await go(p, '#/about');
   let ab = await p.evaluate(() => {
     const b = document.body.textContent;
     return {
-      founder: b.includes('Mohamed AbdelRaheem'), advisor: b.includes('محمد رأفت'),
+      founder: b.includes('Mohamed AbdelRaheem'),
       wa: !!document.querySelector('a[href="https://wa.me/201098905760"]'),
       socials: ['https://www.youtube.com/@Nilowave', 'https://www.tiktok.com/@nilowave.studio', 'https://www.instagram.com/nilowave.studio/', 'https://www.linkedin.com/company/nilowave', 'https://www.pinterest.com/nilowave/'].filter(u => document.querySelector('a[href="' + u + '"]')).length,
       badge: !!document.querySelector('.about-card .dev-badge'),
       ver: b.includes('6.0.0')
     };
   });
-  assert(ab.founder && ab.advisor && ab.wa && ab.socials === 5 && ab.badge && ab.ver, JSON.stringify(ab));
-  ok('live About: founder, advisor, contacts, 5 socials, dev badge, v6.0.0');
+  assert(ab.founder && ab.wa && ab.socials === 5 && ab.badge && ab.ver, JSON.stringify(ab));
+  ok('live About: founder, contacts, 5 socials, dev badge, v6.0.0');
   await p.screenshot({ path: '/tmp/shots/live6-about-ar-390.png' });
 
   // 7. Drawer still intact
