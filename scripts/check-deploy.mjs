@@ -27,4 +27,30 @@ for (const path of MUST_NOT_BE_200) {
   if (res.status === 200) failed++;
 }
 console.log(failed ? `deploy guard: ${failed} path(s) still served at the origin` : `deploy guard: ${MUST_NOT_BE_200.length} paths checked at the origin, none served`);
-if (failed) process.exit(1);
+// Expected paths, the other direction: a file that must be served with the exact body it holds.
+// IndexNow (and some search-engine verifications) require <key>.txt at the site root containing
+// that key, so the key file is a real part of the site, not a stray commit. Discovered from the
+// repo root rather than hard-coded, so a rotated key is checked without editing this file.
+import { readdirSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const KEY_FILE = /^[0-9a-f]{32}\.txt$/;
+const keyFiles = readdirSync(root).filter((f) => KEY_FILE.test(f));
+let keyFailed = 0;
+for (const f of keyFiles) {
+  const expected = f.replace(/\.txt$/, '');
+  const url = `${base}/${f}?cb=${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+  const res = await fetch(url, { headers: { 'cache-control': 'no-cache', pragma: 'no-cache' } });
+  const body = (await res.text()).trim();
+  const ok = res.status === 200 && body === expected;
+  if (!ok) keyFailed++;
+  console.log(`${ok ? 'ok  ' : 'FAIL'} ${res.status} /${f}${ok ? '' : ` body ${JSON.stringify(body.slice(0, 60))}`} (expected key file)`);
+}
+if (keyFiles.length) {
+  console.log(keyFailed
+    ? `deploy guard: ${keyFailed} key file(s) not served correctly`
+    : `deploy guard: ${keyFiles.length} key file(s) served with the right body`);
+}
+if (failed || keyFailed) process.exit(1);
+
