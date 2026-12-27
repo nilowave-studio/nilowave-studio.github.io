@@ -52,13 +52,18 @@ for (const path of paths) {
   const { small, inline } = await page.evaluate((INLINE) => {
     const small = [], inline = [];
     for (const e of document.querySelectorAll('a[href],button,summary,input,select,textarea,[role="button"]')) {
-      const r = e.getBoundingClientRect();
+      // A checkbox inside its label is hit through the label, so the label is the target that has
+      // to clear 44. Measuring the 18px drawn box instead would report a defect that is not there.
+      let hit = e;
+      if (/^(input|select|textarea)$/.test(e.tagName) && e.closest('label')) hit = e.closest('label');
+      const r = hit.getBoundingClientRect();
       if (!r.width || !r.height) continue;
       const cs = getComputedStyle(e);
       if (cs.visibility === 'hidden' || cs.display === 'none' || cs.pointerEvents === 'none') continue;
       if (r.height >= 44 && r.width >= 44) continue;
       const rec = { sel: e.tagName.toLowerCase() + (e.className ? '.' + String(e.className).trim().split(/\s+/).join('.') : ''),
-        w: +r.width.toFixed(1), h: +r.height.toFixed(1), text: (e.textContent || '').trim().slice(0, 24) };
+        w: +r.width.toFixed(1), h: +r.height.toFixed(1), text: (e.textContent || '').trim().slice(0, 24),
+        via: hit === e ? '' : 'label' };
       (e.closest(INLINE) ? inline : small).push(rec);
     }
     return { small, inline };
@@ -70,7 +75,7 @@ for (const path of paths) {
   if (fresh.length) {
     failures += fresh.length;
     console.log('FAIL', path, fresh.length, 'control(s) under 44px');
-    for (const s of fresh) console.log('   ', s.sel, s.w + 'x' + s.h, JSON.stringify(s.text));
+    for (const s of fresh) console.log('   ', s.sel, s.w + 'x' + s.h, JSON.stringify(s.text), s.via ? '(through its label)' : '');
   } else if (known.length) {
     console.log('known', path, known.length, 'under 44px, allowed and visible:');
     for (const s of known) console.log('   ', s.sel, s.w + 'x' + s.h, JSON.stringify(s.text));

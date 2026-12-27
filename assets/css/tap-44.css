@@ -80,3 +80,11 @@ footer .f-badge-pill:hover::before{border-color:rgba(201,162,75,.8)}
 /* the free-sample link on the product pages */
 .sample a{display:inline-block;padding-block:12.5px;margin-block:-12.5px}
 body.nvbot-on .nvbot-sheet a.nvbot-lang,body.nvbot-on .nvbot-sheet button.nvbot-theme{min-height:45px!important}
+
+/* The "Also on" line and the newsletter note: the links sit inside a sentence, so only the box
+   grows and the text does not move. WCAG 2.5.8 exempts links in running text, but a thumb still
+   has to land on them: 2px each side takes both past 44 without shifting a single word. */
+p.alsoon a,p.nws-note a{padding-inline:2px!important;margin-inline:-2px!important}
+/* A checkbox inside its label: the label is what a thumb actually hits, so the label carries the
+   44px box (padding out, same amount back as margin) while the drawn box stays 18px. */
+label:has(>input[type="checkbox"]){padding-block:13px!important;margin-block:-13px!important}
