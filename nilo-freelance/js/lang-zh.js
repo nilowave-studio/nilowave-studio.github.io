@@ -95,7 +95,7 @@
   theFounder: '创始人', studioQuote: '"独特到让人选择我们,诚实到让人再次回来。"',
   studioAbout: 'Nilowave 始于一个问题:为什么最实用的工具往往最难看?我们打造自己也愿意购买的数字产品:出售前经过测试,描述诚实,定价让人轻松说"好"。每月都有新产品。从尼罗河畔走向世界。',
   founderBio: '我是 Nilowave 的创始人,这是一家独立的数字工作室,为自由职业者开发实用工具和结构化课程。我的方法建立在清晰的项目简报、每位客户上下文的有序归档,以及发布前对每项交付成果的系统验证之上。我的课程呈现真实工作过程中的完整工作流,包括产出需要修正的情形。Nilowave 的所有资料都力求严谨,并坦诚说明所授工具的能力与局限。',
-  followNilowave: 'Nilowave 的社交媒体',
+  followNilowave: 'Nilowave 的社交媒体', advisorName: 'Mohamed Rafaat', advisorRole: '法律与财务顾问兼测试者', advisorDesc: '为 Nilowave 的计算器和工具提供法律与财务内容方面的咨询和测试。',
   installApp: '安装 Nilo Freelance', installFast: '免费、离线可用、无需账号。', installNow: '安装', installHow: '如何安装', gotIt: '知道了',
   iosStep1: '在 Safari 中,点击分享按钮(带向上箭头的方框)。', iosStep2: '向下滑动,点击"添加到主屏幕"。', iosStep3: '点击顶部的"添加",应用就会出现在主屏幕上。',
   genStep1: '打开浏览器菜单(三个点)。', genStep2: '点击"安装应用"或"添加到主屏幕"。', genStep3: '确认后,应用就会出现在主屏幕上。',
