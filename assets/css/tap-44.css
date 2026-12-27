@@ -48,6 +48,10 @@ body.nvbot-on .nvbot-sheet a.nvbot-lang{min-height:44px!important;display:flex!i
   /* components that already declare a transition keep it, with scale added to the list */
   .btn-gold{transition:transform .25s,box-shadow .25s,background .25s,scale 140ms cubic-bezier(.2,.8,.2,1)}
   header.nv .nv-links a.cta{transition:color .25s,scale 140ms cubic-bezier(.2,.8,.2,1)}
+  /* icon buttons declare their own transitions, so they get scale appended explicitly */
+  button.nv-sound,button.nv-burger,.nv-end button,a.lang,button[data-c],a.nvbot-lang,button.nvbot-theme,.nvbot-pill{
+    transition:scale 140ms cubic-bezier(.2,.8,.2,1),border-color .25s,background .25s,color .2s,opacity .2s,transform .25s;
+  }
   /* the header CTA carried a weaker press of its own; the shared press owns it now */
   header.nv .nv-links a.cta:active{transform:none}
 }
