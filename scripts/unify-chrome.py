@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Put every page on the one header and the one footer.
 
-The components live in .chrome/: en-header.html, en-footer.html,
-ar-header.html, ar-footer.html. Each carries {{LANG_SWITCH}}, which this
+The components live in .chrome/: en-header.part, en-footer.part,
+ar-header.part, ar-footer.part. Each carries {{LANG_SWITCH}}, which this
 script fills with the counterpart page in the other language. The footer's
 rules live in assets/footer/footer.css, linked from every page; the old
 per-page footer rules are removed so one stylesheet decides how the footer
@@ -178,7 +178,7 @@ def main():
                 if mh3: t = t[:mh3.start()] + CSS_LINK + '\n' + t[mh3.start():]
         # the analytics beacon belongs to the template, not to twenty hand edits
         if 'data-cf-beacon' not in t:
-            beacon = read(CHROME / 'analytics.html')
+            beacon = read(CHROME / 'analytics.part')
             t = t.replace('</body>', beacon + '</body>', 1)
         if t != orig:
             changed += 1
