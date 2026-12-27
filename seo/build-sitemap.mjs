@@ -88,6 +88,18 @@ function lastmod(file) {
     const d = contentDate(rel);
     if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/.test(d)) return d;
     if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+    // Fallback 1: any commit that touched the file (a brand new page has no content diff yet).
+    const any = execSync(`git log -1 --format=%cI -- "${rel}"`).toString().trim();
+    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/.test(any)) return any;
+  } catch {}
+  // Fallback 2: the file's own mtime, in the site's timezone. A page must never ship without a lastmod.
+  try {
+    const st = statSync(file);
+    const t = new Date(st.mtimeMs);
+    const off = -t.getTimezoneOffset();
+    const pad = (n) => String(Math.floor(Math.abs(n))).padStart(2, '0');
+    const local = new Date(t.getTime() - t.getTimezoneOffset() * 60000).toISOString().slice(0, 19);
+    return `${local}${off >= 0 ? '+' : '-'}${pad(off / 60)}:${pad(off % 60)}`;
   } catch {}
   return '';
 }
@@ -154,6 +166,11 @@ const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.s
       return '  <url><loc>' + u + '</loc>' + (lm ? '<lastmod>' + lm + '</lastmod>' : '') + '</url>';
     }).join('\n')
   + '\n</urlset>\n';
+const missing = list.filter(u => !/<lastmod>/.test(xml.split('<loc>' + u + '</loc>')[1].split('</url>')[0]));
+if (missing.length) {
+  console.error('SITEMAP: ' + missing.length + ' URL(s) without lastmod: ' + missing.join(', '));
+  process.exitCode = 1;
+}
 writeFileSync(join(root, 'sitemap.xml'), xml);
 
 // robots.txt is hand-maintained (per-bot rules). Only create it when missing; never
