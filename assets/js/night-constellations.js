@@ -28,7 +28,7 @@
   lines.forEach(function(l){var p=S[l[0]],q=S[l[1]],len=Math.round(Math.hypot(p[0]-q[0],p[1]-q[1]))+2;h+='<path class="nc-line" style="--l:'+len+'" d="M'+p+'L'+q+'"/>';});
   var ni=0;
   function star(k,r,href,label,dx,dy,anchor){var p=S[k];var nd='-'+((ni++*0.73)%3.6).toFixed(2)+'s';var cl='nc-star'+(href?' nc-star-link':'');var at=' style="--nd:'+nd+'"';
-  var t=href?'<a href="'+href+'" aria-label="'+label+'"><circle class="nc-hit" cx="'+p[0]+'" cy="'+p[1]+'" r="16"/><circle class="'+cl+'" cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'"'+at+'/><text x="'+(p[0]+dx)+'" y="'+(p[1]+dy)+'" text-anchor="'+anchor+'">'+label+'</text></a>':'<circle class="'+cl+'" cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'"'+at+'/>';return t;}
+  var t=href?'<a href="'+href+'" aria-label="'+label+'"><circle class="nc-hit" cx="'+p[0]+'" cy="'+p[1]+'" r="22"/><circle class="'+cl+'" cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'"'+at+'/><text x="'+(p[0]+dx)+'" y="'+(p[1]+dy)+'" text-anchor="'+anchor+'">'+label+'</text></a>':'<circle class="'+cl+'" cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'"'+at+'/>';return t;}
   h+=star('a',2.6)+star('b',2.6)+star('c',2.4)+star('f',2.6)+star('g',2.6);
   h+=star('d',3.2,'/course/',L.course,0,-12,'middle');
   h+=star('e',3.2,P+'/catalog/',L.prod,0,17,'middle');

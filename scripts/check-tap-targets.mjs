@@ -55,7 +55,7 @@ for (const path of paths) {
       // A checkbox inside its label is hit through the label, so the label is the target that has
       // to clear 44. Measuring the 18px drawn box instead would report a defect that is not there.
       let hit = e;
-      if (/^(input|select|textarea)$/.test(e.tagName) && e.closest('label')) hit = e.closest('label');
+      if (/^(input|select|textarea)$/i.test(e.tagName) && e.closest('label')) hit = e.closest('label');
       const r = hit.getBoundingClientRect();
       if (!r.width || !r.height) continue;
       const cs = getComputedStyle(e);
