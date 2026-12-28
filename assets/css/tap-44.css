@@ -103,3 +103,5 @@ label.chk input[type="checkbox"]{width:24px!important;height:24px!important;min-
 button.addl{min-height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
 a.arlink.noprint{min-height:44px!important;display:inline-flex!important;align-items:center!important}
 button.btn.btn-gold{min-height:44px!important}
+/* Header links: the three with icons sat a few pixels short of 44 on the home page. */
+header nav a{min-height:44px!important;display:inline-flex!important;align-items:center!important}
