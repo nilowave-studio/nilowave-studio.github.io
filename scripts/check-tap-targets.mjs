@@ -49,24 +49,35 @@ for (const path of paths) {
       '<button class="nw-g" type="button">\u00d7</button><button class="nw-b" type="button">Install</button></span>';
     document.body.appendChild(d);
   });
-  const { small, inline } = await page.evaluate((INLINE) => {
-    const small = [], inline = [];
+  const { small, inline, skipped } = await page.evaluate((INLINE) => {
+    const small = [], inline = [], skipped = [];
     for (const e of document.querySelectorAll('a[href],button,summary,input,select,textarea,[role="button"]')) {
       // A checkbox inside its label is hit through the label, so the label is the target that has
       // to clear 44. Measuring the 18px drawn box instead would report a defect that is not there.
       let hit = e;
       if (/^(input|select|textarea)$/i.test(e.tagName) && e.closest('label')) hit = e.closest('label');
-      const r = hit.getBoundingClientRect();
-      if (!r.width || !r.height) continue;
+      let r = hit.getBoundingClientRect();
+      // A control that is hidden until you scroll (the to-top button, for one) measures 0x0 and
+      // would silently pass every check. Show it for the measurement, then put it back exactly.
+      let forced = false;
+      if (!r.width || !r.height) {
+        const prev = hit.getAttribute('style');
+        hit.setAttribute('style', (prev ? prev + ';' : '') +
+          'display:inline-flex!important;visibility:visible!important;opacity:1!important');
+        r = hit.getBoundingClientRect();
+        if (prev === null) hit.removeAttribute('style'); else hit.setAttribute('style', prev);
+        forced = r.width > 0 && r.height > 0;
+      }
+      if (!r.width || !r.height) { skipped.push({ sel: e.tagName.toLowerCase() + (e.id ? '#' + e.id : ''), why: 'not measurable' }); continue; }
       const cs = getComputedStyle(e);
-      if (cs.visibility === 'hidden' || cs.display === 'none' || cs.pointerEvents === 'none') continue;
+      if (cs.pointerEvents === 'none') { skipped.push({ sel: e.tagName.toLowerCase() + (e.id ? '#' + e.id : ''), why: 'pointer-events:none' }); continue; }
       if (r.height >= 44 && r.width >= 44) continue;
       const rec = { sel: e.tagName.toLowerCase() + (e.className ? '.' + String(e.className).trim().split(/\s+/).join('.') : ''),
         w: +r.width.toFixed(1), h: +r.height.toFixed(1), text: (e.textContent || '').trim().slice(0, 24),
-        via: hit === e ? '' : 'label' };
+        via: hit === e ? '' : 'label', forced };
       (e.closest(INLINE) ? inline : small).push(rec);
     }
-    return { small, inline };
+    return { small, inline, skipped };
   }, INLINE);
   await page.evaluate(() => { const n = document.querySelector('[data-tap-probe]'); if (n) n.remove(); });
   const allowed = KNOWN[path] || [];

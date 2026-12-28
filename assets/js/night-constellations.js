@@ -22,7 +22,7 @@
   document.head.appendChild(css);
   var L={prod:ar?'المنتجات':'Products',tools:ar?'الأدوات المجانية':'Free tools',course:ar?'الكورسات':'Courses'};
   /* Orion on the right (clear of the moon), Sirius upper left. viewBox 300x172 */
-  var S={a:[190,26],b:[272,22],c:[205,80],d:[232,76],e:[259,72],f:[196,142],g:[272,144],s:[62,46]};
+  var S={a:[190,26],b:[272,22],c:[205,80],d:[232,76],e:[278,72],f:[196,142],g:[272,144],s:[62,46]};
   var lines=[['a','c'],['c','f'],['b','e'],['e','g'],['c','d'],['d','e'],['a','b']];
   var h='<svg viewBox="0 0 300 172" preserveAspectRatio="xMidYMid meet" aria-label="'+(ar?'كوكبة أوريون ونجم سيريوس':'Orion and Sirius')+'">';
   lines.forEach(function(l){var p=S[l[0]],q=S[l[1]],len=Math.round(Math.hypot(p[0]-q[0],p[1]-q[1]))+2;h+='<path class="nc-line" style="--l:'+len+'" d="M'+p+'L'+q+'"/>';});
