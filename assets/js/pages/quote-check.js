@@ -125,6 +125,8 @@
     return { missing: missing, passed: passed };
   }
 
+  var isInvoiceDoc = false;
+
   function render(result) {
     var miss = $('qc-miss'), pass = $('qc-pass');
     miss.innerHTML = ''; pass.innerHTML = '';
@@ -164,7 +166,8 @@
     });
 
     $('qc-count').textContent = String(result.missing.length);
-    $('qc-count-l').textContent = result.missing.length === 1 ? 'check to look at' : 'checks to look at';
+    var total = RULES.filter(function (r) { return !(r.only === 'invoice' && !isInvoiceDoc) && !(r.only === 'quote' && isInvoiceDoc); }).length;
+    $('qc-count-l').textContent = (result.missing.length === 1 ? 'check to look at' : 'checks to look at') + ' of ' + total;
     $('qc-h-miss').textContent = result.missing.length ? 'What a client will ask about' : 'Result';
     $('qc-h-pass').style.display = result.passed.length ? '' : 'none';
     pass.style.display = result.passed.length ? '' : 'none';
@@ -179,6 +182,7 @@
       $('qc-out').classList.add('hid');
       return;
     }
+    isInvoiceDoc = /invoice|فاتورة/i.test(text);
     if (!looksLikeDocument(text)) {
       msg.textContent = 'That does not look like a quote or an invoice. Paste the text of one and try again.';
       $('qc-out').classList.add('hid');
