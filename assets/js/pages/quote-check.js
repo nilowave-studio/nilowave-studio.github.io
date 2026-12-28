@@ -19,7 +19,7 @@
       test: function (t) { return DATE.test(t); },
       fix: { label: 'Add the date in the quote builder', href: '/quote/' } },
 
-    { id: 'validity', label: 'How long the price holds', kind: 'missing',
+    { id: 'validity', label: 'How long the price holds', kind: 'missing', only: 'quote',
       ask: 'Is this still the price next month? Say it, or the client will assume it never changes.',
       test: function (t) { return /valid (?:until|for|till|through)|expires?|expiry|good for \d+|صلاحية|ساري|صالح حتى/i.test(t); },
       fix: { label: 'Set a validity date', href: '/quote/' } },
@@ -90,8 +90,10 @@
     var isInvoice = /invoice|فاتورة/i.test(t);
 
     RULES.forEach(function (rule) {
-      // The due date only belongs on an invoice; on a quote the payment terms rule covers it.
+      // A due date belongs on an invoice, a validity date on a quote. Neither is missing
+      // from the other kind of document, so neither is reported there.
       if (rule.only === 'invoice' && !isInvoice) return;
+      if (rule.only === 'quote' && isInvoice) return;
       if (rule.kind === 'line') {
         var hits = ls.filter(function (l) { return rule.pattern.test(l); });
         if (hits.length) missing.push({ rule: rule, lines: hits });
