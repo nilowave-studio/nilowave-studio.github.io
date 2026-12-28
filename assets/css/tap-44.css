@@ -88,3 +88,18 @@ p.alsoon a,p.nws-note a{padding-inline:2px!important;margin-inline:-2px!importan
 /* A checkbox inside its label: the label is what a thumb actually hits, so the label carries the
    44px box (padding out, same amount back as margin) while the drawn box stays 18px. */
 label:has(>input[type="checkbox"]){padding-block:13px!important;margin-block:-13px!important}
+
+/* Story back links, format buttons, the to-top button and the language toggles.
+   Same rule as the rest of this sheet: grow the hit area, leave the type and colour alone. */
+a.rd-back{min-height:44px!important;display:inline-flex!important;align-items:center!important}
+button#fA4,button#fA5,button#fRc{min-height:44px!important;padding-block:6px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+button#toTop{min-width:44px!important;min-height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+button#bEn,button#bAr{min-height:44px!important;padding-block:6px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+/* A checkbox that sits inside its own <label> is tapped through the label, so the label
+   is what has to carry the 44px, and the box itself only needs a usable size. */
+label.chk{min-height:44px!important;display:inline-flex!important;align-items:center!important;gap:8px}
+label.chk input[type="checkbox"]{width:24px!important;height:24px!important;min-width:24px!important;flex:0 0 auto}
+/* The last few controls that sat a pixel or two short of the line. */
+button.addl{min-height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+a.arlink.noprint{min-height:44px!important;display:inline-flex!important;align-items:center!important}
+button.btn.btn-gold{min-height:44px!important}
