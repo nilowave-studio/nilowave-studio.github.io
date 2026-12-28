@@ -10,7 +10,7 @@
      kind 'missing' = something the document does not say; kind 'line' = wording inside it. */
   var RULES = [
     { id: 'ref', label: 'A reference number', kind: 'missing',
-      ask: 'Which document is this? Without a number, two versions of the same quote look identical in an inbox.',
+      ask: 'Which document is this? Put a number on it, or two versions of the same quote look the same in an inbox.',
       test: function (t) { return /\b(?:quo|q|inv|invoice|quote)[- ]?\d{1,6}\b/i.test(t) || /#\s*\w{2,}/.test(t) || /\bno\.?\s*\d{1,6}/i.test(t); },
       fix: { label: 'Make a numbered quote', href: '/quote/' } },
 
@@ -25,7 +25,7 @@
       fix: { label: 'Set a validity date', href: '/quote/' } },
 
     { id: 'duedate', label: 'When the money is due', kind: 'missing', only: 'invoice',
-      ask: 'On an invoice, "due on receipt" is a date; no date at all is an argument later.',
+      ask: 'On an invoice, "due on receipt" counts as a date. Leaving the line empty is an argument six weeks later.',
       test: function (t) { return /due (?:date|on|by|within)|payment due|payable (?:by|within|on)|يستحق|تاريخ الاستحقاق|الدفع خلال/i.test(t); },
       fix: { label: 'Add a due date', href: '/invoice/' } },
 
@@ -55,7 +55,7 @@
       fix: { label: 'Itemise the quote', href: '/quote/' } },
 
     { id: 'payment', label: 'How the payment is split', kind: 'missing',
-      ask: 'All at the end, half up front, on delivery? Silence here is how a project funds itself on your money.',
+      ask: 'All at the end, half up front, on delivery? Leave it blank and the project runs on your money instead of theirs.',
       test: function (t) { return /\b\d{1,3}\s?%|deposit|advance|up ?front|on delivery|on completion|bank transfer|instapay|vodafone cash|عربون|مقدم|دفعة مقدمة|تحويل|عند التسليم/i.test(t); },
       fix: { label: 'Write the payment terms', href: '/invoice/' } },
 
