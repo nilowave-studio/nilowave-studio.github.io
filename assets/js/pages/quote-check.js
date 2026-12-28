@@ -4,7 +4,7 @@
   'use strict';
 
   var MONEY = /(?:\d[\d.,]*\s*(?:egp|usd|eur|gbp|sar|aed|kwd|qar|jod|mad|try|inr|pkr)\b)|(?:[$€£¥]\s?\d)|(?:\d[\d.,]*\s?(?:جنيه|ج\.م|ريال|درهم|دينار))/i;
-  var DATE = /\b(?:\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}|20\d\d-\d\d-\d\d|\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{2,4}|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2},?\s+\d{2,4})\b/i;
+  var DATE = /\b(?:\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}|20\d\d-\d\d-\d\d|\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{2,4}|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2},?\s+\d{2,4}|\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)\s+\d{2,4})\b/i;
 
   /* Twelve rules. Each one is a question a client asks, not a style preference.
      kind 'missing' = something the document does not say; kind 'line' = wording inside it. */
@@ -80,6 +80,13 @@
 
   var $ = function (id) { return document.getElementById(id); };
 
+  /* Arabic-Indic digits are what an Arabic keyboard produces; the patterns below
+     are written in ASCII, so convert first. */
+  function asciiDigits(s) {
+    return s.replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+            .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });
+  }
+
   function lines(text) {
     return text.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
   }
@@ -95,6 +102,7 @@
   }
 
   function run(text) {
+    text = asciiDigits(text);
     var t = text.toLowerCase(), ls = lines(text), missing = [], passed = [];
 
     var isInvoice = /invoice|فاتورة/i.test(t);
