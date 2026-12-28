@@ -84,6 +84,16 @@
     return text.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
   }
 
+  /* A checker that fires twelve findings at an ordinary email has taught the reader
+     nothing. Decide first whether this is a quote or an invoice at all. */
+  function looksLikeDocument(text) {
+    var t = text.toLowerCase();
+    if (/\bquote\b|\bquotation\b|\binvoice\b|\bproposal\b|عرض سعر|فاتورة|عرض\s*سعر/.test(t)) return true;
+    var money = MONEY.test(text);
+    var total = /\btotal\b|\bsubtotal\b|\bamount\b|الإجمالي|المجموع/.test(t);
+    return money && (total || DATE.test(text));
+  }
+
   function run(text) {
     var t = text.toLowerCase(), ls = lines(text), missing = [], passed = [];
 
@@ -158,6 +168,11 @@
     var msg = $('qc-msg');
     if (!text.trim()) {
       msg.textContent = 'Paste the text of a quote or an invoice first.';
+      $('qc-out').classList.add('hid');
+      return;
+    }
+    if (!looksLikeDocument(text)) {
+      msg.textContent = 'That does not look like a quote or an invoice. Paste the text of one and try again.';
       $('qc-out').classList.add('hid');
       return;
     }
