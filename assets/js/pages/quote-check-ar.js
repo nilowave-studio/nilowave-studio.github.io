@@ -9,7 +9,7 @@
 
   var RULES = [
     { id: 'ref', label: 'رقم مرجعي', kind: 'missing',
-      ask: 'أي مستند هذا؟ بدون رقم، نسختان من العرض نفسه تبدوان متطابقتين في البريد.',
+      ask: 'أي مستند هذا؟ ضع عليه رقمًا؛ فبدونه تبدو نسختان من العرض نفسه نسخة واحدة في البريد.',
       test: function (t) { return /\b(?:quo|q|inv|invoice|quote)[- ]?\d{1,6}\b/i.test(t) || /#\s*\w{2,}/.test(t) || /\bno\.?\s*\d{1,6}/i.test(t); },
       fix: { label: 'اعمل عرضًا مرقّمًا', href: '/ar/quote/' } },
 
@@ -24,7 +24,7 @@
       fix: { label: 'حدّد تاريخ صلاحية', href: '/ar/quote/' } },
 
     { id: 'duedate', label: 'موعد الاستحقاق', kind: 'missing', only: 'invoice',
-      ask: 'في الفاتورة، «الدفع عند الاستلام» تاريخ؛ وغياب التاريخ كله جدال لاحق.',
+      ask: 'في الفاتورة، «الدفع فور الاستلام» تاريخ كافٍ. أما السطر الفارغ فجدال يبدأ بعد ستة أسابيع.',
       test: function (t) { return /due (?:date|on|by|within)|payment due|payable (?:by|within|on)|يستحق|تاريخ الاستحقاق|الدفع خلال/i.test(t); },
       fix: { label: 'أضف تاريخ استحقاق', href: '/ar/invoice/' } },
 
@@ -54,7 +54,7 @@
       fix: { label: 'فصّل بنود العرض', href: '/ar/quote/' } },
 
     { id: 'payment', label: 'كيف تُقسَّم الدفعات', kind: 'missing',
-      ask: 'كله في النهاية، نصف مقدمًا، عند التسليم؟ الصمت هنا يعني أن المشروع يموّل نفسه من مالك.',
+      ask: 'كل المبلغ في الآخر، أم نصفه مقدمًا؟ حدّد. السطر الفارغ معناه أن مشروعك يموّل نفسه من جيبك أنت، لا من جيبهم.',
       test: function (t) { return /\b\d{1,3}\s?%|deposit|advance|up ?front|on delivery|on completion|bank transfer|instapay|vodafone cash|عربون|مقدم|دفعة مقدمة|تحويل|عند التسليم/i.test(t); },
       fix: { label: 'اكتب شروط الدفع', href: '/ar/invoice/' } },
 
