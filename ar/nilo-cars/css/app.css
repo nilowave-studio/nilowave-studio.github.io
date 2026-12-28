@@ -6,7 +6,7 @@
 @font-face{font-family:Cairo;font-weight:700;src:url(../fonts/cairo-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC;font-display:swap}
 @font-face{font-family:'Cormorant Garamond';font-weight:400 700;font-display:swap;src:url(../fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2')}
 
-:root{--navy:#0c1522;--navy2:#111a2e;--navy3:#18243d;--gold:#C9A24B;--ink:#e9e4d6;--mute:#9aa4b8;--line:#26324d;--ok:#6fbf8e}
+html:root{--navy:#0c1522;--navy2:#111a2e;--navy3:#18243d;--gold:#C9A24B;--ink:#e9e4d6;--mute:#9aa4b8;--line:#26324d;--ok:#6fbf8e}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--navy);color:var(--ink);font:16px/1.7 Cairo,system-ui,sans-serif;min-height:100vh;min-height:100svh}
 a{color:var(--gold)}
