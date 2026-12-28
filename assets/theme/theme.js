@@ -5,7 +5,7 @@ function set(t){try{localStorage.setItem(KEY,t)}catch(e){}}
 function apply(t){
  appliedTheme=t;
  if(t==='light')de.setAttribute('data-theme','light');else de.removeAttribute('data-theme');
- var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t==='light'?'#f6f1e6':'#0B1220');
+ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t==='light'?'#f6f1e6':'#0c1522');
  if(btn){btn.setAttribute('aria-checked',t==='light'?'true':'false')}
  var rows=document.querySelectorAll('.nvbot-theme');
  for(var j=0;j<rows.length;j++){rows[j].textContent=(t==='light')?(ar?'الوضع الليلي':'Dark mode'):(ar?'الوضع الفاتح':'Light mode');rows[j].setAttribute('aria-pressed',t==='light'?'true':'false')}

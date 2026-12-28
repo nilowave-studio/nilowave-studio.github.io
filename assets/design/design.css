@@ -2,7 +2,7 @@
    Self-contained: no page on the site imports this except /design/. */
 
 :root{
-  --navy:#0B1220;
+  --navy:#0c1522;
   --ink:#03070f;
   --navy-2:#101a2b;
   --gold:#C9A24B;
@@ -46,7 +46,7 @@ a{color:var(--gold)}
 .hero .meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;font-size:12px;letter-spacing:.14em;color:var(--gold-dim);text-transform:uppercase}
 
 /* ── sticky index ────────────────────────────────────── */
-.toc{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toc{position:sticky;top:0;z-index:20;background:rgba(12,21,34,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
 .toc a{flex:0 0 auto;font-size:13px;text-decoration:none;color:var(--dim);padding:6px 12px;border:1px solid transparent;border-radius:999px;white-space:nowrap}
 .toc a:hover,.toc a:focus-visible{color:var(--cream);border-color:var(--line)}
@@ -102,7 +102,7 @@ td.n{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--cream);
 
 /* rule 2 demos */
 .layers{position:relative;height:100%}
-.layers .bg{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 20%,#1b2a3d,#0b1220 70%)}
+.layers .bg{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 20%,#1b2a3d,#0c1522 70%)}
 .layers .mid{position:absolute;inset:12% 8%;background:url(/assets/design/paper-fiber.png) center/cover;opacity:.94;border-radius:8px;box-shadow:0 18px 40px rgba(3,7,15,.55)}
 .layers .front{position:absolute;inset:0;display:grid;place-items:center}
 .layers .front svg{width:52%;height:auto}
@@ -155,7 +155,7 @@ td.n{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--cream);
 .card .ic svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.6}
 .card b{display:block;font-size:14.5px;margin-bottom:6px}
 .card span{display:block;font-size:13px;color:var(--dim);line-height:1.65}
-.privacy{border:1px solid var(--line);border-radius:var(--r);padding:22px;background:linear-gradient(180deg,rgba(63,125,140,.1),rgba(11,18,32,0));display:flex;gap:16px;align-items:flex-start}
+.privacy{border:1px solid var(--line);border-radius:var(--r);padding:22px;background:linear-gradient(180deg,rgba(63,125,140,.1),rgba(12,21,34,0));display:flex;gap:16px;align-items:flex-start}
 .privacy .ic{flex:0 0 38px;height:38px;border-radius:12px;background:rgba(63,125,140,.18);display:grid;place-items:center}
 .privacy .ic svg{width:20px;height:20px;stroke:var(--teal);fill:none;stroke-width:1.6}
 .privacy b{display:block;margin-bottom:4px}

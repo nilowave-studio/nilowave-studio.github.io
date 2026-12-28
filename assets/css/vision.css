@@ -1,5 +1,5 @@
 /* Nilowave visual direction v1 — shared across the site (and mirrored in the app).
-   Tokens: ink #0b1220, ink-2 #101a30, gold #c9a24b, gold-soft #a8863c,
+   Tokens: ink #0c1522, ink-2 #101a30, gold #c9a24b, gold-soft #a8863c,
    papyrus #e8d5a3, nile #3f7d8c, mist #93a1b8, white #f4f1e8 */
 
 /* Hero: softer glowing sun, faint wave-line texture, gold gradient accents */
@@ -43,7 +43,7 @@
 
 /* Buttons: gold gradient primary, gold-bordered ghost */
 .btn-gold{
-  background:linear-gradient(135deg,#e8d5a3,#c9a24b);color:#0b1220;
+  background:linear-gradient(135deg,#e8d5a3,#c9a24b);color:#0c1522;
   box-shadow:0 8px 26px rgba(var(--rgb-201-162-75),.35);
   transition:transform .25s,box-shadow .25s,background .25s;
 }

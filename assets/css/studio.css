@@ -51,7 +51,7 @@
 }
 [dir=rtl] .st-go svg{transform:scaleX(-1)}
 [dir=rtl] .st-node b,[dir=rtl] .st-hero h1{font-family:'Noto Sans Arabic','Cormorant Garamond',serif;font-weight:600}
-.st-body{margin:0;background:#0b1220;color:#f4f1e8;font-family:'Inter',system-ui,sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+.st-body{margin:0;background:#0c1522;color:#f4f1e8;font-family:'Inter',system-ui,sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
 .st-top{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1180px;margin:0 auto;padding:18px 24px}
 .st-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#f4f1e8;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem;font-weight:600}
 .st-nav{display:flex;gap:18px;font-size:.85rem}

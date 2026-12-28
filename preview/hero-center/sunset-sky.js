@@ -13,7 +13,7 @@
       'background:radial-gradient(circle at var(--sx,50%) var(--sy,22%),rgba(var(--gc,240,170,70),var(--ga,0)) 0,rgba(var(--gc2,214,110,50),calc(var(--ga,0)*.5)) 30%,rgba(var(--gc2,214,110,50),0) 68%),' +
       'linear-gradient(180deg,rgba(var(--tc,11,18,32),0) 0,rgba(var(--tc,11,18,32),0) 42%,rgba(var(--hc,201,90,48),var(--ha,0)) 100%)}' +
       'html[data-night="1"] .hero>.sunset-sky{opacity:0}' +
-      '.hero>.sunset-sky::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,18,32,0) 38%,rgba(11,18,32,var(--scrim,0)) 62%,rgba(11,18,32,var(--scrim,0)) 100%)}' +
+      '.hero>.sunset-sky::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,21,34,0) 38%,rgba(12,21,34,var(--scrim,0)) 62%,rgba(12,21,34,var(--scrim,0)) 100%)}' +
       '.hero .sun{filter:hue-rotate(var(--sunhue,0deg)) saturate(var(--sunsat,1))}' +
       '@media(prefers-reduced-motion:reduce){.hero>.sunset-sky{display:none}.hero .sun{filter:none}}';
     document.head.appendChild(st);

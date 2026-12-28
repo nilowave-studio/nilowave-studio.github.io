@@ -36,7 +36,7 @@
   }
   function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a.toFixed(3) + ')'; }
 
-  var NAVY = [11, 18, 32], DUSK = [64, 34, 52], EMBER = [201, 118, 59], GOLD = [201, 162, 75];
+  var NAVY = [12,21,34], DUSK = [64, 34, 52], EMBER = [201, 118, 59], GOLD = [201, 162, 75];
 
   function draw() {
     raf = 0;

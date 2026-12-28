@@ -5,7 +5,7 @@
   var NS='http://www.w3.org/2000/svg';
   var bar=document.createElement('div'); bar.id='nile-river'; bar.setAttribute('aria-hidden','true');
   var css=document.createElement('style');
-  css.textContent='#nile-river{position:fixed;left:0;top:64px;bottom:0;width:40px;z-index:40;pointer-events:none;background:linear-gradient(90deg,rgba(11,18,32,.92),rgba(11,18,32,.42));border-right:1px solid rgba(201,162,75,.22)}'+
+  css.textContent='#nile-river{position:fixed;left:0;top:64px;bottom:0;width:40px;z-index:40;pointer-events:none;background:linear-gradient(90deg,rgba(12,21,34,.92),rgba(12,21,34,.42));border-right:1px solid rgba(201,162,75,.22)}'+
   'html[data-theme=light] #nile-river{background:linear-gradient(90deg,rgba(247,243,232,.94),rgba(247,243,232,.5))}'+
   '#nile-river svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}'+
   '#nile-river .nr-bed{fill:none;stroke:rgba(201,162,75,.35);stroke-width:2;stroke-linecap:round}'+

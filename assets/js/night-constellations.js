@@ -15,7 +15,7 @@
   '#night-con a{pointer-events:auto;cursor:pointer}'+
   '#night-con a:focus-visible .nc-hit{stroke:#c9a24b;stroke-width:1.5}'+
   '#night-con .nc-hit{fill:transparent}'+
-  '#night-con text{fill:#e8d5a3;font:600 9.5px Inter,system-ui,sans-serif;letter-spacing:.06em;paint-order:stroke;stroke:rgba(11,18,32,.8);stroke-width:3px}'+
+  '#night-con text{fill:#e8d5a3;font:600 9.5px Inter,system-ui,sans-serif;letter-spacing:.06em;paint-order:stroke;stroke:rgba(12,21,34,.8);stroke-width:3px}'+
   '@keyframes nct{0%,100%{opacity:.42;transform:scale(.78)}45%,55%{opacity:1;transform:scale(1.32)}}'+
   '@keyframes nctl{0%,100%{opacity:.72;transform:scale(1)}50%{opacity:1;transform:scale(1.6)}}'+
   '@media(prefers-reduced-motion:reduce){#night-con .nc-star{animation:none}#night-con .nc-line{transition:none}}';

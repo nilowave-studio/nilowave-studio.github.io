@@ -1,6 +1,6 @@
 /* Nilowave — قصص مصرية. Standalone dark-navy section: no illustrations, no icons, type + rules only. */
 :root{
-  --navy:#0b1220; --navy-2:#0e1727; --navy-3:#131e33;
+  --navy:#0c1522; --navy-2:#0e1727; --navy-3:#131e33;
   --gold:#c9a24b; --champ:#ead9ae;
   --text:#e9eef7; --dim:#93a1b8;
   --line:rgba(201,162,75,.26);
@@ -146,7 +146,7 @@ body{background:var(--navy);color:var(--text);font-family:Cairo,system-ui,-apple
 .rd-load{
   position:absolute; inset:0; z-index:6; display:none;
   place-items:center; align-content:center; justify-items:center; gap:18px;
-  background:radial-gradient(58% 46% at 50% 46%, rgba(201,162,75,.07), rgba(11,18,32,.92) 72%);
+  background:radial-gradient(58% 46% at 50% 46%, rgba(201,162,75,.07), rgba(12,21,34,.92) 72%);
   transition:opacity .24s ease;
 }
 .rd-load.on{display:grid}
@@ -203,7 +203,7 @@ body{background:var(--navy);color:var(--text);font-family:Cairo,system-ui,-apple
   transform-style:preserve-3d; backface-visibility:hidden; will-change:transform;
   box-shadow:0 28px 64px -32px rgba(0,0,0,.95);
 }
-.rd-leaf-face{position:absolute; inset:0; background-color:#0b1220;
+.rd-leaf-face{position:absolute; inset:0; background-color:#0c1522;
   background-size:100% 100%; background-repeat:no-repeat}
 .rd-leaf-face canvas{display:block; width:100%; height:100%}
 .rd-leaf-back{

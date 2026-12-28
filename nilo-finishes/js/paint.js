@@ -49,9 +49,9 @@
       '<path d="M24 35 L45 14" stroke="#B9C1D0" stroke-width="4" stroke-linecap="round" fill="none"/>' +
       '<path d="M24 35 L45 14" stroke="#6E7789" stroke-width="1.2" stroke-linecap="round" fill="none"/>' +
       '<rect x="43" y="4" width="17" height="9" rx="4" transform="rotate(38 51.5 8.5)" fill="#16213a" stroke="#c9a24b" stroke-width="2"/>' +
-      '<rect x="5" y="32" width="37" height="17" rx="8" fill="url(#nr-sleeve)" stroke="#0b1220" stroke-opacity=".5" stroke-width="1.5"/>' +
+      '<rect x="5" y="32" width="37" height="17" rx="8" fill="url(#nr-sleeve)" stroke="#0c1522" stroke-opacity=".5" stroke-width="1.5"/>' +
       '<rect x="8.5" y="35.5" width="30" height="3.4" rx="1.7" fill="#ffffff" opacity=".32"/>' +
-      '<rect x="8.5" y="42" width="30" height="1.6" rx="0.8" fill="#0b1220" opacity=".18"/>' +
+      '<rect x="8.5" y="42" width="30" height="1.6" rx="0.8" fill="#0c1522" opacity=".18"/>' +
     '</svg>';
   document.body.appendChild(roller);
 

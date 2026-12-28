@@ -71,7 +71,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await pp.evaluate(() => {
     document.getElementById('v9-acc-name').value = 'Karim Adel';
     const cv = document.getElementById('v9-acc-pad'), ctx = cv.getContext('2d');
-    ctx.lineWidth = 3; ctx.strokeStyle = '#0B1220'; ctx.beginPath(); ctx.moveTo(20, 120); ctx.lineTo(200, 100); ctx.stroke(); cv._ink = true;
+    ctx.lineWidth = 3; ctx.strokeStyle = '#0c1522'; ctx.beginPath(); ctx.moveTo(20, 120); ctx.lineTo(200, 100); ctx.stroke(); cv._ink = true;
   });
   await pp.evaluate(() => { document.getElementById('v9-acc-go').click(); }); await wait(300);
   const accDone = await pp.evaluate(() => { const d = document.getElementById('v9-acc-done'); return d.hidden ? '' : d.innerHTML; });

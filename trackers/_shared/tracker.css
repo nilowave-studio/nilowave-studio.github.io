@@ -19,7 +19,7 @@
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --paper:#0B1220; --paper-2:#0F1830; --ink:#F4EDDD; --ink-2:#C9D0DD; --ink-3:#93A1B8;
+    --paper:#0c1522; --paper-2:#0F1830; --ink:#F4EDDD; --ink-2:#C9D0DD; --ink-3:#93A1B8;
     --rule:#1F2B46; --rule-2:#16203A; --gold:#E0BD68; --gold-bright:#C9A24B; --gold-pale:#F1E6CB;
   }
 }

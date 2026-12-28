@@ -225,7 +225,7 @@ function tlGo() {
   const dpr = window.devicePixelRatio || 1;
   cv.width = Wpx * dpr; cv.height = Hpx * dpr; cv.style.width = Wpx + 'px'; cv.style.height = Hpx + 'px';
   const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
-  ctx.fillStyle = '#0B1220'; ctx.fillRect(0, 0, Wpx, Hpx);
+  ctx.fillStyle = '#0c1522'; ctx.fillRect(0, 0, Wpx, Hpx);
   let full = 0, cut = 0;
   const stepX = tw + gap, stepY = th + gap;
   const tile = (x, y, w, h, isCut, rot) => {
@@ -234,7 +234,7 @@ function tlGo() {
     else { x *= sc; y *= sc; }
     ctx.fillStyle = isCut ? '#3d4a6b' : '#C9A24B';
     ctx.fillRect(x, y, w * sc, h * sc);
-    ctx.strokeStyle = '#0B1220'; ctx.lineWidth = 1; ctx.strokeRect(x, y, w * sc, h * sc);
+    ctx.strokeStyle = '#0c1522'; ctx.lineWidth = 1; ctx.strokeRect(x, y, w * sc, h * sc);
     ctx.restore();
   };
   if (pat[0] === 'herring') {
@@ -262,7 +262,7 @@ function tlGo() {
           ctx.fillStyle = isCut ? '#3d4a6b' : '#C9A24B';
           const s = tw * sc / Math.SQRT2 * 0.92;
           ctx.fillRect(-s / 2, -s / 2, s, s);
-          ctx.strokeStyle = '#0B1220'; ctx.strokeRect(-s / 2, -s / 2, s, s);
+          ctx.strokeStyle = '#0c1522'; ctx.strokeRect(-s / 2, -s / 2, s, s);
           ctx.restore();
         } else tile(Math.max(0, x), y, cw, ch, isCut, false);
       }

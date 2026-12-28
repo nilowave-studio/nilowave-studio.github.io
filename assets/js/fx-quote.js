@@ -12,7 +12,7 @@
     bar.setAttribute('role', 'toolbar');
     bar.setAttribute('aria-label', ar ? 'أدوات الاقتباس' : 'Quote tools');
     bar.style.cssText = 'position:fixed;z-index:9998;display:none;gap:6px;align-items:center;' +
-      'padding:6px;border:1px solid rgba(201,162,75,.5);border-radius:10px;background:#0b1220;' +
+      'padding:6px;border:1px solid rgba(201,162,75,.5);border-radius:10px;background:#0c1522;' +
       'box-shadow:0 10px 28px rgba(0,0,0,.45);direction:' + (ar ? 'rtl' : 'ltr');
     btn = document.createElement('button');
     btn.type = 'button';

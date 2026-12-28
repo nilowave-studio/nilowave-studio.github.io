@@ -107,7 +107,7 @@
       ctx.lineWidth = 1.1;
       ctx.stroke();
       // two text rules, like lines on a page
-      ctx.strokeStyle = 'rgba(11,18,32,' + (0.28 * a) + ')';
+      ctx.strokeStyle = 'rgba(12,21,34,' + (0.28 * a) + ')';
       ctx.lineWidth = 0.7;
       for (var k = -1; k <= 1; k += 2) {
         ctx.beginPath();

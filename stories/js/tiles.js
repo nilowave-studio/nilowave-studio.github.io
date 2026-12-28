@@ -50,7 +50,7 @@
       var cv = document.createElement("canvas");
       cv.width = s.w; cv.height = s.h;
       var ctx = cv.getContext("2d");
-      ctx.fillStyle = "#0b1220";
+      ctx.fillStyle = "#0c1522";
       ctx.fillRect(0, 0, cv.width, cv.height);
       var cells = [];
       for (var r = 0; r < s.rows; r++) for (var c = 0; c < s.cols; c++) cells.push([r, c]);
@@ -87,7 +87,7 @@
     canvas.width = Math.round(boxW * dpr);
     canvas.height = Math.round(boxH * dpr);
     var ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#0b1220";
+    ctx.fillStyle = "#0c1522";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     var dx = Math.round((canvas.width - w) / 2), dy = Math.round((canvas.height - h) / 2);
     ctx.imageSmoothingQuality = "high";

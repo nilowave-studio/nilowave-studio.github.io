@@ -132,7 +132,7 @@ function initPlan2D() {
 
   function draw() {
     if (p23d) { draw3d(); return; }
-    ctx.fillStyle = '#0B1220';
+    ctx.fillStyle = '#0c1522';
     ctx.fillRect(0, 0, W, H);
     const cols = Math.ceil(W / P2_CELL), rows = Math.ceil(H / P2_CELL);
     ctx.strokeStyle = '#1a2440'; ctx.lineWidth = 1;
@@ -327,7 +327,7 @@ function initPlan2D() {
   /* ---- simple 3D: extrude rooms to isometric boxes ---- */
   let p23d = false;
   function draw3d() {
-    ctx.fillStyle = '#0B1220'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#0c1522'; ctx.fillRect(0, 0, W, H);
     const height = Math.max(2, +($('#p2-height').value || 3));
     const hz = height / p2.cellM; /* height in cells */
     const gx = p2.items.filter(i => i.t === 'room').reduce((m, r) => Math.max(m, r.x + r.w), 12);

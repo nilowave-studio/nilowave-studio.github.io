@@ -1,7 +1,7 @@
 /* the grid must be readable without JS: reveal is an enhancement, never a gate */
 html.js .pcard.reveal{opacity:1!important;transform:none!important;transition:none!important}
 /* Nilowave - catalog card previews (item 5). CSS + SVG only, no images, no video. */
-.pcard .pimg .pv{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity .4s ease;pointer-events:none;background:radial-gradient(120% 100% at 50% 0%,#131f3a 0%,#0B1220 72%)}
+.pcard .pimg .pv{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity .4s ease;pointer-events:none;background:radial-gradient(120% 100% at 50% 0%,#131f3a 0%,#0c1522 72%)}
 body.pv-panel .pcard .pimg .pv{inset:14px;border-radius:12px;overflow:hidden;border:1px solid rgba(201,162,75,.42);box-shadow:0 14px 34px rgba(3,7,15,.55)}
 .pcard.pv-live .pimg .pv{opacity:1}
 .pv .pv-svg{position:absolute;inset:0;width:100%;height:100%;display:block;transform:scale(1.16);transform-origin:50% 46%;direction:ltr;unicode-bidi:isolate}

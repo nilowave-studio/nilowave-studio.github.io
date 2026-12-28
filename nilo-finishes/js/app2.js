@@ -461,13 +461,13 @@ function runWizard() {
 let viz = { walls: '#E3D2AE', accent: '#4F7D8C', ceil: '#FDFDFB', floor: '#B8B0A0' };
 function roomSVG() {
   return '<svg class="room" viewBox="0 0 400 260" role="img" aria-label="معاينة ألوان الغرفة">' +
-    '<rect x="0" y="0" width="400" height="260" fill="#0B1220"/>' +
+    '<rect x="0" y="0" width="400" height="260" fill="#0c1522"/>' +
     '<polygon points="0,0 70,40 70,190 0,240" fill="' + viz.accent + '"/>' +
     '<polygon points="400,0 330,40 330,190 400,240" fill="' + viz.accent + '"/>' +
     '<polygon points="70,40 330,40 330,190 70,190" fill="' + viz.walls + '"/>' +
     '<polygon points="0,0 400,0 330,40 70,40" fill="' + viz.ceil + '"/>' +
     '<polygon points="0,240 70,190 330,190 400,240" fill="' + viz.floor + '"/>' +
-    '<rect x="170" y="75" width="60" height="70" rx="3" fill="#0B1220" opacity=".85"/>' +
+    '<rect x="170" y="75" width="60" height="70" rx="3" fill="#0c1522" opacity=".85"/>' +
     '<path d="M172 78h56v64h-56z" fill="none" stroke="#C9A24B" stroke-width="2"/>' +
     '<rect x="90" y="120" width="60" height="45" rx="4" fill="#243049"/>' +
     '<rect x="96" y="112" width="48" height="14" rx="4" fill="#2E3A56"/>' +

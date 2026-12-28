@@ -37,7 +37,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await pp.evaluate(() => {
     document.getElementById('v9-acc-name').value = 'كريم عادل';
     const cv = document.getElementById('v9-acc-pad'), ctx = cv.getContext('2d');
-    ctx.lineWidth = 3; ctx.strokeStyle = '#0B1220'; ctx.beginPath(); ctx.moveTo(30, 140); ctx.bezierCurveTo(90, 40, 160, 190, 240, 90); ctx.stroke(); cv._ink = true;
+    ctx.lineWidth = 3; ctx.strokeStyle = '#0c1522'; ctx.beginPath(); ctx.moveTo(30, 140); ctx.bezierCurveTo(90, 40, 160, 190, 240, 90); ctx.stroke(); cv._ink = true;
   });
   await pp.screenshot({ path: '/tmp/v9-accept.png' });
   await pp.evaluate(() => { document.getElementById('v9-acc-go').click(); }); await wait(400);

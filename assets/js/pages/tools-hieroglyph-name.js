@@ -131,7 +131,7 @@ en:{h1:'Your name in hieroglyphs',sub:'Type your name in Arabic or English and i
 var st={lang:(document.documentElement.lang==='en'?'en':'ar'),style:'line',ori:'h',col:'gold',full:false};
 var $=function(i){return document.getElementById(i)};
 var names=['Mohamed','محمد','Sara','نور','Layla','Omar','مريم','Youssef','Hana','Khaled','Nefertari','Ahmed','Salma'];
-function colors(){return st.col==='white'?{fill:'#F4F1E8',bg:null}:st.col==='onGold'?{fill:'#0B1220',bg:'#C9A24B'}:{fill:'#C9A24B',bg:null}}
+function colors(){return st.col==='white'?{fill:'#F4F1E8',bg:null}:st.col==='onGold'?{fill:'#0c1522',bg:'#C9A24B'}:{fill:'#C9A24B',bg:null}}
 function render(){
   var name=$('name').value.trim(),keys=name?HG.keysFor(name,st.full):[];
   $('err').textContent=!name?'':(keys.length?'':T[st.lang].none);

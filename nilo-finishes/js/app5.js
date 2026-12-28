@@ -144,7 +144,7 @@ function viewQuoteSign(no) {
 function initQuoteSign(no) {
   const cv = $('#q5-sig'), ctx = cv.getContext('2d');
   cv.width = cv.clientWidth; cv.height = 220;
-  ctx.strokeStyle = '#0B1220'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+  ctx.strokeStyle = '#0c1522'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
   let drawing = false;
   const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   cv.addEventListener('pointerdown', e => { drawing = true; cv.setPointerCapture(e.pointerId); const p = pos(e); ctx.beginPath(); ctx.moveTo(p[0], p[1]); });

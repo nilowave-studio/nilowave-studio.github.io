@@ -11,7 +11,7 @@
     try {
       document.documentElement.innerHTML = "";
       var d = document.createElement("div");
-      d.setAttribute("style", "font:16px/1.6 system-ui,sans-serif;padding:2rem;background:#0b1220;color:#efe6d2;min-height:100vh");
+      d.setAttribute("style", "font:16px/1.6 system-ui,sans-serif;padding:2rem;background:#0c1522;color:#efe6d2;min-height:100vh");
       var a = document.createElement("a");
       a.href = window.self.location.href;
       a.target = "_top";
