@@ -58,3 +58,7 @@
 .st-nav a{color:var(--kt-93a1b8,#93a1b8);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px;transition:color .25s,border-color .25s}
 .st-nav a:hover,.st-nav a:focus-visible{color:var(--kt-c9a24b,#c9a24b);border-color:rgba(201,162,75,.6)}
 @media (max-width:820px){.st-top{padding:14px 18px}.st-nav{gap:12px;font-size:.8rem}}
+
+/* light theme: the studio floor stays dark, so the hero title must stay paper ink */
+html[data-theme=light] .st-hero h1,html[data-theme=light] .st-hero .st-kicker{color:#f4f1e8}
+html[data-theme=light] .st-hero p{color:#c8cfdc}
