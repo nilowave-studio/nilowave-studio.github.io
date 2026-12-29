@@ -583,8 +583,8 @@ html[lang="en"] .cf-h2,html[lang="fr"] .cf-h2{font-family:var(--en-display);font
 .dec-layer.after .dec-card:nth-child(4) i{background:#FFFBF1;box-shadow:0 0 0 4px rgba(255,251,241,.3)}
 .dec-lab{position:absolute;top:16px;inset-inline-end:20px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;
   text-transform:uppercase;z-index:2}
-.dec-layer.before .dec-lab{color:rgba(16,32,28,.38);top:auto;bottom:16px;inset-inline-end:20px}
-.dec-lab-live{position:absolute;top:16px;inset-inline-end:20px;z-index:3;color:rgba(16,32,28,.62);
+.dec-layer.before .dec-lab{color:rgba(16,32,28,.78);top:auto;bottom:16px;inset-inline-end:20px}
+.dec-lab-live{position:absolute;top:16px;inset-inline-end:20px;z-index:3;color:rgba(16,32,28,.82);
   background:rgba(247,242,231,.82);padding:5px 9px;border-radius:6px;backdrop-filter:blur(2px)}
 .dec-hint{position:absolute;left:20px;bottom:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;
   text-transform:uppercase;color:rgba(16,32,28,.5);mix-blend-mode:multiply;pointer-events:none}

@@ -131,6 +131,9 @@ input.txt{width:100%;max-width:340px;background:var(--navy3);border:1px solid va
 /* the install hint is a page element, not an overlay: at every width it sits after the
    content so it can never cover a heading while it waits to be dismissed */
 #install-banner{position:static;left:auto;right:auto;top:auto;bottom:auto;margin:14px auto 0;max-width:520px}
+/* the bottom nav is fixed at every width, so the page ends under it unless the body
+   carries its height; phones get the same clearance from the banner's bottom margin */
+@media(min-width:901px){body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 .hero{padding:14px 0 4px}
 svg.hero-g{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);display:block}
 svg.cover{width:100%;height:auto;display:block;border-radius:14px 14px 0 0}
