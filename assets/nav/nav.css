@@ -1,7 +1,7 @@
 header.nv{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.75rem 5vw;background:rgba(var(--rgb-12-21-34),.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(var(--rgb-201-162-75),.18);box-sizing:border-box}
 header.nv .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--kt-f4efe2);margin:0;flex-shrink:0}
 header.nv .brand svg{height:30px;width:auto}
-header.nv .brand span{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;letter-spacing:.04em;color:var(--kt-f4efe2)}
+header.nv .brand span{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;letter-spacing:.04em;color:var(--kt-f4efe2,#F4EFE2)}
 header.nv .nv-links{display:flex;align-items:center;gap:1.5rem}
 header.nv .nv-links a{margin:0;padding:.45rem 0;color:var(--kt-93a1b8);text-decoration:none;text-transform:none;letter-spacing:.01em;font-size:.92rem;font-weight:400;white-space:nowrap;position:relative;transition:color .25s;font-family:inherit}
 header.nv .nv-links a:not(.cta)::after{content:"";position:absolute;inset-inline-start:0;bottom:0;height:2px;width:0;background:#c9a24b;border-radius:2px;transition:width .25s}
