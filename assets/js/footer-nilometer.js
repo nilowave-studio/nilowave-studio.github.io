@@ -62,7 +62,7 @@
     '.nvn-big{font-family:"Noto Sans Arabic","Cormorant Garamond",Georgia,serif;font-size:1.9rem;line-height:1;margin:0;color:#E8C876}' +
     
     '.nvn-sub{font-size:12px;line-height:1.5;margin:.3rem 0 0;opacity:.85}' +
-    '.nvn-src{font-size:12px;line-height:1.45;margin:.55rem 0 0;opacity:.66;max-width:19rem}' +
+    '.nvn-src{font-size:12px;line-height:1.45;margin:.55rem 0 0;opacity:.8;max-width:19rem}' +
     '.nvn-src a{color:inherit;text-decoration:underline;text-decoration-color:rgba(201,162,75,.45);text-underline-offset:.2em}' +
     '.nvn-src a:hover{opacity:.9}' +
     '.nvn-more{font-size:12px;margin:.35rem 0 0}' +
