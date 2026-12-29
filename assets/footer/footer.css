@@ -1,5 +1,5 @@
 /* the footer, once, for every page: extracted from the home page */
-footer nav.f-policy{display:flex;flex-wrap:wrap;gap:.15rem .55rem}
+footer nav.f-policy{display:flex;flex-wrap:wrap;gap:.35rem 1rem}
 footer nav.f-policy a{display:inline-block;padding:.35rem .1rem;min-height:24px}
 .stores{display:flex;gap:1rem;flex-wrap:wrap}
 .store{flex:1 1 200px;text-align:center;text-decoration:none;color:var(--white);border:1px solid rgba(var(--rgb-147-161-184),.25);border-radius:1rem;padding:2rem 1rem 1.7rem;transition:border-color .25s,background .25s,transform .25s;display:flex;flex-direction:column;align-items:center}
