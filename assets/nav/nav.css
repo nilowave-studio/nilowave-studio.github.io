@@ -289,6 +289,10 @@ html[lang="ar"] h1,html[lang="ar"] h2{text-wrap:balance}
   header.nv .nv-links a.nw-inst{padding:.45rem .72rem!important;font-size:.84rem!important}
 }
 
+/* the burger sheet keeps its dark panel in both themes, so its children must resolve the
+   dark palette even when the page is in light theme (the theme row was #1c2742 on navy). */
+body.nvbot-on .nvbot-sheet{--kt-f4efe2:#f4efe2;--kt-f4f1e8:#f4f1e8;--kt-c9a24b:#c9a24b;--kt-e8cf8f:#e8cf8f;--kt-93a1b8:#93a1b8}
+
 /* theme switch as a sheet row on phones (the cord is hidden below 820px) */
 body.nvbot-on .nvbot-sheet .nvbot-theme{display:flex;align-items:center;justify-content:space-between;gap:.75rem;
   width:100%;padding:.95rem 1.15rem;background:none;border:0;border-top:1px solid rgba(201,162,75,.28);
