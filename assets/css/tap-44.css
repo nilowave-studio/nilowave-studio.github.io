@@ -127,3 +127,5 @@ a.view::before{content:"";position:absolute;inset:-11px -6px}
 .hs-links a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 .pv-link a{min-height:44px;display:inline-flex;align-items:center}
 .founder-links a{min-height:44px;display:inline-flex;align-items:center}
+/* inline prose links that measured 16-22px tall */
+.cat-lede a,.note a,.st-hero p a{min-height:44px;display:inline-flex;align-items:center}
