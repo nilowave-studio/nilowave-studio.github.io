@@ -109,7 +109,7 @@ td.n{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--cream);
 .layers .tagl{position:absolute;font-size:12px;letter-spacing:.16em;color:var(--gold-dim);text-transform:uppercase}
 .layers .tagl.t1{inset-block-start:8px;inset-inline-start:10px}
 .layers .tagl.t2{inset-block-end:8px;inset-inline-end:10px}
-.flat{height:100%;background:#16202e;display:grid;place-items:center;color:rgba(243,236,220,.35);font-size:12px;letter-spacing:.14em}
+.flat{height:100%;background:#16202e;display:grid;place-items:center;color:rgba(243,236,220,.78);font-size:12px;letter-spacing:.14em}
 
 /* rule 3 demos */
 .repeats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;height:100%;place-items:center}
