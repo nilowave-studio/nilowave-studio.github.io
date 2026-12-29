@@ -120,8 +120,10 @@ button.tf-more{min-height:44px!important;display:inline-flex!important;align-ite
    "الحجم الكامل" 63x23, prose CTAs 17px tall, founder socials 43px). The box stays
    exactly where the design put it; a transparent pseudo-element grows the hit area,
    so nothing around them moves. Measured with elementFromPoint, not with the rect. */
-.hs-links a,.pv-link a,.founder-links a,a.view{position:relative}
-.hs-links a::before{content:"";position:absolute;inset:-5px;border-radius:10px}
-.pv-link a::before{content:"";position:absolute;inset:-14px -8px}
-.founder-links a::before{content:"";position:absolute;inset:-1px -2px}
+a.view{position:relative}
 a.view::before{content:"";position:absolute;inset:-11px -6px}
+/* these three sit in flow, so a pseudo-element cannot carry the hit area: grow the
+   box itself and measure what moves around it. */
+.hs-links a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.pv-link a{min-height:44px;display:inline-flex;align-items:center}
+.founder-links a{min-height:44px;display:inline-flex;align-items:center}
