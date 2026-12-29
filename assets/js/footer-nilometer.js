@@ -58,7 +58,7 @@
     '@keyframes nvnWave{from{transform:translateX(0)}to{transform:translateX(16px)}}' +
     '@media(prefers-reduced-motion:reduce){.nvn-wave{animation:none}}' +
     '.nvn-mark{stroke:currentColor;stroke-width:1.6;opacity:.9}' +
-    '.nvn-k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:1;color:#5f4410;margin:0 0 .25rem}' +
+    '.nvn-k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:1;color:#C9A24B;margin:0 0 .25rem}' +
     '.nvn-big{font-family:"Noto Sans Arabic","Cormorant Garamond",Georgia,serif;font-size:1.9rem;line-height:1;margin:0;color:#E8C876}' +
     
     '.nvn-sub{font-size:12px;line-height:1.5;margin:.3rem 0 0;opacity:.85}' +
@@ -70,6 +70,7 @@
     '.nvn-more a:hover{text-decoration-color:currentColor}' +
     '[data-theme="light"] .nv-nilo{color:#8a6a28}' +
     '[data-theme="light"] .nvn-big{color:#6d5219}' +
+    '[data-theme="light"] .nvn-k{color:#5f4410}' +
     '@media(max-width:420px){.nv-nilo{max-width:19rem;gap:.7rem}.nv-nilo svg{width:44px;height:102px}}';
 
   function style() {
