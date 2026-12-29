@@ -65,7 +65,7 @@ section h2::after{
   transition:transform .3s,box-shadow .3s,border-color .3s;
 }
 #products .pcard:hover{
-  transform:translateY(-7px);border-color:#c9a24b;
+  transform:translateY(-7px);border-color:var(--kt-c9a24b,#c9a24b);
   box-shadow:0 20px 44px rgba(var(--rgb-201-162-75),.20);
 }
 #products .pcard .pimg img{transform:scale(1.02)}
@@ -78,7 +78,7 @@ section h2::after{
   background:rgba(var(--rgb-201-162-75),.07);box-shadow:0 4px 14px rgba(0,0,0,.25);
   transition:border-color .25s,background .25s;
 }
-#tools .chip:hover,#tools a.chip:hover{border-color:#c9a24b;background:rgba(var(--rgb-201-162-75),.13)}
+#tools .chip:hover,#tools a.chip:hover{border-color:var(--kt-c9a24b,#c9a24b);background:rgba(var(--rgb-201-162-75),.13)}
 
 /* Hero kicker: small gold-accent headline above the H1 */
 .hero .kicker{

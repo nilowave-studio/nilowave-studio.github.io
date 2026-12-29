@@ -51,9 +51,9 @@ html[lang="ar"] .eyebrow,html[lang="ar"] .card .go,html[lang="ar"] .brand span{l
 .tf-chips{display:flex;gap:.4rem;overflow-x:auto;padding:.2rem 0 .9rem;margin:0 0 .4rem;scrollbar-width:none;max-width:100%}
 .tf-chips::-webkit-scrollbar{display:none}
 .tf-chip{flex:none;font:inherit;font-size:.8rem;color:var(--kt-c9a24b);background:transparent;border:1px solid rgba(var(--rgb-201-162-75),.35);border-radius:2rem;padding:.42rem .8rem;cursor:pointer;white-space:nowrap}
-.tf-chip[aria-pressed="true"]{background:#c9a24b;color:#0c1522;border-color:#c9a24b;font-weight:600}
+.tf-chip[aria-pressed="true"]{background:#c9a24b;color:#0c1522;border-color:var(--kt-c9a24b,#c9a24b);font-weight:600}
 .tf-more{display:block;margin:1.2rem auto 0;font:inherit;font-size:.86rem;color:var(--kt-c9a24b);background:transparent;border:1px solid rgba(var(--rgb-201-162-75),.35);border-radius:2rem;padding:.55rem 1.4rem;cursor:pointer}
-.tf-more:hover,.tf-chip:hover{border-color:#c9a24b}
+.tf-more:hover,.tf-chip:hover{border-color:var(--kt-c9a24b,#c9a24b)}
 .tw-h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(22px,3.6vw,30px);font-weight:600;color:var(--kt-f7f1e4,#f7f1e4);margin:2.6rem 0 .35rem}
 .tw-note{color:var(--mist);font-size:14px;margin:0 0 1rem}
 .tf-hide{display:none!important}
@@ -313,7 +313,7 @@ header.nv nav a{display:inline-flex;align-items:center;justify-content:center;mi
 </div>
 <style>
 .f-badges{display:flex;align-items:center;justify-content:center;gap:.7rem;flex-wrap:wrap;padding:1.1rem 1rem .3rem;max-width:min(1100px,92vw);margin:0 auto}
-.f-badges-lbl{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:#c9a24b;opacity:.85}
+.f-badges-lbl{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--kt-c9a24b,#c9a24b);opacity:.85}
 .f-badges img{height:34px;width:auto;display:block;border-radius:6px}
 .f-badges img.f-badge-sm{height:22px;border-radius:3px}
 .f-badges a{opacity:.92;line-height:0}

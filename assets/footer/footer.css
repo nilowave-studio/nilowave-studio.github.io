@@ -74,7 +74,7 @@ html[lang=ar] footer .f-dt,html[lang=ar] footer .f-cop{font-family:IBM Plex Sans
 [data-theme=light] footer .f-mer,[data-theme=light] footer .f-cop{color:#8a6a28;text-shadow:none}
 [data-theme=light] footer .f-dt{color:#6b5a3a;text-shadow:none}
 .f-badges{display:flex;align-items:center;justify-content:center;gap:.7rem;flex-wrap:wrap;padding:1.1rem 1rem .3rem;max-width:min(1100px,92vw);margin:0 auto}
-.f-badges-lbl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#c9a24b;opacity:.85}
+.f-badges-lbl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--kt-c9a24b,#c9a24b);opacity:.85}
 .f-badges img{height:34px;width:auto;display:block;border-radius:6px}
 .f-badges img.f-badge-sm{height:22px;width:auto;border-radius:3px}
 .f-badges a{opacity:.92;line-height:0}
@@ -137,7 +137,7 @@ footer .f-badges, footer .f-pylon, footer .f-art { position: relative; z-index: 
   padding: .42rem .85rem;
   border: 1px solid rgba(201, 162, 75, .45);
   border-radius: 3px;
-  color: #c9a24b;
+  color:var(--kt-c9a24b,#c9a24b);
   text-decoration: none;
   font-size: 12px;
   letter-spacing: .08em;

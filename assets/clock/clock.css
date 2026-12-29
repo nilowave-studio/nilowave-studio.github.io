@@ -44,7 +44,7 @@
   color:var(--kt-f4efe2,#f4efe2);
   letter-spacing:.01em;
 }
-.nvc-suffix{font-size:max(12px,.72em);letter-spacing:.06em;color:#c9a24b}
+.nvc-suffix{font-size:max(12px,.72em);letter-spacing:.06em;color:var(--kt-c9a24b,#c9a24b)}
 .nvc-date,.nvc-coptic{
   margin:.15rem 0 0;
   font-size:.78rem;
@@ -52,7 +52,7 @@
   color:var(--kt-93a1b8,#93a1b8);
   letter-spacing:.02em;
 }
-.nvc-coptic{color:#c9a24b}
+.nvc-coptic{color:var(--kt-c9a24b,#c9a24b)}
 [data-theme="light"] .nv-clock{
   border-color:rgba(122,92,30,.4);
   background:linear-gradient(180deg,rgba(201,162,75,.16),rgba(201,162,75,.06));

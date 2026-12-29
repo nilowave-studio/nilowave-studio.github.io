@@ -589,9 +589,9 @@ canvas#nilo-liquid{position:fixed;inset:0;width:100%;height:100%;pointer-events:
 .tf-chips{display:flex;gap:.4rem;overflow-x:auto;padding:.2rem 0 .9rem;margin:0 0 .4rem;scrollbar-width:none;max-width:100%}
 .tf-chips::-webkit-scrollbar{display:none}
 .tf-chip{flex:none;font:inherit;font-size:.8rem;color:var(--kt-c9a24b);background:transparent;border:1px solid rgba(var(--rgb-201-162-75),.35);border-radius:2rem;padding:.42rem .8rem;cursor:pointer;white-space:nowrap}
-.tf-chip[aria-pressed="true"]{background:#c9a24b;color:#0c1522;border-color:#c9a24b;font-weight:600}
+.tf-chip[aria-pressed="true"]{background:#c9a24b;color:#0c1522;border-color:var(--kt-c9a24b,#c9a24b);font-weight:600}
 .tf-more{display:block;margin:1.2rem auto 0;font:inherit;font-size:.86rem;color:var(--kt-c9a24b);background:transparent;border:1px solid rgba(var(--rgb-201-162-75),.35);border-radius:2rem;padding:.55rem 1.4rem;cursor:pointer}
-.tf-more:hover,.tf-chip:hover{border-color:#c9a24b}
+.tf-more:hover,.tf-chip:hover{border-color:var(--kt-c9a24b,#c9a24b)}
 .tf-hide{display:none!important}
 </style>
 <link rel="stylesheet" href="/assets/nav/nav.css?v=25">
@@ -665,7 +665,7 @@ header.nv .nv-burger:hover i:nth-child(2),header.nv .nv-burger:focus-visible i:n
   opacity:0;visibility:hidden;transform:translateY(10px);
   transition:opacity .25s ease,transform .25s ease,visibility .25s,border-color .25s,background .25s}
 #toTop.on{opacity:1;visibility:visible;transform:none}
-#toTop:hover,#toTop:focus-visible{border-color:#c9a24b;background:var(--kb-101a30)}
+#toTop:hover,#toTop:focus-visible{border-color:var(--kt-c9a24b,#c9a24b);background:var(--kb-101a30)}
 #toTop svg{width:18px;height:18px;display:block}
 
 @media (prefers-reduced-motion:reduce){
@@ -821,7 +821,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <a class="f-badge-pill" href="https://curlship.com/l/15704" target="_blank" rel="noopener"><span class="f-badge-name">CurlShip</span><span class="f-badge-listed">Listed</span></a>
   <a class="f-badge-pill" href="https://www.tinylaunch.com/launch/40113-nilowave" target="_blank" rel="noopener"><span class="f-badge-name">TinyLaunch</span><span class="f-badge-listed">Listed</span></a>
 </div>
-<style>.f-badges{display:flex;align-items:center;justify-content:center;gap:.7rem;flex-wrap:wrap;padding:1.1rem 1rem .3rem;max-width:min(1100px,92vw);margin:0 auto}.f-badges-lbl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#c9a24b;opacity:.85}.f-badges img{height:34px;width:auto;display:block;border-radius:6px}.f-badges img.f-badge-sm{height:22px;width:auto;border-radius:3px}.f-badges a{opacity:.92;line-height:0}@media(max-width:600px){.f-badges{flex-direction:row;gap:.45rem .5rem;padding-top:.85rem}.f-badges-lbl{flex:0 0 100%;text-align:center;margin-bottom:.1rem}.f-badges img{height:26px}.f-badges img.f-badge-sm{height:17px}}@media(max-width:420px){.store-links{gap:.35rem!important}.store-links a{padding:.5rem .7rem!important;letter-spacing:.06em!important}}
+<style>.f-badges{display:flex;align-items:center;justify-content:center;gap:.7rem;flex-wrap:wrap;padding:1.1rem 1rem .3rem;max-width:min(1100px,92vw);margin:0 auto}.f-badges-lbl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--kt-c9a24b,#c9a24b);opacity:.85}.f-badges img{height:34px;width:auto;display:block;border-radius:6px}.f-badges img.f-badge-sm{height:22px;width:auto;border-radius:3px}.f-badges a{opacity:.92;line-height:0}@media(max-width:600px){.f-badges{flex-direction:row;gap:.45rem .5rem;padding-top:.85rem}.f-badges-lbl{flex:0 0 100%;text-align:center;margin-bottom:.1rem}.f-badges img{height:26px}.f-badges img.f-badge-sm{height:17px}}@media(max-width:420px){.store-links{gap:.35rem!important}.store-links a{padding:.5rem .7rem!important;letter-spacing:.06em!important}}
 </style>
 
   </div>
