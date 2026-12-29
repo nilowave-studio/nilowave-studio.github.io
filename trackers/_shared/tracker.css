@@ -11,7 +11,7 @@
 
 :root{
   --paper:#F7F2E6; --paper-2:#FBF7EC; --ink:#132039; --ink-2:#3D4A63; --ink-3:#5F6676;
-  --rule:#D9CFB8; --rule-2:#EBE4D3; --gold:#A87C22; --gold-bright:#C9A24B; --gold-pale:#E0BD68;
+  --rule:#D9CFB8; --rule-2:#EBE4D3; --gold:#7A5A16; --gold-bright:#C9A24B; --gold-pale:#E0BD68;
   /* semantic states mapped into the same palette: no third hue */
   --in:var(--gold); --warn:var(--ink-2); --out:var(--ink-3);
   --lh:32px; --r:2px; --wrap:1120px;
