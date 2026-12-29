@@ -171,7 +171,7 @@ body.nvbot-on .nw-box{bottom:calc(88px + env(safe-area-inset-bottom))!important}
 /* sheet: one language only; the language row sits alone after a divider */
 body.nvbot-on .nvbot-sheet a.nvbot-lang{border-top:1px solid rgba(201,162,75,.3);margin-top:6px;color:#c9a24b!important;font-size:1.1rem!important;font-weight:400!important;letter-spacing:.02em!important;border-bottom:0}
 /* brand stays legible on the phone header */
-@media(max-width:1279px){body.nvbot-on header.nv .brand span{color:#F4EFE2!important}body.nvbot-on header.nv .brand svg circle{fill:#C9A24B}}
+@media(max-width:1279px){body.nvbot-on header.nv .brand span{color:var(--kt-f4efe2,#F4EFE2)!important}body.nvbot-on header.nv .brand svg circle{fill:#C9A24B}}
 
 /* nothing peeks under the pill: a fade sits behind it */
 body.nvbot-on .nvbot::before{content:"";position:fixed;left:0;right:0;bottom:0;height:104px;z-index:59;
@@ -315,3 +315,7 @@ footer a,.nws-note a{padding-block:12px}
 /* install.js injects its own .nw-ver style block after this file, so the
    selector needs the extra weight to win */
 footer .nw-ver button{padding-block:12px;margin-block:-12px}
+
+/* light theme, desktop bar (1280+): the install link sat on gold #c9a24b over cream paper = 2.13.
+   Scoped above 1280 so the burger sheet, which keeps its dark panel, is untouched. */
+@media(min-width:1280px){html[data-theme=light] header.nv .nv-links a.nw-inst{color:#755a12}}
