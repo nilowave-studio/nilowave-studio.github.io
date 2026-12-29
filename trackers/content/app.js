@@ -206,7 +206,12 @@ function render() {
         <button class="btn small danger" data-act="del" data-id="${row ? row.id : ''}">${t('del')}</button>
       </div>
     </li>`;
-  }).join('') : `<li class="empty-state"><h2>${t('emptyTitle')}</h2><p>${t('emptyHint')}</p></li>`;
+  }).join('') : `<li class="entry example">
+        <span class="e-dot" aria-hidden="true"></span>
+        <div class="e-main"><b>${state.lang === 'ar' ? 'مثال' : 'Example'}</b><span class="ex-badge">${state.lang === 'ar' ? 'مثال' : 'Example'}</span>
+          <div class="line2">${state.lang === 'ar' ? 'صف تجريبى — مش بياناتك' : 'A sample row — not your data'}</div></div>
+        <div class="e-amt"><bdi dir="ltr">${money(0, cfg.currency)}</bdi></div>
+      </li><li class="empty-state"><h2>${t('emptyTitle')}</h2><p>${t('emptyHint')}</p></li>`;
 
   paintStatus();
 }

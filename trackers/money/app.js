@@ -19,7 +19,7 @@ const T = {
     export: 'صدّر CSV', localOnly: 'محلي على الجهاز', pending: 'في انتظار المزامنة',
     synced: 'متزامن', offline: 'أوفلاين', syncNow: 'زامن', never: 'لسه ما اتزامنش',
     conflicts: 'نسخ متعارضة محفوظة', saved: 'اتحفظ', deleted: 'اتحذف',
-    emptyTitle: 'لسه مفيش حركات', emptyHint: 'ابدأ بأول حركة: دخل أو مصروف، واختار عملتها. كل حاجة بتتحفظ على جهازك.',
+    emptyTitle: 'لسه مفيش حركات', exampleBadge: 'مثال', exampleCat: 'بقالة', exampleNote: 'مثال — مش بياناتك', emptyHint: 'ابدأ بأول حركة: دخل أو مصروف، واختار عملتها. كل حاجة بتتحفظ على جهازك.',
     emptyMonth: 'مفيش حركات في الشهر ده.',
     catsIn: { client: 'عميل', salary: 'راتب', other: 'أخرى' },
     catsOut: { tools: 'أدوات', rent: 'إيجار', transport: 'مواصلات', food: 'أكل', tax: 'ضرايب', other: 'أخرى' },
@@ -35,7 +35,7 @@ const T = {
     export: 'Export CSV', localOnly: 'On this device only', pending: 'waiting to sync',
     synced: 'synced', offline: 'offline', syncNow: 'Sync', never: 'never synced',
     conflicts: 'saved conflicting versions', saved: 'Saved', deleted: 'Deleted',
-    emptyTitle: 'Nothing here yet', emptyHint: 'Start with one entry, income or expense, and pick its currency. Everything is saved on your device.',
+    emptyTitle: 'Nothing here yet', exampleBadge: 'Example', exampleCat: 'Groceries', exampleNote: 'Example — not your data', emptyHint: 'Start with one entry, income or expense, and pick its currency. Everything is saved on your device.',
     emptyMonth: 'No entries this month.',
     catsIn: { client: 'Client', salary: 'Salary', other: 'Other' },
     catsOut: { tools: 'Tools', rent: 'Rent', transport: 'Transport', food: 'Food', tax: 'Tax', other: 'Other' },
@@ -250,7 +250,13 @@ function render() {
       </div>
       <div class="e-meta"><span class="d" dir="ltr">${esc(p.date)}</span>${p.note ? ' · ' + esc(p.note) : ''}</div>
     </li>`;
-  }).join('') : `<li class="empty-state">${
+  }).join('') : `<li class="entry example">
+      <span class="e-dot" aria-hidden="true"></span>
+      <div class="e-main"><b>${t('exampleCat')}</b><span class="ex-badge">${t('exampleBadge')}</span></div>
+      <div class="e-amt out">${signed(-450, 'EGP', 'expense')}</div>
+      <div class="e-act"><button class="btn small ghost" disabled>${t('edit')}</button></div>
+      <div class="e-meta"><span class="d" dir="ltr">2026-01-15</span> · ${t('exampleNote')}</div>
+    </li><li class="empty-state">${
     state.rows.length
       ? `<h2>${t('emptyMonth')}</h2>`
       : `<h2>${t('emptyTitle')}</h2><p>${t('emptyHint')}</p>`
