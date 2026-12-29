@@ -775,8 +775,8 @@ footer{display:block;padding:52px 34px 26px}
 html[lang="ar"] .eyebrow{unicode-bidi:isolate;word-spacing:.14em}
 
 /* footer copy deck: about line, column heads, language row */
-.ft-about{font-size:15px;line-height:1.55;max-width:36ch;margin:0;opacity:.72}
-.ft-col h4{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.5;margin:0 0 2px;font-weight:400}
+.ft-about{font-size:15px;line-height:1.55;max-width:36ch;margin:0;opacity:.92}
+.ft-col h4{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.88;margin:0 0 2px;font-weight:400}
 .ft-lang{display:flex;gap:14px;align-items:center;font-family:var(--mono);font-size:12px;letter-spacing:.04em;margin-inline-start:auto}
 .ft-lang a{color:var(--bone);opacity:.6}
 .ft-lang a:hover{opacity:1;color:var(--bone)}
