@@ -109,3 +109,9 @@ header nav a{min-height:44px!important;display:inline-flex!important;align-items
 /* Filter chips on /tools/: the label stays the same size, the box grows to 44. */
 button.tf-chip{min-height:44px!important;min-width:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
 button.tf-more{min-height:44px!important;display:inline-flex!important;align-items:center!important}
+
+/* Short desktop nav labels ("الدورات", "المتحف") measured 40 and 42px wide.
+   The row is desktop-only (a burger takes over below 1280), so the floor lives there. */
+@media (min-width:1280px){
+  header.nv .nv-links a:not(.cta):not(.lang){min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+}
