@@ -59,3 +59,7 @@ html[data-theme=light] .nwx-btn,html[data-theme=light] button[type=submit],html[
 html[data-theme=light] input[type=email],html[data-theme=light] input[type=password],html[data-theme=light] input[type=text]{
   background:#fffdf8;color:#16213a;border-color:#d9cfb8}
 html[data-theme=light] input[type=email]::placeholder,html[data-theme=light] input[type=password]::placeholder{color:#5f6676}
+
+/* gold buttons: dark ink on the bright dark-theme gold, paper ink on the deep light-theme gold */
+:root{--btn-ink:#1a1206}
+html[data-theme=light]{--btn-ink:#f6f1e6}
