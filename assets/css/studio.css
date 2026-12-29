@@ -62,3 +62,9 @@
 /* light theme: the studio floor stays dark, so the hero title must stay paper ink */
 html[data-theme=light] .st-hero h1,html[data-theme=light] .st-hero .st-kicker{color:#f4f1e8}
 html[data-theme=light] .st-hero p{color:#c8cfdc}
+
+/* light theme: the floor stays dark, so these gold and grey ramps must stay light (main's rule:
+   dark panel -> light gold, paper panel -> dark gold) */
+html[data-theme=light] .st-node .st-app,html[data-theme=light] .st-node .st-go,html[data-theme=light] .st-foot .st-tag,
+html[data-theme=light] .st-hero a[href$="services/"]{color:#e8c876!important}
+html[data-theme=light] .st-node span.st-desc,html[data-theme=light] .st-foot p{color:#93a1b8}
