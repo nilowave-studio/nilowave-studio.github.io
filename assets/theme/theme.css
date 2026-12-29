@@ -63,7 +63,3 @@ html[data-theme=light] input[type=email]::placeholder,html[data-theme=light] inp
 /* gold buttons: dark ink on the bright dark-theme gold, paper ink on the deep light-theme gold */
 :root{--btn-ink:#1a1206}
 html[data-theme=light]{--btn-ink:#f6f1e6}
-
-/* light: buttons and pills that keep a gold fill need paper ink (navy-on-deep-gold was 2.8) */
-html[data-theme=light] .btn,html[data-theme=light] .btn span,html[data-theme=light] .a,html[data-theme=light] .b,
-html[data-theme=light] #pr_btn,html[data-theme=light] #pp_print,html[data-theme=light] #cph,html[data-theme=light] #cpt{color:#f6f1e6}
