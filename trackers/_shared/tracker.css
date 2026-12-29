@@ -174,5 +174,5 @@ ul.list{list-style:none;margin:0;padding:0}
    visitor sees a working product instead of an empty screen */
 .entry.example{opacity:.92;border:1px dashed var(--line,#d9cfb8)}
 .entry.example .ex-badge{display:inline-block;margin-inline-start:.5rem;padding:.1rem .45rem;border-radius:999px;
-  font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;opacity:.9}
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;opacity:.9}
 .entry.example .btn[disabled]{opacity:.55;cursor:default}
