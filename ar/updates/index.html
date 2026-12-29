@@ -847,6 +847,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .f-badges img.f-badge-sm{height:17px}
 }
 @media (max-width:420px){.store-links{gap:.35rem!important}.store-links a{padding:.5rem .7rem!important;letter-spacing:.06em!important}}
+
+/* light theme: this page pins its own gold and ink ramps; on paper they read as 1.98 and 2.83 */
+html[data-theme=light]{--gold:#755a12;--gold-soft:#6b4f10;--white:#1c2742;--ink:#f6f1e6}
+
+/* light: the updates list is paper; these lines were reading 1.98 and 2.83 */
+html[data-theme=light] #updates .up-date,html[data-theme=light] #updates .up-date em,html[data-theme=light] #updates li em{color:#6b4f10}
+html[data-theme=light] #updates strong{color:#1c2742}
+html[data-theme=light] #updates li,html[data-theme=light] #updates li *{opacity:1!important}
 </style>
 
   </div>
