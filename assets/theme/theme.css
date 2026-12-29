@@ -55,7 +55,7 @@ html[data-theme=light]:root{--nile:#2a6472}
 
 /* light: gold-fill controls keep light text; text fields become paper fields (a translucent navy
    fill over cream left both navy-on-mid and cream-on-mid short of AA) */
-html[data-theme=light] .nwx-btn,html[data-theme=light] button[type=submit]{color:#f6f1e6}
+html[data-theme=light] .nwx-btn,html[data-theme=light] button[type=submit],html[data-theme=light] .btn{color:#f6f1e6}
 html[data-theme=light] input[type=email],html[data-theme=light] input[type=password],html[data-theme=light] input[type=text]{
   background:#fffdf8;color:#16213a;border-color:#d9cfb8}
 html[data-theme=light] input[type=email]::placeholder,html[data-theme=light] input[type=password]::placeholder{color:#5f6676}
