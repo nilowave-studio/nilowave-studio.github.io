@@ -312,7 +312,7 @@ body.has-install .main{padding-bottom:calc(164px + env(safe-area-inset-bottom,0p
 .nh-tag{color:var(--mute);max-width:620px;margin:0 auto 22px;line-height:1.9;font-size:15px}
 .nh-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
 .nh-btn{display:inline-block;font:inherit;font-weight:700;font-size:14px;padding:11px 26px;border-radius:2rem;transition:transform .25s,background .25s,border-color .25s,color .25s}
-.nh-gold{background:var(--gold);color:#0c1522}
+.nh-gold{background:var(--gold);color:#0c1522!important}
 .nh-gold:hover{background:var(--gold2);transform:translateY(-2px);color:#0c1522}
 .nh-ghost{border:1px solid color-mix(in srgb,var(--mute) 40%,transparent);color:var(--text)}
 .nh-ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
