@@ -71,6 +71,7 @@
     '[data-theme="light"] .nv-nilo{color:#8a6a28}' +
     '[data-theme="light"] .nvn-big{color:#6d5219}' +
     '[data-theme="light"] .nvn-k{color:#5f4410}' +
+    '[data-theme="light"] .nvn-sub{opacity:1}' +
     '@media(max-width:420px){.nv-nilo{max-width:19rem;gap:.7rem}.nv-nilo svg{width:44px;height:102px}}';
 
   function style() {
