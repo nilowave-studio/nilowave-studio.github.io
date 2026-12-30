@@ -290,3 +290,7 @@ footer.nf{content-visibility:visible;contain-intrinsic-size:none}
 
 /* light mode: the root below the last block must be the page colour, not navy */
 html[data-theme=light]{background:#f6f1e6}
+
+/* light mode: the fade behind the NiloBot pill (nav.css, <1440px only) was navy,
+   which read as a dark band under a cream footer. Same fade, page colour. */
+html[data-theme=light] body.nvbot-on .nvbot::before{background:linear-gradient(180deg,rgba(246,241,230,0) 0%,rgba(246,241,230,.82) 55%,rgba(246,241,230,.98) 100%)}
