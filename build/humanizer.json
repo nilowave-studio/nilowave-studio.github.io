@@ -196,6 +196,7 @@
   "21bb4cfc9a522b21": {
    "at": "2026-12-30T10:04:23Z",
    "by": "humanizer pass",
+   "reason": "technical term: seamless pattern, standard industry vocabulary",
    "text": "Nile Motifs: 22 Original Egyptian Ornaments and 6 Seamless Patterns"
   },
   "22f2107c2aee77f1": {
@@ -720,6 +721,12 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Greeting cards, paper lanterns, banners and gift tags. Print, cut and send."
   },
+  "8fdb11516c8efe04": {
+   "at": "2026-12-30T18:46:34Z",
+   "by": "humanizer pass",
+   "reason": "sentence reviewed: em-dash replaced with a comma, same meaning, reads as spoken",
+   "text": "\"Distinctive enough that people choose us, honest enough that they come back.\""
+  },
   "9047cd61611967c7": {
    "at": "2026-12-30T10:10:53Z",
    "by": "humanizer pass",
@@ -1203,6 +1210,7 @@
   "ef8eaff8188c1214": {
    "at": "2026-12-30T12:37:24Z",
    "by": "humanizer pass",
+   "reason": "brand wordmark: em-dash is deliberate typography in the lockup, not prose",
    "text": "Nilowave — Digital Products Studio"
   },
   "ef9846fb07bfc064": {
