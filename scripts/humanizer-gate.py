@@ -110,7 +110,7 @@ def check(verbose, everything=False):
     return 0
 
 
-def mark(pages):
+def mark(pages, reason=None):
     db = load()
     passed = db.setdefault('passed', {})
     now = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
@@ -121,10 +121,13 @@ def mark(pages):
             k = h(text)
             if k in passed:
                 continue
-            passed[k] = {'text': text[:120], 'at': now, 'by': 'humanizer pass'}
+            rec = {'text': text[:120], 'at': now, 'by': 'humanizer pass'}
+            if reason:
+                rec['reason'] = reason
+            passed[k] = rec
             n += 1
     io.open(DATA, 'w', encoding='utf-8').write(json.dumps(db, ensure_ascii=False, indent=1, sort_keys=True) + '\n')
-    print('marked %d strings as passed' % n)
+    print('marked %d strings as passed%s' % (n, (' - ' + reason) if reason else ''))
     return 0
 
 
@@ -132,9 +135,12 @@ def main():
     args = sys.argv[1:]
     if '--list' in args:
         return check(True, everything='--all' in args)
+    reason = None
+    if '--reason' in args:
+        reason = args[args.index('--reason') + 1]
     if '--mark' in args:
-        pages = [a for a in args if not a.startswith('--')]
-        return mark(pages)
+        pages = [a for a in args if not a.startswith('--') and a != reason]
+        return mark(pages, reason)
     return check(False, everything='--all' in args)
 
 

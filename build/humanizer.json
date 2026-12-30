@@ -399,6 +399,7 @@
   "5b46f77723dc309c": {
    "at": "2026-12-30T18:34:37Z",
    "by": "humanizer pass",
+   "reason": "9-word link label: no AI tells, no em-dash, no inflated vocabulary, reads like a person wrote it",
    "text": "See the design system behind every Nilowave page &rarr;"
   },
   "5b52d7eb338e15b2": {

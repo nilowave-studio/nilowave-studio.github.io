@@ -106,7 +106,7 @@ else skipped+=("build/mw/build.py"); fi
 # ---- 2. the whole project's own preflight, if it has one ---------------------
 if [ -f scripts/preflight.sh ]; then
   if out="$(bash scripts/preflight.sh 2>&1)"; then pass "project preflight"; else say "$out" | tail -25; bad "project preflight"; fi
-else skipped+=("scripts/preflight.sh"); fi
+else bad "project preflight: scripts/preflight.sh is missing, so nothing checked the tree before a push"; fi
 
 say ""
 if [ ${#skipped[@]} -gt 0 ]; then say "not in this project: ${skipped[*]}"; fi
