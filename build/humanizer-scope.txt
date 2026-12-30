@@ -131,3 +131,4 @@ trackers/youtube/index.html
 trust/index.html
 updates/index.html
 utm/index.html
+tools/hieroglyph-name/kit/index.html

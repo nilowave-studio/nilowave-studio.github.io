@@ -1,0 +1,81 @@
+name,signs,transliteration,gardiner_codes,sign_names_en,sign_names_ar,name_ar,signs_ar,transliteration_ar,gardiner_ar
+Mohamed,4,m·h·m·d,G17 O4 G17 D46,owl; reed shelter; owl; hand,بومة; مأوى; بومة; يد,محمد,4,m·ḥ·m·d,G17 V28 G17 D46
+Ahmed,4,ꜣ·h·m·d,G1 O4 G17 D46,vulture; reed shelter; owl; hand,نسر; مأوى; بومة; يد,أحمد,4,ꜣ·ḥ·m·d,G1 V28 G17 D46
+Mahmoud,5,m·h·m·w·d,G17 O4 G17 G43 D46,owl; reed shelter; owl; quail chick; hand,بومة; مأوى; بومة; كتكوت السمان; يد,محمود,5,m·ḥ·m·w·d,G17 V28 G17 G43 D46
+Mostafa,5,m·s·t·f·ꜣ,G17 S29 X1 I9 G1,owl; folded cloth; bread loaf; horned viper; vulture,بومة; قماش; رغيف; أفعى; نسر,مصطفى,5,m·s·t·f·j,G17 S29 X1 I9 M17
+Youssef,4,y·w·s·f,M17M17 G43 S29 I9,double reed; quail chick; folded cloth; horned viper,بوصتان; كتكوت السمان; قماش; أفعى,يوسف,4,y·w·s·f,M17M17 G43 S29 I9
+Karim,4,k·r·j·m,V31 D21 M17 G17,basket; mouth; reed; owl,سلة; فم; بوص; بومة,كريم,4,k·r·y·m,V31 D21 M17M17 G17
+Omar,3,w·m·r,G43 G17 D21,quail chick; owl; mouth,كتكوت السمان; بومة; فم,عمر,3,ꜥ·m·r,D36 G17 D21
+Ali,3,ꜣ·r·j,G1 D21 M17,vulture; mouth; reed,نسر; فم; بوص,علي,3,ꜥ·r·y,D36 D21 M17M17
+Hassan,3,h·s·n,O4 S29 N35,reed shelter; folded cloth; water,مأوى; قماش; ماء,حسن,3,ḥ·s·n,V28 S29 N35
+Hussein,4,h·s·j·n,O4 S29 M17 N35,reed shelter; folded cloth; reed; water,مأوى; قماش; بوص; ماء,حسين,4,ḥ·s·y·n,V28 S29 M17M17 N35
+Ibrahim,6,j·b·r·h·j·m,M17 D58 D21 O4 M17 G17,reed; foot; mouth; reed shelter; reed; owl,بوص; قدم; فم; مأوى; بوص; بومة,إبراهيم,6,ꜣ·b·r·h·y·m,G1 D58 D21 O4 M17M17 G17
+Khaled,3,ḫ·r·d,Aa1 D21 D46,placenta; mouth; hand,مشيمة; فم; يد,خالد,3,ḫ·r·d,Aa1 D21 D46
+Tarek,3,t·r·k,X1 D21 V31,bread loaf; mouth; basket,رغيف; فم; سلة,طارق,3,t·r·q,X1 D21 N29
+Sherif,4,š·r·j·f,N37 D21 M17 I9,pool; mouth; reed; horned viper,بركة; فم; بوص; أفعى,شريف,4,š·r·y·f,N37 D21 M17M17 I9
+Amr,3,ꜣ·m·r,G1 G17 D21,vulture; owl; mouth,نسر; بومة; فم,عمرو,4,ꜥ·m·r·w,D36 G17 D21 G43
+Wael,2,w·r,G43 D21,quail chick; mouth,كتكوت السمان; فم,وائل,3,w·j·r,G43 M17 D21
+Hany,3,h·n·y,O4 N35 M17M17,reed shelter; water; double reed,مأوى; ماء; بوصتان,هاني,3,h·n·y,O4 N35 M17M17
+Tamer,3,t·m·r,X1 G17 D21,bread loaf; owl; mouth,رغيف; بومة; فم,تامر,3,t·m·r,X1 G17 D21
+Islam,4,j·s·r·m,M17 S29 D21 G17,reed; folded cloth; mouth; owl,بوص; قماش; فم; بومة,إسلام,4,ꜣ·s·r·m,G1 S29 D21 G17
+Ramadan,4,r·m·d·n,D21 G17 D46 N35,mouth; owl; hand; water,فم; بومة; يد; ماء,رمضان,4,r·m·d·n,D21 G17 D46 N35
+Sayed,3,s·y·d,S29 M17M17 D46,folded cloth; double reed; hand,قماش; بوصتان; يد,سيد,3,s·y·d,S29 M17M17 D46
+Ayman,4,ꜣ·y·m·n,G1 M17M17 G17 N35,vulture; double reed; owl; water,نسر; بوصتان; بومة; ماء,أيمن,4,ꜣ·y·m·n,G1 M17M17 G17 N35
+Hesham,3,h·š·m,O4 N37 G17,reed shelter; pool; owl,مأوى; بركة; بومة,هشام,3,h·š·m,O4 N37 G17
+Ashraf,4,ꜣ·š·r·f,G1 N37 D21 I9,vulture; pool; mouth; horned viper,نسر; بركة; فم; أفعى,أشرف,4,ꜣ·š·r·f,G1 N37 D21 I9
+Nader,3,n·d·r,N35 D46 D21,water; hand; mouth,ماء; يد; فم,نادر,3,n·d·r,N35 D46 D21
+Sameh,3,s·m·h,S29 G17 O4,folded cloth; owl; reed shelter,قماش; بومة; مأوى,سامح,3,s·m·ḥ,S29 G17 V28
+Magdy,4,m·g·d·y,G17 W11 D46 M17M17,owl; jar stand; hand; double reed,بومة; حامل جرة; يد; بوصتان,مجدي,4,m·g·d·y,G17 W11 D46 M17M17
+Ramy,3,r·m·y,D21 G17 M17M17,mouth; owl; double reed,فم; بومة; بوصتان,رامي,3,r·m·y,D21 G17 M17M17
+Bassem,3,b·s·m,D58 S29 G17,foot; folded cloth; owl,قدم; قماش; بومة,باسم,3,b·s·m,D58 S29 G17
+Emad,3,j·m·d,M17 G17 D46,reed; owl; hand,بوص; بومة; يد,عماد,3,ꜥ·m·d,D36 G17 D46
+Fady,3,f·d·y,I9 D46 M17M17,horned viper; hand; double reed,أفعى; يد; بوصتان,فادي,3,f·d·y,I9 D46 M17M17
+Mina,4,m·j·n·ꜣ,G17 M17 N35 G1,owl; reed; water; vulture,بومة; بوص; ماء; نسر,مينا,4,m·y·n·ꜣ,G17 M17M17 N35 G1
+Bishoy,4,b·j·š·y,D58 M17 N37 M17M17,foot; reed; pool; double reed,قدم; بوص; بركة; بوصتان,بيشوي,5,b·y·š·w·y,D58 M17M17 N37 G43 M17M17
+Girgis,6,g·j·r·g·j·s,W11 M17 D21 W11 M17 S29,jar stand; reed; mouth; jar stand; reed; folded cloth,حامل جرة; بوص; فم; حامل جرة; بوص; قماش,جرجس,4,g·r·g·s,W11 D21 W11 S29
+Nabil,4,n·b·j·r,N35 D58 M17 D21,water; foot; reed; mouth,ماء; قدم; بوص; فم,نبيل,4,n·b·y·r,N35 D58 M17M17 D21
+Salah,3,s·r·h,S29 D21 O4,folded cloth; mouth; reed shelter,قماش; فم; مأوى,صلاح,3,s·r·ḥ,S29 D21 V28
+Fathy,3,f·ṯ·y,I9 V13 M17M17,horned viper; tether; double reed,أفعى; حبل; بوصتان,فتحي,4,f·t·ḥ·y,I9 X1 V28 M17M17
+Adel,3,ꜣ·d·r,G1 D46 D21,vulture; hand; mouth,نسر; يد; فم,عادل,3,ꜥ·d·r,D36 D46 D21
+Samir,4,s·m·j·r,S29 G17 M17 D21,folded cloth; owl; reed; mouth,قماش; بومة; بوص; فم,سمير,4,s·m·y·r,S29 G17 M17M17 D21
+Farid,4,f·r·j·d,I9 D21 M17 D46,horned viper; mouth; reed; hand,أفعى; فم; بوص; يد,فريد,4,f·r·y·d,I9 D21 M17M17 D46
+Zaki,3,s·k·j,S29 V31 M17,folded cloth; basket; reed,قماش; سلة; بوص,زكي,3,s·k·y,S29 V31 M17M17
+Rashad,3,r·š·d,D21 N37 D46,mouth; pool; hand,فم; بركة; يد,رشاد,3,r·š·d,D21 N37 D46
+Gamal,3,g·m·r,W11 G17 D21,jar stand; owl; mouth,حامل جرة; بومة; فم,جمال,3,g·m·r,W11 G17 D21
+Hatem,3,h·t·m,O4 X1 G17,reed shelter; bread loaf; owl,مأوى; رغيف; بومة,حاتم,3,ḥ·t·m,V28 X1 G17
+Osama,4,w·s·m·ꜣ,G43 S29 G17 G1,quail chick; folded cloth; owl; vulture,كتكوت السمان; قماش; بومة; نسر,أسامة,4,ꜣ·s·m·t,G1 S29 G17 X1
+Ehab,3,j·h·b,M17 O4 D58,reed; reed shelter; foot,بوص; مأوى; قدم,إيهاب,4,ꜣ·y·h·b,G1 M17M17 O4 D58
+Waleed,4,w·r·j·d,G43 D21 M17 D46,quail chick; mouth; reed; hand,كتكوت السمان; فم; بوص; يد,وليد,4,w·r·y·d,G43 D21 M17M17 D46
+Yasser,3,y·s·r,M17M17 S29 D21,double reed; folded cloth; mouth,بوصتان; قماش; فم,ياسر,3,y·s·r,M17M17 S29 D21
+Abdelrahman,7,ꜣ·b·d·r·h·m·n,G1 D58 D46 D21 O4 G17 N35,vulture; foot; hand; mouth; reed shelter; owl; water,نسر; قدم; يد; فم; مأوى; بومة; ماء,عبدالرحمن,7,ꜥ·b·d·r·ḥ·m·n,D36 D58 D46 D21 V28 G17 N35
+Abdallah,5,ꜣ·b·d·r·h,G1 D58 D46 D21 O4,vulture; foot; hand; mouth; reed shelter,نسر; قدم; يد; فم; مأوى,عبدالله,5,ꜥ·b·d·r·h,D36 D58 D46 D21 O4
+Mariam,4,m·r·j·m,G17 D21 M17 G17,owl; mouth; reed; owl,بومة; فم; بوص; بومة,مريم,4,m·r·y·m,G17 D21 M17M17 G17
+Fatma,4,f·t·m·ꜣ,I9 X1 G17 G1,horned viper; bread loaf; owl; vulture,أفعى; رغيف; بومة; نسر,فاطمة,4,f·t·m·t,I9 X1 G17 X1
+Aya,3,ꜣ·y·ꜣ,G1 M17M17 G1,vulture; double reed; vulture,نسر; بوصتان; نسر,آية,3,ꜣ·y·t,G1 M17M17 X1
+Nour,3,n·w·r,N35 G43 D21,water; quail chick; mouth,ماء; كتكوت السمان; فم,نور,3,n·w·r,N35 G43 D21
+Salma,4,s·r·m·ꜣ,S29 D21 G17 G1,folded cloth; mouth; owl; vulture,قماش; فم; بومة; نسر,سلمى,4,s·r·m·j,S29 D21 G17 M17
+Yasmin,5,y·s·m·j·n,M17M17 S29 G17 M17 N35,double reed; folded cloth; owl; reed; water,بوصتان; قماش; بومة; بوص; ماء,ياسمين,5,y·s·m·y·n,M17M17 S29 G17 M17M17 N35
+Dina,4,d·j·n·ꜣ,D46 M17 N35 G1,hand; reed; water; vulture,يد; بوص; ماء; نسر,دينا,4,d·y·n·ꜣ,D46 M17M17 N35 G1
+Heba,3,h·b·ꜣ,O4 D58 G1,reed shelter; foot; vulture,مأوى; قدم; نسر,هبة,3,h·b·t,O4 D58 X1
+Rania,4,r·n·j·ꜣ,D21 N35 M17 G1,mouth; water; reed; vulture,فم; ماء; بوص; نسر,رانيا,4,r·n·y·ꜣ,D21 N35 M17M17 G1
+Sara,3,s·r·ꜣ,S29 D21 G1,folded cloth; mouth; vulture,قماش; فم; نسر,سارة,3,s·r·t,S29 D21 X1
+Mona,3,m·n·ꜣ,G17 N35 G1,owl; water; vulture,بومة; ماء; نسر,منى,3,m·n·j,G17 N35 M17
+Doaa,2,d·ꜣ,D46 G1,hand; vulture,يد; نسر,دعاء,3,d·ꜥ·ꜣ,D46 D36 G1
+Shaimaa,5,š·ꜣ·j·m·ꜣ,N37 G1 M17 G17 G1,pool; vulture; reed; owl; vulture,بركة; نسر; بوص; بومة; نسر,شيماء,4,š·y·m·ꜣ,N37 M17M17 G17 G1
+Reem,3,r·j·m,D21 M17 G17,mouth; reed; owl,فم; بوص; بومة,ريم,3,r·y·m,D21 M17M17 G17
+Nada,3,n·d·ꜣ,N35 D46 G1,water; hand; vulture,ماء; يد; نسر,ندى,3,n·d·j,N35 D46 M17
+Farida,5,f·r·j·d·ꜣ,I9 D21 M17 D46 G1,horned viper; mouth; reed; hand; vulture,أفعى; فم; بوص; يد; نسر,فريدة,5,f·r·y·d·t,I9 D21 M17M17 D46 X1
+Layla,4,r·y·r·ꜣ,D21 M17M17 D21 G1,mouth; double reed; mouth; vulture,فم; بوصتان; فم; نسر,ليلى,4,r·y·r·j,D21 M17M17 D21 M17
+Hana,3,h·n·ꜣ,O4 N35 G1,reed shelter; water; vulture,مأوى; ماء; نسر,هنا,3,h·n·ꜣ,O4 N35 G1
+Menna,3,m·n·ꜣ,G17 N35 G1,owl; water; vulture,بومة; ماء; نسر,منة,3,m·n·t,G17 N35 X1
+Esraa,4,j·s·r·ꜣ,M17 S29 D21 G1,reed; folded cloth; mouth; vulture,بوص; قماش; فم; نسر,إسراء,4,ꜣ·s·r·ꜣ,G1 S29 D21 G1
+Alaa,3,ꜣ·r·ꜣ,G1 D21 G1,vulture; mouth; vulture,نسر; فم; نسر,علاء,3,ꜥ·r·ꜣ,D36 D21 G1
+Amira,5,ꜣ·m·j·r·ꜣ,G1 G17 M17 D21 G1,vulture; owl; reed; mouth; vulture,نسر; بومة; بوص; فم; نسر,أميرة,5,ꜣ·m·y·r·t,G1 G17 M17M17 D21 X1
+Ghada,3,g·d·ꜣ,W11 D46 G1,jar stand; hand; vulture,حامل جرة; يد; نسر,غادة,3,g·d·t,W11 D46 X1
+Nesma,4,n·s·m·ꜣ,N35 S29 G17 G1,water; folded cloth; owl; vulture,ماء; قماش; بومة; نسر,نسما,4,n·s·m·ꜣ,N35 S29 G17 G1
+Rana,3,r·n·ꜣ,D21 N35 G1,mouth; water; vulture,فم; ماء; نسر,رنا,3,r·n·ꜣ,D21 N35 G1
+Hala,3,h·r·ꜣ,O4 D21 G1,reed shelter; mouth; vulture,مأوى; فم; نسر,هالة,3,h·r·t,O4 D21 X1
+Iman,3,j·m·n,M17 G17 N35,reed; owl; water,بوص; بومة; ماء,إيمان,4,ꜣ·y·m·n,G1 M17M17 G17 N35
+Ola,3,w·r·ꜣ,G43 D21 G1,quail chick; mouth; vulture,كتكوت السمان; فم; نسر,علا,3,ꜥ·r·ꜣ,D36 D21 G1
+Sahar,3,s·h·r,S29 O4 D21,folded cloth; reed shelter; mouth,قماش; مأوى; فم,سحر,3,s·ḥ·r,S29 V28 D21
+Soha,3,s·h·ꜣ,S29 O4 G1,folded cloth; reed shelter; vulture,قماش; مأوى; نسر,سها,3,s·h·ꜣ,S29 O4 G1
