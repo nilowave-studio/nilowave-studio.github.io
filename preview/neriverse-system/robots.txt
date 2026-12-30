@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://nilowave.pages.dev/preview/neriverse-system/sitemap.xml
