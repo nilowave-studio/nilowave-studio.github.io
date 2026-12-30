@@ -12,6 +12,9 @@
 
 # Arabic pages moved under /ar/ (Dec 30): the Arabic product page and the five Arabic stories.
 # Old URLs first, so links from outside never break.
+/en/nilo-freelance/  /nilo-freelance/  301
+/en/nilo-freelance  /nilo-freelance/  301
+/en/nilo-freelance/index.html  /nilo-freelance/  301
 /products/nilo-freelance/ /ar/products/nilo-freelance/ 301
 /products/nilo-freelance/index.html /ar/products/nilo-freelance/ 301
 /stories/ahhotep/ /ar/stories/ahhotep/ 301
