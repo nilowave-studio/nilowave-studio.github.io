@@ -31,13 +31,24 @@
     btnNext.disabled = n >= TOTAL;
     var leaving = (img.getAttribute("src") && window.NwMotion) ? NwMotion.snap(img) : null;
     var next = url(n);
-    /* First paint: the page already shows this image, so setting src again would
-       ask the server for the file it is currently displaying. */
-    if (img.getAttribute("src") === next && img.complete && img.naturalWidth) {
-      if (lamp) lamp.hide();
-      img.alt = document.querySelector(".rd-title").textContent + ", page " + n;
-      if (msg) msg.textContent = "";
-      setTimeout(function () { preload(n + 1); }, 900);
+    /* First paint: the page already points at this image. Re-assigning src asks
+       the server for the file a second time, and if it is still in flight it can
+       cancel the first request. Wait for the one already running instead. */
+    if (img.getAttribute("src") === next) {
+      if (img.complete && img.naturalWidth) {
+        if (lamp) lamp.hide();
+        img.alt = document.querySelector(".rd-title").textContent + ", page " + n;
+        if (msg) msg.textContent = "";
+        setTimeout(function () { preload(n + 1); }, 900);
+        return;
+      }
+      img.onload = function () {
+        img.onload = null;
+        if (lamp) lamp.hide();
+        img.alt = document.querySelector(".rd-title").textContent + ", page " + n;
+        if (msg) msg.textContent = "";
+        setTimeout(function () { preload(n + 1); }, 900);
+      };
       return;
     }
     if (lamp) lamp.show(0, "Loading page " + n + "…");
