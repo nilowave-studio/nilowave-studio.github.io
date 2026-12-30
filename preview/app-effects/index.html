@@ -21,9 +21,9 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(1.8rem,4vw,2.6rem)
 .cap b{color:var(--ink);font-weight:600}
 /* --- the effects, lifted from assets/css/app-fx.css on the fx-previews branch --- */
 .nfx-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
-.nfx-shimmer{position:absolute;top:-40%;left:0;width:42%;height:180%;transform:rotate(14deg) translateX(-160%);
-  background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,240,205,.16) 30%,rgba(255,252,240,.55) 50%,rgba(255,240,205,.16) 70%,rgba(255,255,255,0) 100%);
-  filter:blur(7px);mix-blend-mode:screen;will-change:transform;animation:none}
+.nfx-shimmer{position:absolute;top:-40%;left:0;width:58%;height:180%;transform:rotate(14deg) translateX(-160%);
+  background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,246,222,.05) 18%,rgba(255,244,214,.16) 34%,rgba(255,250,235,.34) 50%,rgba(255,244,214,.16) 66%,rgba(255,246,222,.05) 82%,rgba(255,255,255,0) 100%);
+  filter:blur(10px);mix-blend-mode:screen;will-change:transform;animation:none}
 .nfx-go .nfx-shimmer{animation:nfx-sweep 2.6s cubic-bezier(.4,0,.6,1) infinite}
 @keyframes nfx-sweep{0%{transform:rotate(14deg) translateX(-160%)}60%,100%{transform:rotate(14deg) translateX(430%)}}
 .nfx-spark{position:absolute;border-radius:50%;opacity:0;will-change:transform,opacity;
