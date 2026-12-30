@@ -289,6 +289,12 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Skill ZIPs + PDF · AR"
   },
+  "27080ee384f4b6ac": {
+   "at": "2026-12-30T22:54:47Z",
+   "by": "humanizer pass",
+   "reason": "licence row label on the kit page; it names a file that is now inside the product",
+   "text": "80 names · 8 pages · PDF"
+  },
   "29d4d2705ad494f8": {
    "at": "2026-12-30T10:10:53Z",
    "by": "humanizer pass",
@@ -1027,6 +1033,12 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "The app runs from your device after the first visit. Nothing you type leaves it: the only thing the app sends is the opt"
   },
+  "966894141e2e52cb": {
+   "at": "2026-12-30T22:54:47Z",
+   "by": "humanizer pass",
+   "reason": "licence row label on the kit page; it names a file that is now inside the product",
+   "text": "24 files · vector, one page each"
+  },
   "969a25631a991816": {
    "at": "2026-12-30T20:06:17Z",
    "by": "humanizer pass",
@@ -1062,6 +1074,12 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "The full catalog is on Gumroad and Payhip. Same products, same prices."
+  },
+  "9b7639876504481a": {
+   "at": "2026-12-30T22:54:47Z",
+   "by": "humanizer pass",
+   "reason": "licence row label on the kit page; it names a file that is now inside the product",
+   "text": "14 files · transparent"
   },
   "9c6054dfc72f845e": {
    "at": "2026-12-30T10:10:53Z",
@@ -1746,6 +1764,12 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Write your name in hieroglyphs &#8594;"
+  },
+  "f830307b9ffe8eab": {
+   "at": "2026-12-30T22:54:47Z",
+   "by": "humanizer pass",
+   "reason": "licence row label on the kit page; it names a file that is now inside the product",
+   "text": "what you may sell, what you may not"
   },
   "f86f8b2353fb7468": {
    "at": "2026-12-30T10:04:23Z",
