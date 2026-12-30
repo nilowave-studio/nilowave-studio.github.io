@@ -287,3 +287,6 @@ footer.nf a:focus-visible,footer.nf button:focus-visible{outline:2px solid var(-
 /* the older rule above kept the footer out of layout until it scrolled in; the
    v3 footer is short enough to paint normally, and its height is real */
 footer.nf{content-visibility:visible;contain-intrinsic-size:none}
+
+/* light mode: the root below the last block must be the page colour, not navy */
+html[data-theme=light]{background:#f6f1e6}

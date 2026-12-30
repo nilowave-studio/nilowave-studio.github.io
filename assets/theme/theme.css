@@ -63,3 +63,7 @@ html[data-theme=light] input[type=email]::placeholder,html[data-theme=light] inp
 /* gold buttons: dark ink on the bright dark-theme gold, paper ink on the deep light-theme gold */
 :root{--btn-ink:#1a1206}
 html[data-theme=light]{--btn-ink:#f6f1e6}
+
+/* the root keeps the page colour in light mode: below the last block the html
+   background was still navy, which read as a dark strip under a cream footer */
+html[data-theme=light]{background:#f6f1e6}
