@@ -55,7 +55,12 @@ function blobAt(sha, rel) {
 }
 function visibleText(html) {
   if (html === null) return null;
+  // The header and the footer are shared chrome: the same markup on every page. A
+  // commit that only rewrites them changes nothing a reader came to this URL for, so
+  // it must not restamp 180 pages with one timestamp. Page-specific content decides.
   return html.replace(/<head[\s\S]*?<\/head>/i, '')
+    .replace(/<header[\s\S]*?<\/header>/gi, ' ')
+    .replace(/<footer[\s\S]*?<\/footer>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, '')
     .replace(/<script[\s\S]*?<\/script>/gi, '')
     .replace(/<!--[\s\S]*?-->/g, '')
