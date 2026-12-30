@@ -17,3 +17,26 @@
 /.chrome/*
   X-Robots-Tag: noindex
   Cache-Control: no-store
+
+# NERIVERSE preview paths that live inside this tree: retired content, never indexed.
+# Broad on purpose: any path under these prefixes, in any language, at any depth.
+/preview/neriverse*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/preview/neriverse
+  X-Robots-Tag: noindex, nofollow, noarchive
+/preview/neriverse/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/preview/neriverse-system
+  X-Robots-Tag: noindex, nofollow, noarchive
+/preview/neriverse-system/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/preview/nrv*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/preview/nrv
+  X-Robots-Tag: noindex, nofollow, noarchive
+/preview/nrv/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/preview/micro-neriverse
+  X-Robots-Tag: noindex, nofollow, noarchive
+/preview/micro-neriverse/*
+  X-Robots-Tag: noindex, nofollow, noarchive
