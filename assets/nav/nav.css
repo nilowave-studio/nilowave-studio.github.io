@@ -327,3 +327,7 @@ footer .nw-ver button{padding-block:12px;margin-block:-12px}
 /* light theme, desktop bar (1280+): the install link sat on gold #c9a24b over cream paper = 2.13.
    Scoped above 1280 so the burger sheet, which keeps its dark panel, is untouched. */
 @media(min-width:1440px){html[data-theme=light] header.nv .nv-links a.nw-inst{color:#755a12}}
+/* the install bar sits 24px above the foot on desktop, but install.js reserved only
+   its height + 12 - so the last 12px of the page sat under the bar. Reserve the
+   offset too, and the page end clears it exactly. */
+@media(min-width:1440px){body.nw-banner-on{padding-bottom:calc(var(--nw-banner-h,0px) + 12px)!important}}
