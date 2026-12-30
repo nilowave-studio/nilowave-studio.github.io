@@ -1,3 +1,18 @@
+# Arabic pages moved under /ar/ (Dec 30): the Arabic product page and the five Arabic stories.
+# Old URLs first, so links from outside never break.
+/products/nilo-freelance/ /ar/products/nilo-freelance/ 301
+/products/nilo-freelance/index.html /ar/products/nilo-freelance/ 301
+/stories/ahhotep/ /ar/stories/ahhotep/ 301
+/stories/ahhotep/index.html /ar/stories/ahhotep/ 301
+/stories/ahmose/ /ar/stories/ahmose/ 301
+/stories/ahmose/index.html /ar/stories/ahmose/ 301
+/stories/hatshepsut/ /ar/stories/hatshepsut/ 301
+/stories/hatshepsut/index.html /ar/stories/hatshepsut/ 301
+/stories/khaemwaset/ /ar/stories/khaemwaset/ 301
+/stories/khaemwaset/index.html /ar/stories/khaemwaset/ 301
+/stories/sinuhe/ /ar/stories/sinuhe/ 301
+/stories/sinuhe/index.html /ar/stories/sinuhe/ 301
+
 # the Egyptian Line preview became a real product page (Dec 23)
 /ar/egyptian-line/*  /ar/products/egyptian-line/  301
 /ar/products/egyptian-line/egyptian-line  /ar/products/egyptian-line/  301
@@ -10,11 +25,11 @@
 /preview/app-starter/ /products/app-starter-kit/ 301
 /preview/app-starter /products/app-starter-kit/ 301
 # stories: the old build linked to /stories/stories/<slug> (a folder inside the folder)
-/stories/stories/hatshepsut.html /stories/hatshepsut/ 301
-/stories/hatshepsut-punt/ /stories/hatshepsut/ 301
-/stories/hatshepsut-punt /stories/hatshepsut/ 301
-/stories/hatshepsut.html /stories/hatshepsut/ 301
-/stories/stories/* /stories/:splat 301
+/stories/stories/hatshepsut.html /ar/stories/hatshepsut/ 301
+/stories/hatshepsut-punt/ /ar/stories/hatshepsut/ 301
+/stories/hatshepsut-punt /ar/stories/hatshepsut/ 301
+/stories/hatshepsut.html /ar/stories/hatshepsut/ 301
+/stories/stories/* /ar/stories/:splat 301
 /products/ /catalog/ 301
 /products/index.html /catalog/ 301
 /ar/products/ /ar/catalog/ 301
@@ -30,8 +45,6 @@
 /ar/products/claude-workbook-ar/index.html /ar/products/claude-workbook/ 301
 /tools/egypt-map/ /ar/tools/egypt-map/ 301
 /tools/egypt-map/index.html /ar/tools/egypt-map/ 301
-/ar/products/nilo-freelance/ /ar/nilo-freelance/ 301
-/ar/products/nilo-freelance/index.html /ar/nilo-freelance/ 301
 
 # the app pages moved: English now sits at the root, Arabic under /ar/
 /en/nilo-cars/ /nilo-cars/ 301
