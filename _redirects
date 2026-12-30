@@ -1,3 +1,15 @@
+# NERIVERSE preview stubs leave the Nilowave tree (Dec 30). A real 301, not a
+# page with JavaScript in it: if the rule ever stops, the path is a 404 and not
+# old content. The files themselves are gone from this repo.
+/preview/neriverse-system/ https://neriverse.com/ 301
+/preview/neriverse-system/index.html https://neriverse.com/ 301
+/preview/neriverse-system/en/ https://neriverse.com/en/ 301
+/preview/neriverse-system/en/index.html https://neriverse.com/en/ 301
+/preview/neriverse-system/es/ https://neriverse.com/es/ 301
+/preview/neriverse-system/es/index.html https://neriverse.com/es/ 301
+/preview/neriverse-system/fr/ https://neriverse.com/fr/ 301
+/preview/neriverse-system/fr/index.html https://neriverse.com/fr/ 301
+
 # Arabic pages moved under /ar/ (Dec 30): the Arabic product page and the five Arabic stories.
 # Old URLs first, so links from outside never break.
 /products/nilo-freelance/ /ar/products/nilo-freelance/ 301
