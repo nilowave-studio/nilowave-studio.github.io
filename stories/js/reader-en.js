@@ -31,6 +31,15 @@
     btnNext.disabled = n >= TOTAL;
     var leaving = (img.getAttribute("src") && window.NwMotion) ? NwMotion.snap(img) : null;
     var next = url(n);
+    /* First paint: the page already shows this image, so setting src again would
+       ask the server for the file it is currently displaying. */
+    if (img.getAttribute("src") === next && img.complete && img.naturalWidth) {
+      if (lamp) lamp.hide();
+      img.alt = document.querySelector(".rd-title").textContent + ", page " + n;
+      if (msg) msg.textContent = "";
+      setTimeout(function () { preload(n + 1); }, 900);
+      return;
+    }
     if (lamp) lamp.show(0, "Loading page " + n + "…");
     /* One request per page, not two: the visible image is the one that loads, and
        the turn runs when it is decoded. A separate Image() probe asked the server
@@ -42,7 +51,7 @@
       if (msg) msg.textContent = "";
       var dur = 0;
       if (leaving) dur = NwMotion.turn(stageEl, leaving, img, n < from ? "prev" : "next");
-      setTimeout(function () { preload(n + 1); preload(n - 1); }, dur);
+      setTimeout(function () { preload(n + 1); preload(n - 1); }, dur + 900);
     };
     img.onerror = function () {
       img.onload = null; img.onerror = null;
