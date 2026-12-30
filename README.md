@@ -56,6 +56,15 @@ a same-origin frame, and framing a mirror page ends with the browser refusing th
 
 ### Known gap: the mirror is behind the repo on two app directories
 
+> **Decision (30 Dec 2026): the mirror gets retired, not fixed.** `nilowave.pages.dev` on
+> Cloudflare Pages is the site: it answers `server: cloudflare`, every push appears there in
+> under a minute, every canonical points at it, no domain resolves to GitHub Pages, and no page
+> links to `nilowave-studio.github.io`. The mirror is a stale copy nobody reaches. Retiring it
+> needs repo admin (Settings → Pages → Unpublish); the deploy token returns 403 on
+> `POST /pages/builds`. Until it is gone nothing is added to it, and `mirror-drift` is no longer
+> in `gate.checks` — a check for a host that should not exist teaches people to ignore red.
+> The measurement below stays as the record.
+
 Measured on 27 December 2026. `/nilo-freelance/` and `/nilo-finishes/` on
 `nilowave-studio.github.io` do not update. They are not a copy of the site and they are not a
 backup: they are old pages that still answer 200.
