@@ -26,3 +26,9 @@
   X-Robots-Tag: noindex, nofollow, noarchive
 /preview/micro-neriverse*
   X-Robots-Tag: noindex, nofollow, noarchive
+
+# Design-system reference pages: internal, for us, not for visitors.
+/design/system/*
+  X-Robots-Tag: noindex, follow
+/ar/design/system/*
+  X-Robots-Tag: noindex, follow
