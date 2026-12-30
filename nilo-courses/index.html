@@ -107,7 +107,18 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Free short courses you can finish and keep">
 <meta name="twitter:description" content="Free short courses with a short video and the key steps for every lesson. Tick them off and print your completion certificate.">
-<link rel="stylesheet" href="/assets/css/tap-44.css?v=22"><script src="/assets/js/img-fallback.js?v=1" defer></script></head>
+<link rel="stylesheet" href="/assets/css/tap-44.css?v=22"><script src="/assets/js/img-fallback.js?v=1" defer></script><style>
+/* Nilo Courses hero — ink reveal, once on load. Decoration only; the veil removes itself and leaves the panel finished. */
+.nfx-hero{position:relative;overflow:hidden;isolation:isolate;margin:1.5rem 0 0;padding:clamp(20px,3.6vw,42px);
+ border:1px solid #243049;border-radius:20px;background:linear-gradient(160deg,#111a2e 0%,#0c1522 100%)}
+.nfx-hero>*{position:relative;z-index:2}
+.nfx-veil{position:absolute;inset:0;z-index:3;pointer-events:none;background:#0c1220;
+ -webkit-mask-image:linear-gradient(90deg,#000 0 76%,transparent 100%);mask-image:linear-gradient(90deg,#000 0 76%,transparent 100%);
+ transform:translateX(0);animation:nfx-reveal .55s cubic-bezier(.22,.61,.36,1) both}
+@keyframes nfx-reveal{from{transform:translateX(0)}to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.nfx-veil{display:none}}
+</style>
+</head>
 
 <body class="nv-pad"><div class="wrap">
 <header class="nv">
@@ -134,9 +145,12 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
   </nav>
   <button type="button" class="nv-burger" aria-expanded="false" aria-controls="nv-links" aria-label="Menu"><i></i><i></i><i></i></button>
 </header>
+<section class="nfx-hero">
+<div class="nfx-veil" aria-hidden="true"></div>
 <h1>Nilo Courses: free short courses you can finish and keep</h1>
 <p class="sub">Short video lessons with the key steps written out. Tick them off as you go and print a completion page at the end.</p>
 <p><a class="btn" href="/course/" style="display:inline-block;text-decoration:none">Open Nilo Courses</a></p>
+</section>
 <style>
 .htx{margin:2.4rem 0 0}
 .htx h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(22px,4.6vw,30px);color:#f4f1e8;margin:0 0 .5rem}
