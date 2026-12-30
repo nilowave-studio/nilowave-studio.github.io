@@ -330,4 +330,4 @@ footer .nw-ver button{padding-block:12px;margin-block:-12px}
 /* the install bar sits 24px above the foot on desktop, but install.js reserved only
    its height + 12 - so the last 12px of the page sat under the bar. Reserve the
    offset too, and the page end clears it exactly. */
-@media(min-width:1440px){body.nw-banner-on{padding-bottom:calc(var(--nw-banner-h,0px) + 12px)!important}}
+@media(min-width:768px){body.nw-banner-on{padding-bottom:calc(var(--nw-banner-h,0px) + 24px)!important}}
