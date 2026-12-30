@@ -21,103 +21,104 @@
 @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;src:url(/assets/fonts/ibmplexsansarabic-400-arabic.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;src:url(/assets/fonts/ibmplexsansarabic-600-arabic.woff2) format('woff2');font-display:swap}
 :root{
- --navy:#0c1522; --navy-deep:#0d1626; --panel:#111a2e; --panel-2:#141d33; --line:#243049;
- --gold:#c9a24b; --gold-light:#e8c876; --gold-deep:#9a7b2e; --teal:#3f7d8c;
- --ink:#eae6da; --muted:#9aa3b5; --faint:#6c768a; --paper:#e8d5a3;
- --display:'Cormorant Garamond',Georgia,serif;
- --ui:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
- --ar:'IBM Plex Sans Arabic','Inter',system-ui,sans-serif;
- --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;
- --r-sm:10px;--r-md:14px;--r-lg:20px;--r-pill:999px;
- --shadow:0 18px 48px rgba(0,0,0,.45);
- --maxw:1120px;
+ --ds-navy:#0c1522; --ds-navy-deep:#0d1626; --ds-panel:#111a2e; --ds-panel-2:#141d33; --ds-line:#243049;
+ --ds-gold:#c9a24b; --ds-gold-light:#e8c876; --ds-gold-deep:#9a7b2e; --ds-teal:#3f7d8c;
+ --ds-ink:#eae6da; --ds-muted:#9aa3b5; --ds-faint:#6c768a; --ds-paper:#e8d5a3;
+ --ds-display:'Cormorant Garamond',Georgia,serif;
+ --ds-ui:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+ --ds-ar:'IBM Plex Sans Arabic','Inter',system-ui,sans-serif;
+ --ds-s1:4px;--ds-s2:8px;--ds-s3:12px;--ds-s4:16px;--ds-s5:24px;--ds-s6:32px;--ds-s7:48px;--ds-s8:64px;
+ --ds-r-sm:10px;--ds-r-md:14px;--ds-r-lg:20px;--ds-r-pill:999px;
+ --ds-shadow:0 18px 48px rgba(0,0,0,.45);
+ --ds-maxw:1120px;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--navy);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
-html[lang="ar"] body{font-family:var(--ar);line-height:1.7}
-a{color:var(--gold)}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:var(--s7) var(--s5) var(--s8)}
-header.ds{border-bottom:1px solid var(--line);padding-bottom:var(--s5);margin-bottom:var(--s6)}
-.k{font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin:0 0 var(--s3)}
+body{margin:0;background:var(--ds-navy);color:var(--ds-ink);font-family:var(--ds-ui);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+html[lang="ar"] body{font-family:var(--ds-ar);line-height:1.7}
+a{color:var(--ds-gold)}
+.lt{direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:var(--ds-maxw);margin:0 auto;padding:var(--ds-s7) var(--ds-s5) var(--ds-s8)}
+header.ds{border-bottom:1px solid var(--ds-line);padding-bottom:var(--ds-s5);margin-bottom:var(--ds-s6)}
+.k{font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--ds-gold);margin:0 0 var(--ds-s3)}
 html[lang="ar"] .k{letter-spacing:0;font-size:12.5px}
-h1{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.12;margin:0 0 var(--s3)}
-html[lang="ar"] h1{font-family:var(--ar);font-weight:600;font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1.35}
-.lede{color:var(--muted);max-width:64ch;margin:0;font-size:.97rem}
-h2{font-family:var(--display);font-weight:600;font-size:clamp(1.25rem,2.2vw,1.6rem);margin:var(--s7) 0 var(--s2);padding-top:var(--s4);border-top:1px solid rgba(255,255,255,.07)}
-html[lang="ar"] h2{font-family:var(--ar);font-size:1.25rem}
+h1{font-family:var(--ds-display);font-weight:600;font-size:clamp(1.9rem,4vw,2.9rem);line-height:1.12;margin:0 0 var(--ds-s3)}
+html[lang="ar"] h1{font-family:var(--ds-ar);font-weight:600;font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1.35}
+.lede{color:var(--ds-muted);max-width:64ch;margin:0;font-size:.97rem}
+h2{font-family:var(--ds-display);font-weight:600;font-size:clamp(1.25rem,2.2vw,1.6rem);margin:var(--ds-s7) 0 var(--ds-s2);padding-top:var(--ds-s4);border-top:1px solid rgba(255,255,255,.07)}
+html[lang="ar"] h2{font-family:var(--ds-ar);font-size:1.25rem}
 h2:first-of-type{border-top:0;padding-top:0}
-h3{font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:var(--s5) 0 var(--s2);font-weight:600}
+h3{font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ds-muted);margin:var(--ds-s5) 0 var(--ds-s2);font-weight:600}
 html[lang="ar"] h3{letter-spacing:0;font-size:.95rem}
-.note{color:var(--faint);font-size:.88rem;margin:0 0 var(--s4);max-width:74ch}
-table{width:100%;border-collapse:collapse;margin:var(--s3) 0 var(--s5);font-size:.88rem}
-th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
-th{color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.06em}
+.note{color:var(--ds-faint);font-size:.88rem;margin:0 0 var(--ds-s4);max-width:74ch}
+table{width:100%;border-collapse:collapse;margin:var(--ds-s3) 0 var(--ds-s5);font-size:.88rem}
+th,td{padding:9px 10px;border-bottom:1px solid var(--ds-line);text-align:start;vertical-align:top}
+th{color:var(--ds-muted);font-weight:500;font-size:12px;letter-spacing:.06em}
 html[lang="ar"] th{letter-spacing:0;font-size:12.5px}
-td code{font-family:ui-monospace,Menlo,monospace;font-size:max(12px,.8em);color:var(--paper);direction:ltr;display:inline-block}
-code{font-family:ui-monospace,Menlo,monospace;font-size:max(12px,.84em);background:rgba(255,255,255,.06);padding:.12em .38em;border-radius:5px;color:var(--gold-light);direction:ltr;display:inline-block}
-.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:var(--s3);margin:var(--s4) 0}
-.sw div{border:1px solid rgba(234,230,218,.10);border-radius:var(--r-sm);overflow:hidden;background:var(--navy-deep);display:flex;flex-direction:column}
+td code{font-family:ui-monospace,Menlo,monospace;font-size:max(12px,.8em);color:var(--ds-paper);direction:ltr;display:inline-block}
+code{font-family:ui-monospace,Menlo,monospace;font-size:max(12px,.84em);background:rgba(255,255,255,.06);padding:.12em .38em;border-radius:5px;color:var(--ds-gold-light);direction:ltr;display:inline-block}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:var(--ds-s3);margin:var(--ds-s4) 0}
+.sw div{border:1px solid rgba(234,230,218,.10);border-radius:var(--ds-r-sm);overflow:hidden;background:var(--ds-navy-deep);display:flex;flex-direction:column}
 .sw i{display:block;height:58px;order:1;box-shadow:inset 0 0 0 1px rgba(234,230,218,.28)}
-.sw b{display:block;order:2;font-size:.78rem;font-weight:600;padding:var(--s2) var(--s3) 0}
-.sw span{display:block;order:3;font-size:12px;color:var(--faint);padding:0 var(--s3) var(--s3)}
+.sw b{display:block;order:2;font-size:.78rem;font-weight:600;padding:var(--ds-s2) var(--ds-s3) 0}
+.sw span{display:block;order:3;font-size:12px;color:var(--ds-faint);padding:0 var(--ds-s3) var(--ds-s3)}
 .sw span code{font-family:ui-monospace,Menlo,monospace;font-size:12px;direction:ltr;unicode-bidi:isolate}
-.demo{border:1px solid rgba(255,255,255,.07);border-radius:var(--r-md);padding:var(--s5);background:var(--navy-deep);margin:var(--s3) 0}
-.demo .lbl{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin:0 0 var(--s3)}
+.demo{border:1px solid rgba(255,255,255,.07);border-radius:var(--ds-r-md);padding:var(--ds-s5);background:var(--ds-navy-deep);margin:var(--ds-s3) 0}
+.demo .lbl{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ds-faint);margin:0 0 var(--ds-s3)}
 html[lang="ar"] .demo .lbl{letter-spacing:0;font-size:12px}
-.row{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+.row{display:flex;flex-wrap:wrap;gap:var(--ds-s3);align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--ds-s4)}
 @media(max-width:760px){.grid2{grid-template-columns:1fr}}
-.btn{font-family:var(--ui);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:.72rem 1.5rem;border-radius:var(--r-pill);border:1px solid var(--gold);background:var(--gold);color:#0c1522;text-decoration:none;font-weight:600;display:inline-block}
-html[lang="ar"] .btn{font-family:var(--ar);letter-spacing:0;text-transform:none;font-size:.92rem;padding:.62rem 1.5rem}
-.btn.ghost{background:transparent;color:var(--ink);border-color:rgba(201,162,75,.6)}
-.btn.quiet{background:transparent;color:var(--muted);border-color:var(--line)}
-.chip{display:inline-flex;flex-direction:column;gap:2px;align-items:center;min-width:84px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;text-align:center}
-.chip b{font-family:var(--display);font-size:20px;line-height:1.1;color:var(--gold-light)}
-html[lang="ar"] .chip b{font-family:var(--ar);font-size:18px}
-.chip span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.btn{font-family:var(--ds-ui);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:.72rem 1.5rem;border-radius:var(--ds-r-pill);border:1px solid var(--ds-gold);background:var(--ds-gold);color:#0c1522;text-decoration:none;font-weight:600;display:inline-block}
+html[lang="ar"] .btn{font-family:var(--ds-ar);letter-spacing:0;text-transform:none;font-size:.92rem;padding:.62rem 1.5rem}
+.btn.ghost{background:transparent;color:var(--ds-ink);border-color:rgba(201,162,75,.6)}
+.btn.quiet{background:transparent;color:var(--ds-muted);border-color:var(--ds-line)}
+.chip{display:inline-flex;flex-direction:column;gap:2px;align-items:center;min-width:84px;background:var(--ds-panel);border:1px solid var(--ds-line);border-radius:var(--ds-r-sm);padding:10px 12px;text-align:center}
+.chip b{font-family:var(--ds-display);font-size:20px;line-height:1.1;color:var(--ds-gold-light)}
+html[lang="ar"] .chip b{font-family:var(--ds-ar);font-size:18px}
+.chip span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ds-muted)}
 html[lang="ar"] .chip span{letter-spacing:0;text-transform:none;font-size:12px}
-.card{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:14px}
-.card .ic{flex:0 0 34px;height:34px;border-radius:9px;background:var(--panel-2);border:1px solid var(--line);display:grid;place-items:center;color:var(--gold);font-size:14px}
+.card{display:flex;gap:12px;background:var(--ds-panel);border:1px solid var(--ds-line);border-radius:var(--ds-r-md);padding:14px}
+.card .ic{flex:0 0 34px;height:34px;border-radius:9px;background:var(--ds-panel-2);border:1px solid var(--ds-line);display:grid;place-items:center;color:var(--ds-gold);font-size:14px}
 .card b{display:block;font-size:14.5px;font-weight:600;color:#fff;margin-bottom:3px}
-.card p{margin:0;font-size:13px;color:var(--muted);line-height:1.45}
-details.acc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;margin:0 0 10px}
+.card p{margin:0;font-size:13px;color:var(--ds-muted);line-height:1.45}
+details.acc{background:var(--ds-panel);border:1px solid var(--ds-line);border-radius:var(--ds-r-md);padding:14px 16px;margin:0 0 10px}
 details.acc summary{cursor:pointer;font-weight:600;font-size:14.5px;color:#fff}
-details.acc p{margin:10px 0 0;color:var(--muted);font-size:13.5px}
-.badge{display:inline-block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(201,162,75,.45);color:var(--paper);border-radius:var(--r-pill);padding:3px 10px}
+details.acc p{margin:10px 0 0;color:var(--ds-muted);font-size:13.5px}
+.badge{display:inline-block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(201,162,75,.45);color:var(--ds-paper);border-radius:var(--ds-r-pill);padding:3px 10px}
 html[lang="ar"] .badge{letter-spacing:0;text-transform:none;font-size:12px}
-.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
-.field input{width:100%;background:var(--navy);border:1px solid var(--line);border-radius:var(--r-sm);color:var(--ink);font:inherit;font-size:15px;padding:11px 12px}
+.field label{display:block;font-size:13px;color:var(--ds-muted);margin-bottom:6px}
+.field input{width:100%;background:var(--ds-navy);border:1px solid var(--ds-line);border-radius:var(--ds-r-sm);color:var(--ds-ink);font:inherit;font-size:15px;padding:11px 12px}
 .field.err input{border-color:#e8a87c}
 .field .msg{margin:6px 0 0;font-size:12.5px;color:#e8a87c}
 .tbl{width:100%;border-collapse:collapse;font-size:13.5px}
-.tbl th{font-size:12px;color:var(--muted);text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);letter-spacing:.08em;text-transform:uppercase}
+.tbl th{font-size:12px;color:var(--ds-muted);text-align:start;padding:8px 10px;border-bottom:1px solid var(--ds-line);letter-spacing:.08em;text-transform:uppercase}
 html[lang="ar"] .tbl th{letter-spacing:0;text-transform:none;font-size:12.5px}
 .tbl td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.05)}
 .tbl .num{font-variant-numeric:tabular-nums;direction:ltr;text-align:end}
-.empty{text-align:center;padding:var(--s6) var(--s4);border:1px dashed rgba(201,162,75,.3);border-radius:var(--r-md);color:var(--muted)}
-.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
-.steps{--dot:34px;display:flex;align-items:flex-start;margin:var(--s3) 0 0;padding:var(--s5) var(--s4);border:1px solid rgba(255,255,255,.07);border-radius:var(--r-md);background:var(--panel);overflow-x:auto}
+.empty{text-align:center;padding:var(--ds-s6) var(--ds-s4);border:1px dashed rgba(201,162,75,.3);border-radius:var(--ds-r-md);color:var(--ds-muted)}
+.empty b{display:block;color:var(--ds-ink);font-size:15px;margin-bottom:4px}
+.steps{--dot:34px;display:flex;align-items:flex-start;margin:var(--ds-s3) 0 0;padding:var(--ds-s5) var(--ds-s4);border:1px solid rgba(255,255,255,.07);border-radius:var(--ds-r-md);background:var(--ds-panel);overflow-x:auto}
 .steps .st{position:relative;flex:1 1 0;min-width:120px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 .steps .st::before{content:"";position:absolute;top:calc(var(--dot)/2 - 1px);inset-inline-end:calc(50% + var(--dot)/2);width:calc(100% - var(--dot));height:2px;background:rgba(255,255,255,.08);z-index:0}
 .steps .st:first-child::before{display:none}
-.steps .st.done::before,.steps .st.now::before{background:var(--gold)}
-.steps .dot{position:relative;z-index:1;width:var(--dot);height:var(--dot);border-radius:50%;display:grid;place-items:center;font-size:.82rem;font-weight:600;background:var(--navy-deep);border:1px solid rgba(255,255,255,.1);color:var(--faint);font-variant-numeric:tabular-nums}
-.steps .st.done .dot{background:var(--gold-deep);border-color:var(--gold);color:#0c1522}
-.steps .st.now .dot{background:var(--gold);border-color:var(--gold-light);color:#0c1522;box-shadow:0 0 0 5px rgba(201,162,75,.16)}
-.steps .st b{font-size:.86rem;font-weight:600;color:var(--muted)}
+.steps .st.done::before,.steps .st.now::before{background:var(--ds-gold)}
+.steps .dot{position:relative;z-index:1;width:var(--dot);height:var(--dot);border-radius:50%;display:grid;place-items:center;font-size:.82rem;font-weight:600;background:var(--ds-navy-deep);border:1px solid rgba(255,255,255,.1);color:var(--ds-faint);font-variant-numeric:tabular-nums}
+.steps .st.done .dot{background:var(--ds-gold-deep);border-color:var(--ds-gold);color:#0c1522}
+.steps .st.now .dot{background:var(--ds-gold);border-color:var(--ds-gold-light);color:#0c1522;box-shadow:0 0 0 5px rgba(201,162,75,.16)}
+.steps .st b{font-size:.86rem;font-weight:600;color:var(--ds-muted)}
 .steps .st.now b{color:#fff}
 @media(max-width:560px){.steps{flex-direction:column;gap:12px;overflow:visible}.steps .st{flex-direction:row;align-items:center;text-align:start}.steps .st::before{display:none}}
-ul.rules{list-style:none;padding:0;margin:var(--s4) 0;display:grid;gap:var(--s3)}
-ul.rules li{display:grid;grid-template-columns:28px 1fr;gap:var(--s3);align-items:start;border:1px solid rgba(255,255,255,.07);border-radius:var(--r-sm);padding:var(--s3) var(--s4);background:var(--panel)}
-ul.rules li b{color:var(--gold-light);font-size:.82rem;font-weight:600;padding-top:2px}
-ul.rules li p{margin:0;font-size:.92rem;color:var(--ink)}
+ul.rules{list-style:none;padding:0;margin:var(--ds-s4) 0;display:grid;gap:var(--ds-s3)}
+ul.rules li{display:grid;grid-template-columns:28px 1fr;gap:var(--ds-s3);align-items:start;border:1px solid rgba(255,255,255,.07);border-radius:var(--ds-r-sm);padding:var(--ds-s3) var(--ds-s4);background:var(--ds-panel)}
+ul.rules li b{color:var(--ds-gold-light);font-size:.82rem;font-weight:600;padding-top:2px}
+ul.rules li p{margin:0;font-size:.92rem;color:var(--ds-ink)}
 ul.rules.rp li{grid-template-columns:96px 1fr}
 ul.rules.rp li b{line-height:1.3}
 @media(max-width:560px){ul.rules.rp li{grid-template-columns:1fr;gap:4px}}
 .wrong{color:#e8a87c}.right{color:#9ed8a8}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin:var(--s3) 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--ds-s3);margin:var(--ds-s3) 0}
 @media(max-width:700px){.pair{grid-template-columns:1fr}}
-.pair>div{border:1px solid rgba(255,255,255,.07);border-radius:var(--r-sm);padding:var(--s4);background:var(--panel)}
+.pair>div{border:1px solid rgba(255,255,255,.07);border-radius:var(--ds-r-sm);padding:var(--ds-s4);background:var(--ds-panel)}
 .pair .tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px;font-weight:600}
 html[lang="ar"] .pair .tag{letter-spacing:0;text-transform:none;font-size:12px}
 .ls-bad{letter-spacing:.24em}
@@ -128,15 +129,15 @@ code{unicode-bidi:isolate;direction:ltr}
  .tw{overflow:visible}
  table{font-size:.84rem}
  table thead{display:none}
- table tr{display:block;padding:11px 0;border-bottom:1px solid var(--line)}
+ table tr{display:block;padding:11px 0;border-bottom:1px solid var(--ds-line)}
  table td{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:3px 0;border:0;text-align:start}
- table td::before{content:attr(data-l);color:var(--faint);font-size:max(12px,.7rem);letter-spacing:.07em;flex:0 0 auto}
+ table td::before{content:attr(data-l);color:var(--ds-faint);font-size:max(12px,.7rem);letter-spacing:.07em;flex:0 0 auto}
  table td[data-l=""]::before,table td:not([data-l])::before{content:none}
  table code{overflow-wrap:anywhere}
 }
 td,th{overflow-wrap:anywhere}
-footer.ds{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--line);color:var(--faint);font-size:.8rem}
-footer.ds a{color:var(--muted)}
+footer.ds{margin-top:var(--ds-s7);padding-top:var(--ds-s4);border-top:1px solid var(--ds-line);color:var(--ds-faint);font-size:.8rem}
+footer.ds a{color:var(--ds-muted)}
 </style>
 <link rel="stylesheet" href="/assets/css/tap-44.css?v=22"><script src="/assets/js/img-fallback.js?v=1" defer></script></head><body><style>.swatch-note{max-width:min(1100px,92vw);margin:14px auto 0;padding:10px 14px;border:1px solid rgba(201,162,75,.35);border-radius:8px;font-size:13px;line-height:1.6;color:#c9d0dd;background:rgba(201,162,75,.07)}</style><p class="swatch-note">Colour swatches - values shown as defined, some are intentionally low contrast.</p><div class="wrap">
 <header class="ds">
@@ -146,17 +147,17 @@ footer.ds a{color:var(--muted)}
 </header>
 
 <h2>Colour</h2>
-<p class="note">Eight names carry the palette, declared in vision.css: ink, ink-2, gold, gold-soft, papyrus, nile, mist, white. Four more come from each page's own :root: panel, line, text, mute. A value with no name is used as its raw --kb/--kt token, and that is a gap to close, not a style. The count under each name says how many of the 226 HTML pages declare it themselves.</p>
-<div class="sw"><div><i style="background:#0c1522"></i><b><code dir="ltr">--ink</code></b><span><code dir="ltr">#0c1522</code> · page background</span></div><div><i style="background:#101a30"></i><b><code dir="ltr">--ink-2</code></b><span><code dir="ltr">#101a30</code> · second surface</span></div><div><i style="background:#111a2e"></i><b><code dir="ltr">--panel</code></b><span><code dir="ltr">#111a2e</code> · cards, accordions</span></div><div><i style="background:#141d33"></i><b><code dir="ltr">--kb-141d33</code></b><span><code dir="ltr">#141d33</code> · raised blocks, no name</span></div><div><i style="background:#0d1626"></i><b><code dir="ltr">--kb-0d1626</code></b><span><code dir="ltr">#0d1626</code> · wells, no name</span></div><div><i style="background:#243049"></i><b><code dir="ltr">--line</code></b><span><code dir="ltr">#243049</code> · every 1px hairline</span></div><div><i style="background:#c9a24b"></i><b><code dir="ltr">--gold</code></b><span><code dir="ltr">#c9a24b</code> · the only action colour</span></div><div><i style="background:#a8863c"></i><b><code dir="ltr">--gold-soft</code></b><span><code dir="ltr">#a8863c</code> · quiet gold</span></div><div><i style="background:#e8c876"></i><b><code dir="ltr">--kt-e8c876</code></b><span><code dir="ltr">#e8c876</code> · hover, marks, no name</span></div><div><i style="background:#9a7b2e"></i><b><code dir="ltr">--kt-9a7b2e</code></b><span><code dir="ltr">#9a7b2e</code> · finished steps, no name</span></div><div><i style="background:#3f7d8c"></i><b><code dir="ltr">--nile</code></b><span><code dir="ltr">#3f7d8c</code> · the river</span></div><div><i style="background:#f4f1e8"></i><b><code dir="ltr">--white</code></b><span><code dir="ltr">#f4f1e8</code> · headlines</span></div><div><i style="background:#eae6da"></i><b><code dir="ltr">--text</code></b><span><code dir="ltr">#eae6da</code> · body text</span></div><div><i style="background:#9aa3b5"></i><b><code dir="ltr">--mute</code></b><span><code dir="ltr">#9aa3b5</code> · secondary text</span></div><div><i style="background:#93a1b8"></i><b><code dir="ltr">--mist</code></b><span><code dir="ltr">#93a1b8</code> · tertiary text</span></div><div><i style="background:#6c768a"></i><b><code dir="ltr">--kt-6c768a</code></b><span><code dir="ltr">#6c768a</code> · captions, no name</span></div><div><i style="background:#e8d5a3"></i><b><code dir="ltr">--papyrus</code></b><span><code dir="ltr">#e8d5a3</code> · quotes, notice text</span></div><div><i style="background:#f4ede0"></i><b><code dir="ltr">--cream</code></b><span><code dir="ltr">#f4ede0</code> · rare cream</span></div></div>
-<div class="tw"><table><thead><tr><th>Name</th><th>Value</th><th>Raw token</th><th>Pages</th><th>Used for</th></tr></thead><tbody><tr><td data-l="Name"><code>--ink</code></td><td data-l="Value"><code>#0c1522</code></td><td data-l="Raw token"><code>--kb-0b1220</code></td><td data-l="Pages">199</td><td data-l="Used for">page background</td></tr><tr><td data-l="Name"><code>--ink-2</code></td><td data-l="Value"><code>#101a30</code></td><td data-l="Raw token"><code>--kb-101a30</code></td><td data-l="Pages">141</td><td data-l="Used for">second surface</td></tr><tr><td data-l="Name"><code>--panel</code></td><td data-l="Value"><code>#111a2e</code></td><td data-l="Raw token"><code>--kb-111a2e</code></td><td data-l="Pages">58</td><td data-l="Used for">cards, accordions</td></tr><tr><td data-l="Name"><code>no name</code></td><td data-l="Value"><code>#141d33</code></td><td data-l="Raw token"><code>--kb-141d33</code></td><td data-l="Pages">—</td><td data-l="Used for">icon tiles, raised blocks</td></tr><tr><td data-l="Name"><code>no name</code></td><td data-l="Value"><code>#0d1626</code></td><td data-l="Raw token"><code>--kb-0d1626</code></td><td data-l="Pages">—</td><td data-l="Used for">wells, deep ground</td></tr><tr><td data-l="Name"><code>--line</code></td><td data-l="Value"><code>#243049</code></td><td data-l="Raw token"><code>--kb-243049</code></td><td data-l="Pages">62</td><td data-l="Used for">every 1px hairline</td></tr><tr><td data-l="Name"><code>--gold</code></td><td data-l="Value"><code>#c9a24b</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">205</td><td data-l="Used for">the only action colour</td></tr><tr><td data-l="Name"><code>--gold-soft</code></td><td data-l="Value"><code>#a8863c</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">142</td><td data-l="Used for">quiet gold, borders</td></tr><tr><td data-l="Name"><code>no name</code></td><td data-l="Value"><code>#e8c876</code></td><td data-l="Raw token"><code>--kt-e8c876</code></td><td data-l="Pages">—</td><td data-l="Used for">hover, marks</td></tr><tr><td data-l="Name"><code>no name</code></td><td data-l="Value"><code>#9a7b2e</code></td><td data-l="Raw token"><code>--kt-9a7b2e</code></td><td data-l="Pages">—</td><td data-l="Used for">finished steps</td></tr><tr><td data-l="Name"><code>--nile</code></td><td data-l="Value"><code>#3f7d8c</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">142</td><td data-l="Used for">the river</td></tr><tr><td data-l="Name"><code>--white</code></td><td data-l="Value"><code>#f4f1e8</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">141</td><td data-l="Used for">headlines</td></tr><tr><td data-l="Name"><code>--text</code></td><td data-l="Value"><code>#eae6da</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">58</td><td data-l="Used for">body text</td></tr><tr><td data-l="Name"><code>--mute</code></td><td data-l="Value"><code>#9aa3b5</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">60</td><td data-l="Used for">secondary text</td></tr><tr><td data-l="Name"><code>--mist</code></td><td data-l="Value"><code>#93a1b8</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">143</td><td data-l="Used for">tertiary text</td></tr><tr><td data-l="Name"><code>no name</code></td><td data-l="Value"><code>#6c768a</code></td><td data-l="Raw token"><code>--kt-6c768a</code></td><td data-l="Pages">—</td><td data-l="Used for">captions, notes</td></tr><tr><td data-l="Name"><code>--papyrus</code></td><td data-l="Value"><code>#e8d5a3</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">140</td><td data-l="Used for">quotes, notice text</td></tr><tr><td data-l="Name"><code>--cream</code></td><td data-l="Value"><code>#f4ede0</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">11</td><td data-l="Used for">rare cream</td></tr></tbody></table></div>
+<p class="note">Thirteen names carry the palette. Eight of them — ink, ink-2, gold, gold-soft, papyrus, nile, mist, white — are declared in the theme block inside theme.css and repeated in each page's own :root; four more live only in the page :root — panel, line, text, mute — and the thirteenth, cream, appears on a handful of pages. A value with no name is used as its raw --kb/--kt token, and that is a gap to close, not a style. The count under each name says how many of the 226 HTML pages declare it themselves.</p>
+<div class="sw"><div><i style="background:#0c1522"></i><b><code dir="ltr">--ds-ink</code></b><span><code dir="ltr">#0c1522</code> · page background</span></div><div><i style="background:#101a30"></i><b><code dir="ltr">--ink-2</code></b><span><code dir="ltr">#101a30</code> · second surface</span></div><div><i style="background:#111a2e"></i><b><code dir="ltr">--ds-panel</code></b><span><code dir="ltr">#111a2e</code> · cards, accordions</span></div><div><i style="background:#141d33"></i><b><code dir="ltr">--kb-141d33</code></b><span><code dir="ltr">#141d33</code> · raised blocks, no name</span></div><div><i style="background:#0d1626"></i><b><code dir="ltr">--kb-0d1626</code></b><span><code dir="ltr">#0d1626</code> · wells, no name</span></div><div><i style="background:#243049"></i><b><code dir="ltr">--ds-line</code></b><span><code dir="ltr">#243049</code> · every 1px hairline</span></div><div><i style="background:#c9a24b"></i><b><code dir="ltr">--ds-gold</code></b><span><code dir="ltr">#c9a24b</code> · the only action colour</span></div><div><i style="background:#a8863c"></i><b><code dir="ltr">--gold-soft</code></b><span><code dir="ltr">#a8863c</code> · quiet gold</span></div><div><i style="background:#e8c876"></i><b><code dir="ltr">--kt-e8c876</code></b><span><code dir="ltr">#e8c876</code> · hover, marks, no name</span></div><div><i style="background:#9a7b2e"></i><b><code dir="ltr">--kt-9a7b2e</code></b><span><code dir="ltr">#9a7b2e</code> · finished steps, no name</span></div><div><i style="background:#5f9bab"></i><b><code dir="ltr">--nile</code></b><span><code dir="ltr">#5f9bab</code> · the river</span></div><div><i style="background:#f4f1e8"></i><b><code dir="ltr">--white</code></b><span><code dir="ltr">#f4f1e8</code> · headlines</span></div><div><i style="background:#eae6da"></i><b><code dir="ltr">--text</code></b><span><code dir="ltr">#eae6da</code> · body text</span></div><div><i style="background:#9aa3b5"></i><b><code dir="ltr">--mute</code></b><span><code dir="ltr">#9aa3b5</code> · secondary text</span></div><div><i style="background:#93a1b8"></i><b><code dir="ltr">--mist</code></b><span><code dir="ltr">#93a1b8</code> · tertiary text</span></div><div><i style="background:#6c768a"></i><b><code dir="ltr">--kt-6c768a</code></b><span><code dir="ltr">#6c768a</code> · captions, no name</span></div><div><i style="background:#e8d5a3"></i><b><code dir="ltr">--papyrus</code></b><span><code dir="ltr">#e8d5a3</code> · quotes, notice text</span></div><div><i style="background:#f4ede0"></i><b><code dir="ltr">--cream</code></b><span><code dir="ltr">#f4ede0</code> · rare cream</span></div></div>
+<div class="tw"><table><thead><tr><th>Name</th><th>Value</th><th>Raw token</th><th>Pages</th><th>Used for</th></tr></thead><tbody><tr><td data-l="Name"><code>--ds-ink</code></td><td data-l="Value"><code>#0c1522</code></td><td data-l="Raw token"><code>--kb-0b1220</code></td><td data-l="Pages">199</td><td data-l="Used for">page background</td></tr><tr><td data-l="Name"><code>--ink-2</code></td><td data-l="Value"><code>#101a30</code></td><td data-l="Raw token"><code>--kb-101a30</code></td><td data-l="Pages">141</td><td data-l="Used for">second surface</td></tr><tr><td data-l="Name"><code>--ds-panel</code></td><td data-l="Value"><code>#111a2e</code></td><td data-l="Raw token"><code>--kb-111a2e</code></td><td data-l="Pages">58</td><td data-l="Used for">cards, accordions</td></tr><tr><td data-l="Name"><code>no name</code></td><td data-l="Value"><code>#141d33</code></td><td data-l="Raw token"><code>--kb-141d33</code></td><td data-l="Pages">—</td><td data-l="Used for">icon tiles, raised blocks</td></tr><tr><td data-l="Name"><code>no name</code></td><td data-l="Value"><code>#0d1626</code></td><td data-l="Raw token"><code>--kb-0d1626</code></td><td data-l="Pages">—</td><td data-l="Used for">wells, deep ground</td></tr><tr><td data-l="Name"><code>--ds-line</code></td><td data-l="Value"><code>#243049</code></td><td data-l="Raw token"><code>--kb-243049</code></td><td data-l="Pages">62</td><td data-l="Used for">every 1px hairline</td></tr><tr><td data-l="Name"><code>--ds-gold</code></td><td data-l="Value"><code>#c9a24b</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">205</td><td data-l="Used for">the only action colour</td></tr><tr><td data-l="Name"><code>--gold-soft</code></td><td data-l="Value"><code>#a8863c</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">142</td><td data-l="Used for">quiet gold, borders</td></tr><tr><td data-l="Name"><code>no name</code></td><td data-l="Value"><code>#e8c876</code></td><td data-l="Raw token"><code>--kt-e8c876</code></td><td data-l="Pages">—</td><td data-l="Used for">hover, marks</td></tr><tr><td data-l="Name"><code>no name</code></td><td data-l="Value"><code>#9a7b2e</code></td><td data-l="Raw token"><code>--kt-9a7b2e</code></td><td data-l="Pages">—</td><td data-l="Used for">finished steps</td></tr><tr><td data-l="Name"><code>--nile</code></td><td data-l="Value"><code>#5f9bab</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">—</td><td data-l="Used for">the river · theme.css sets it for every page: #5f9bab dark, #2a6472 light</td></tr><tr><td data-l="Name"><code>--white</code></td><td data-l="Value"><code>#f4f1e8</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">141</td><td data-l="Used for">headlines</td></tr><tr><td data-l="Name"><code>--text</code></td><td data-l="Value"><code>#eae6da</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">58</td><td data-l="Used for">body text</td></tr><tr><td data-l="Name"><code>--mute</code></td><td data-l="Value"><code>#9aa3b5</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">60</td><td data-l="Used for">secondary text</td></tr><tr><td data-l="Name"><code>--mist</code></td><td data-l="Value"><code>#93a1b8</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">143</td><td data-l="Used for">tertiary text</td></tr><tr><td data-l="Name"><code>no name</code></td><td data-l="Value"><code>#6c768a</code></td><td data-l="Raw token"><code>--kt-6c768a</code></td><td data-l="Pages">—</td><td data-l="Used for">captions, notes</td></tr><tr><td data-l="Name"><code>--papyrus</code></td><td data-l="Value"><code>#e8d5a3</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">140</td><td data-l="Used for">quotes, notice text</td></tr><tr><td data-l="Name"><code>--cream</code></td><td data-l="Value"><code>#f4ede0</code></td><td data-l="Raw token"><code>—</code></td><td data-l="Pages">11</td><td data-l="Used for">rare cream</td></tr></tbody></table></div>
 
 <h2>Type</h2>
-<div class="tw"><table><thead><tr><th>Role</th><th>Face</th><th>Size / line-height</th><th>Where</th></tr></thead><tbody><tr><td data-l="Role">Page h1</td><td data-l="Face">Cormorant Garamond 600, then the Arabic face</td><td data-l="Size / line-height"><code>38px / 41.8px</code></td><td data-l="Where">the one h1 on the page</td></tr><tr><td data-l="Role">Section h2</td><td data-l="Face">Cormorant Garamond 600, then the Arabic face</td><td data-l="Size / line-height"><code>25px / 30px</code></td><td data-l="Where">every section title</td></tr><tr><td data-l="Role">Body</td><td data-l="Face">Inter 400, then the Arabic face</td><td data-l="Size / line-height"><code>16px / 24px</code></td><td data-l="Where">everything you read</td></tr><tr><td data-l="Role">Button</td><td data-l="Face">Inter 600</td><td data-l="Size / line-height"><code>16px / 24px</code></td><td data-l="Where">every action</td></tr><tr><td data-l="Role">Footer, small</td><td data-l="Face">Inter 400</td><td data-l="Size / line-height"><code>12px / 18px English · 13.6px / 20.4px Arabic</code></td><td data-l="Where">footer and captions</td></tr></tbody></table></div>
-<div class="demo"><p class="lbl">Cormorant Garamond · display</p><p style="font-family:var(--display);font-size:2rem;margin:0;color:#fff">From the land of the Nile</p></div>
-<div class="demo"><p class="lbl">IBM Plex Sans Arabic · every Arabic line</p><p style="font-family:var(--ar);font-size:1.1rem;direction:rtl;text-align:right;margin:0;color:#fff">Clients, projects, quotes and invoices, hours and money in one quiet place.</p></div>
+<div class="tw"><table><thead><tr><th>Role</th><th>Face</th><th>Size / line-height</th><th>Where</th></tr></thead><tbody><tr><td data-l="Role">Page h1</td><td data-l="Face">Cormorant Garamond 600, then the Arabic face</td><td data-l="Size / line-height"><code>clamp(3rem,8vw,5.6rem)</code> — fluid</td><td data-l="Where">the one h1 on the page: 89.6px at 1280 on the home page, 51.2px on /club/, 32px on /apps/; a fixed 38px on 33 of 181 pages</td></tr><tr><td data-l="Role">Section h2</td><td data-l="Face">Cormorant Garamond 600, then the Arabic face</td><td data-l="Size / line-height"><code>25px / 30px</code></td><td data-l="Where">every section title</td></tr><tr><td data-l="Role">Body</td><td data-l="Face">Inter 400, then the Arabic face</td><td data-l="Size / line-height"><code>16px / 24px</code></td><td data-l="Where">everything you read</td></tr><tr><td data-l="Role">Button</td><td data-l="Face">Inter 600</td><td data-l="Size / line-height"><code>16px / 24px</code></td><td data-l="Where">every action</td></tr><tr><td data-l="Role">Footer, small</td><td data-l="Face">Inter 400</td><td data-l="Size / line-height"><code>12px / 18px English · 13.6px / 20.4px Arabic</code></td><td data-l="Where">footer and captions</td></tr></tbody></table></div>
+<div class="demo"><p class="lbl">Cormorant Garamond · display</p><p style="font-family:var(--ds-display);font-size:2rem;margin:0;color:#fff">From the land of the Nile</p></div>
+<div class="demo"><p class="lbl">IBM Plex Sans Arabic · every Arabic line</p><p style="font-family:var(--ds-ar);font-size:1.1rem;direction:rtl;text-align:right;margin:0;color:#fff">Clients, projects, quotes and invoices, hours and money in one quiet place.</p></div>
 
 <h2>Space and shape</h2>
-<div class="tw"><table><thead><tr><th>Value</th><th>Numbers</th><th>Where it comes from</th></tr></thead><tbody><tr><td data-l="Value">Content width</td><td data-l="Numbers">min(1100px, 92vw)</td><td data-l="Where it comes from">the page and the footer, measured</td></tr><tr><td data-l="Value">Radius</td><td data-l="Numbers">14 · 10 · 9 · 6 · 3 · 2px, 999px pill, 50% dots</td><td data-l="Where it comes from">every radius on the page, measured</td></tr><tr><td data-l="Value">Border</td><td data-l="Numbers">1px #243049 on cards</td><td data-l="Where it comes from">--line</td></tr><tr><td data-l="Value">Gaps</td><td data-l="Numbers">10 · 12 · 14px in card rows</td><td data-l="Where it comes from">measured on the page</td></tr><tr><td data-l="Value">Type floor</td><td data-l="Numbers">nothing under 12px; 13.6px for Arabic small</td><td data-l="Where it comes from">measured</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>Value</th><th>Numbers</th><th>Where it comes from</th></tr></thead><tbody><tr><td data-l="Value">Content width</td><td data-l="Numbers">min(1100px, 92vw)</td><td data-l="Where it comes from">the page and the footer, measured</td></tr><tr><td data-l="Value">Radius</td><td data-l="Numbers">14 · 10 · 9 · 6 · 3 · 2px, 999px pill, 50% dots</td><td data-l="Where it comes from">every radius on the page, measured</td></tr><tr><td data-l="Value">Border</td><td data-l="Numbers">1px #243049 on cards</td><td data-l="Where it comes from">--ds-line</td></tr><tr><td data-l="Value">Gaps</td><td data-l="Numbers">10 · 12 · 14px in card rows</td><td data-l="Where it comes from">measured on the page</td></tr><tr><td data-l="Value">Type floor</td><td data-l="Numbers">nothing under 12px; 13.6px for Arabic small</td><td data-l="Where it comes from">measured</td></tr></tbody></table></div>
 
 <h2>Components</h2>
 <div class="demo"><p class="lbl">Buttons</p><div class="row"><a class="btn" href="#">Open the app</a><a class="btn ghost" href="#">See how it works</a><a class="btn quiet" href="#">Cancel</a></div></div>
@@ -173,12 +174,12 @@ footer.ds a{color:var(--muted)}
 <p class="note">These are the rules that stop an Arabic page from being an English page with Arabic words poured into it. They are not style advice: each one is a defect that has already shipped once.</p>
 <ul class="rules"><li><b>1</b><p><strong>Set the direction on the element, not the stylesheet.</strong> dir="rtl" on the page or the block, with lang="ar" next to it. A stylesheet that assumes one direction breaks the moment a block is reused.</p></li><li><b>2</b><p><strong>Logical properties only.</strong> margin-inline-start, padding-inline, inset-inline-end, text-align:start. Any left/right that survives a flip is a bug waiting for the Arabic page.</p></li><li><b>3</b><p><strong>Mirror what points, not what is.</strong> An arrow, a chevron, a progress bar and a back button flip. A logo, a photograph and a number do not.</p></li><li><b>4</b><p><strong>Numbers.</strong> Prices and money in Latin digits ($12), counts and years in Arabic-Indic (٦ منتجات, ٢٠٢٦). Any Latin amount inside an Arabic line sits in its own isolated span.</p></li><li><b>5</b><p><strong>No Latin word inside an Arabic line.</strong> A brand name keeps its own line or its own element. A glued "لـ" at the end of a Latin word is not a translation.</p></li><li><b>6</b><p><strong>No letter-spacing and no text-transform on Arabic.</strong> Both break the joins between letters. Line-height 1.5–1.7 for Arabic, never the Latin 1.2.</p></li><li><b>7</b><p><strong>The Latin face leads and the Arabic face sits right behind it.</strong> Cormorant Garamond, then IBM Plex Sans Arabic, then Georgia, serif. The Latin brand name keeps its Latin face and every Arabic letter lands on Plex, measured on the live page.</p></li><li><b>8</b><p><strong>The twin ships in the same commit.</strong> An English page that changed without its Arabic twin is unfinished work, not published work.</p></li></ul>
 <div class="pair">
-  <div><p class="tag wrong">✕ Wrong · Letter-spacing on Arabic</p><p style="margin:0;font-family:var(--ar);direction:rtl" class="ls-bad">إعلان تشويقي · ٢٧ ثانية</p></div>
-  <div><p class="tag right">✓ Right · Letter-spacing on Arabic</p><p style="margin:0;font-family:var(--ar);direction:rtl">إعلان تشويقي · ٢٧ ثانية</p></div>
+  <div><p class="tag wrong">✕ Wrong · Letter-spacing on Arabic</p><p style="margin:0;font-family:var(--ds-ar);direction:rtl" class="ls-bad">إعلان تشويقي · ٢٧ ثانية</p></div>
+  <div><p class="tag right">✓ Right · Letter-spacing on Arabic</p><p style="margin:0;font-family:var(--ds-ar);direction:rtl">إعلان تشويقي · ٢٧ ثانية</p></div>
 </div>
 <div class="pair">
-  <div><p class="tag wrong">✕ Wrong · Money inside an Arabic line</p><p style="margin:0;font-family:var(--ar);direction:rtl">الفاتورة (1,440.00 EGP) متأخرة، والتانية ٤٠٠٠ جنيه</p></div>
-  <div><p class="tag right">✓ Right · Money inside an Arabic line</p><p style="margin:0;font-family:var(--ar);direction:rtl">الفاتورة <span dir="ltr" style="unicode-bidi:isolate">(EGP 1,440.00)</span> متأخرة، والتانية <span dir="ltr" style="unicode-bidi:isolate">4,000.00</span> جنيه</p></div>
+  <div><p class="tag wrong">✕ Wrong · Money inside an Arabic line</p><p style="margin:0;font-family:var(--ds-ar);direction:rtl">الفاتورة (1,440.00 EGP) متأخرة، والتانية ٤٠٠٠ جنيه</p></div>
+  <div><p class="tag right">✓ Right · Money inside an Arabic line</p><p style="margin:0;font-family:var(--ds-ar);direction:rtl">الفاتورة <span dir="ltr" style="unicode-bidi:isolate">(EGP 1,440.00)</span> متأخرة، والتانية <span dir="ltr" style="unicode-bidi:isolate">4,000.00</span> جنيه</p></div>
 </div>
 
 <h2>No repetition</h2>
@@ -203,4 +204,5 @@ footer.ds a{color:var(--muted)}
 </tbody></table></div>
 
 <footer class="ds">Nilowave · design file v2 · 30 December 2026 · the craft rules for artwork are in <a href="/design/">the craft guide</a></footer>
-</div></body></html>
+</div><script>document.querySelectorAll(".sw > div").forEach(function(d){var c=d.querySelector("span code"),i=d.querySelector("i");if(c&&i){var v=c.textContent.trim();if(/^#[0-9a-f]{6}$/i.test(v))i.style.background=v;}});</script>
+</body></html>
