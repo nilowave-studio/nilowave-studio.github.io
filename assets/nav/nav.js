@@ -47,6 +47,15 @@ if(next!==at){at=next;document.documentElement.classList.toggle("nv-foot",at)}}
 function soon(){check();clearTimeout(t);t=setTimeout(check,150)}
 addEventListener("scroll",soon,{passive:true});addEventListener("resize",soon);addEventListener("load",soon);check();})();
 
+/* the install bar also steps aside while the newsletter block is on screen, so
+   the two never sit on top of each other at any width. */
+(function(){var n=document.querySelector(".nws");if(!n)return;var at=false;
+function check(){var vh=window.innerHeight||0;var r=n.getBoundingClientRect();
+var next=r.top<vh-40 && r.bottom>40;
+if(next!==at){at=next;document.documentElement.classList.toggle("nv-news",at)}}
+function soon(){check()}
+addEventListener("scroll",soon,{passive:true});addEventListener("resize",soon);addEventListener("load",soon);check();})();
+
 /* the install banner steps out of the way while the museum wall is on screen:
    the wall's promise is the price of every piece, so nothing may sit over a
    plaque. Same asymmetric threshold as the footer fade, so it cannot flicker. */
