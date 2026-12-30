@@ -1,4 +1,5 @@
 # Nilowave checks, run by scripts/gate.sh. Format: name|command (exit 0 = pass).
+address|python3 scripts/address-check.py
 conflict-markers|! grep -rq '^<<<<<<< ' --include=*.html --include=*.js --include=*.json --include=*.css --exclude-dir=.git .
 structured-data|node scripts/check-jsonld.mjs --require-github
 type-floor|node scripts/check-type-floor.mjs
