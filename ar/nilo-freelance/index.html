@@ -43,6 +43,49 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
 .btn{display:inline-block;margin-top:12px;background:var(--gold);color:var(--btn-ink,#0c1522);border:0;border-radius:999px;padding:11px 22px;font:inherit;font-weight:600;cursor:pointer}
 .box{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;white-space:pre-wrap;word-break:break-word}
 .note{margin-top:16px;font-size:12px;color:var(--kt-6c768a)}
+
+
+
+
+
+/* four blocks: facts, cards, vault, install steps + the two demo videos */
+.nfs-title{margin:26px 0 0;font-family:"Cormorant Garamond","IBM Plex Sans Arabic",Georgia,serif;font-size:25px;line-height:1.2;font-weight:600;color:#fff;text-align:center}
+.nfs-title::after{content:"";display:block;width:64px;height:3px;margin:.55rem auto 0;border-radius:2px;background:linear-gradient(90deg,transparent,#c9a24b,transparent)}
+.nfs-facts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0 0}
+.nfs-fact{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 6px;text-align:center}
+.nfs-fact b{display:block;font-family:"Cormorant Garamond","IBM Plex Sans Arabic",Georgia,serif;font-size:20px;line-height:1.1;color:#E8C876;font-weight:600}
+.nfs-fact span{display:block;margin-top:3px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.nfs-cards{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0 0}
+.nfs-card{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.nfs-card .ic{flex:0 0 34px;height:34px;border-radius:9px;background:#141d33;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold)}
+.nfs-card h2{margin:0 0 3px;font-family:Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:14.5px;font-weight:600;color:#fff;line-height:1.35}
+.nfs-card h2::after{display:none}
+.nfs-card p{margin:0;font-size:13px;color:var(--mute);line-height:1.45}
+.nfs-privacy{margin:18px 0 0;background:#141d33;border:1px solid #9a7b2e;border-radius:20px;padding:18px}
+.nfs-privacy .k{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0}
+.nfs-privacy h2{margin:6px 0 8px;font-family:"Cormorant Garamond","IBM Plex Sans Arabic",Georgia,serif;font-size:23px;line-height:1.2;font-weight:600;color:#fff}
+.nfs-privacy h2::after,.nfs-steps h2::after{margin:.55rem 0 0}
+.nfs-privacy p{margin:0;font-size:13.5px;color:var(--mute)}
+.nfs-privacy p+p{margin-top:8px}
+.nfs-privacy .only{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);font-size:12.5px}
+.nfs-steps{margin:18px 0 26px}
+.nfs-steps h2{margin:0 0 10px;font-family:Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.nfs-step{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.nfs-step:first-of-type{border-top:0}
+.nfs-step .n{flex:0 0 26px;height:26px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:12.5px;font-weight:600}
+.nfs-step b{display:block;font-size:13.5px;color:#fff;font-weight:600}
+.nfs-step span{font-size:12.5px;color:var(--mute)}
+.nfs-note{margin:14px 0 0;font-size:12px;color:var(--mute)}
+/* Arabic: no letter-spacing on Arabic script, it breaks the joins */
+html[lang="ar"] .nfs-fact span,html[lang="ar"] .nfs-steps h2,html[lang="ar"] .nfs-privacy .k{letter-spacing:0;text-transform:none}
+html[lang="ar"] .nfs-fact span{font-size:11.5px}
+html[lang="ar"] .nfs-steps h2{font-size:13px}
+@media(max-width:420px){
+  .nfs-facts{grid-template-columns:repeat(2,1fr)}
+
+
+/* nfs-orphan-fix: at phone width the facts go full-width, one per row, never a centred orphan */
+@media(max-width:420px){.nfs-facts{grid-template-columns:1fr!important}}
 </style><link rel="stylesheet" href="/assets/nav/nav.css?v=25">
 <link rel="stylesheet" href="/assets/footer/footer.css?v=4">
   <link rel="stylesheet" href="/assets/css/vision.css?v=10">
@@ -149,7 +192,14 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
   </nav>
   <button type="button" class="nv-burger" aria-expanded="false" aria-controls="nv-links" aria-label="القائمة"><i></i><i></i><i></i></button>
 </header>
-<h1><span dir="ltr" style="white-space:nowrap">Nilo Freelance:</span> كل شغل المستقل في تطبيق واحد</h1><p class="sub">عملاء ومشروعات وعروض أسعار وفواتير، وساعات ومال في مكان واحد. مجاني، يعمل دون إنترنت، بلا حساب، وبياناتك تبقى على جهازك.</p><p><a class="btn" href="/nilo-freelance/" style="display:inline-block;text-decoration:none">افتح <span dir="ltr" style="white-space:nowrap">Nilo Freelance</span></a></p><h2 class="nfs-title">إيه اللي التطبيق بيعمله</h2><section class="nfs-cards" aria-label="إيه اللي بيعمله">
+<h1><span dir="ltr" style="white-space:nowrap">Nilo Freelance:</span> كل شغل المستقل في تطبيق واحد</h1><p class="sub">عملاء ومشروعات وعروض أسعار وفواتير، وساعات ومال في مكان واحد. مجاني، يعمل دون إنترنت، بلا حساب، وبياناتك تبقى على جهازك.</p><p><a class="btn" href="/nilo-freelance/" style="display:inline-block;text-decoration:none">افتح <span dir="ltr" style="white-space:nowrap">Nilo Freelance</span></a></p><section class="nfs-facts" data-mobile="C" aria-label="نايلو فريلانس في سطور">
+  <div class="nfs-fact"><b>$0</b><span>مجاني</span></div>
+  <div class="nfs-fact"><b>١٢</b><span>لغة</span></div>
+  <div class="nfs-fact"><b>٤٠+</b><span>عملة</span></div>
+  <div class="nfs-fact"><b>٠</b><span>حساب</span></div>
+  <div class="nfs-fact"><b>&#10003;</b><span>أوفلاين</span></div>
+</section>
+<h2 class="nfs-title">إيه اللي التطبيق بيعمله</h2><section class="nfs-cards" aria-label="إيه اللي بيعمله">
   <div class="nfs-card">
     <div class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><path d="M16 5.5h4.5M16 9h3M16 12.5h4.5"/></svg></div>
     <div><h2>العملاء والمشروعات</h2><p>قائمة واحدة بعملة كل عميل وسعره بالساعة وميزانيته، ومشروع لكل عمل تقبله.</p></div>
@@ -162,6 +212,18 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
     <div class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div>
     <div><h2>الساعات والمال</h2><p>شغّل مؤقتًا أو أضف الساعات يدويًا، وحط غير المفوتر منها في فاتورة بضغطة، وشوف الدخل والمصروفات وتقدير الضريبة.</p></div>
   </div>
+</section>
+<section class="nfs-privacy">
+  <p class="k">الخزنة</p>
+  <h2>شغل عملائك يبقى على جهازك</h2>
+  <p>ضع عبارة مرور ويحفظ التطبيق كل شيء خلفها: بلا حساب، بلا مزامنة، ولا شيء تسجّل فيه.</p>
+  <p class="only">الشيء الوحيد الذي يرسله التطبيق هو تحديث الأسعار الاختياري عند الضغط على &laquo;تحديث الأسعار أونلاين&raquo;. العملاء والفواتير والساعات لا تغادر المتصفح أبدًا.</p>
+</section>
+<section class="nfs-steps" aria-label="إزاي تثبّته">
+  <h2>ثبّته في ثلاث خطوات</h2>
+  <div class="nfs-step"><div class="n">١</div><div><b>افتح التطبيق</b><span>بلا تسجيل — يفتح على طول على مساحة شغلك.</span></div></div>
+  <div class="nfs-step"><div class="n">٢</div><div><b>ضيفه على جهازك</b><span>اضغط &laquo;تثبيت التطبيق&raquo; في القائمة، أو &laquo;إضافة إلى الشاشة الرئيسية&raquo; في المتصفح.</span></div></div>
+  <div class="nfs-step"><div class="n">٣</div><div><b>اشتغل أوفلاين من بعدها</b><span>يفتح زي أي تطبيق تاني، ويكمّل شغل بدون اتصال.</span></div></div>
 </section><div id="faq"><details class="box" style="white-space:normal" open><summary style="cursor:pointer;font-weight:600">أكثر من ٤٠ عملة</summary><p style="margin:10px 0 0;color:var(--kt-9aa3b5)">كل عميل وكل مشروع وكل فاتورة بعملته، والتقارير ترجع لعملتك بالسعر الذي تحدده أنت.</p></details><details class="box" style="white-space:normal" open><summary style="cursor:pointer;font-weight:600">يعمل دون إنترنت، بلا حساب</summary><p style="margin:10px 0 0;color:var(--kt-9aa3b5)">التطبيق يشتغل من جهازك بعد أول زيارة. لا شيء مما تكتبه يغادر جهازك: الشيء الوحيد الذي يخرج هو طلب تحديث الأسعار عند الضغط عليه بنفسك، ولا شيء تسجّل فيه.</p></details><details class="box" style="white-space:normal" open><summary style="cursor:pointer;font-weight:600">١٢ لغة</summary><p style="margin:10px 0 0;color:var(--kt-9aa3b5)">العربية والإنجليزية أولًا، بتخطيط يمين-يسار حقيقي وفواتير عربية تُطبع صح، ومعها الفرنسية والإسبانية والألمانية والتركية والهندية والأردية.</p></details></div><p class="note" style="margin-top:18px;color:var(--kt-9aa3b5)">مجاني. بلا حساب. بياناتك تبقى في متصفحك على جهازك.</p><p class="note" style="margin-top:14px;padding:14px 16px;border:1px solid rgba(201,162,75,.32);border-radius:14px;background:rgba(201,162,75,.05);color:var(--kt-e8cd8a,#e8d5a3)"><strong style="color:var(--kt-c9a24b,#c9a24b)">الخزنة:</strong> شغل العملاء يبقى على الجهاز. ضع عبارة مرور ويحفظ التطبيق كل شيء خلفها. بلا حساب وبلا مزامنة. عملاؤك وفواتيرك وساعاتك لا تغادر المتصفح؛ الطلب الوحيد الذي يخرج هو تحديث الأسعار الذي تضغطه بنفسك.</p><p class="cta">متاح أيضًا بالإنجليزية: <a href="/en/nilo-freelance/" hreflang="en">English version</a></p>
 <style data-nilowave-footer="1">
 footer{--gold:#c9a24b;--ink:var(--kb-0b1220);--kb-0b1220:#0c1522;--kt-93a1b8:#93a1b8;--kt-c9a24b:#c9a24b;--kt-e8c876:#e8c876;--kt-f5f7fb:#f5f7fb;--mist:#93a1b8;--papyrus:#e8d5a3;--rgb-147-161-184:147,161,184;--rgb-201-162-75:201,162,75;}
