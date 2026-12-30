@@ -9,7 +9,7 @@
 (function () {
   var q = new URLSearchParams(location.search);
   function set(id, value) { var el = document.getElementById(id); if (el && value) el.textContent = value; }
-  document.querySelector(".og").style.setProperty("--art", 'url("' + (q.get("art") || "../reader/assets/art01.jpg") + '")');
+  document.querySelector(".og").style.setProperty("--art", 'url("' + (q.get("art") || "/ar/stories/hatshepsut/assets/art01.jpg") + '")');
   set("series", q.get("series"));
   set("t1", q.get("t1"));
   set("t2", q.get("t2"));
