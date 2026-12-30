@@ -1,0 +1,8 @@
+# Nilowave checks, run by scripts/gate.sh. Format: name|command (exit 0 = pass).
+conflict-markers|! grep -rq '^<<<<<<< ' --include=*.html --include=*.js --include=*.json --include=*.css --exclude-dir=.git .
+structured-data|node scripts/check-jsonld.mjs --require-github
+type-floor|node scripts/check-type-floor.mjs
+tap-targets|node scripts/check-tap-targets.mjs https://nilowave.pages.dev/ /catalog/
+deploy|node scripts/check-deploy.mjs
+mirror-drift|node scripts/check-mirror-drift.mjs
+sitemap|node seo/build-sitemap.mjs > /dev/null && git diff --quiet -- sitemap.xml robots.txt
