@@ -457,6 +457,12 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Five thousand years on one map: the kingdoms, the monuments, and the places they belong to. Move through the eras and se"
   },
+  "542b1b6664773066": {
+   "at": "2026-12-30T18:52:58Z",
+   "by": "humanizer pass",
+   "reason": "catalog card title: count corrected from eight to eleven to match the course page; no AI tells, no em-dash",
+   "text": "The Freelance Course: eleven free lessons"
+  },
   "570af623d9dc06f9": {
    "at": "2026-12-30T10:04:23Z",
    "by": "humanizer pass",
