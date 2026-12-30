@@ -72,6 +72,13 @@
       try { c.getContext("2d").drawImage(el, 0, 0); } catch (e) { return null; }
       return c;
     }
+    /* An <img> copy would ask the network for the same file again; drawing the
+       already-decoded bitmap into a canvas costs nothing and looks identical. */
+    if (el.tagName === "IMG" && el.naturalWidth) {
+      var cv = document.createElement("canvas");
+      cv.width = el.naturalWidth; cv.height = el.naturalHeight;
+      try { cv.getContext("2d").drawImage(el, 0, 0); return cv; } catch (e) { /* fall through */ }
+    }
     var im = document.createElement("img");
     im.alt = "";
     im.src = el.currentSrc || el.src || "";
