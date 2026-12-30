@@ -4,133 +4,127 @@
 <title>The Nile, measured — seven photographs | Nilowave</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="description" content="Seven photographs from the Nile: the nilometer that measured the flood, and the papyri on which the year, the sky and the law were written.">
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=4">
 <style>
-:root{--navy:#0c1522;--navy2:#111a2b;--gold:#c9a24b;--paper:#efe6d2;--mute:#9d9686}
+:root{--navy:#0c1522;--panel:#111a2e;--line:#243049;--gold:#c9a24b;--gold2:#e8c876;--paper:#efe6d2;--ink:#eae6da;--mute:#9aa3b5;--src:#c3cbd9}
 *{margin:0;padding:0;box-sizing:border-box}
-html{background:var(--navy);color:var(--paper);font-family:"Cormorant Garamond",Georgia,serif;-webkit-text-size-adjust:100%}
-body{overflow-x:hidden}
-.nx-band{max-width:1120px;margin:0 auto;padding:clamp(2.2rem,7vw,5rem) clamp(1.1rem,5vw,2.4rem)}
-.nx-k{font-family:Inter,system-ui,sans-serif;font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
-h1{font-weight:300;font-size:clamp(2.2rem,7vw,4.4rem);line-height:1.02;margin:.9rem 0 0}
-.nx-lede{font-size:clamp(1.05rem,2.4vw,1.35rem);line-height:1.6;color:#cfc7b6;max-width:46ch;margin:1.1rem 0 0}
-.nx-scene{display:grid;grid-template-columns:1fr;align-items:stretch;gap:clamp(1.4rem,3vw,2rem);
-  max-width:1120px;margin:0 auto;padding:clamp(2.6rem,7vh,4.6rem) clamp(1.1rem,5vw,2.4rem)}
-.nx-fig{position:relative;overflow:hidden;background:var(--navy2);border:1px solid rgba(201,162,75,.28);justify-self:start;max-width:305px;padding:10px}
-.nx-fig img{display:block;width:100%;max-width:283px;height:auto;margin:0 auto}
-.nx-cap{display:flex;flex-direction:column;gap:.55rem;justify-content:center}
-.nx-num{font-family:Inter,system-ui,sans-serif;font-size:11px;letter-spacing:.34em;color:var(--gold)}
-.nx-cap h2{font-weight:300;font-size:clamp(1.5rem,4.2vw,2.5rem);line-height:1.1}
-.nx-cap p{font-size:clamp(1rem,2.2vw,1.15rem);line-height:1.62;color:#cfc7b6;max-width:48ch}
-.nx-cap .nx-src{max-width:46ch;margin-top:1.15rem;font-family:Inter,system-ui,sans-serif;font-size:11.5px;line-height:1.5;color:var(--mute);letter-spacing:.02em}
-.nx-src b{color:#b9b09c;font-weight:600}
-.nx-rule{height:1px;background:rgba(201,162,75,.22);border:0}
-@media(min-width:820px){
-  .nx-scene{grid-template-columns:minmax(0,1fr) minmax(0,.92fr);align-items:center;gap:clamp(2rem,5vw,4.5rem)}
-  .nx-scene .nx-fig{justify-self:start}
-  .nx-scene:nth-child(even) .nx-fig{order:2;justify-self:end}
-  .nx-scene{min-height:clamp(430px,62vh,620px)}
+html{background:var(--navy);color:var(--ink);-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.6}
+img{display:block;max-width:100%}
+.ltr{unicode-bidi:isolate;direction:ltr;display:inline-block}
+.nx-bar{position:fixed;inset:0 0 auto 0;height:3px;z-index:60;background:rgba(255,255,255,.06)}
+.nx-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+html[dir="rtl"] .nx-bar i{transform-origin:100% 50%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.nx-head{padding:clamp(64px,11vh,120px) 0 clamp(28px,5vh,56px)}
+.nx-k{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;font-size:clamp(2.4rem,6.4vw,4.6rem);line-height:1.02;margin:0}
+.nx-lede{font-size:clamp(1rem,1.6vw,1.2rem);line-height:1.65;color:#c8cfdb;max-width:58ch;margin:18px 0 0}
+.nx-hint{margin:26px 0 0;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px}
+.nx-hint::before{content:"";width:34px;height:1px;background:var(--gold);opacity:.7}
+.nx-scene{display:grid;grid-template-columns:minmax(0,0.92fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);
+ align-items:center;padding:clamp(30px,5vh,64px) 0;border-top:1px solid var(--line)}
+.nx-scene:first-of-type{border-top:0}
+.nx-media{margin:0;position:relative}
+.nx-media img{width:100%;height:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel);
+ transform:translateY(calc(var(--p,0) * -14px)) scale(calc(1 + var(--p,0) * .02));will-change:transform}
+.nx-num{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.nx-copy h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.12;margin:0 0 14px}
+.nx-p{font-size:clamp(1rem,1.25vw,1.08rem);line-height:1.7;color:#d7dbe4;margin:0 0 16px;max-width:52ch}
+.nx-src{font-size:14px;line-height:1.55;color:var(--src);margin:0;max-width:52ch}
+html.js .nx-media,html.js .nx-copy{opacity:0;transform:translateY(30px);
+ transition:opacity .75s cubic-bezier(.22,.61,.36,1),transform .75s cubic-bezier(.22,.61,.36,1)}
+html.js .nx-scene.in .nx-media,html.js .nx-scene.in .nx-copy{opacity:1;transform:none}
+html.js .nx-scene.in .nx-copy{transition-delay:.09s}
+.nx-foot{border-top:1px solid var(--line);margin-top:clamp(24px,4vh,48px);padding:clamp(28px,5vh,56px) 0 clamp(40px,7vh,72px)}
+.nx-foot a{color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(201,162,75,.5);padding-bottom:2px}
+@media (max-width:820px){
+ .nx-scene{grid-template-columns:1fr;gap:20px;padding:clamp(26px,4vh,40px) 0}
+ .nx-media img{transform:none}
+ .nx-p,.nx-src{max-width:none}
 }
-/* scroll-driven motion: a slow scale + drift while the scene crosses the viewport */
-@supports (animation-timeline: view()){
-  @media (prefers-reduced-motion: no-preference){
-    .nx-fig img{animation:nx-drift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
-    .nx-cap{animation:nx-rise linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
-  }
+@media (prefers-reduced-motion:reduce){
+ html.js .nx-media,html.js .nx-copy{opacity:1!important;transform:none!important;transition:none!important}
+ .nx-media img{transform:none!important}
+ .nx-bar i{transition:none}
 }
-@keyframes nx-drift{from{transform:scale(1.06) translateY(-1.6%)}to{transform:scale(1) translateY(1.6%)}}
-@keyframes nx-rise{from{opacity:.35;transform:translateY(14px)}to{opacity:1;transform:none}}
-.nx-close-line{margin:2.2rem 0 .7rem;font-size:clamp(1.05rem,2.3vw,1.25rem);line-height:1.6;color:#cfc7b6;max-width:42ch}
-.nx-close-link{display:inline-block;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,162,75,.55);padding:.15rem 0;font-size:1.05rem}
-.nx-close-link:hover,.nx-close-link:focus{color:#e6c982;border-color:#e6c982}
-</style><link rel="alternate" hreflang="ar" href="https://nilowave.pages.dev/preview/nile-scrollytelling/ar/">
+</style>
 </head>
 <body>
-<header class="nx-band">
-  <p class="nx-k">Nilowave · the Nile, measured</p>
-  <h1>The river kept the year.</h1>
-  <p class="nx-lede">Seven photographs. A staircase cut into the riverbed that told the country how high the flood would rise, and the papyri on which that year, that sky and that law were written down.</p>
-</header>
-
-<section class="nx-scene">
-  <figure class="nx-fig"><img src="/assets/img/nilometer/column-1864.webp" alt="Photograph of the nilometer's octagonal measuring column, its graduation marks cut into the stone" width="600" height="800" loading="lazy" decoding="async"></figure>
-  <div class="nx-cap">
-    <span class="nx-num">I · the measure</span>
-    <h2>A staircase that read the flood</h2>
-    <p>The nilometer is not a monument. It is an instrument: steps, a column, a gauge. Every summer the water climbed them, and the number it reached decided the tax, the seed and the bread of the year.</p>
-    <p class="nx-src"><b>Source:</b> photograph of the nilometer interior: the octagonal measuring column and its graduations. Nilowave archive.</p>
-  </div>
-</section>
-<hr class="nx-rule">
-
-<section class="nx-scene">
-  <figure class="nx-fig"><img src="/assets/covers/egyptian-line-five-scripts.webp" alt="Papyrus showing five writing systems side by side" width="600" height="848" loading="lazy" decoding="async"></figure>
-  <div class="nx-cap">
-    <span class="nx-num">II · the scripts</span>
-    <h2>One name, five hands</h2>
-    <p>Hieroglyph, hieratic, demotic, Greek, Arabic. The same name, written five times over, because each hand that read it needed its own letters.</p>
-    <p class="nx-src"><b>Source:</b> photograph of the papyrus plate «The name in five scripts», Egyptian Line, Nilowave studio.</p>
-  </div>
-</section>
-<hr class="nx-rule">
-
-<section class="nx-scene">
-  <figure class="nx-fig"><img src="/assets/covers/egyptian-line-egyptian-year.webp" alt="Papyrus plate showing the Egyptian year and its seasons" width="600" height="848" loading="lazy" decoding="async"></figure>
-  <div class="nx-cap">
-    <span class="nx-num">III · the year</span>
-    <h2>Three seasons, one flood</h2>
-    <p>Akhet, the inundation; Peret, the growing; Shemu, the dry. The calendar was not abstract: it was the river's own timetable, copied onto papyrus so the fields could be worked in order.</p>
-    <p class="nx-src"><b>Source:</b> photograph of the papyrus plate «The Egyptian year», Egyptian Line, Nilowave studio.</p>
-  </div>
-</section>
-<hr class="nx-rule">
-
-<section class="nx-scene">
-  <figure class="nx-fig"><img src="/assets/covers/egyptian-line-dendera-zodiac.webp" alt="Papyrus plate of the Dendera zodiac" width="600" height="848" loading="lazy" decoding="async"></figure>
-  <div class="nx-cap">
-    <span class="nx-num">IV · the sky</span>
-    <h2>The ceiling that kept time</h2>
-    <p>The Dendera zodiac maps a sky the river depended on. The star that rose with the flood was the signal to open the canals, and the whole year hung on that one appearance.</p>
-    <p class="nx-src"><b>Source:</b> photograph of the papyrus plate «Dendera zodiac», Egyptian Line, Nilowave studio.</p>
-  </div>
-</section>
-<hr class="nx-rule">
-
-<section class="nx-scene">
-  <figure class="nx-fig"><img src="/assets/covers/egyptian-line-family-tree.webp" alt="Papyrus plate showing a family tree of names" width="600" height="848" loading="lazy" decoding="async"></figure>
-  <div class="nx-cap">
-    <span class="nx-num">V · the inheritance</span>
-    <h2>Who the water belonged to</h2>
-    <p>Land on the floodplain was inherited, divided and recorded. A family tree on papyrus is a title deed: it says which strip of silt, at which height above the water, was yours.</p>
-    <p class="nx-src"><b>Source:</b> photograph of the papyrus plate «Family tree», Egyptian Line, Nilowave studio.</p>
-  </div>
-</section>
-<hr class="nx-rule">
-
-<section class="nx-scene">
-  <figure class="nx-fig"><img src="/assets/covers/egyptian-line-negative-confession.webp" alt="Papyrus plate of the negative confession" width="600" height="848" loading="lazy" decoding="async"></figure>
-  <div class="nx-cap">
-    <span class="nx-num">VI · the judgement</span>
-    <h2>The list of what was not done</h2>
-    <p>The negative confession is a ledger kept against the self: I have not stopped the water, I have not moved the boundary stone. The river's law was written as a list of refusals.</p>
-    <p class="nx-src"><b>Source:</b> photograph of the papyrus plate «The negative confession», Egyptian Line, Nilowave studio.</p>
-  </div>
-</section>
-<hr class="nx-rule">
-
-<section class="nx-scene">
-  <figure class="nx-fig"><img src="/assets/covers/egyptian-line-royal-decree.webp" alt="Papyrus plate of a royal decree" width="600" height="848" loading="lazy" decoding="async"></figure>
-  <div class="nx-cap">
-    <span class="nx-num">VII · the decree</span>
-    <h2>What the king fixed in writing</h2>
-    <p>A decree is the moment the flood becomes administration: a measured height, a named field, a sealed order. The river rises the same way every year; what changes is who writes it down.</p>
-    <p class="nx-src"><b>Source:</b> photograph of the papyrus plate «Royal decree», Egyptian Line, Nilowave studio.</p>
-  </div>
-</section>
-
-<footer class="nx-band">
-  <hr class="nx-rule" style="margin-bottom:1.4rem">
-  <p class="nx-src">Every image on this page is a photograph of a real object, made by Nilowave studio. No illustration, no render.</p>
-  <p class="nx-close-line">The plates are photographed, catalogued and made by the studio that keeps this page.</p>
-  <a class="nx-close-link" href="/studio/">The studio</a>
-</footer>
+<div class="nx-bar"><i></i></div>
+<div class="wrap">
+  <header class="nx-head">
+    <p class="nx-k">Nilowave · the Nile, measured</p>
+    <h1>The river kept the year.</h1>
+    <p class="nx-lede">Seven photographs, one instrument and the papyri it fed: how a river was measured, divided, taxed and finally written down.</p>
+    <p class="nx-hint">Scroll</p>
+  </header>
+  <main>
+  <section class="nx-scene">
+    <figure class="nx-media"><img src="/assets/img/nilometer/column-1864.webp" alt="Photograph of the nilometer&#x27;s octagonal measuring column, its graduation marks cut into the stone" width="600" height="848" loading="eager" decoding="async"></figure>
+    <div class="nx-copy">
+      <p class="nx-num">I · the measure</p>
+      <h2>A staircase that read the flood</h2>
+      <p class="nx-p">The nilometer is not a monument. It is an instrument: steps, a column, a gauge. Every summer the water climbed them, and the number it reached decided the tax, the seed and the bread of the year.</p>
+      <p class="nx-src">Photograph of the nilometer interior, the octagonal measuring column and its graduations. Nilowave archive.</p>
+    </div>
+  </section>
+  <section class="nx-scene">
+    <figure class="nx-media"><img src="/assets/covers/egyptian-line-five-scripts.webp" alt="Papyrus showing five writing systems side by side" width="600" height="848" loading="lazy" decoding="async"></figure>
+    <div class="nx-copy">
+      <p class="nx-num">II · the scripts</p>
+      <h2>One name, five hands</h2>
+      <p class="nx-p">Hieroglyph, hieratic, demotic, Greek, Arabic. The same name, written five times over, because each hand that read it needed its own letters.</p>
+      <p class="nx-src">Photograph of the papyrus plate <span class="ltr" dir="ltr">The name in five scripts</span>, <span class="ltr" dir="ltr">Egyptian Line</span>, Nilowave studio.</p>
+    </div>
+  </section>
+  <section class="nx-scene">
+    <figure class="nx-media"><img src="/assets/covers/egyptian-line-egyptian-year.webp" alt="Papyrus plate showing the Egyptian year and its seasons" width="600" height="848" loading="lazy" decoding="async"></figure>
+    <div class="nx-copy">
+      <p class="nx-num">III · the year</p>
+      <h2>Three seasons, one flood</h2>
+      <p class="nx-p">Akhet, the inundation; Peret, the growing; Shemu, the dry. The calendar was not abstract: it was the river's own timetable, copied onto papyrus so the fields could be worked in order.</p>
+      <p class="nx-src">Photograph of the papyrus plate <span class="ltr" dir="ltr">The Egyptian year</span>, <span class="ltr" dir="ltr">Egyptian Line</span>, Nilowave studio.</p>
+    </div>
+  </section>
+  <section class="nx-scene">
+    <figure class="nx-media"><img src="/assets/covers/egyptian-line-dendera-zodiac.webp" alt="Papyrus plate of the Dendera zodiac" width="600" height="848" loading="lazy" decoding="async"></figure>
+    <div class="nx-copy">
+      <p class="nx-num">IV · the sky</p>
+      <h2>The ceiling that kept time</h2>
+      <p class="nx-p">The Dendera zodiac maps a sky the river depended on. The star that rose with the flood was the signal to open the canals, and the whole year hung on that one appearance.</p>
+      <p class="nx-src">Photograph of the papyrus plate <span class="ltr" dir="ltr">Dendera zodiac</span>, <span class="ltr" dir="ltr">Egyptian Line</span>, Nilowave studio.</p>
+    </div>
+  </section>
+  <section class="nx-scene">
+    <figure class="nx-media"><img src="/assets/covers/egyptian-line-family-tree.webp" alt="Papyrus plate showing a family tree of names" width="600" height="848" loading="lazy" decoding="async"></figure>
+    <div class="nx-copy">
+      <p class="nx-num">V · the inheritance</p>
+      <h2>Who the water belonged to</h2>
+      <p class="nx-p">Land on the floodplain was inherited, divided and recorded. A family tree on papyrus is a title deed: it says which strip of silt, at which height above the water, was yours.</p>
+      <p class="nx-src">Photograph of the papyrus plate <span class="ltr" dir="ltr">Family tree</span>, <span class="ltr" dir="ltr">Egyptian Line</span>, Nilowave studio.</p>
+    </div>
+  </section>
+  <section class="nx-scene">
+    <figure class="nx-media"><img src="/assets/covers/egyptian-line-negative-confession.webp" alt="Papyrus plate of the negative confession" width="600" height="848" loading="lazy" decoding="async"></figure>
+    <div class="nx-copy">
+      <p class="nx-num">VI · the judgement</p>
+      <h2>The list of what was not done</h2>
+      <p class="nx-p">The negative confession is a ledger kept against the self: I have not stopped the water, I have not moved the boundary stone. The river's law was written as a list of refusals.</p>
+      <p class="nx-src">Photograph of the papyrus plate <span class="ltr" dir="ltr">The negative confession</span>, <span class="ltr" dir="ltr">Egyptian Line</span>, Nilowave studio.</p>
+    </div>
+  </section>
+  <section class="nx-scene">
+    <figure class="nx-media"><img src="/assets/covers/egyptian-line-royal-decree.webp" alt="Papyrus plate of a royal decree" width="600" height="848" loading="lazy" decoding="async"></figure>
+    <div class="nx-copy">
+      <p class="nx-num">VII · the decree</p>
+      <h2>What the king fixed in writing</h2>
+      <p class="nx-p">A decree is the moment the flood becomes administration: a measured height, a named field, a sealed order. The river rises the same way every year; what changes is who writes it down.</p>
+      <p class="nx-src">Photograph of the papyrus plate <span class="ltr" dir="ltr">Royal decree</span>, <span class="ltr" dir="ltr">Egyptian Line</span>, Nilowave studio.</p>
+    </div>
+  </section>
+  </main>
+  <footer class="nx-foot"><p class="nx-p" style="margin:0">Photographs from the Nilowave archive and the <span class="ltr" dir="ltr">Egyptian Line</span> papyri. <a href="/studio/">The studio</a> makes the plates these pages are printed from.</p></footer>
+</div>
+<script src="/assets/js/nile-scroll.js?v=1" defer></script>
 </body></html>

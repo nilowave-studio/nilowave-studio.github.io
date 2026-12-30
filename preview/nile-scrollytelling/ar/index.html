@@ -1,136 +1,130 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>النيل، مقيسًا — سبع صور فوتوغرافية | نايلوويف</title>
+<title>النيل مقيسًا — سبع صور | نايلوويف</title>
 <meta name="robots" content="noindex,nofollow,noarchive">
-<link rel="alternate" hreflang="en" href="https://nilowave.pages.dev/preview/nile-scrollytelling/">
-<link rel="alternate" hreflang="ar" href="https://nilowave.pages.dev/preview/nile-scrollytelling/ar/">
-<meta name="description" content="سبع صور من النيل: المقياس الذي قرأ الفيضان، والبردي الذي كُتب عليه العام والسماء والقانون.">
+<meta name="description" content="سبع صور من النيل: النيلومتر الذي قاس الفيضان، والبرديات التي كُتب عليها العام والسماء والقانون.">
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=4">
 <style>
-:root{--navy:#0c1522;--navy2:#111a2b;--gold:#c9a24b;--paper:#efe6d2;--mute:#9d9686}
+:root{--navy:#0c1522;--panel:#111a2e;--line:#243049;--gold:#c9a24b;--gold2:#e8c876;--paper:#efe6d2;--ink:#eae6da;--mute:#9aa3b5;--src:#c3cbd9}
 *{margin:0;padding:0;box-sizing:border-box}
-html{background:var(--navy);color:var(--paper);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;-webkit-text-size-adjust:100%}
-body{overflow-x:hidden}
-.nx-band{max-width:1120px;margin:0 auto;padding:clamp(2.2rem,7vw,5rem) clamp(1.1rem,5vw,2.4rem)}
-.nx-k{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
-h1{font-weight:600;font-size:clamp(2rem,6.4vw,3.8rem);line-height:1.28;margin:.9rem 0 0}
-.nx-lede{font-size:clamp(1rem,2.3vw,1.2rem);line-height:1.85;color:#cfc7b6;max-width:46ch;margin:1.1rem 0 0}
-.nx-scene{display:grid;grid-template-columns:1fr;align-items:stretch;gap:clamp(1.4rem,3vw,2rem);
-  max-width:1120px;margin:0 auto;padding:clamp(2.6rem,7vh,4.6rem) clamp(1.1rem,5vw,2.4rem)}
-.nx-fig{position:relative;overflow:hidden;background:var(--navy2);border:1px solid rgba(201,162,75,.28);justify-self:start;max-width:305px;padding:10px}
-.nx-fig img{display:block;width:100%;max-width:283px;height:auto;margin:0 auto}
-.nx-cap{display:flex;flex-direction:column;gap:.55rem;justify-content:center}
-.nx-num{font-size:11px;letter-spacing:.28em;color:var(--gold)}
-.nx-cap h2{font-weight:600;font-size:clamp(1.35rem,3.8vw,2.2rem);line-height:1.35}
-.nx-cap p{font-size:clamp(.95rem,2.1vw,1.1rem);line-height:1.95;color:#cfc7b6;max-width:48ch}
-.nx-cap .nx-src{max-width:46ch;margin-top:1.15rem;font-size:11.5px;line-height:1.75;color:var(--mute)}
-.nx-src b{color:#b9b09c;font-weight:600}
-.nx-rule{height:1px;background:rgba(201,162,75,.22);border:0}
-@media(min-width:820px){
-  .nx-scene{grid-template-columns:minmax(0,1fr) minmax(0,.92fr);align-items:center;gap:clamp(2rem,5vw,4.5rem)}
-  .nx-scene .nx-fig{justify-self:start}
-  .nx-scene:nth-child(even) .nx-fig{order:2;justify-self:end}
-  .nx-scene{min-height:clamp(430px,62vh,620px)}
+html{background:var(--navy);color:var(--ink);-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.6}
+img{display:block;max-width:100%}
+.ltr{unicode-bidi:isolate;direction:ltr;display:inline-block}
+.nx-bar{position:fixed;inset:0 0 auto 0;height:3px;z-index:60;background:rgba(255,255,255,.06)}
+.nx-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+html[dir="rtl"] .nx-bar i{transform-origin:100% 50%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.nx-head{padding:clamp(64px,11vh,120px) 0 clamp(28px,5vh,56px)}
+.nx-k{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;font-size:clamp(2.4rem,6.4vw,4.6rem);line-height:1.02;margin:0}
+.nx-lede{font-size:clamp(1rem,1.6vw,1.2rem);line-height:1.65;color:#c8cfdb;max-width:58ch;margin:18px 0 0}
+.nx-hint{margin:26px 0 0;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px}
+.nx-hint::before{content:"";width:34px;height:1px;background:var(--gold);opacity:.7}
+.nx-scene{display:grid;grid-template-columns:minmax(0,0.92fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);
+ align-items:center;padding:clamp(30px,5vh,64px) 0;border-top:1px solid var(--line)}
+.nx-scene:first-of-type{border-top:0}
+.nx-media{margin:0;position:relative}
+.nx-media img{width:100%;height:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel);
+ transform:translateY(calc(var(--p,0) * -14px)) scale(calc(1 + var(--p,0) * .02));will-change:transform}
+.nx-num{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.nx-copy h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.12;margin:0 0 14px}
+.nx-p{font-size:clamp(1rem,1.25vw,1.08rem);line-height:1.7;color:#d7dbe4;margin:0 0 16px;max-width:52ch}
+.nx-src{font-size:14px;line-height:1.55;color:var(--src);margin:0;max-width:52ch}
+html.js .nx-media,html.js .nx-copy{opacity:0;transform:translateY(30px);
+ transition:opacity .75s cubic-bezier(.22,.61,.36,1),transform .75s cubic-bezier(.22,.61,.36,1)}
+html.js .nx-scene.in .nx-media,html.js .nx-scene.in .nx-copy{opacity:1;transform:none}
+html.js .nx-scene.in .nx-copy{transition-delay:.09s}
+.nx-foot{border-top:1px solid var(--line);margin-top:clamp(24px,4vh,48px);padding:clamp(28px,5vh,56px) 0 clamp(40px,7vh,72px)}
+.nx-foot a{color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(201,162,75,.5);padding-bottom:2px}
+@media (max-width:820px){
+ .nx-scene{grid-template-columns:1fr;gap:20px;padding:clamp(26px,4vh,40px) 0}
+ .nx-media img{transform:none}
+ .nx-p,.nx-src{max-width:none}
 }
-@supports (animation-timeline: view()){
-  @media (prefers-reduced-motion: no-preference){
-    .nx-fig img{animation:nx-drift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
-    .nx-cap{animation:nx-rise linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
-  }
+@media (prefers-reduced-motion:reduce){
+ html.js .nx-media,html.js .nx-copy{opacity:1!important;transform:none!important;transition:none!important}
+ .nx-media img{transform:none!important}
+ .nx-bar i{transition:none}
 }
-@keyframes nx-drift{from{transform:scale(1.06) translateY(-1.6%)}to{transform:scale(1) translateY(1.6%)}}
-@keyframes nx-rise{from{opacity:.35;transform:translateY(14px)}to{opacity:1;transform:none}}
-.nx-close-line{margin:2.2rem 0 .7rem;font-size:clamp(1rem,2.2vw,1.18rem);line-height:1.85;color:#cfc7b6;max-width:42ch}
-.nx-close-link{display:inline-block;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,162,75,.55);padding:.15rem 0;font-size:1rem}
-.nx-close-link:hover,.nx-close-link:focus{color:#e6c982;border-color:#e6c982}
-</style></head>
+</style>
+</head>
 <body>
-<header class="nx-band">
-  <p class="nx-k">نايلوويف · النيل، مقيسًا</p>
-  <h1>النهر كان يحفظ السنة.</h1>
-  <p class="nx-lede">سبع صور فوتوغرافية. سُلَّم محفور في مجرى النهر كان يقول للبلاد إلى أي ارتفاع سيبلغ الفيضان، والبردي الذي كُتب عليه العام والسماء والقانون.</p>
-</header>
-
-<section class="nx-scene">
-  <figure class="nx-fig"><img src="/assets/img/nilometer/column-1864.webp" alt="صورة فوتوغرافية لعمود النيلومتر المثمّن وتدرّجاته المحفورة فى الحجر" width="600" height="800" loading="lazy" decoding="async"></figure>
-  <div class="nx-cap">
-    <span class="nx-num">١ · المقياس</span>
-    <h2>سُلَّم كان يقرأ الفيضان</h2>
-    <p>النيلومتر ليس أثرًا، بل آلة: درجات، وعمود، ومقياس. في كل صيف كانت المياه تصعد فيها، والرقم الذي تبلغه هو ما يحدّد الخراج والتقاوي والخبز في تلك السنة.</p>
-    <p class="nx-src"><b>المصدر:</b> صورة فوتوغرافية لداخل النيلومتر: العمود المثمّن وتدرّجاته. أرشيف نايلوويف.</p>
-  </div>
-</section>
-<hr class="nx-rule">
-
-<section class="nx-scene">
-  <figure class="nx-fig"><img src="/assets/covers/egyptian-line-five-scripts.webp" alt="لوح بردي فيه خمس أنظمة كتابة جنب بعض" width="600" height="848" loading="lazy" decoding="async"></figure>
-  <div class="nx-cap">
-    <span class="nx-num">٢ · الأقلام</span>
-    <h2>اسم واحد، خمس أيدٍ</h2>
-    <p>هيروغليفي، وهيراطيقي، وديموطيقي، ويوناني، وعربي. الاسم نفسه مكتوبًا خمس مرات، لأن كل يد كانت تقرأه كانت تحتاج حروفها.</p>
-    <p class="nx-src"><b>المصدر:</b> صورة فوتوغرافية للوح البردي «الاسم بخمس خطوط»، Egyptian Line، استوديو نايلوويف.</p>
-  </div>
-</section>
-<hr class="nx-rule">
-
-<section class="nx-scene">
-  <figure class="nx-fig"><img src="/assets/covers/egyptian-line-egyptian-year.webp" alt="لوح بردي بيوضّح السنة المصرية وفصولها" width="600" height="848" loading="lazy" decoding="async"></figure>
-  <div class="nx-cap">
-    <span class="nx-num">٣ · السنة</span>
-    <h2>ثلاثة فصول، وفيضان واحد</h2>
-    <p>آخت، الفيضان؛ برت، النمو؛ شمو، الجفاف. لم يكن التقويم فكرة مجرّدة، بل جدول النهر نفسه، منقولًا على البردي كي تُزرع الأرض بترتيبها.</p>
-    <p class="nx-src"><b>المصدر:</b> صورة فوتوغرافية للوح البردي «السنة المصرية»، Egyptian Line، استوديو نايلوويف.</p>
-  </div>
-</section>
-<hr class="nx-rule">
-
-<section class="nx-scene">
-  <figure class="nx-fig"><img src="/assets/covers/egyptian-line-dendera-zodiac.webp" alt="لوح بردي لزودياك دندرة" width="600" height="848" loading="lazy" decoding="async"></figure>
-  <div class="nx-cap">
-    <span class="nx-num">٤ · السماء</span>
-    <h2>سقف كان يحسب الوقت</h2>
-    <p>زودياك دندرة خريطة لسماء كان النهر يعتمد عليها. النجمة التي تطلع مع الفيضان هي إشارة فتح الترع، والسنة كلها معلّقة على تلك الطلعة.</p>
-    <p class="nx-src"><b>المصدر:</b> صورة فوتوغرافية للوح البردي «زودياك دندرة»، Egyptian Line، استوديو نايلوويف.</p>
-  </div>
-</section>
-<hr class="nx-rule">
-
-<section class="nx-scene">
-  <figure class="nx-fig"><img src="/assets/covers/egyptian-line-family-tree.webp" alt="لوح بردي فيه شجرة عائلة بالأسماء" width="600" height="848" loading="lazy" decoding="async"></figure>
-  <div class="nx-cap">
-    <span class="nx-num">٥ · الميراث</span>
-    <h2>لمن كانت المياه</h2>
-    <p>كانت أرض سهل الفيضان تُورَّث وتُقسَّم وتُسجَّل. وشجرة العائلة على البردي سند ملكية: تقول أي شريحة طمي، وعلى أي ارتفاع من الماء، كانت لك.</p>
-    <p class="nx-src"><b>المصدر:</b> صورة فوتوغرافية للوح البردي «شجرة العائلة»، Egyptian Line، استوديو نايلوويف.</p>
-  </div>
-</section>
-<hr class="nx-rule">
-
-<section class="nx-scene">
-  <figure class="nx-fig"><img src="/assets/covers/egyptian-line-negative-confession.webp" alt="لوح بردي للاعتراف المنفى" width="600" height="848" loading="lazy" decoding="async"></figure>
-  <div class="nx-cap">
-    <span class="nx-num">٦ · الحساب</span>
-    <h2>قائمة ما لم يُفعَل</h2>
-    <p>الاعتراف المنفي دفتر يُحاسَب به المرء نفسه: لم أمنع الماء، ولم أنقل حجر الحدود. كان قانون النهر مكتوبًا قائمة نفي.</p>
-    <p class="nx-src"><b>المصدر:</b> صورة فوتوغرافية للوح البردي «الاعتراف المنفى»، Egyptian Line، استوديو نايلوويف.</p>
-  </div>
-</section>
-<hr class="nx-rule">
-
-<section class="nx-scene">
-  <figure class="nx-fig"><img src="/assets/covers/egyptian-line-royal-decree.webp" alt="لوح بردي لمرسوم ملكي" width="600" height="848" loading="lazy" decoding="async"></figure>
-  <div class="nx-cap">
-    <span class="nx-num">٧ · المرسوم</span>
-    <h2>ما كتبه الملك</h2>
-    <p>المرسوم هو اللحظة التي يتحول فيها الفيضان إلى إدارة: ارتفاع مقيس، وحقل مسمّى، وأمر مختوم. النهر يفيض بالطريقة نفسها كل عام؛ الذي يتغير هو من يكتبه.</p>
-    <p class="nx-src"><b>المصدر:</b> صورة فوتوغرافية للوح البردي «مرسوم ملكي»، Egyptian Line، استوديو نايلوويف.</p>
-  </div>
-</section>
-
-<footer class="nx-band">
-  <hr class="nx-rule" style="margin-bottom:1.4rem">
-  <p class="nx-src">كل صورة في هذه الصفحة صورة فوتوغرافية لقطعة حقيقية، من تصوير استوديو نايلوويف. لا رسم، ولا رندر.</p>
-  <p class="nx-close-line">الألواح مصوّرة ومفهرسة ويصنعها الاستوديو الذي يقف خلف هذه الصفحة.</p>
-  <a class="nx-close-link" href="/ar/studio/">الاستوديو</a>
-</footer>
+<div class="nx-bar"><i></i></div>
+<div class="wrap">
+  <header class="nx-head">
+    <p class="nx-k">نايلوويف · النيل مقيسًا</p>
+    <h1>النهر كان يحفظ السنة.</h1>
+    <p class="nx-lede">سبع صور فوتوغرافية، وآلة واحدة، وبردياتها: كيف قِيس نهر، وقُسِّم، وضُرِب عليه الخراج، ثم كُتب.</p>
+    <p class="nx-hint">انزل</p>
+  </header>
+  <main>
+  <section class="nx-scene">
+    <figure class="nx-media"><img src="/assets/img/nilometer/column-1864.webp" alt="Photograph of the nilometer&#x27;s octagonal measuring column, its graduation marks cut into the stone" width="600" height="848" loading="eager" decoding="async"></figure>
+    <div class="nx-copy">
+      <p class="nx-num">١ · المقياس</p>
+      <h2>سُلَّم كان يقرأ الفيضان</h2>
+      <p class="nx-p">النيلومتر ليس أثرًا، بل آلة: درجات، وعمود، ومقياس. في كل صيف كانت المياه تصعد فيها، والرقم الذي تبلغه هو ما يحدّد الخراج والتقاوي والخبز في تلك السنة.</p>
+      <p class="nx-src">صورة فوتوغرافية لداخل النيلومتر: العمود المثمّن وتدرّجاته. أرشيف نايلوويف.</p>
+    </div>
+  </section>
+  <section class="nx-scene">
+    <figure class="nx-media"><img src="/assets/covers/egyptian-line-five-scripts.webp" alt="Papyrus showing five writing systems side by side" width="600" height="848" loading="lazy" decoding="async"></figure>
+    <div class="nx-copy">
+      <p class="nx-num">٢ · الأقلام</p>
+      <h2>اسم واحد، خمس أيدٍ</h2>
+      <p class="nx-p">هيروغليفي، وهيراطيقي، وديموطيقي، ويوناني، وعربي. الاسم نفسه مكتوبًا خمس مرات، لأن كل يد كانت تقرأه كانت تحتاج حروفها.</p>
+      <p class="nx-src">صورة فوتوغرافية للوح البردي «الاسم بخمس خطوط»، <span class="ltr" dir="ltr">Egyptian Line</span>، استوديو نايلوويف.</p>
+    </div>
+  </section>
+  <section class="nx-scene">
+    <figure class="nx-media"><img src="/assets/covers/egyptian-line-egyptian-year.webp" alt="Papyrus plate showing the Egyptian year and its seasons" width="600" height="848" loading="lazy" decoding="async"></figure>
+    <div class="nx-copy">
+      <p class="nx-num">٣ · السنة</p>
+      <h2>ثلاثة فصول، وفيضان واحد</h2>
+      <p class="nx-p">آخت، الفيضان؛ برت، النمو؛ شمو، الجفاف. لم يكن التقويم فكرة مجرّدة، بل جدول النهر نفسه، منقولًا على البردي كي تُزرع الأرض بترتيبها.</p>
+      <p class="nx-src">صورة فوتوغرافية للوح البردي «السنة المصرية»، <span class="ltr" dir="ltr">Egyptian Line</span>، استوديو نايلوويف.</p>
+    </div>
+  </section>
+  <section class="nx-scene">
+    <figure class="nx-media"><img src="/assets/covers/egyptian-line-dendera-zodiac.webp" alt="Papyrus plate of the Dendera zodiac" width="600" height="848" loading="lazy" decoding="async"></figure>
+    <div class="nx-copy">
+      <p class="nx-num">٤ · السماء</p>
+      <h2>سقف كان يحسب الوقت</h2>
+      <p class="nx-p">زودياك دندرة خريطة لسماء كان النهر يعتمد عليها. النجمة التي تطلع مع الفيضان هي إشارة فتح الترع، والسنة كلها معلّقة على تلك الطلعة.</p>
+      <p class="nx-src">صورة فوتوغرافية للوح البردي «زودياك دندرة»، <span class="ltr" dir="ltr">Egyptian Line</span>، استوديو نايلوويف.</p>
+    </div>
+  </section>
+  <section class="nx-scene">
+    <figure class="nx-media"><img src="/assets/covers/egyptian-line-family-tree.webp" alt="Papyrus plate showing a family tree of names" width="600" height="848" loading="lazy" decoding="async"></figure>
+    <div class="nx-copy">
+      <p class="nx-num">٥ · الميراث</p>
+      <h2>لمن كانت المياه</h2>
+      <p class="nx-p">كانت أرض سهل الفيضان تُورَّث وتُقسَّم وتُسجَّل. وشجرة العائلة على البردي سند ملكية: تقول أي شريحة طمي، وعلى أي ارتفاع من الماء، كانت لك.</p>
+      <p class="nx-src">صورة فوتوغرافية للوح البردي «شجرة العائلة»، <span class="ltr" dir="ltr">Egyptian Line</span>، استوديو نايلوويف.</p>
+    </div>
+  </section>
+  <section class="nx-scene">
+    <figure class="nx-media"><img src="/assets/covers/egyptian-line-negative-confession.webp" alt="Papyrus plate of the negative confession" width="600" height="848" loading="lazy" decoding="async"></figure>
+    <div class="nx-copy">
+      <p class="nx-num">٦ · الحساب</p>
+      <h2>قائمة ما لم يُفعَل</h2>
+      <p class="nx-p">الاعتراف المنفي دفتر يُحاسَب به المرء نفسه: لم أمنع الماء، ولم أنقل حجر الحدود. كان قانون النهر مكتوبًا قائمة نفي.</p>
+      <p class="nx-src">صورة فوتوغرافية للوح البردي «الاعتراف المنفي»، <span class="ltr" dir="ltr">Egyptian Line</span>، استوديو نايلوويف.</p>
+    </div>
+  </section>
+  <section class="nx-scene">
+    <figure class="nx-media"><img src="/assets/covers/egyptian-line-royal-decree.webp" alt="Papyrus plate of a royal decree" width="600" height="848" loading="lazy" decoding="async"></figure>
+    <div class="nx-copy">
+      <p class="nx-num">٧ · المرسوم</p>
+      <h2>ما كتبه الملك</h2>
+      <p class="nx-p">المرسوم هو اللحظة التي يتحول فيها الفيضان إلى إدارة: ارتفاع مقيس، وحقل مسمّى، وأمر مختوم. النهر يفيض بالطريقة نفسها كل عام؛ الذي يتغير هو من يكتبه.</p>
+      <p class="nx-src">صورة فوتوغرافية للوح البردي «مرسوم ملكي»، <span class="ltr" dir="ltr">Egyptian Line</span>، استوديو نايلوويف.</p>
+    </div>
+  </section>
+  </main>
+  <footer class="nx-foot"><p class="nx-p" style="margin:0">صور من أرشيف نايلوويف وبرديات <span class="ltr" dir="ltr">Egyptian Line</span>. <a href="/ar/studio/">الاستوديو</a> هو الذي يصنع الألواح التي تُطبع منها هذه الصفحات.</p></footer>
+</div>
+<script src="/assets/js/nile-scroll.js?v=1" defer></script>
 </body></html>
