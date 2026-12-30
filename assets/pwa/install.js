@@ -20,7 +20,7 @@
   function reserve(el) {
     if (!el) return;
     var prev = document.body.style.paddingBottom;
-    var set = function () { var h = Math.ceil(el.getBoundingClientRect().height) + 12; document.documentElement.style.setProperty('--nw-banner-h', h + 'px'); document.body.classList.add('nw-banner-on'); document.body.style.paddingBottom = h + 'px'; };
+    var set = function () { var r = el.getBoundingClientRect(); var off = Math.max(12, Math.round(window.innerHeight - r.bottom)); var h = Math.ceil(r.height) + off; document.documentElement.style.setProperty('--nw-banner-h', h + 'px'); document.body.classList.add('nw-banner-on'); document.body.style.paddingBottom = h + 'px'; };
     set(); setTimeout(set, 500);
     var rm = el.remove.bind(el);
     el.remove = function () { document.documentElement.style.setProperty('--nw-banner-h', '0px'); document.body.classList.remove('nw-banner-on'); document.body.style.paddingBottom = prev; rm(); };
