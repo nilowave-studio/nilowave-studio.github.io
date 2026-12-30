@@ -45,7 +45,7 @@
   function arNum(v) { return String(v).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); }); }
 
   function paint() {
-    var band = document.querySelector('.f-pylon');
+    var band = document.querySelector('.f-pylon, .nf-clock');
     if (!band) return;
     var ar = (document.documentElement.lang || 'en').slice(0, 2) === 'ar';
     var p = cairoParts(new Date());

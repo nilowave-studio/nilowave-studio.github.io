@@ -157,3 +157,115 @@ footer .f-badges, footer .f-pylon, footer .f-art { position: relative; z-index: 
 .f-badges .f-badge-pill { text-decoration: none; line-height: 1 }
 
 @media (prefers-reduced-motion: reduce) { footer .nf-glow { transition: none } }
+
+/* ==========================================================================
+   Footer v3 — one component (components/footer-en.html, components/footer-ar.html)
+   built by scripts/build-footer.mjs. Everything below is scoped to footer.nf,
+   so the older footer rules above stay inert on the pages already regenerated.
+   ========================================================================== */
+footer.nf{display:flex;flex-direction:column;--nf-ink:var(--kb-0b1220,#0b1220);--nf-gold:var(--kt-c9a24b,#c9a24b);--nf-gold-hi:var(--kt-e8c876,#e8c876);
+  background:var(--nf-ink);color:var(--mist,#93a1b8);padding:0;text-align:start;font-size:.9rem;position:relative;overflow:hidden}
+footer.nf a{color:var(--nf-gold);text-decoration:none;margin:0}
+footer.nf a:hover{color:var(--papyrus,#f5f7fb)}
+
+/* stage: clock, the big wordmark, and the pylon photograph that covers its feet */
+footer.nf .nw-ver{order:1;align-self:center;margin:0;padding:.2rem 6vw .9rem;font-size:.72rem;letter-spacing:.04em}
+footer.nf .nf-stage{order:2;--nf-overlap:clamp(58px,8.6vw,132px);position:relative;overflow:hidden;padding:clamp(10px,1.6vw,24px) 0 0;display:flex;flex-direction:column;align-items:stretch;background:var(--nf-ink)}
+footer.nf [dir=ltr]{unicode-bidi:isolate}
+footer.nf .nf-clock{position:relative;z-index:5;margin:0 auto clamp(12px,1.8vw,22px);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:.1rem .5rem;
+  font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--nf-gold);opacity:.85;line-height:1.7;padding:0 6vw;text-align:center}
+footer.nf .nf-clock span{display:inline;margin:0;font:inherit;color:inherit;letter-spacing:inherit;text-shadow:none}
+footer.nf .nf-clock .f-time,footer.nf .nf-clock .f-date{display:inline-flex;align-items:baseline;gap:.4rem}
+footer.nf .nf-clock .f-date::before{content:"·";margin-inline-end:.35rem;opacity:.45}
+footer.nf .nf-clock .f-date > span + span::before{content:"·";margin-inline-end:.35rem;opacity:.45}
+footer.nf .nf-word{position:relative;display:flex;justify-content:center;align-items:flex-end;flex-wrap:nowrap;
+  font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:.92;letter-spacing:-.005em;
+  font-size:clamp(58px,14vw,190px);color:var(--nf-gold);margin:0;padding:0 0 .06em;user-select:none}
+footer.nf .nf-word span{display:inline-block;position:relative;z-index:1;
+  transition:transform .38s cubic-bezier(.2,.8,.2,1),color .38s ease,text-shadow .38s ease}
+footer.nf .nf-word span:hover{transform:translateY(-.16em);z-index:4;color:var(--nf-gold-hi);text-shadow:0 10px 28px rgba(0,0,0,.45)}
+footer.nf .nf-ground{position:relative;z-index:3;line-height:0;pointer-events:none;display:block;
+  margin:calc(-1 * var(--nf-overlap)) 0 0;width:100%}
+footer.nf .nf-ground img{display:block;width:100%;height:clamp(190px,23vw,330px);object-fit:cover;object-position:50% 100%}
+footer.nf .nf-ground-light{display:none}
+[data-theme=light] footer.nf .nf-ground-dark{display:none}
+[data-theme=light] footer.nf .nf-ground-light{display:block}
+[data-theme=light] footer.nf{--nf-ink:#f7f3e9;color:#4a5568}
+[data-theme=light] footer.nf .nf-word{color:#b98f2e}
+[data-theme=light] footer.nf .nf-word span:hover{color:#8a6a20;text-shadow:0 10px 24px rgba(0,0,0,.12)}
+[data-theme=light] footer.nf a{color:#8a6a20}
+[data-theme=light] footer.nf a:hover{color:#2b3444}
+
+/* body: brand column on the start side, four link columns on the end side */
+footer.nf .nf-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.05fr);gap:clamp(22px,3.6vw,56px);
+  padding:clamp(26px,3.6vw,46px) 6vw 0;align-items:start;position:relative;z-index:5}
+footer.nf .nf-brand{display:inline-flex;align-items:center;gap:.7rem;margin:0 0 .55rem}
+footer.nf .nf-brand svg{height:42px;width:auto;flex:none}
+footer.nf .nf-brand span{font-family:"Cormorant Garamond",Georgia,serif;font-size:2rem;font-weight:600;letter-spacing:.04em;color:var(--kt-f5f7fb,#f5f7fb)}
+[data-theme=light] footer.nf .nf-brand span{color:#1d2735}
+footer.nf .nf-tag{margin:0 0 .55rem;color:var(--nf-gold);font-size:11px;letter-spacing:.28em;text-transform:uppercase;line-height:1.7}
+footer.nf .nf-desc{margin:0 0 1.05rem;color:inherit;font-size:.92rem;line-height:1.7;max-width:34ch}
+footer.nf .nf-social{display:flex;flex-wrap:wrap;gap:.65rem;justify-content:flex-start}
+footer.nf .nf-social a{width:44px;height:44px;min-width:44px;min-height:44px;border:1px solid rgba(var(--rgb-147-161-184),.25);
+  border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--mist,#93a1b8);
+  transition:color .25s,border-color .25s,transform .25s}
+footer.nf .nf-social a:hover,footer.nf .nf-social a:focus-visible{color:var(--nf-gold);border-color:var(--nf-gold);transform:translateY(-2px)}
+footer.nf .nf-social svg{width:1.05rem;height:1.05rem;fill:currentColor}
+footer.nf .nf-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+footer.nf .nf-col h2{margin:0 0 .7rem;font-family:inherit;font-size:11px;font-weight:600;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--nf-gold);opacity:.95}
+footer.nf .nf-col ul{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+footer.nf .nf-col a{display:inline-block;padding:.42rem 0;min-height:32px;font-size:.9rem;color:var(--mist,#93a1b8);line-height:1.5}
+footer.nf .nf-col a:hover,footer.nf .nf-col a:focus-visible{color:var(--nf-gold-hi)}
+[data-theme=light] footer.nf .nf-col a{color:#4a5568}
+[data-theme=light] footer.nf .nf-col a:hover{color:#8a6a20}
+
+/* stores, badges, credit, legal */
+footer.nf .nf-stores{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;padding:clamp(24px,3.4vw,40px) 6vw 0}
+footer.nf .nf-stores a{display:inline-flex;align-items:center;gap:.55rem;padding:.55rem 1.2rem;
+  border:1px solid rgba(var(--rgb-201-162-75),.35);border-radius:2rem;color:var(--papyrus,#f5f7fb);
+  font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;transition:color .25s,border-color .25s,transform .25s,background .25s}
+footer.nf .nf-stores a:hover,footer.nf .nf-stores a:focus-visible{color:var(--ink,#0b1220);background:var(--nf-gold);border-color:var(--nf-gold);transform:translateY(-2px)}
+footer.nf .nf-stores svg{width:.95rem;height:.95rem;fill:currentColor}
+footer.nf .nf-badges{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.7rem;padding:1rem 6vw 0}
+footer.nf .nf-copy{display:flex;align-items:center;justify-content:center;gap:.5rem;margin:clamp(18px,2.6vw,28px) 0 0;
+  padding:0 6vw;border:0;text-align:center;font-size:.8rem;color:var(--mist,#93a1b8)}
+footer.nf .nf-copy .nf-mark{display:inline-flex;line-height:0}
+footer.nf .nf-legal{margin:.55rem 0 0;padding:0 6vw;text-align:center;font-size:.82rem;line-height:1.7;color:var(--kt-93a1b8,#93a1b8)}
+footer.nf .nf-legal a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 4px;box-sizing:border-box}
+footer.nf .nf-policy{display:flex;flex-wrap:wrap;gap:.3rem .9rem;justify-content:center;margin:.2rem 0 0;padding:0 6vw clamp(22px,3vw,34px)}
+footer.nf .nf-policy a{color:var(--kt-93a1b8,#93a1b8);font-size:.82rem;letter-spacing:.03em;display:inline-flex;align-items:center;min-height:32px}
+footer.nf .nf-policy a:hover,footer.nf .nf-policy a:focus-visible{color:var(--nf-gold-hi)}
+footer.nf .f-key{margin-inline-start:2px;opacity:.5}
+footer.nf .f-key:hover,footer.nf .f-key:focus-visible{opacity:1}
+
+/* keyboard: the decorative wordmark answers the brand link's focus, so the lift
+   is never a pointer-only affordance */
+footer.nf:has(.nf-brand:focus-visible) .nf-word span{transform:translateY(-.16em);z-index:4;color:var(--nf-gold-hi)}
+
+footer.nf a:focus-visible,footer.nf button:focus-visible{outline:2px solid var(--nf-gold-hi);outline-offset:3px;border-radius:4px}
+
+@media (max-width:900px){
+  footer.nf .nf-main{grid-template-columns:1fr;gap:clamp(20px,4vw,30px)}
+  footer.nf .nf-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem 1.4rem}
+}
+@media (max-width:560px){
+  footer.nf .nf-stage{--nf-overlap:clamp(18px,5vw,30px);padding-top:clamp(8px,3vw,18px)}
+  footer.nf .nf-ground{width:100%}
+  footer.nf .nf-ground img{width:100%;height:clamp(118px,34vw,168px);object-fit:cover;object-position:50% 100%}
+  footer.nf .nf-clock{flex-direction:column;gap:.1rem}
+  footer.nf .nf-clock .f-date::before{content:none}
+  footer.nf .nf-word{font-size:clamp(44px,15vw,84px)}
+  footer.nf .nf-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  footer.nf .nf-social a{width:44px;height:44px}
+  footer.nf .nf-legal a{min-height:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  footer.nf .nf-word span{transition:none}
+  footer.nf .nf-word span:hover,footer.nf:has(.nf-brand:focus-visible) .nf-word span{transform:none}
+  footer.nf .nf-social a:hover,footer.nf .nf-stores a:hover{transform:none}
+}
+
+/* the older rule above kept the footer out of layout until it scrolled in; the
+   v3 footer is short enough to paint normally, and its height is real */
+footer.nf{content-visibility:visible;contain-intrinsic-size:none}
