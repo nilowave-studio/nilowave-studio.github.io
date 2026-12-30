@@ -535,6 +535,12 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "The Nile Field Notebook"
   },
+  "5f69c8c64cacf659": {
+   "at": "2026-12-30T19:57:18Z",
+   "by": "humanizer pass",
+   "reason": "price arithmetic corrected from the page's own numbers: parts 7 + 12 = 19, bundle 17, so the saving is 2 not 4",
+   "text": "Plan the numbers, then organise the brief, the review and the client update. Both products, $2 less than buying them apa"
+  },
   "5f71d324b6df7580": {
    "at": "2026-12-30T10:10:53Z",
    "by": "humanizer pass",
