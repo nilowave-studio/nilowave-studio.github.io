@@ -169,11 +169,11 @@ footer.nf a{color:var(--nf-gold);text-decoration:none;margin:0}
 footer.nf a:hover{color:var(--papyrus,#f5f7fb)}
 
 /* stage: clock, the big wordmark, and the pylon photograph that covers its feet */
-footer.nf .nw-ver{order:1;align-self:center;margin:0;padding:.2rem 6vw .9rem;font-size:.72rem;letter-spacing:.04em}
+footer.nf .nw-ver{order:1;align-self:center;margin:0;padding:.2rem 6vw .9rem;font-size:max(12px,.72rem);letter-spacing:.04em}
 footer.nf .nf-stage{order:2;--nf-overlap:clamp(58px,8.6vw,132px);position:relative;overflow:hidden;padding:clamp(10px,1.6vw,24px) 0 0;display:flex;flex-direction:column;align-items:stretch;background:var(--nf-ink)}
 footer.nf [dir=ltr]{unicode-bidi:isolate}
 footer.nf .nf-clock{position:relative;z-index:5;margin:0 auto clamp(18px,2.6vw,34px);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:.1rem .5rem;
-  font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--nf-gold);opacity:.85;line-height:1.7;padding:0 6vw;text-align:center}
+  font-size:max(12px,.72rem);letter-spacing:.18em;text-transform:uppercase;color:var(--nf-gold);opacity:.85;line-height:1.7;padding:0 6vw;text-align:center}
 footer.nf .nf-clock span{display:inline;margin:0;font:inherit;color:inherit;letter-spacing:inherit;text-shadow:none}
 footer.nf .nf-clock .f-time,footer.nf .nf-clock .f-date{display:inline-flex;align-items:baseline;gap:.4rem}
 footer.nf .nf-clock .f-date::before{content:"·";margin-inline-end:.35rem;opacity:.45}
@@ -204,7 +204,7 @@ footer.nf .nf-brand{display:inline-flex;align-items:center;gap:.7rem;margin:0 0 
 footer.nf .nf-brand svg{height:42px;width:auto;flex:none}
 footer.nf .nf-brand span{font-family:"Cormorant Garamond",Georgia,serif;font-size:2rem;font-weight:600;letter-spacing:.04em;color:var(--kt-f5f7fb,#f5f7fb)}
 [data-theme=light] footer.nf .nf-brand span{color:#1d2735}
-footer.nf .nf-tag{margin:0 0 .55rem;color:var(--nf-gold);font-size:11px;letter-spacing:.28em;text-transform:uppercase;line-height:1.7}
+footer.nf .nf-tag{margin:0 0 .55rem;color:var(--nf-gold);font-size:12px;letter-spacing:.28em;text-transform:uppercase;line-height:1.7}
 footer.nf .nf-desc{margin:0 0 1.05rem;color:inherit;font-size:.92rem;line-height:1.7;max-width:34ch}
 footer.nf .nf-social{display:flex;flex-wrap:wrap;gap:.65rem;justify-content:flex-start}
 footer.nf .nf-social a{width:44px;height:44px;min-width:44px;min-height:44px;border:1px solid rgba(var(--rgb-147-161-184),.25);
@@ -213,7 +213,7 @@ footer.nf .nf-social a{width:44px;height:44px;min-width:44px;min-height:44px;bor
 footer.nf .nf-social a:hover,footer.nf .nf-social a:focus-visible{color:var(--nf-gold);border-color:var(--nf-gold);transform:translateY(-2px)}
 footer.nf .nf-social svg{width:1.05rem;height:1.05rem;fill:currentColor}
 footer.nf .nf-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
-footer.nf .nf-col h2{margin:0 0 .7rem;font-family:inherit;font-size:11px;font-weight:600;letter-spacing:.2em;
+footer.nf .nf-col h2{margin:0 0 .7rem;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.2em;
   text-transform:uppercase;color:var(--nf-gold);opacity:.95}
 footer.nf .nf-col ul{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
 footer.nf .nf-col a{display:inline-block;padding:.42rem 0;min-height:32px;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mist,#93a1b8);line-height:1.5}
