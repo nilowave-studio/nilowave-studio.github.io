@@ -1,0 +1,635 @@
+{
+ "note": "sha256-16 of the normalised string -> when and how it passed",
+ "passed": {
+  "0270ba8caa757e50": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "From the land of the Nile to the world"
+  },
+  "064930b529c8497b": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "The Eid Pack: 36 Print-Ready A4 Pages"
+  },
+  "0905b7c22160687c": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Video Creator Set: Skills Library and Asset Pack"
+  },
+  "0e2d99410f5027c9": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Skill ZIPs + PDF · EN"
+  },
+  "0f2633b3a67f50c4": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "HTML + PDF · EN + AR"
+  },
+  "0fc76c88ea013eef": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Start from the money you want in your currency and work back to the rate to charge."
+  },
+  "10c41d107bcc271c": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "A working standard for video that looks professional, not just finished. Arabic edition."
+  },
+  "131b9d593a650abf": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "PNG + HTML + PDF · AR"
+  },
+  "13261bcbd76fb5de": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Catalog: Templates, Kits and Free Tools | Nilowave"
+  },
+  "1424f9fb1ec26038": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Log every income stream and sponsor deal. See what your channel really earns, and who still owes you."
+  },
+  "1534e36bc17c006e": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "The Freelance Course: eight free lessons"
+  },
+  "170c4ecf7e27581b": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Made in Cairo, for anyone who wants the Nile in the work."
+  },
+  "177902a3f1a8b697": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Architects &amp; designers"
+  },
+  "198fd6ec34f22b0a": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "The Negative Confession"
+  },
+  "1d4cecdedaf92f3b": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "The full course workbook plus a ready-made proposal Skill, in English and Arabic."
+  },
+  "1d954faadce81676": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "The same twelve wedding budget lines, once typed in a plain sheet, once in the Nilowave file."
+  },
+  "1e9dc1ac593a0247": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Nilowave is an independent digital studio ·"
+  },
+  "205d832c61fba7e0": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Real profit per order, product and month, after Etsy's fees, labels and item costs."
+  },
+  "21bb4cfc9a522b21": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Nile Motifs: 22 Original Egyptian Ornaments and 6 Seamless Patterns"
+  },
+  "23d6badaf96f471d": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Nilowave Architect Toolkit for Claude: 3 Skills and Templates"
+  },
+  "243433afd26379fd": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Every Nilowave product and free tool in one place: templates, kits and calculators for freelancers, architects and video"
+  },
+  "2561d61247364ff9": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Templates, trackers, skills and courses for the work you sell."
+  },
+  "263d4ef034cb6227": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Skill ZIPs + PDF · AR"
+  },
+  "2a6fdc29e041f4cb": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "The weighing of the heart, from the papyrus of Nauny."
+  },
+  "2c7632c8da674c3d": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Three recurring office tasks, structured, so you do not start from an empty prompt every time."
+  },
+  "2d42dbe7aa904b44": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Excel + Google Sheets + PDF · EN"
+  },
+  "2e75633d5715f661": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Excel (.xlsx) + PDF · EN + AR"
+  },
+  "2eb36d3177c7383d": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "PowerPoint (PPTX) · AR"
+  },
+  "30b04c41ba296012": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Made to be used every day."
+  },
+  "313dcc000f8862d5": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Egypt Through the Ages"
+  },
+  "31a7e7632b85bee4": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "LUTs + SFX + PNG · EN"
+  },
+  "3212e814b53bd763": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Six plates printed from real museum objects, each one carrying its source and accession number."
+  },
+  "343143b0a831d976": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Nilowave catalog: digital products and free tools"
+  },
+  "3926df767816b5cf": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Original ornaments drawn from the line language of the Nile, as clean SVG and 2048 px PNG, with a commercial licence."
+  },
+  "3da0fd9808ebe827": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Budget and Pricing Kit for Small Business (Google Sheets and Excel)"
+  },
+  "3e6799356aa25905": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "The sky in paint, from the ceiling of the temple of Hathor at Dendera."
+  },
+  "3ed0badd2f31425a": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Video Production Skills Library: Free Sample"
+  },
+  "3faf0145a1be8fa0": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Nilo Freelance video guide"
+  },
+  "4071cdbe4713743d": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Plan the month, then measure what it earned."
+  },
+  "409483a30833e271": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "A working standard for the edit, and the LUTs, sounds and transitions to finish it."
+  },
+  "40bd329c5e33681f": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "A free Arabic sample: the 12-step pipeline from brief to publish and 12 core skills."
+  },
+  "432703aaa3642bdd": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Skill ZIPs + PDF · EN + AR"
+  },
+  "44e21fdb6554bd29": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Freelancers &amp; creators"
+  },
+  "4a34a412a215a59f": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Next.js project + PDF · AR"
+  },
+  "4c8d29eb070b9144": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "YouTube Creator Income & Expense Tracker"
+  },
+  "4dd8e2bdc8d2c4d5": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "A free sample: the 12-step pipeline from brief to publish and 12 core skills."
+  },
+  "570af623d9dc06f9": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Finishing quantities and line-item prices for your project."
+  },
+  "5769fddb03e5d604": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "20 ready-to-post Arabic designs for Instagram, Facebook and LinkedIn, plus a browser editor."
+  },
+  "59dd1f2844d144dc": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "A2 + A3 · Made to order"
+  },
+  "5ca0dffe124475f5": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "A starter kit for editors and creators: colour LUTs, simple sound effects and alpha transitions."
+  },
+  "5d98be2602aa274f": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "The Nile Field Notebook"
+  },
+  "6420703a27a56543": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Budget, guest list, seating, payments and checklist in one workbook. English and Arabic RTL editions."
+  },
+  "68f5a12f44b9f5dd": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Arabic Social Media Kit"
+  },
+  "6bba3cddffab2ecd": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Video Editor Asset Pack: 12 LUTs, 30 Sound Effects, 6 Alpha Transitions"
+  },
+  "6c6dab1e19a18936": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Video Production Skills Library: Cinematic Level (Arabic Edition)"
+  },
+  "6f45aa3e9de3e3ce": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Same lines. The difference is the layout."
+  },
+  "6fed403f3b1e7132": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "What you really earn per hour, after the app's cut and the car's share."
+  },
+  "7389e82bfcb8dd29": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "A practical starting point for architects working through early project numbers, in English and Arabic."
+  },
+  "7529cfaa8e0dffef": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "PDF · A2 + A3 · EN + AR"
+  },
+  "7595862083a44333": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Global Freelancer Money Tracker (Excel and Google Sheets)"
+  },
+  "79e8ac78110c081d": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Creator Channel Set: Content OS and Income Tracker"
+  },
+  "7ee1744a647c7398": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Every member of a family in a cartouche of their own."
+  },
+  "8280e50e4f16d99d": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Nilowave Architect Bundle: Calculator and Claude Toolkit"
+  },
+  "8305d93eefb7b76c": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "One short email when a new free template drops."
+  },
+  "86f6efca1cb2d680": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Know what to charge, how many to sell and whether you are on budget, in one workbook."
+  },
+  "8a86563143af9e71": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "PDF + Skill ZIPs · EN"
+  },
+  "8aad591d4161b22c": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Video Production Skills Library: Free Sample (Arabic)"
+  },
+  "8f50d50a30f85838": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "One name, written five ways, from hieroglyphs to Latin."
+  },
+  "8f889884bf8f6b87": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "A decree of your own, set inside a real Middle Kingdom stela."
+  },
+  "8fa3f4fcda66299a": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Greeting cards, paper lanterns, banners and gift tags. Print, cut and send."
+  },
+  "91229612616dd257": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "nilowave.studio@outlook.com"
+  },
+  "92086f31d78e3ae4": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Freelance Rate and Quote Calculator: After Platform Fees, Exchange Rate and Tax"
+  },
+  "92cd97631e3c4781": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Freelancers &amp; creators ("
+  },
+  "996f803ae321a60d": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Plan the numbers, then organise the brief, the review and the client update. Both products, $4 less than buying them apa"
+  },
+  "9a7d51e8ffb2d786": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Skill ZIPs + Markdown + PDF · EN + AR"
+  },
+  "9dff337c6100fcf4": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Twenty ready Arabic designs and three Arabic decks."
+  },
+  "9f5904963a106f3f": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "From a blank sheet to a finished file"
+  },
+  "a2b6f6c838296d7c": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Word + Google Docs + PDF · EN + AR"
+  },
+  "a4c071ef41be0ee8": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Every product ships with a PDF: usage guides for the files, provenance sheets for the prints. Instant download, yours fo"
+  },
+  "a543ed30fca83680": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Six ready-to-install skills for briefs, proposals, quotes, client updates and late invoices."
+  },
+  "af2d25103899fe94": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Write your name in hieroglyphs"
+  },
+  "b27f047fbda9ceab": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Arabic Business Set: Social Media and Presentations"
+  },
+  "b4597fab911a2c7c": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Arabic Presentation Templates: Sales Deck, Report Deck and Company Profile (PowerPoint, RTL)"
+  },
+  "b59a4dcbd207b11e": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Four games the Egyptians played, rebuilt for a kitchen table. Print, cut and play in about ten minutes."
+  },
+  "b65b5b8696989ff2": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Know what you really keep, and turn uneven income into a steady monthly salary."
+  },
+  "b6873de4f05289c8": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Creator Content OS: Content Calendar, Video Pipeline and Revenue Tracker"
+  },
+  "b8d889e2f09971d0": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Wedding Budget & Guest Planner"
+  },
+  "baccb2be802e18d8": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Three ATS-friendly CV layouts and a cover letter, each in English and Arabic, for Word and Google Docs."
+  },
+  "be3ec5b3f79111a7": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Freelancer Invoice and Payment Tracker: Late Payments, Fees and Exchange Rates"
+  },
+  "be78d5ca205e40bf": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Architects &amp; designers ("
+  },
+  "c109c2571043eec1": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "An interactive map of ancient Egypt: six eras, 21 sites, photos and sources. Arabic and English. Free."
+  },
+  "c5c8210b09a6cad8": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Excel + Google Sheets · EN"
+  },
+  "c79b8e1380ebfac5": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Your rates, quotes, payments and client follow-up."
+  },
+  "c7dda790f0ea8ac7": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Ten animals of the Nile, photographed and documented, one A4 page each."
+  },
+  "c968be77f23a92b9": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Fuel, service, faults and trip costs for your car, with a fair resale price."
+  },
+  "cb3891636ee5d4b6": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Rideshare Driver Income & Expense Tracker"
+  },
+  "cc2add9c90c0df69": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "A complete right-to-left starter built Arabic first, not translated from an English template. Free and open source."
+  },
+  "cc81302bdf3ea207": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "We use your address for this newsletter only."
+  },
+  "d0d96c11c3a46599": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "A working standard for video that looks professional, not just finished."
+  },
+  "d103e4e6f9c2a25b": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "A practical course on winning and delivering freelance work, in Arabic and English. The free workbook is already availab"
+  },
+  "d69edc0b476e0437": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "CV & Cover Letter Pack, Arabic + English"
+  },
+  "d9cc3e78c9388e5f": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "PowerPoint + PNG + HTML · AR"
+  },
+  "df74b6e971f22b43": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Know who owes you, how late they are, and what you really keep."
+  },
+  "e0ccd39b6a6d2cef": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Etsy Seller Profit Tracker"
+  },
+  "e6525ae133cd9eb1": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Three seasons, twelve months of thirty days, and five days added at the end."
+  },
+  "e7e841905834380d": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Plan, produce and measure a month of content in one file."
+  },
+  "ece0f9a14d157dfe": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Your courses, lessons and progress in one place, with a certificate when you finish."
+  },
+  "ed681173a5775708": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Arabic RTL Starter: a Next.js and Tailwind Template"
+  },
+  "efbf7fff182c44c6": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Six ready Arabic Skills for Claude. Download, upload to Claude and start working in Arabic. The free plan works. Free an"
+  },
+  "f17f7824ecccbca2": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Egyptian tools and culture"
+  },
+  "f37681c7dc8db4b3": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Three ready templates for freelancers in one pack. Track income, follow up invoices and quote at a rate that still pays."
+  },
+  "f380c5df8237a36c": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Nilowave Architect Calculator: Space Program, Finishing and Takeoff"
+  },
+  "f4e18f89dea99298": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "The Egyptian Line: Six Museum Plates"
+  },
+  "f6343121caa44069": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "© 2026 Nilowave · A digital products studio"
+  },
+  "f71b8352d18f0b63": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Video Production Skills Library: Cinematic Level"
+  },
+  "f86f8b2353fb7468": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Freelancer Skills Kit"
+  },
+  "f8a1837ca5ab0acb": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Type your name and see it in a cartouche, sign by sign. Free, no account."
+  },
+  "f99036cc779467fc": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Nilo Finishes (Arabic)"
+  },
+  "f9dfde76a6070749": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Arabic Claude Skills Library: Six Ready Skills"
+  },
+  "f9ed5419c9f713e3": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Six plates printed from real museum objects. See them together on"
+  },
+  "fab0c1e6d94e9557": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Games of the Pharaohs: Four Ancient Egyptian Games to Print"
+  },
+  "fb04f8838442456a": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Numbers, briefs and decks for building and interiors."
+  },
+  "fc04deb31dc401b8": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Three ready Arabic PowerPoint decks, designed right to left from the first slide."
+  },
+  "fcddc3ef411df063": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "The Freelancer's Workbook: Free Workbook"
+  },
+  "fd1f506634ca078a": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Freelancer Starter Pack: 3 Excel and Google Sheets Templates"
+  },
+  "fe91abeb0e74c376": {
+   "at": "2026-12-30T10:04:23Z",
+   "by": "humanizer pass",
+   "text": "Egyptian tools and culture ("
+  }
+ }
+}
