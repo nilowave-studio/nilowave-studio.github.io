@@ -32,21 +32,24 @@
     var leaving = (img.getAttribute("src") && window.NwMotion) ? NwMotion.snap(img) : null;
     var next = url(n);
     if (lamp) lamp.show(0, "Loading page " + n + "…");
-    var pre = new Image();
-    pre.onload = function () {
+    /* One request per page, not two: the visible image is the one that loads, and
+       the turn runs when it is decoded. A separate Image() probe asked the server
+       for the same file again before the page had even been shown. */
+    img.onload = function () {
+      img.onload = null; img.onerror = null;
       if (lamp) lamp.hide();
-      img.src = next;
       img.alt = document.querySelector(".rd-title").textContent + ", page " + n;
       if (msg) msg.textContent = "";
       var dur = 0;
       if (leaving) dur = NwMotion.turn(stageEl, leaving, img, n < from ? "prev" : "next");
       setTimeout(function () { preload(n + 1); preload(n - 1); }, dur);
     };
-    pre.onerror = function () {
+    img.onerror = function () {
+      img.onload = null; img.onerror = null;
       if (lamp) lamp.hide();
       if (msg) msg.textContent = "This page did not load. Check the connection and try again.";
     };
-    pre.src = next;
+    img.src = next;
   }
 
   btnPrev.addEventListener("click", function () { show(page - 1); });
