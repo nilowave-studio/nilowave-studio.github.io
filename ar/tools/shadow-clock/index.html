@@ -35,7 +35,7 @@
   /* ---------- title ---------- */
   .head{position:fixed;z-index:5;left:clamp(1rem,3vw,2.4rem);top:clamp(4.2rem,11vh,6.6rem);
     max-width:min(30rem,74vw);pointer-events:none}
-  .kicker{font-size:.66rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem}
+  .kicker{font-size:max(12px,.66rem);letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem}
   .head h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;
     font-size:clamp(2rem,3.6vw,3.1rem);line-height:1.06;letter-spacing:.005em;
     text-shadow:0 2px 30px rgba(0,0,0,.55)}
@@ -50,14 +50,14 @@
   .read{display:grid;grid-template-columns:1fr 1fr;gap:0}
   .read div{padding:.85rem 1.05rem;border-bottom:1px solid rgba(201,162,75,.13)}
   .read div:nth-child(odd){border-right:1px solid rgba(201,162,75,.13)}
-  .read dt{font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--mute);margin-bottom:.28rem}
+  .read dt{font-size:max(12px,.6rem);letter-spacing:.26em;text-transform:uppercase;color:var(--mute);margin-bottom:.28rem}
   .read dd{font-size:1rem;color:var(--cream);font-variant-numeric:tabular-nums}
   .read dd.big{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.3rem;line-height:1.15}
   .read dd em{font-style:normal;color:var(--gold-hi)}
   .ctl{padding:.95rem 1.05rem 1.1rem}
   .row{display:flex;align-items:center;gap:.7rem;margin-bottom:.8rem}
   .row:last-child{margin-bottom:0}
-  .row label{flex:none;width:3.1rem;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+  .row label{flex:none;width:3.1rem;font-size:max(12px,.6rem);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
   input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:2px;background:rgba(201,162,75,.3);
     border-radius:2px;outline:none;cursor:pointer}
   input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;
@@ -68,12 +68,12 @@
     box-shadow:0 0 0 4px rgba(201,162,75,.16),0 2px 6px rgba(0,0,0,.5)}
   .btns{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
   .btns button{flex:1 1 auto;min-width:0;padding:.6rem .55rem;letter-spacing:.14em}
-  button{appearance:none;font-family:inherit;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;
+  button{appearance:none;font-family:inherit;font-size:max(12px,.66rem);letter-spacing:.2em;text-transform:uppercase;
     color:var(--cream);background:transparent;border:1px solid var(--line);padding:.6rem .8rem;border-radius:2px;
     cursor:pointer;transition:background .25s,border-color .25s,color .25s}
   button:hover{background:rgba(201,162,75,.13);border-color:rgba(201,162,75,.6)}
   button.on{background:rgba(201,162,75,.2);border-color:var(--gold);color:#fff7e4}
-  .note{font-size:.66rem;line-height:1.5;color:rgba(147,161,184,.85);margin-top:.85rem}
+  .note{font-size:max(12px,.66rem);line-height:1.5;color:rgba(147,161,184,.85);margin-top:.85rem}
   .note a{color:rgba(201,162,75,.9);text-decoration:none;border-bottom:1px solid rgba(201,162,75,.35)}
 
   /* night notice */
@@ -87,18 +87,18 @@
     .head{top:3.6rem;max-width:calc(100vw - 2rem)}
     .head h1{font-size:clamp(1.55rem,6.6vw,2rem);line-height:1.1}
     .head p{font-size:.8rem;max-width:34ch;margin-top:.5rem;line-height:1.5}
-    .kicker{font-size:.6rem;margin-bottom:.6rem}
+    .kicker{font-size:max(12px,.6rem);margin-bottom:.6rem}
     .panel{left:.5rem;right:.5rem;bottom:.5rem;width:auto}
     .read{grid-template-columns:1fr 1fr}
     .read div{padding:.5rem .7rem}
-    .read dt{font-size:.53rem;letter-spacing:.2em;margin-bottom:.15rem}
+    .read dt{font-size:max(12px,.53rem);letter-spacing:.2em;margin-bottom:.15rem}
     .read dd{font-size:.86rem}
     .read dd.big{font-size:1.02rem}
     .read .hide-sm{display:none}
     .read div.sun{grid-column:1/-1;border-right:0}
     .ctl{padding:.6rem .7rem .7rem}
     .row{margin-bottom:.5rem}
-    .row label{width:2.6rem;font-size:.53rem}
+    .row label{width:2.6rem;font-size:max(12px,.53rem)}
     .btns{gap:.35rem;margin-top:.6rem}
     .btns button{font-size:.75rem;font-weight:500;padding:.5rem .45rem;letter-spacing:.08em}
     .note{display:none}
@@ -132,7 +132,7 @@
   footer .f-brand{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;color:#f7f1e4}
   footer .f-brand svg{height:40px;width:auto}
   footer .f-brand span{font-family:'Cormorant Garamond',serif;font-size:1.9rem;letter-spacing:.05em}
-  footer .f-tag{color:var(--kt-c9a24b,#c9a24b);font-size:11px;letter-spacing:.3em;text-transform:uppercase;margin:.6rem 0 1rem}
+  footer .f-tag{color:var(--kt-c9a24b,#c9a24b);font-size:12px;letter-spacing:.3em;text-transform:uppercase;margin:.6rem 0 1rem}
   footer .social-icons{display:flex;gap:.9rem;justify-content:center;margin:0 0 1rem}
   footer .social-icons svg{width:18px;height:18px;fill:#93a1b8}
   footer .social-icons a:hover svg{fill:#c9a24b}
