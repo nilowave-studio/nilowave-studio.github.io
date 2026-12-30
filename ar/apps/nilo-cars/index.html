@@ -109,7 +109,22 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Nilo Cars | تطبيق مجاني لصاحب السيارة: صيانة ووقود ومصروفات">
 <meta name="twitter:description" content="تطبيق مجاني لصاحب السيارة: سجل الصيانة وتذكيراتها، والوقود والمصروفات، والمستندات والرحلات في مكان واحد. يعمل دون إنترنت وبياناتك تبقى على جهازك.">
-<link rel="stylesheet" href="/assets/css/tap-44.css?v=22"><script src="/assets/js/img-fallback.js?v=1" defer></script></head>
+<link rel="stylesheet" href="/assets/css/tap-44.css?v=22"><script src="/assets/js/img-fallback.js?v=1" defer></script><style>
+/* Nilo Cars hero — headlight sweep. Decoration only: transform/opacity, no layout change. */
+.ncx-hero{position:relative;overflow:hidden;isolation:isolate;margin:1.5rem 0 0;padding:clamp(20px,3.6vw,42px);
+ border:1px solid #243049;border-radius:20px;background:linear-gradient(160deg,#111a2e 0%,#0c1522 100%)}
+.ncx-hero>*{position:relative;z-index:2}
+.ncx-beam{position:absolute;top:-10%;bottom:-10%;left:108%;width:34%;z-index:1;pointer-events:none;transform:skewX(14deg);
+ background:linear-gradient(90deg,rgba(255,225,150,0) 0%,rgba(255,232,170,.06) 22%,rgba(255,240,190,.55) 50%,rgba(255,232,170,.06) 78%,rgba(255,225,150,0) 100%);
+ filter:blur(9px);mix-blend-mode:screen;animation:ncx-beam 4.4s cubic-bezier(.42,0,.58,1) infinite}
+.ncx-glow{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;
+ background:radial-gradient(55% 85% at 80% 50%,rgba(255,214,120,.16),rgba(255,214,120,0) 70%);
+ animation:ncx-glow 4.4s ease-in-out infinite}
+@keyframes ncx-beam{0%{left:108%}52%{left:-45%}100%{left:-45%}}
+@keyframes ncx-glow{0%,44%{opacity:0}58%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ncx-beam,.ncx-glow{animation:none;display:none}}
+</style>
+</head>
 
 <body class="nv-pad"><div class="wrap">
 <header class="nv">
@@ -136,9 +151,13 @@ textarea,select.sx{width:100%;background:var(--ink);border:1px solid var(--line)
   </nav>
   <button type="button" class="nv-burger" aria-expanded="false" aria-controls="nv-links" aria-label="القائمة"><i></i><i></i><i></i></button>
 </header>
+<section class="ncx-hero">
+<div class="ncx-beam" aria-hidden="true"></div>
+<div class="ncx-glow" aria-hidden="true"></div>
 <h1>Nilo Cars: تطبيق صاحب السيارة اللي بيجمع العربية كلها في مكان واحد</h1>
 <p class="sub">صيانة ووقود ومصروفات ومستندات ورحلات في تطبيق مجاني واحد، بيعمل دون إنترنت وبياناتك بتفضل على جهازك.</p>
 <p><a class="btn" href="/ar/apps/nilo-cars/" style="display:inline-block;text-decoration:none">افتح Nilo Cars</a></p>
+</section>
 <div id="faq"><details class="box" style="white-space:normal" open><summary style="cursor:pointer;font-weight:600">سجل الصيانة والتذكيرات</summary><p style="margin:10px 0 0;color:var(--kt-9aa3b5)">سجّل كل صيانة، ووصلك تذكير قبل معاد اللي بعدها.</p></details><details class="box" style="white-space:normal" open><summary style="cursor:pointer;font-weight:600">الوقود والمصروفات</summary><p style="margin:10px 0 0;color:var(--kt-9aa3b5)">تابع كل تفويلة والعربية بتكلفك كام في الشهر.</p></details><details class="box" style="white-space:normal" open><summary style="cursor:pointer;font-weight:600">المستندات ومواعيد انتهائها</summary><p style="margin:10px 0 0;color:var(--kt-9aa3b5)">احفظ بيانات الرخصة والتأمين، وشوف إيه اللي قرب ينتهي.</p></details><details class="box" style="white-space:normal" open><summary style="cursor:pointer;font-weight:600">الرحلات وسجل الأعطال</summary><p style="margin:10px 0 0;color:var(--kt-9aa3b5)">سجّل رحلاتك، واكتب الأصوات وأضواء التحذير وقت ما تحصل.</p></details><details class="box" style="white-space:normal" open><summary style="cursor:pointer;font-weight:600">قوائم الفحص للشراء والبيع</summary><p style="margin:10px 0 0;color:var(--kt-9aa3b5)">امشي على عربية مستعملة خطوة خطوة قبل ما تدفع، أو قبل ما تعرض عربيتك.</p></details><details class="box" style="white-space:normal" open><summary style="cursor:pointer;font-weight:600">حاسبة التكلفة ودليل أضواء التحذير</summary><p style="margin:10px 0 0;color:var(--kt-9aa3b5)">احسب التكلفة الحقيقية لاستخدام العربية، واعرف معنى كل ضوء تحذير.</p></details></div>
 <p class="note" style="margin-top:18px;color:var(--kt-9aa3b5)">مجاني. بدون حساب. بيعمل دون إنترنت بعد أول زيارة، وكل حاجة بتحفظها بتفضل في المتصفح على جهازك.</p>
 <p class="cta">متاح كذلك بالإنجليزي: <a href="/apps/nilo-cars/" hreflang="en">English edition</a></p>
