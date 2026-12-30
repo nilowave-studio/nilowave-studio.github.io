@@ -192,8 +192,8 @@ footer.nf .nf-ground-light{display:none}
 [data-theme=light] footer.nf .nf-ground-dark{display:none}
 [data-theme=light] footer.nf .nf-ground-light{display:block}
 [data-theme=light] footer.nf{--nf-ink:#f7f3e9;color:#4a5568}
-[data-theme=light] footer.nf .nf-word{color:#b98f2e}
-[data-theme=light] footer.nf .nf-word span:hover{color:#7a5a12;text-shadow:0 14px 30px rgba(0,0,0,.18)}
+[data-theme=light] footer.nf .nf-word{color:#6b4f10}
+[data-theme=light] footer.nf .nf-word span:hover{color:#3d2c05;text-shadow:0 14px 30px rgba(60,40,0,.22)}
 [data-theme=light] footer.nf a{color:#8a6a20}
 [data-theme=light] footer.nf a:hover{color:#2b3444}
 
@@ -216,7 +216,7 @@ footer.nf .nf-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap
 footer.nf .nf-col h2{margin:0 0 .7rem;font-family:inherit;font-size:11px;font-weight:600;letter-spacing:.2em;
   text-transform:uppercase;color:var(--nf-gold);opacity:.95}
 footer.nf .nf-col ul{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
-footer.nf .nf-col a{display:inline-block;padding:.42rem 0;min-height:32px;font-size:.9rem;color:var(--mist,#93a1b8);line-height:1.5}
+footer.nf .nf-col a{display:inline-block;padding:.42rem 0;min-height:32px;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mist,#93a1b8);line-height:1.5}
 footer.nf .nf-col a:hover,footer.nf .nf-col a:focus-visible{color:var(--nf-gold-hi)}
 [data-theme=light] footer.nf .nf-col a{color:#4a5568}
 [data-theme=light] footer.nf .nf-col a:hover{color:#8a6a20}
@@ -256,8 +256,12 @@ footer.nf a:focus-visible,footer.nf button:focus-visible{outline:2px solid var(-
   footer.nf .nf-nav{grid-column:2;grid-row:1;padding-inline-end:6vw}
   footer.nf .nv-nilo{grid-column:1;grid-row:2;justify-self:stretch;margin:clamp(6px,1vw,14px) 0 0;
     margin-inline-start:6vw;max-width:none}
-  footer.nf .nf-stores,footer.nf .nf-badges,footer.nf .nf-copy,footer.nf .nf-legal,
-  footer.nf .nf-policy,footer.nf .nw-ver,footer.nf .nf-stage{grid-column:1/-1}
+  footer.nf .nf-stores{grid-column:2;grid-row:2;align-self:start;justify-content:flex-start;
+    padding:clamp(10px,1.6vw,20px) 6vw 0 0}
+  footer.nf .nf-badges{grid-column:2;grid-row:3;justify-content:flex-start;
+    padding:.9rem 6vw 0 0}
+  footer.nf .nf-copy,footer.nf .nf-legal,footer.nf .nf-policy,
+  footer.nf .nw-ver,footer.nf .nf-stage{grid-column:1/-1}
 }
 @media (max-width:900px){
   footer.nf .nf-main{grid-template-columns:1fr;gap:clamp(20px,4vw,30px)}

@@ -24,7 +24,7 @@ const ar = readFileSync(join(ROOT, 'components/footer-ar.html'), 'utf8').trim();
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
-    if (name === 'node_modules' || name === '.git') continue;
+    if (name === 'node_modules' || name === '.git' || name === 'components') continue;
     const p = join(dir, name);
     const st = statSync(p);
     if (st.isDirectory()) walk(p, out);
@@ -41,6 +41,8 @@ const rows = [];
 for (const file of files) {
   let src;
   try { src = readFileSync(file, 'utf8'); } catch { continue; }
+  /* a fragment has no <html>, so it is never a page: never write the component back into itself */
+  if (!/<html[\s>]/i.test(src)) continue;
   const isAr = /<html[^>]*\blang="ar"/i.test(src);
   const block = isAr ? ar : en;
 
