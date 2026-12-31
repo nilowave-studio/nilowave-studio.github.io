@@ -817,13 +817,13 @@ html[lang="ar"] .club-hero .kicker,html[lang="ar"] .club-cluster h3,html[lang="a
 .wall-sec{padding:3.4rem 0 1rem}
 .wall{max-width:1040px;margin:0 auto;padding:0 5vw;display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:.85rem}
 .brass{position:relative;aspect-ratio:16/10;border-radius:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;
-  background:linear-gradient(150deg,#6f5522 0%,#a8863c 22%,#e8d5a3 46%,#c9a24b 62%,#8a6a2f 82%,#5d461b 100%);
+  background:linear-gradient(150deg,#b99654 0%,#c9a86a 22%,#e8d5a3 46%,#d9be80 62%,#c9a86a 82%,#b99654 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.35),0 8px 18px -12px rgba(0,0,0,.9);
-  color:#231a08;text-align:center;padding:.5rem}
-.brass .num{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.05rem;letter-spacing:.08em;opacity:.85}
-.brass .nm{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.7;border-bottom:1px dotted rgba(35,26,8,.45);padding-bottom:1px;max-width:92%}
+  color:#2a1f06;text-align:center;padding:.5rem}
+.brass .num{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.05rem;letter-spacing:.08em;opacity:1}
+.brass .nm{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:1;border-bottom:1px dotted rgba(35,26,8,.45);padding-bottom:1px;max-width:92%}
 .brass.first{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 0 2px rgba(232,213,163,.55),0 10px 26px -14px rgba(0,0,0,.95)}
-.brass.first .nm{opacity:.95;font-weight:600}
+.brass.first .nm{opacity:1;font-weight:600}
 .wall-note{max-width:1040px;margin:1.6rem auto 0;padding:0 5vw;color:#7f8b9f;font-size:.82rem;line-height:1.8}
 /* ---- vitrine ---- */
 .vitrine-sec{padding:4rem 0 1rem}
@@ -950,7 +950,28 @@ html[lang="ar"] .cm-name,html[lang="ar"] .cm-foot{letter-spacing:.04em}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Nilowave Club — every product in the catalogue, $39 a year">
 <meta name="twitter:description" content="Nilowave Club: every product in the catalogue, every Google Sheets edition, and every release while you are a member, a week before the store. $39 a year.">
-<link rel="stylesheet" href="/assets/css/tap-44.css?v=22"><script src="/assets/js/img-fallback.js?v=1" defer></script></head>
+<link rel="stylesheet" href="/assets/css/tap-44.css?v=22"><script src="/assets/js/img-fallback.js?v=1" defer></script><style>
+/* this page used var(--gold) and friends 50 times with no :root to define them, so the
+   join button painted with a transparent background and the palette fell back to nothing */
+:root{
+  --gold:#c9a24b;--gold-soft:#e8c876;--ink:#0c1522;--ink-2:#131d2e;
+  --papyrus:#f5efe2;--mist:#93a1b8;--white:#f7f1e4;--nile:#3f7d8c;--p:#c9a24b;
+  --kb-0b1220:#0b1220;--kb-101a30:#101a30;
+  --rgb-201-162-75:201,162,75;--rgb-147-161-184:147,161,184;--rgb-12-21-34:12,21,34;
+  --rgb-13-21-38:13,21,38;--rgb-16-26-48:16,26,48;--rgb-230-200-122:230,200,122;
+  --rgb-255-255-255:255,255,255;--rgb-26-39-71:26,39,71;--rgb-32-48-86:32,48,86;
+}
+/* one type scale with real steps: the headings sat at 30.4 / 24 / 20.5, which reads flat */
+@media(max-width:760px){
+  .club-hero h1,.hero h1{font-size:2.6rem;line-height:1.1}
+  .club-sec h2,h2{font-size:1.75rem;line-height:1.2}
+  .club-card h3,.card h3{font-size:1.15rem;line-height:1.3}
+}
+/* a keyboard visitor can see where they are on every control, not only in the tools list */
+a:focus-visible,button:focus-visible,.btn:focus-visible,summary:focus-visible{
+  outline:2px solid var(--gold-soft);outline-offset:3px;border-radius:4px}
+</style>
+</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div id="nilo-boot" aria-hidden="true"><div class="ns-in">
