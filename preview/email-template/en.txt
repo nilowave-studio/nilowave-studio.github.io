@@ -1,0 +1,28 @@
+NILOWAVE
+
+Your files are ready
+
+Hello {{first_name}},
+
+Thank you for your order. The download link below is yours to keep, and it does not expire.
+
+Order {{order_id}} · {{order_date}} · {{store_name}}
+
+  {{item_1_name}}   {{item_1_price}}
+  {{item_2_name}}   {{item_2_price}}
+  {{item_3_name}}   {{item_3_price}}
+
+Total: {{total}} {{currency}}
+
+Download your files:
+{{download_url}}
+
+A question about the order? Reply to this email and it reaches us. We answer in Arabic or English.
+
+Refunds follow {{store_name}}'s own policy and window, the one shown at checkout. If a file will not open or does not match its description, reply to this email and we will fix it or replace it. The licence says what you may do with the files: {{site_url}}/licence/
+
+Nilowave, an independent digital studio. Cairo, Egypt.
+nilowave.studio@outlook.com · Imprint {{site_url}}/terms/#imprint · Refunds {{site_url}}/refunds/
+
+You are receiving this because you bought from Nilowave. Unsubscribe from announcements: {{unsubscribe_url}}
+Order emails about a purchase still reach you.

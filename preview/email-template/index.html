@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Email template (preview) — Nilowave</title>
-<meta name="description" content="The Nilowave email template in English and Arabic, built to survive real mail clients: one table, inline styles, no image, no web font.">
+<meta name="description" content="The Nilowave order email in English and Arabic, with the plain-text version beside each. Five nested tables, inline styles, no image, no web font.">
 <link rel="canonical" href="https://nilowave.pages.dev/preview/email-template/">
 <meta name="robots" content="noindex, follow">
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=5">
@@ -19,19 +19,21 @@
   .back{font-size:13px;color:var(--mist);text-decoration:none}
   h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(28px,4vw,42px);line-height:1.2;margin:34px 0 10px;font-weight:400}
   .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-top:34px}
-  .lede{color:#c9cfdb;font-size:16px;max-width:62ch;margin-bottom:10px}
+  .lede{color:#c9cfdb;font-size:16px;max-width:64ch;margin-bottom:10px}
   .grid{display:grid;grid-template-columns:1fr;gap:28px;margin-top:30px}
   @media(min-width:900px){.grid{grid-template-columns:1fr 1fr}}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
   .card h2{font-size:15px;font-weight:600;color:var(--cream);margin-bottom:4px}
   .card p{font-size:13px;color:var(--mist);margin-bottom:12px}
   .card a{color:var(--gold);font-size:13px}
-  iframe{width:100%;max-width:390px;height:980px;border:1px solid var(--line);border-radius:10px;background:#0b1220;display:block;margin:0 auto}
+  iframe{width:100%;max-width:390px;height:1180px;border:1px solid var(--line);border-radius:10px;background:#f7f3e9;display:block;margin:0 auto}
   .notes{margin-top:34px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
   .notes h2{font-size:16px;margin-bottom:12px;color:var(--cream)}
+  .notes h2+p{margin-bottom:14px}
   .notes ul{list-style:none;display:grid;gap:10px}
   .notes li{font-size:14px;color:#c9cfdb;padding-left:18px;position:relative}
   .notes li:before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  .notes p{font-size:14px;color:#c9cfdb}
   code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--papyrus);background:rgba(201,162,75,.1);padding:1px 6px;border-radius:5px}
 </style>
 <script type="application/ld+json">
@@ -46,34 +48,38 @@
   </div>
 
   <p class="kicker">Preview</p>
-  <h1>One email template, two languages</h1>
-  <p class="lede">The same message your customer opens after a purchase, in English and in Arabic. Shown below at phone width, which is where most of them are read.</p>
-  <p class="lede">Built to survive real mail clients: one table, inline styles only, no stylesheet, no script, no web font, no image. The wordmark is text, so nothing breaks when a client refuses to load pictures.</p>
+  <h1>One order email, two languages</h1>
+  <p class="lede">The receipt a customer opens after buying, in English and in Arabic, each with a plain-text version beside it. Shown below at phone width, where most of them are read.</p>
 
   <div class="grid">
     <div class="card">
       <h2>English</h2>
-      <p>Left to right, Georgia with an Arial fallback.</p>
-      <iframe src="en.html" title="Nilowave email template in English" loading="lazy"></iframe>
-      <p style="margin-top:12px"><a href="en.html">Open the English email on its own</a></p>
+      <p>Left to right, Georgia with an Arial fallback. Shown with a two-line order filled in.</p>
+      <iframe src="en-sample.html" title="Nilowave order email in English" loading="lazy"></iframe>
+      <p style="margin-top:12px"><a href="en.html">The English template</a> · <a href="en-sample.html">this order filled in</a> · <a href="en.txt">the plain-text version</a></p>
     </div>
     <div class="card">
       <h2>Arabic</h2>
-      <p>Right to left, Noto Sans Arabic with a Tahoma fallback, every Latin run isolated.</p>
-      <iframe src="ar.html" title="Nilowave email template in Arabic" loading="lazy"></iframe>
-      <p style="margin-top:12px"><a href="ar.html">Open the Arabic email on its own</a></p>
+      <p>Right to left, Noto Sans Arabic with a Tahoma fallback. The same order, in Arabic.</p>
+      <iframe src="ar-sample.html" title="Nilowave order email in Arabic" loading="lazy"></iframe>
+      <p style="margin-top:12px"><a href="ar.html">The Arabic template</a> · <a href="ar-sample.html">this order filled in</a> · <a href="ar.txt">the plain-text version</a></p>
     </div>
   </div>
 
   <div class="notes">
-    <h2>What is already fixed in the file</h2>
+    <h2>What is in the file</h2>
     <ul>
-      <li>Sender name: <strong>Nilowave</strong>. Reply-To is <strong>nilowave.studio@outlook.com</strong>, so a reply lands in the same inbox the mail came from.</li>
-      <li>Nothing is specific to one sending service. The file is plain HTML with inline styles, and the service fills these fields: <code>{{preheader}}</code>, <code>{{first_name}}</code>, <code>{{order_id}}</code>, <code>{{item_list}}</code>, <code>{{download_url}}</code>, <code>{{site_url}}</code>, <code>{{unsubscribe_url}}</code>.</li>
-      <li>Colours and type are the site's own: navy <code>#0B1220</code>, panel <code>#0F1A2B</code>, gold <code>#C9A24B</code>, cream <code>#F7F3E9</code>.</li>
-      <li>The unsubscribe line covers announcements only, and says plainly that order emails still arrive. That is what keeps a receipt honest and still gives a way out of marketing.</li>
-      <li>The two links that need a live site (<code>{{site_url}}</code> for Imprint and Refunds) are placeholders, not a named domain: whoever sets up sending fills them once.</li>
+      <li>Five nested tables and inline styles only: no stylesheet, no script, no web font, no image. The wordmark is text, so nothing breaks when a client refuses to load pictures.</li>
+      <li>A light surface with dark text, and every background set twice, as a <code>bgcolor</code> attribute and as an inline <code>background-color</code>. A client that drops backgrounds still shows readable text.</li>
+      <li>Colours and type are the site's own: gold <code>#C9A24B</code>, navy <code>#0B1220</code> for text, cream <code>#F7F3E9</code> for the surface.</li>
+      <li>Each line of the order is its own row: the name in one cell with <code>dir="auto"</code>, the price in another, held on one line and isolated. The order number, the date, the store name, the email address and the download link are isolated too, so a mixed Arabic and Latin order does not reorder itself.</li>
+      <li>Price, total and currency are placeholders, not typed numbers, and the receipt names the store it was bought on, because the refund window belongs to that store.</li>
+      <li>The unsubscribe line covers announcements only and says plainly that order emails still arrive.</li>
     </ul>
+    <h2 style="margin-top:22px">What the sending service fills</h2>
+    <p><code>{{preheader}}</code> <code>{{first_name}}</code> (send "there" when the name is unknown) <code>{{order_id}}</code> <code>{{order_date}}</code> <code>{{store_name}}</code> <code>{{item_1_name}}</code> <code>{{item_1_price}}</code> and rows 2 and 3 <code>{{total}}</code> <code>{{currency}}</code> <code>{{download_url}}</code> <code>{{site_url}}</code> <code>{{unsubscribe_url}}</code></p>
+    <h2 style="margin-top:22px">What this file does not settle</h2>
+    <p>Reply-To and List-Unsubscribe are sending headers, not HTML, so they are not in the file: the service sets them and a real test message proves them. The sending domain, SPF, DKIM and DMARC are a separate step that waits on the domain decision. Nothing here names a domain.</p>
   </div>
 </div>
 </body>
