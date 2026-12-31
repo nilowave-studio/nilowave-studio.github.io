@@ -237,7 +237,7 @@ html[lang="ar"] h1,html[lang="ar"] h2{text-wrap:balance}
   body.nvbot-on .nvbot-sheet a,body.nvbot-on .nvbot-sheet a.active{
     font-size:1.52rem!important;font-weight:600!important;letter-spacing:.005em!important;
     padding:1.02rem 1.5rem!important;border-bottom:1px solid rgba(201,162,75,.13)!important;
-    color:#f4efe2!important;background:none!important;box-shadow:none!important;border-radius:0!important}
+    color:#f4efe2!important;background:none!important;box-shadow:none!important;border-radius:0!important;font-variant-numeric:tabular-nums}
   body.nvbot-on .nvbot-sheet a.active{color:#e8cf8f!important}
   body.nvbot-on .nvbot-sheet a:active{background:rgba(201,162,75,.07)!important}
   /* the language link reads as a switch, not as a page */

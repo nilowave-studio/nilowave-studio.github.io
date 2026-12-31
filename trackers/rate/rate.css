@@ -1,10 +1,10 @@
 @import url('../_shared/tracker.css');
 
 /* Rate and quote: the hourly answer is the headline, so it gets its own row. */
-.rate-card h2{font-size:16px}
+.rate-card h2{font-size:16px;font-variant-numeric:tabular-nums}
 .rate-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px}
 .rate-out .cell{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.rate-out .cell span{display:block;font-size:12px;color:var(--mute);font-weight:700}
+.rate-out .cell span{display:block;font-size:12px;color:var(--mute);font-weight:700;font-variant-numeric:tabular-nums}
 .rate-out .cell b{font-size:20px;font-variant-numeric:tabular-nums}
 .rate-out .cell.hero{border-color:var(--gold)}
 .rate-out .cell.hero b{color:var(--gold)}

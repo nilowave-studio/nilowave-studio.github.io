@@ -139,7 +139,7 @@ td.n{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--cream);
 .step.now .n{box-shadow:0 0 0 4px rgba(201,162,75,.16)}
 .step b{display:block;font-size:15px;margin-bottom:4px}
 .step span{display:block;font-size:13px;color:var(--dim);line-height:1.6}
-.step .state{position:absolute;inset-block-start:18px;inset-inline-end:18px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dim)}
+.step .state{position:absolute;inset-block-start:18px;inset-inline-end:18px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dim);font-variant-numeric:tabular-nums}
 .steps-notes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
 .note{border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;font-size:13.5px;color:var(--dim);background:var(--navy-2)}
 .note b{color:var(--cream);display:block;margin-bottom:6px;font-size:13px;letter-spacing:.02em}

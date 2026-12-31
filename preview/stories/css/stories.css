@@ -82,7 +82,7 @@ body{background:var(--navy);color:var(--text);font-family:Cairo,system-ui,-apple
   font-family:inherit;font-size:14px;padding:9px 14px;border-radius:10px;cursor:pointer;min-height:44px}
 .rd-btn:disabled{opacity:.35;cursor:default}
 #rd-next{justify-self:end}
-#rd-count{font-size:13px;color:var(--dim);white-space:nowrap}
+#rd-count{font-size:13px;color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(min-width:760px){.rd-stage{padding:16px}.rd-title{font-size:14px}}
 
 .rd-alt{margin:0;padding:8px 14px;font-size:12px;text-align:center;background:rgba(201,162,75,.06);border-bottom:1px solid var(--line)}
@@ -98,7 +98,7 @@ body{background:var(--navy);color:var(--text);font-family:Cairo,system-ui,-apple
   border-top:1px solid var(--line);background:var(--navy-2);-webkit-overflow-scrolling:touch}
 .rd-enp-k{margin:0 0 8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 .rd-enp-txt{margin:0;font-size:15px;line-height:1.7;color:var(--champ)}
-.rd-enp-cover{margin:0 0 4px;font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;line-height:1.2;color:#fff}
+.rd-enp-cover{margin:0 0 4px;font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;line-height:1.2;color:#fff;font-variant-numeric:tabular-nums}
 .rd-enp-ep{margin:0 0 10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 .rd-enp-note{margin:10px 0 0;font-size:12.5px;line-height:1.6;color:var(--dim)}
 .rd-enp ol{margin:12px 0 0;padding-inline-start:20px;font-size:13px;line-height:1.6;color:var(--dim)}
@@ -109,7 +109,7 @@ body{background:var(--navy);color:var(--text);font-family:Cairo,system-ui,-apple
   .rd-main .rd-stage{flex:1 1 58%}
   .rd-enp{flex:0 0 42%;max-height:none;border-top:0;border-left:1px solid var(--line);padding:26px 30px 40px}
   .rd-enp-txt{font-size:16px;line-height:1.8}
-  .rd-enp-cover{font-size:30px}
+  .rd-enp-cover{font-size:30px;font-variant-numeric:tabular-nums}
 }
 
 .rd-ep{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);white-space:nowrap}

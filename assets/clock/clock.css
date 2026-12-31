@@ -42,16 +42,14 @@
   font-size:1.55rem;
   line-height:1.15;
   color:var(--kt-f4efe2,#f4efe2);
-  letter-spacing:.01em;
-}
+  letter-spacing:.01em;font-variant-numeric:tabular-nums}
 .nvc-suffix{font-size:max(12px,.72em);letter-spacing:.06em;color:var(--kt-c9a24b,#c9a24b)}
 .nvc-date,.nvc-coptic{
   margin:.15rem 0 0;
   font-size:.78rem;
   line-height:1.5;
   color:var(--kt-93a1b8,#93a1b8);
-  letter-spacing:.02em;
-}
+  letter-spacing:.02em;font-variant-numeric:tabular-nums}
 .nvc-coptic{color:var(--kt-c9a24b,#c9a24b)}
 [data-theme="light"] .nv-clock{
   border-color:rgba(122,92,30,.4);

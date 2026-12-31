@@ -132,8 +132,7 @@ main{position:relative;z-index:2}
 .story .num{
   font-size:clamp(30px,4vw,44px);font-weight:700;line-height:1;letter-spacing:.06em;
   color:rgba(201,162,75,.62);
-  margin-bottom:8px;
-}
+  margin-bottom:8px;font-variant-numeric:tabular-nums}
 .story h2{
   margin:0;font-size:clamp(27px,4.6vw,50px);font-weight:700;line-height:1.2;color:#fff;
   text-wrap:balance;
@@ -315,7 +314,7 @@ main{position:relative;z-index:2}
   .story .art{order:-1}
   .story--alt .copy,.story--alt .art{order:0}
   .story--alt .art{order:-1}
-  .story .num{font-size:clamp(38px,11vw,56px)}
+  .story .num{font-size:clamp(38px,11vw,56px);font-variant-numeric:tabular-nums}
   /* full cover, no crop: the cover art carries its own title, so don't cut it on a phone */
   .story .art .plate{max-height:none;aspect-ratio:827/1170}
   .story .art .plate img{max-height:none;height:100%;object-fit:cover;object-position:center}

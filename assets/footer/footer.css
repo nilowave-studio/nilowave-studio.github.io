@@ -164,16 +164,16 @@ footer .f-badges, footer .f-pylon, footer .f-art { position: relative; z-index: 
    so the older footer rules above stay inert on the pages already regenerated.
    ========================================================================== */
 footer.nf{display:flex;flex-direction:column;--nf-ink:var(--kb-0b1220,#0b1220);--nf-gold:var(--kt-c9a24b,#c9a24b);--nf-gold-hi:var(--kt-e8c876,#e8c876);
-  background:var(--nf-ink);color:var(--mist,#93a1b8);padding:0;text-align:start;font-size:.9rem;position:relative;overflow:hidden}
+  background:var(--nf-ink);color:var(--mist,#93a1b8);padding:0;text-align:start;font-size:.9rem;position:relative;overflow:hidden;font-variant-numeric:tabular-nums}
 footer.nf a{color:var(--nf-gold);text-decoration:none;margin:0}
 footer.nf a:hover{color:var(--papyrus,#f5f7fb)}
 
 /* stage: clock, the big wordmark, and the pylon photograph that covers its feet */
-footer.nf .nw-ver{order:1;align-self:center;margin:0;padding:.2rem 6vw .9rem;font-size:max(12px,.72rem);letter-spacing:.04em}
+footer.nf .nw-ver{order:1;align-self:center;margin:0;padding:.2rem 6vw .9rem;font-size:max(12px,.72rem);letter-spacing:.04em;font-variant-numeric:tabular-nums}
 footer.nf .nf-stage{order:2;--nf-overlap:clamp(58px,8.6vw,132px);position:relative;overflow:hidden;padding:clamp(10px,1.6vw,24px) 0 0;display:flex;flex-direction:column;align-items:stretch;background:var(--nf-ink)}
 footer.nf [dir=ltr]{unicode-bidi:isolate}
 footer.nf .nf-clock{position:relative;z-index:5;margin:0 auto clamp(18px,2.6vw,34px);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:.1rem .5rem;
-  font-size:max(12px,.72rem);letter-spacing:.18em;text-transform:uppercase;color:var(--nf-gold);opacity:.85;line-height:1.7;padding:0 6vw;text-align:center}
+  font-size:max(12px,.72rem);letter-spacing:.18em;text-transform:uppercase;color:var(--nf-gold);opacity:.85;line-height:1.7;padding:0 6vw;text-align:center;font-variant-numeric:tabular-nums}
 footer.nf .nf-clock span{display:inline;margin:0;font:inherit;color:inherit;letter-spacing:inherit;text-shadow:none}
 footer.nf .nf-clock .f-time,footer.nf .nf-clock .f-date{display:inline-flex;align-items:baseline;gap:.4rem}
 footer.nf .nf-clock .f-date::before{content:"·";margin-inline-end:.35rem;opacity:.45}

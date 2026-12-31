@@ -83,8 +83,8 @@ svg.thumb,svg.lth{width:100%;height:auto;display:block}
 .card.cont .pbtn{flex:none;width:56px;height:56px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;background:rgba(201,162,75,.1)}
 .stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 4px}
 .stat{background:var(--navy2);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
-.stat b{display:block;font-size:1.25rem;color:var(--gold)}
-.stat span{color:var(--mute);font-size:max(12px,0.74rem)}
+.stat b{display:block;font-size:1.25rem;color:var(--gold);font-variant-numeric:tabular-nums}
+.stat span{color:var(--mute);font-size:max(12px,0.74rem);font-variant-numeric:tabular-nums}
 .stat .ic{margin-bottom:2px}
 h2.sec{font-size:1.25rem;margin:20px 0 6px;color:var(--ink)}
 h1.pg{font-size:1.7rem;margin:14px 0}
@@ -104,7 +104,7 @@ input.txt.big{max-width:none;font-size:1rem;padding:13px 14px}
 .lnks{display:flex;flex-direction:column;gap:8px}
 .lnks a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,162,75,.3);width:fit-content}
 @media print{.bnav{display:none!important}}
-@media(max-width:420px){.lth{width:70px}.sres-t{width:78px}.stat b{font-size:1.05rem}}
+@media(max-width:420px){.lth{width:70px}.sres-t{width:78px}.stat b{font-size:1.05rem;font-variant-numeric:tabular-nums}}
 
 .hero-c{position:relative}
 .hero-c::after{content:"";position:absolute;inset:0;border-radius:18px;background:linear-gradient(105deg,rgba(12,21,34,.88) 30%,rgba(12,21,34,.35) 75%,rgba(12,21,34,.05))}
@@ -126,7 +126,7 @@ input.txt.big{max-width:none;font-size:1rem;padding:13px 14px}
 .appr .tile-ic{width:36px;height:36px;border-radius:10px}
 @media(max-width:420px){.tiles{grid-template-columns:repeat(2,1fr)}}
 /* v1.2.1 compact language pill + collapsed updates */
-.langpill{flex:none;border:1px solid rgba(201,162,75,.5);color:var(--gold);background:rgba(201,162,75,.08);border-radius:999px;font:inherit;font-size:.78rem;font-weight:700;padding:3px 11px;cursor:pointer;line-height:1.6}
+.langpill{flex:none;border:1px solid rgba(201,162,75,.5);color:var(--gold);background:rgba(201,162,75,.08);border-radius:999px;font:inherit;font-size:.78rem;font-weight:700;padding:3px 11px;cursor:pointer;line-height:1.6;font-variant-numeric:tabular-nums}
 .langpill:hover{background:rgba(201,162,75,.18)}
 .updc .card-h{margin-bottom:2px}
 .updlog{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
@@ -317,8 +317,8 @@ label.l{display:block;color:var(--mute);font-size:.88rem;margin-top:6px}
 .fxg-num b{display:block;font-family:'Cormorant Garamond',serif;font-size:3.2rem;font-weight:600;line-height:1;letter-spacing:.02em;direction:ltr;font-variant-numeric:lining-nums;
  background:linear-gradient(160deg,#f5e3ae 0%,#e9c96f 45%,#c9a24b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
  filter:drop-shadow(0 1px 6px rgba(201,162,75,.25))}
-.fxg-num span{display:block;font-size:max(12px,0.68rem);color:#c9a24b;letter-spacing:.14em;margin-top:5px}
-.fxg-num small{display:block;font-size:max(12px,0.72rem);color:var(--mist,#93a1b8);margin-top:2px;letter-spacing:.08em}
+.fxg-num span{display:block;font-size:max(12px,0.68rem);color:#c9a24b;letter-spacing:.14em;margin-top:5px;font-variant-numeric:tabular-nums}
+.fxg-num small{display:block;font-size:max(12px,0.72rem);color:var(--mist,#93a1b8);margin-top:2px;letter-spacing:.08em;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){
  .fxg-fill,.fxg-needle{transition:none!important}
  .fx-ok .card.libc.fx-tap::before{animation:none}
