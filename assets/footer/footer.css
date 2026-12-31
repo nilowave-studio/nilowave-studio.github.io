@@ -355,3 +355,12 @@ footer.nf .nf-brand{min-height:44px}
   footer.nf .nf-word{font-size:clamp(40px,13vw,68px)}
   footer.nf .nf-ground img{height:clamp(96px,26vw,130px)}
 }
+
+/* the directory badges read as pills in both themes: the 45% gold border was
+   2.48:1 on the navy footer and 1.39:1 on the cream one, under the 3:1 a control
+   boundary needs. The label and the word already pass (7.8:1 / 14.7:1 dark,
+   4.55:1 / 13.4:1 light); only the outline was faint. */
+footer.nf .nf-badges .f-badge-pill{border-color:rgba(201,162,75,.65)}
+footer.nf .nf-badges .f-badge-pill::before{border-color:rgba(201,162,75,.65)}
+[data-theme=light] footer.nf .nf-badges .f-badge-pill{border-color:rgba(138,106,32,.9)}
+[data-theme=light] footer.nf .nf-badges .f-badge-pill::before{border-color:rgba(138,106,32,.9)}
