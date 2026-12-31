@@ -59,7 +59,17 @@ for (const path of paths) {
       let r = hit.getBoundingClientRect();
       // A control that is hidden until you scroll (the to-top button, for one) measures 0x0 and
       // would silently pass every check. Show it for the measurement, then put it back exactly.
+      // A control hidden by an ancestor is not a target at this width: forcing its own
+      // display back on measures a layout the page never shows, which reports desktop-only
+      // navigation as a phone defect. The to-top button is hidden by its own rule, so it is
+      // still forced below and still measured.
       let forced = false;
+      let ancestorHidden = false;
+      for (let x = hit.parentElement; x; x = x.parentElement) {
+        const cx = getComputedStyle(x);
+        if (cx.display === 'none' || cx.visibility === 'hidden') { ancestorHidden = true; break; }
+      }
+      if (ancestorHidden) { skipped.push({ sel: e.tagName.toLowerCase() + (e.className ? '.' + String(e.className).trim().split(/\s+/).join('.') : ''), why: 'hidden by an ancestor at this width' }); continue; }
       if (!r.width || !r.height) {
         const prev = hit.getAttribute('style');
         hit.setAttribute('style', (prev ? prev + ';' : '') +
