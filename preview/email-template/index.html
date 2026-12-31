@@ -75,6 +75,7 @@
       <li>Each line of the order is its own row: the name in one cell with <code>dir="auto"</code>, the price in another, held on one line and isolated. The order number, the date, the store name, the email address and the download link are isolated too, so a mixed Arabic and Latin order does not reorder itself.</li>
       <li>Price, total and currency are placeholders, not typed numbers, and the receipt names the store it was bought on, because the refund window belongs to that store.</li>
       <li>The unsubscribe line covers announcements only and says plainly that order emails still arrive.</li>
+      <li>The two filled samples use real addresses on this site for the download, the footer links and the unsubscribe link, so nothing on the page shows a raw field. In a real send the service supplies its own.</li>
     </ul>
     <h2 style="margin-top:22px">What the sending service fills</h2>
     <p><code>{{preheader}}</code> <code>{{first_name}}</code> (send "there" when the name is unknown) <code>{{order_id}}</code> <code>{{order_date}}</code> <code>{{store_name}}</code> <code>{{item_1_name}}</code> <code>{{item_1_price}}</code> and rows 2 and 3 <code>{{total}}</code> <code>{{currency}}</code> <code>{{download_url}}</code> <code>{{site_url}}</code> <code>{{unsubscribe_url}}</code></p>
