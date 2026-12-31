@@ -19,6 +19,16 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Lesson 7 &middot; 3:01"
   },
+  "0408de822efeeb13": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "An arrow, a chevron, a progress bar and a back button flip. A logo, a photograph and a number do not."
+  },
+  "041edab770cc3b62": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "Needs a number above zero"
+  },
   "064930b529c8497b": {
    "at": "2026-12-30T10:04:23Z",
    "by": "humanizer pass",
@@ -36,6 +46,11 @@
    "by": "humanizer pass",
    "reason": "the box list under the buy button: every line is a spec copied from the Gumroad listing (40+16 clips, 8s, 24fps, H.264, no audio, 5 chapters, 10 downloads, 144 MB)",
    "text": "in total, licence included"
+  },
+  "08815496dbb0bc53": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "Before a page is called finished, the same check runs on it: is anything said twice? A page that repeats itself reads as"
   },
   "0905b7c22160687c": {
    "at": "2026-12-30T10:04:23Z",
@@ -66,6 +81,11 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "الدرس ٥ &middot; ٢:٢٨"
+  },
+  "0cc5cec20a65a68c": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "Set the direction on the element, not the stylesheet."
   },
   "0e2d99410f5027c9": {
    "at": "2026-12-30T10:04:23Z",
@@ -109,6 +129,11 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "A working standard for video that looks professional, not just finished. Arabic edition."
   },
+  "11d9d24e47f77d57": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "Prices and money in Latin digits ($12), counts and years in Arabic-Indic (٦ منتجات, ٢٠٢٦). Any Latin amount inside an Ar"
+  },
   "129a517813283370": {
    "at": "2026-12-30T20:06:17Z",
    "by": "humanizer pass",
@@ -145,6 +170,16 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "The Freelance Course: eight free lessons"
   },
+  "154da38eed5168e8": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "clamp(3rem,8vw,5.6rem)"
+  },
+  "15ac500df7c2b020": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "the only action colour"
+  },
   "16a1292769d5fae0": {
    "at": "2026-12-30T12:37:24Z",
    "by": "humanizer pass",
@@ -162,6 +197,11 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Architects &amp; designers"
+  },
+  "18f048994f07229e": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "The design file points at the code; it does not fork it. If a value changes in the stylesheet, it changes here in the sa"
   },
   "19816236b696b4a0": {
    "at": "2026-12-30T10:10:53Z",
@@ -211,6 +251,16 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "The same twelve wedding budget lines, once typed in a plain sheet, once in the Nilowave file."
   },
+  "1e0ef6303b14e6d5": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "the grid, the margins and the type."
+  },
+  "1e12e9ebd9d4eb57": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "IBM Plex Sans Arabic · every Arabic line"
+  },
   "1e9dc1ac593a0247": {
    "at": "2026-12-30T10:04:23Z",
    "by": "humanizer pass",
@@ -222,6 +272,11 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Build Your First Skill"
+  },
+  "200794576ebf0420": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "A new block has to say something the page does not already say. If it repeats a sentence, a heading or a summary that al"
   },
   "205d832c61fba7e0": {
    "at": "2026-12-30T10:04:23Z",
@@ -246,6 +301,16 @@
    "by": "humanizer pass",
    "reason": "technical term: seamless pattern, standard industry vocabulary",
    "text": "Nile Motifs: 22 Original Egyptian Ornaments and 6 Seamless Patterns"
+  },
+  "221f6552a4cd7116": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "/assets/theme/theme.css"
+  },
+  "22dc366e44e913b4": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "Inter 400, then the Arabic face"
   },
   "22f2107c2aee77f1": {
    "at": "2026-12-30T11:42:24Z",
@@ -294,6 +359,16 @@
    "by": "humanizer pass",
    "reason": "licence row label on the kit page; it names a file that is now inside the product",
    "text": "80 names · 8 pages · PDF"
+  },
+  "278849278560221e": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "One fact with two numbers. If a price, a duration or a count appears twice with different values, that is a defect befor"
+  },
+  "2933e262b558e08e": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "No Latin word inside an Arabic line."
   },
   "29d4d2705ad494f8": {
    "at": "2026-12-30T10:10:53Z",
@@ -373,6 +448,11 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "LUTs + SFX + PNG · EN"
   },
+  "31b95d67bf75c055": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "the same tokens and the same list → detail shape"
+  },
   "3212e814b53bd763": {
    "at": "2026-12-30T10:04:23Z",
    "by": "humanizer pass",
@@ -390,6 +470,11 @@
    "by": "humanizer pass",
    "reason": "product page copy carried over from the reviewed preview; counts (40 horizontal + 16 vertical = 56 clips, 5 chapters, 10 downloads, 144 MB, 8s, 24fps) match the seller's own Gumroad listing",
    "text": "Preview · 37 seconds · no audio"
+  },
+  "350f27962f022bcc": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "· every 1px hairline"
   },
   "375ff50f26d60508": {
    "at": "2026-12-30T11:42:24Z",
@@ -427,6 +512,11 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Ask for a version instead of a translation, lock the client's own terminology, and check nothing was invented before it "
   },
+  "3a2cb92c60be27ad": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "Clients, projects, quotes, invoices, hours and money in one free app; 12 languages, offline, no account."
+  },
   "3b977040548b0b17": {
    "at": "2026-12-30T12:37:24Z",
    "by": "humanizer pass",
@@ -451,6 +541,11 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "The sky in paint, from the ceiling of the temple of Hathor at Dendera."
   },
+  "3e6b1b6cafcc3c82": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "Both break the joins between letters. Line-height 1.5–1.7 for Arabic, never the Latin 1.2."
+  },
   "3ed0badd2f31425a": {
    "at": "2026-12-30T10:04:23Z",
    "by": "humanizer pass",
@@ -462,6 +557,16 @@
    "by": "humanizer pass",
    "reason": "the box list under the buy button: every line is a spec copied from the Gumroad listing (40+16 clips, 8s, 24fps, H.264, no audio, 5 chapters, 10 downloads, 144 MB)",
    "text": "40 horizontal 1920x1080 plus 16 vertical 1080x1920"
+  },
+  "3f1062d408755c28": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "A car owner app: service, fuel, expenses, documents and trips."
+  },
+  "3fa3038e48a10a2b": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "· hover, marks, no name"
   },
   "3faf0145a1be8fa0": {
    "at": "2026-12-30T10:04:23Z",
@@ -505,6 +610,11 @@
    "reason": "product page copy carried over from the reviewed preview; counts (40 horizontal + 16 vertical = 56 clips, 5 chapters, 10 downloads, 144 MB, 8s, 24fps) match the seller's own Gumroad listing",
    "text": "Instant download · Ten chapter downloads · Licence included"
   },
+  "422b44c5609b3a23": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "Mirror what points, not what is."
+  },
   "42d8f1dceb58cfca": {
    "at": "2026-12-30T20:06:17Z",
    "by": "humanizer pass",
@@ -523,6 +633,11 @@
    "reason": "product page copy carried over from the reviewed preview; counts (40 horizontal + 16 vertical = 56 clips, 5 chapters, 10 downloads, 144 MB, 8s, 24fps) match the seller's own Gumroad listing",
    "text": "40 clips, 1920x1080, 24 fps, H.264 MP4"
   },
+  "44883ba560eaeff8": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "A heading that equals the accordion summary under it. Same words twice means the accordion has nothing left to say."
+  },
   "44b824571dfa4165": {
    "at": "2026-12-30T19:51:25Z",
    "by": "humanizer pass",
@@ -534,6 +649,11 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Freelancers &amp; creators"
+  },
+  "466d4346d3e1ae9b": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "✓ Right · Money inside an Arabic line"
   },
   "47eec0a432aa2c43": {
    "at": "2026-12-30T12:37:24Z",
@@ -558,6 +678,11 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Next.js project + PDF · AR"
+  },
+  "4b7d87161f680bab": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "· raised blocks, no name"
   },
   "4c485df2be8ce212": {
    "at": "2026-12-30T12:37:24Z",
@@ -595,11 +720,21 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Nilowave is a digital products studio. Practical tools, templates and courses for freelancers and creators. From the lan"
   },
+  "4eebf5a2856e3741": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "/assets/css/vision.css"
+  },
   "4f1be31bf94e9102": {
    "at": "2026-12-30T12:37:24Z",
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "From the Land of the Nile to the World"
+  },
+  "4fa36b4e1f725e8e": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "One list with each client's currency, hourly rate and budget."
   },
   "51e34e50e0acc06a": {
    "at": "2026-12-30T12:37:24Z",
@@ -613,17 +748,32 @@
    "reason": "product page copy carried over from the reviewed preview; counts (40 horizontal + 16 vertical = 56 clips, 5 chapters, 10 downloads, 144 MB, 8s, 24fps) match the seller's own Gumroad listing",
    "text": "No. It is 1080p, and that is what you get. We would rather ship a clean 1080p set than an upscaled file with 4K in the n"
   },
+  "53e3d2742f20a8d0": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "the river · theme.css sets it for every page: #5f9bab dark, #2a6472 light"
+  },
   "542b1b6664773066": {
    "at": "2026-12-30T18:52:58Z",
    "by": "humanizer pass",
    "reason": "catalog card title: count corrected from eight to eleven to match the course page; no AI tells, no em-dash",
    "text": "The Freelance Course: eleven free lessons"
   },
+  "542bb74797b218c0": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "Where the values live"
+  },
   "54ade89297c19d0e": {
    "at": "2026-12-30T20:06:17Z",
    "by": "humanizer pass",
    "reason": "product page copy carried over from the reviewed preview; counts (40 horizontal + 16 vertical = 56 clips, 5 chapters, 10 downloads, 144 MB, 8s, 24fps) match the seller's own Gumroad listing",
    "text": "How big is the download?"
+  },
+  "5510f1d6ec643f94": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "The first invoice you write shows up here."
   },
   "570af623d9dc06f9": {
    "at": "2026-12-30T10:04:23Z",
@@ -660,6 +810,16 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Why One Tool, Mastered Deeply"
+  },
+  "5b709119d5ae1df6": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "/assets/footer/footer.css"
+  },
+  "5c04123970cbf709": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "Cormorant Garamond, then IBM Plex Sans Arabic, then Georgia, serif. The Latin brand name keeps its Latin face and every "
   },
   "5c62625edf54629c": {
    "at": "2026-12-30T19:51:25Z",
@@ -745,11 +905,36 @@
    "reason": "product page copy carried over from the reviewed preview; counts (40 horizontal + 16 vertical = 56 clips, 5 chapters, 10 downloads, 144 MB, 8s, 24fps) match the seller's own Gumroad listing",
    "text": "Chapter 03 - Tombs, walls and ceilings (10 plates)"
   },
+  "67564c0c1fec4be3": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "Two versions of the same fact is not emphasis. It is the reader meeting the page twice and trusting it once."
+  },
   "68f5a12f44b9f5dd": {
    "at": "2026-12-30T10:04:23Z",
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Arabic Social Media Kit"
+  },
+  "6903fc2fb2bda3cf": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "nothing under 12px; 13.6px for Arabic small"
+  },
+  "699f60d0f6648b32": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "· the only action colour"
+  },
+  "69d8a1a26707506f": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "Nilowave design file — one set of values for the site and the four apps"
+  },
+  "6a215b32e4f78630": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "1px #243049 on cards"
   },
   "6a9553dbe13d1091": {
    "at": "2026-12-30T11:42:24Z",
@@ -799,6 +984,11 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "What you really earn per hour, after the app's cut and the car's share."
   },
+  "70a286229719a680": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "· finished steps, no name"
+  },
   "7376205c662edd68": {
    "at": "2026-12-30T11:42:24Z",
    "by": "humanizer pass",
@@ -847,11 +1037,21 @@
    "reason": "product page copy carried over from the reviewed preview; counts (40 horizontal + 16 vertical = 56 clips, 5 chapters, 10 downloads, 144 MB, 8s, 24fps) match the seller's own Gumroad listing",
    "text": "Can I use it in something that claims to show a real site?"
   },
+  "776d06706769ca6f": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "icon tiles, raised blocks"
+  },
   "79612ac0b19b83af": {
    "at": "2026-12-30T12:37:24Z",
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Studio &amp; services"
+  },
+  "79ba6560a1bf3213": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "An English page that changed without its Arabic twin is unfinished work, not published work."
   },
   "79e8ac78110c081d": {
    "at": "2026-12-30T10:04:23Z",
@@ -895,11 +1095,26 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "One short email when a new free template drops."
   },
+  "840f45ae98c500c5": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "Cormorant Garamond 600, then the Arabic face"
+  },
   "84d0dece90be6210": {
    "at": "2026-12-30T11:42:24Z",
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Freelance Course: Free 11-Lesson Course | Nilowave"
+  },
+  "8578d4e9fb16d881": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "10 · 12 · 14px in card rows"
+  },
+  "8604f878e90f04cb": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "Cormorant Garamond · display"
   },
   "86f6efca1cb2d680": {
    "at": "2026-12-30T10:04:23Z",
@@ -924,6 +1139,11 @@
    "by": "humanizer pass",
    "reason": "product page copy carried over from the reviewed preview; counts (40 horizontal + 16 vertical = 56 clips, 5 chapters, 10 downloads, 144 MB, 8s, 24fps) match the seller's own Gumroad listing",
    "text": "What is not included"
+  },
+  "88dec28169de4e10": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "Every number here is read from the code that is live today, not chosen for this page: the ink ground, the gold, the hair"
   },
   "89be435291439efc": {
    "at": "2026-12-30T11:42:24Z",
@@ -967,11 +1187,26 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "متتبع أرباح بائع Etsy"
   },
+  "8e2f860a36616635": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "the palette and the semantic values, plus the light theme."
+  },
+  "8f0486ce28467505": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "الفاتورة (1,440.00 EGP) متأخرة، والتانية ٤٠٠٠ جنيه"
+  },
   "8f50d50a30f85838": {
    "at": "2026-12-30T10:04:23Z",
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "One name, written five ways, from hieroglyphs to Latin."
+  },
+  "8f59d085b48a2782": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "✓ Right · Letter-spacing on Arabic"
   },
   "8f889884bf8f6b87": {
    "at": "2026-12-30T10:04:23Z",
@@ -1003,6 +1238,11 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Free. No account. Your data stays in your browser on your own device."
   },
+  "9109555e0839b843": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "The courses app: lessons and progress in the browser."
+  },
   "91229612616dd257": {
    "at": "2026-12-30T10:04:23Z",
    "by": "humanizer pass",
@@ -1020,6 +1260,11 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Freelancers &amp; creators ("
+  },
+  "9373f2b6ab0e4bdf": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "Nilowave · design file · v2"
   },
   "938824c6f8a70de3": {
    "at": "2026-12-30T19:51:25Z",
@@ -1093,6 +1338,16 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "I am the founder of Nilowave, an independent digital studio that develops practical tools and structured courses for fre"
   },
+  "9d5a6eb2aec4f48e": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "the three faces and their woff2 files."
+  },
+  "9da42576b1bf5d27": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "A tag named inside a sentence is written with &amp;lt; and &amp;gt;, never raw: a raw tag opens as markup and swallows e"
+  },
   "9dff337c6100fcf4": {
    "at": "2026-12-30T10:04:23Z",
    "by": "humanizer pass",
@@ -1140,6 +1395,16 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "A door onto the map · hall sound after you enter"
+  },
+  "a33157774d8c2684": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "The Latin face leads and the Arabic face sits right behind it."
+  },
+  "a38c8ae186de758c": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "Thirteen names carry the palette. Eight of them — ink, ink-2, gold, gold-soft, papyrus, nile, mist, white — are declared"
   },
   "a40f5b0a5eb2234f": {
    "at": "2026-12-30T11:42:24Z",
@@ -1195,6 +1460,11 @@
    "reason": "product page copy carried over from the reviewed preview; counts (40 horizontal + 16 vertical = 56 clips, 5 chapters, 10 downloads, 144 MB, 8s, 24fps) match the seller's own Gumroad listing",
    "text": "No, credit is optional."
   },
+  "a59101eeba7a183d": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "14 · 10 · 9 · 6 · 3 · 2px, 999px pill, 50% dots"
+  },
   "a67135bf9ac48f37": {
    "at": "2026-12-30T19:51:25Z",
    "by": "humanizer pass",
@@ -1207,6 +1477,11 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "More than 40 currencies"
   },
+  "a769358d506619c2": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "An app may lay out its own screens. It may not invent a colour, a radius, a shadow or a second gold. If an app needs som"
+  },
   "a78c1dba267ced96": {
    "at": "2026-12-30T20:06:17Z",
    "by": "humanizer pass",
@@ -1218,6 +1493,16 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Nilo Freelance | Clients, Quotes and Invoices in One Free App"
+  },
+  "a919648fb559c111": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "Every client, project and invoice keeps its own currency."
+  },
+  "a9354447d8946f03": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "Every number here is read from the code that is live today, not chosen for this page: the ink ground, the gold, the hair"
   },
   "aaac1ad114ed4704": {
    "at": "2026-12-30T20:06:17Z",
@@ -1339,6 +1624,11 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Creator Content OS: Content Calendar, Video Pipeline and Revenue Tracker"
   },
+  "b87aff09d7f818dd": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "the same tokens; progress uses the step bar, not a new bar"
+  },
   "b8d889e2f09971d0": {
    "at": "2026-12-30T10:04:23Z",
    "by": "humanizer pass",
@@ -1369,6 +1659,11 @@
    "reason": "product page copy carried over from the reviewed preview; counts (40 horizontal + 16 vertical = 56 clips, 5 chapters, 10 downloads, 144 MB, 8s, 24fps) match the seller's own Gumroad listing",
    "text": "A quiet, deliberate set of forty cinematic plates built for editors cutting documentary, history, travel and essay video"
   },
+  "bccb7cae21e776ed": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "the header and the menu."
+  },
   "be3ec5b3f79111a7": {
    "at": "2026-12-30T10:04:23Z",
    "by": "humanizer pass",
@@ -1392,6 +1687,16 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Works offline, no account"
+  },
+  "bec2ceccf2d3cda0": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "every radius on the page, measured"
+  },
+  "bed65e0069a53c50": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "measured on the page"
   },
   "c0c1850a8ccdefa1": {
    "at": "2026-12-30T12:37:24Z",
@@ -1423,6 +1728,11 @@
    "reason": "product page copy: counts, file formats and what each section contains; every number read from the files themselves, no claim about the buyer or the market",
    "text": "The conversion runs on the tool's own letter map. Nothing in this kit was redrawn or renamed by hand."
   },
+  "c596e132acc814df": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "/assets/fonts/fonts.css?v=5"
+  },
   "c5c8210b09a6cad8": {
    "at": "2026-12-30T10:04:23Z",
    "by": "humanizer pass",
@@ -1447,6 +1757,11 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Visit the museum &#8594;"
   },
+  "c68c2f2742063968": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "the same tokens with the Arabic face as the first face"
+  },
   "c6ccd7667f9a2a00": {
    "at": "2026-12-30T11:42:24Z",
    "by": "humanizer pass",
@@ -1464,6 +1779,11 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Ten animals of the Nile, photographed and documented, one A4 page each."
+  },
+  "c92ddae28caf9390": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "The twin ships in the same commit."
   },
   "c968be77f23a92b9": {
    "at": "2026-12-30T10:04:23Z",
@@ -1483,6 +1803,16 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Rideshare Driver Income & Expense Tracker"
   },
+  "cb41b6a03d97a8f1": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "These are the rules that stop an Arabic page from being an English page with Arabic words poured into it. They are not s"
+  },
+  "cbdcff14120b9df1": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "the page and the footer, measured"
+  },
   "cc2add9c90c0df69": {
    "at": "2026-12-30T10:04:23Z",
    "by": "humanizer pass",
@@ -1494,6 +1824,16 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "We use your address for this newsletter only."
+  },
+  "ccc9ef3b2ad7dba4": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "A card grid whose body covers what the accordions below already say. The cards win and the accordions go, or the reverse"
+  },
+  "cd34c9bf9c4c5b1f": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "Logical properties only."
   },
   "ce6fe35688a35258": {
    "at": "2026-12-30T10:10:53Z",
@@ -1543,6 +1883,11 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "A practical course on winning and delivering freelance work, in Arabic and English. The free workbook is already availab"
   },
+  "d2312aa88e22ce74": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "No letter-spacing and no text-transform on Arabic."
+  },
   "d3961e5f07a49ba8": {
    "at": "2026-12-30T12:37:24Z",
    "by": "humanizer pass",
@@ -1573,11 +1918,21 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Nilowave is an independent digital studio."
   },
+  "daf43802fe40dd04": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "palette, type scale, hairlines, radii, the gold as the only action colour, the vault notice pattern"
+  },
   "dbbc8247282f3d3f": {
    "at": "2026-12-30T20:08:20Z",
    "by": "humanizer pass",
    "reason": "catalog card copy for the scene plates: the same counts as the product page and the Gumroad listing (40 scenes, 56 clips, five chapters, 10 files, 144 MB)",
    "text": "Forty cinematic scenes of ancient Egypt, rendered in our own studio: 56 clips in five chapters."
+  },
+  "dc6104576f1e1ed0": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "A brand name keeps its own line or its own element. A glued \"لـ\" at the end of a Latin word is not a translation."
   },
   "dd5e6020839214b7": {
    "at": "2026-12-30T11:42:24Z",
@@ -1591,6 +1946,16 @@
    "reason": "product page copy carried over from the reviewed preview; counts (40 horizontal + 16 vertical = 56 clips, 5 chapters, 10 downloads, 144 MB, 8s, 24fps) match the seller's own Gumroad listing",
    "text": "none - no captions, no logo, no watermark, nothing burned in"
   },
+  "df0ee6d4ae36f0b3": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "✕ Wrong · Letter-spacing on Arabic"
+  },
+  "df145115b7652403": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "· quotes, notice text"
+  },
   "df74b6e971f22b43": {
    "at": "2026-12-30T10:04:23Z",
    "by": "humanizer pass",
@@ -1602,6 +1967,11 @@
    "by": "humanizer pass",
    "reason": "product page copy: counts, file formats and what each section contains; every number read from the files themselves, no claim about the buyer or the market",
    "text": "and gets the wick; written in Latin, the distinction is lost, so the name picks up the reed shelter instead."
+  },
+  "e0b08fdd8f1887c8": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "The colours, type scale, spacing and right-to-left rules the Nilowave site and its four apps are built from, each value "
   },
   "e0ccd39b6a6d2cef": {
    "at": "2026-12-30T10:04:23Z",
@@ -1620,6 +1990,11 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Three seasons, twelve months of thirty days, and five days added at the end."
+  },
+  "e6ac5bb48faad22f": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "margin-inline-start, padding-inline, inset-inline-end, text-align:start. Any left/right that survives a flip is a bug wa"
   },
   "e7e841905834380d": {
    "at": "2026-12-30T10:04:23Z",
@@ -1657,6 +2032,11 @@
    "reason": "the box list under the buy button: every line is a spec copied from the Gumroad listing (40+16 clips, 8s, 24fps, H.264, no audio, 5 chapters, 10 downloads, 144 MB)",
    "text": "24 fps, H.264 MP4, no audio, nothing burned in"
   },
+  "eb463fa5c297084b": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "The same sentence in two blocks. Grep the rendered text for any sentence over 30 characters and count it."
+  },
   "ece0f9a14d157dfe": {
    "at": "2026-12-30T10:04:23Z",
    "by": "humanizer pass",
@@ -1668,6 +2048,11 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Arabic RTL Starter: a Next.js and Tailwind Template"
+  },
+  "ee0b6ecbaf1668b8": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "One set of values for the site and the four apps"
   },
   "ef1c7192cf4a033f": {
    "at": "2026-12-30T20:06:17Z",
@@ -1686,6 +2071,11 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Save your way of working so the tool does it your way, every time."
+  },
+  "efab3bec3f7f7be0": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "Finishing materials for Egyptian homeowners and contractors, Arabic only."
   },
   "efbf7fff182c44c6": {
    "at": "2026-12-30T10:04:23Z",
@@ -1723,6 +2113,11 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Egyptian tools and culture"
   },
+  "f2afe8cecc6b3c9e": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "From the land of the Nile"
+  },
   "f37681c7dc8db4b3": {
    "at": "2026-12-30T10:04:23Z",
    "by": "humanizer pass",
@@ -1747,11 +2142,31 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "The Egyptian Line: Six Museum Plates"
   },
+  "f58436899c6d4a85": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "✕ Wrong · Money inside an Arabic line"
+  },
+  "f5ca235cd6dc0c83": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "Every check below runs on visible text only. A hidden SEO paragraph, a &lt;noscript&gt; copy or a display:none element i"
+  },
+  "f60deef5931a5c78": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "the one h1 on the page: 89.6px at 1280 on the home page, 51.2px on /club/, 32px on /apps/; a fixed 38px on 33 of 181 pag"
+  },
   "f6343121caa44069": {
    "at": "2026-12-30T10:04:23Z",
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "© 2026 Nilowave · A digital products studio"
+  },
+  "f6c74c5c90dc9dd3": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "Clients, projects, quotes and invoices, hours and money in one quiet place."
   },
   "f71b8352d18f0b63": {
    "at": "2026-12-30T10:04:23Z",
@@ -1770,6 +2185,11 @@
    "by": "humanizer pass",
    "reason": "licence row label on the kit page; it names a file that is now inside the product",
    "text": "what you may sell, what you may not"
+  },
+  "f83ab3459fe1d8e2": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "Colour swatches - values shown as defined, some are intentionally low contrast."
   },
   "f86f8b2353fb7468": {
    "at": "2026-12-30T10:04:23Z",
@@ -1841,6 +2261,11 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "The Freelancer's Workbook: Free Workbook"
+  },
+  "fcf1a571aa814dbf": {
+   "at": "2026-12-31T02:00:47Z",
+   "by": "humanizer pass",
+   "text": "dir=\"rtl\" on the page or the block, with lang=\"ar\" next to it. A stylesheet that assumes one direction breaks the moment"
   },
   "fd1f506634ca078a": {
    "at": "2026-12-30T10:04:23Z",
