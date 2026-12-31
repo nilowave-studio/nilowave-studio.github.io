@@ -3,7 +3,7 @@ header.nv .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;
 header.nv .brand svg{height:30px;width:auto}
 header.nv .brand span{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;letter-spacing:.04em;color:var(--kt-f4efe2,#F4EFE2)}
 header.nv .nv-links{display:flex;align-items:center;gap:1.5rem}
-header.nv .nv-links a{margin:0;padding:.45rem 0;color:var(--kt-93a1b8);text-decoration:none;text-transform:none;letter-spacing:.01em;font-size:.92rem;font-weight:400;white-space:nowrap;position:relative;transition:color .25s;font-family:inherit}
+header.nv .nv-links a{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:.45rem 0;color:var(--kt-93a1b8);text-decoration:none;text-transform:none;letter-spacing:.01em;font-size:.92rem;font-weight:400;white-space:nowrap;position:relative;transition:color .25s;font-family:inherit}
 header.nv .nv-links a:not(.cta)::after{content:"";position:absolute;inset-inline-start:0;bottom:0;height:2px;width:0;background:#c9a24b;border-radius:2px;transition:width .25s}
 header.nv .nv-links a:not(.cta):hover::after,header.nv .nv-links a.active::after{width:100%}
 header.nv .nv-links a:hover,header.nv .nv-links a.active{color:var(--kt-c9a24b)}
