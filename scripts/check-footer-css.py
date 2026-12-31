@@ -17,7 +17,7 @@ for p in sorted(ROOT.rglob('*.html')):
     if s.startswith('components/') or s.startswith('node_modules/'):
         continue
     t = p.read_text(encoding='utf-8', errors='surrogateescape')
-    if 'nf-social' in t and 'footer.css' not in t:
+    if 'nf-social' in t and 'href="/assets/footer/footer.css' not in t:
         problems.append(s)
 
 if problems:
