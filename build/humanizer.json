@@ -13,6 +13,11 @@
    "reason": "product page copy carried over from the reviewed preview; counts (40 horizontal + 16 vertical = 56 clips, 5 chapters, 10 downloads, 144 MB, 8s, 24fps) match the seller's own Gumroad listing",
    "text": "No filmed or archival footage, and no photographs of real sites. These are synthetic renders."
   },
+  "02d82151252a6aba": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "There is no advertising, no pixel, no session recording, no heat map, and no third-party font. The typefaces are served "
+  },
   "039b346b4465141a": {
    "at": "2026-12-30T11:42:24Z",
    "by": "humanizer pass",
@@ -45,6 +50,11 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "الدرس ٣ &middot; ٢:٢٨"
+  },
+  "0723c85aee01739a": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "There is no sign-up, no login and no user account anywhere on this site. No page on the site has a password field, and n"
   },
   "08063d6e2a5acf20": {
    "at": "2026-12-31T10:58:07Z",
@@ -85,6 +95,11 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Lesson 8 &middot; 3:13"
+  },
+  "0b20523031a83e6d": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "Our security and privacy work runs off a checklist of 64 items in four groups: application security, 14; post-launch and"
   },
   "0bffb679cd72f3c9": {
    "at": "2026-12-30T11:42:24Z",
@@ -384,6 +399,11 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Skill ZIPs + PDF · AR"
   },
+  "2655937ad8a36d1c": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "The checklist behind this page"
+  },
   "26f65acaffedddd5": {
    "at": "2026-12-31T10:58:07Z",
    "by": "humanizer pass",
@@ -399,6 +419,11 @@
    "at": "2026-12-31T02:00:47Z",
    "by": "humanizer pass",
    "text": "One fact with two numbers. If a price, a duration or a count appears twice with different values, that is a defect befor"
+  },
+  "27ae83d11c422061": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "Five things. This is the complete list."
   },
   "2802b475fe0ac1df": {
    "at": "2026-12-31T06:53:09Z",
@@ -560,6 +585,11 @@
    "at": "2026-12-31T10:58:07Z",
    "by": "humanizer pass",
    "text": "PDF usage guides in English and Arabic"
+  },
+  "35744a9abc89ac0a": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "What you type into a tool stays in your browser. The fee calculator, the contract generator, the bio generator and every"
   },
   "3743d89d77e16022": {
    "at": "2026-12-31T10:58:07Z",
@@ -755,10 +785,25 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Freelancers &amp; creators"
   },
+  "461b57bbebad4215": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "This site sets no cookies of its own. It measures one thing: how many people open each page. That number is not tied to "
+  },
   "466d4346d3e1ae9b": {
    "at": "2026-12-31T02:00:47Z",
    "by": "humanizer pass",
    "text": "✓ Right · Money inside an Arabic line"
+  },
+  "46d1a0ca15a44adb": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "What this page covers"
+  },
+  "475835a91cd55c29": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "What the server keeps"
   },
   "47eec0a432aa2c43": {
    "at": "2026-12-30T12:37:24Z",
@@ -799,6 +844,11 @@
    "by": "humanizer pass",
    "text": "Clicks, with PostHog, from us.i.posthog.com. It records four things: a click on a buy link, a click on a download, a cal"
   },
+  "4b7042b9c68e900c": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "A banner asks permission for cookies, and for tracking that follows a person from site to site. This site sets no cookie"
+  },
   "4b7d87161f680bab": {
    "at": "2026-12-31T02:00:47Z",
    "by": "humanizer pass",
@@ -826,6 +876,11 @@
    "by": "humanizer pass",
    "reason": "product page copy carried over from the reviewed preview; counts (40 horizontal + 16 vertical = 56 clips, 5 chapters, 10 downloads, 144 MB, 8s, 24fps) match the seller's own Gumroad listing",
    "text": "These are synthetic cinematic scene plates, rendered in our own studio. They are not photographs or film of any real sit"
+  },
+  "4cd6261b294062df": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "Payhip and Gumroad take the payment and hold the order. We never see your card details."
   },
   "4dd8e2bdc8d2c4d5": {
    "at": "2026-12-30T10:04:23Z",
@@ -861,6 +916,11 @@
    "by": "humanizer pass",
    "text": "One list with each client's currency, hourly rate and budget."
   },
+  "4fa944c8e555ae43": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "This page says what this website does with your data, and what our security work covers. Every statement below was check"
+  },
   "505b80299febb926": {
    "at": "2026-12-31T10:58:07Z",
    "by": "humanizer pass",
@@ -882,6 +942,11 @@
    "by": "humanizer pass",
    "reason": "product page copy carried over from the reviewed preview; counts (40 horizontal + 16 vertical = 56 clips, 5 chapters, 10 downloads, 144 MB, 8s, 24fps) match the seller's own Gumroad listing",
    "text": "No. It is 1080p, and that is what you get. We would rather ship a clean 1080p set than an upscaled file with 4K in the n"
+  },
+  "531d5445d2e4ef7f": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "If you subscribe, Buttondown holds your email address and nothing else. Every message it sends carries an unsubscribe li"
   },
   "53e3d2742f20a8d0": {
    "at": "2026-12-31T02:00:47Z",
@@ -1111,6 +1176,11 @@
    "by": "humanizer pass",
    "text": "nothing under 12px; 13.6px for Arabic small"
   },
+  "693143825898b2c1": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "That is enforced, not just promised. Every page is served with a Content-Security-Policy that allows scripts only from t"
+  },
   "699f60d0f6648b32": {
    "at": "2026-12-31T02:00:47Z",
    "by": "humanizer pass",
@@ -1165,6 +1235,11 @@
    "by": "humanizer pass",
    "reason": "product page copy carried over from the reviewed preview; counts (40 horizontal + 16 vertical = 56 clips, 5 chapters, 10 downloads, 144 MB, 8s, 24fps) match the seller's own Gumroad listing",
    "text": "Forty cinematic scene plates of ancient Egypt in 1080p: 40 horizontal clips plus 16 vertical for reels and stories, in f"
+  },
+  "6ef6a87b454c08c0": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "Of the 64, 37 apply to this site, and all 37 pass. Seven of those were findings: each one was fixed and then retested, a"
   },
   "6f45aa3e9de3e3ce": {
    "at": "2026-12-30T10:04:23Z",
@@ -1267,6 +1342,16 @@
    "by": "humanizer pass",
    "text": "Payments: vendor, total, paid and due date. Status updates on its own: Paid, Due or Overdue."
   },
+  "785c9ce74a90f641": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "The Cloudflare beacon is the one script we load from another domain, so a content blocker stops it. Either way the site "
+  },
+  "7875d6324d5719c4": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "No advertising and no ad pixels. No selling or sharing any of this. No following you to other sites. No session recordin"
+  },
   "78aab4f2738d4fb8": {
    "at": "2026-12-31T06:53:09Z",
    "by": "humanizer pass",
@@ -1298,6 +1383,16 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Creator Channel Set: Content OS and Income Tracker"
+  },
+  "7d3dfc9cdd8cf15e": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "What this site does with your data, what our security work covers, and how to check both yourself."
+  },
+  "7e7e5f86b33d4a6b": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "Trust: Your Data, Our Security, How to Check | Nilowave"
   },
   "7e92fbce1a673fee": {
    "at": "2026-12-31T06:53:09Z",
@@ -1539,6 +1634,11 @@
    "by": "humanizer pass",
    "text": "The fonts on this site are served from the site itself, so opening a page does not contact a font service."
   },
+  "91ad8066d5e37166": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "Every page loads its scripts from this site itself, with one exception: Cloudflare Web Analytics, which is cookieless, d"
+  },
   "92086f31d78e3ae4": {
    "at": "2026-12-30T10:04:23Z",
    "by": "humanizer pass",
@@ -1584,6 +1684,11 @@
    "at": "2026-12-31T06:53:09Z",
    "by": "humanizer pass",
    "text": "Why there is no consent banner"
+  },
+  "984193edbc52564f": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "The remaining 27: 14 do not apply to a static site, 12 belong to a separate application we do not host, and 1 is a busin"
   },
   "996f803ae321a60d": {
    "at": "2026-12-30T10:04:23Z",
@@ -1646,6 +1751,11 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "A free app for freelancers: clients, projects, quotes and invoices as PDF, time tracking and money in one place. Works o"
+  },
+  "9c7fe98022001c1e": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "What this page is not"
   },
   "9c86ce13eb2d20eb": {
    "at": "2026-12-30T12:37:24Z",
@@ -1735,6 +1845,11 @@
    "at": "2026-12-31T02:00:47Z",
    "by": "humanizer pass",
    "text": "Thirteen names carry the palette. Eight of them — ink, ink-2, gold, gold-soft, papyrus, nile, mist, white — are declared"
+  },
+  "a39d8378f9697a23": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "If you find a problem with anything on this page, or with the site, write to nilowave.studio@outlook.com. We would rathe"
   },
   "a40f5b0a5eb2234f": {
    "at": "2026-12-30T11:42:24Z",
@@ -1844,6 +1959,16 @@
    "by": "humanizer pass",
    "text": "Every number here is read from the code that is live today, not chosen for this page: the ink ground, the gold, the hair"
   },
+  "a9dcfc5f7f944679": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "Last verified 31 December 2026 &middot; measuring tools re-checked 31 December 2026"
+  },
+  "aa60a0bf4469bad8": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "Check it yourself: open the browser's developer tools, reload the page, and look at the Network tab filtered to JS. Ever"
+  },
   "aaac1ad114ed4704": {
    "at": "2026-12-30T20:06:17Z",
    "by": "humanizer pass",
@@ -1872,6 +1997,11 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Lesson 9 &middot; 3:19"
+  },
+  "ad9028706cffe540": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "Your browser keeps a copy of the pages you have opened so the site works without a connection. It holds no personal data"
   },
   "ae85ae37f15bccfe": {
    "at": "2026-12-30T10:10:53Z",
@@ -1969,6 +2099,11 @@
    "reason": "product page copy carried over from the reviewed preview; counts (40 horizontal + 16 vertical = 56 clips, 5 chapters, 10 downloads, 144 MB, 8s, 24fps) match the seller's own Gumroad listing",
    "text": "No project files, no After Effects or Premiere templates, no LUTs."
   },
+  "b53bfc7affca565b": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "Visits, with Cloudflare Web Analytics. It counts page opens in aggregate, with no cookie and no device fingerprint, and "
+  },
   "b57c76ffc4d90de1": {
    "at": "2026-12-30T12:37:24Z",
    "by": "humanizer pass",
@@ -2032,6 +2167,11 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Three ATS-friendly CV layouts and a cover letter, each in English and Arabic, for Word and Google Docs."
+  },
+  "bbd2be9f8b62147f": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "Check it yourself: open any page, press Ctrl+U to see the source, and search it for \"password\". There is nothing to find"
   },
   "bc1936129c696211": {
    "at": "2026-12-30T20:06:17Z",
@@ -2184,6 +2324,11 @@
    "at": "2026-12-31T10:58:07Z",
    "by": "humanizer pass",
    "text": "Personal licence, no resale. Digital product, no refunds. Sold by Nilowave."
+  },
+  "c90f3f3ba55be268": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "Our host keeps ordinary request logs, such as the address a request came from and the page that was asked for, for deliv"
   },
   "c92ddae28caf9390": {
    "at": "2026-12-31T02:00:47Z",
@@ -2360,6 +2505,11 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Brand guides and quotes as polished, editable documents."
   },
+  "de514bee4bf862b5": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "It is not a certification, and no outside firm has audited this site. It says what we checked, on the dates at the top, "
+  },
   "ded406a305f5e73f": {
    "at": "2026-12-30T20:06:17Z",
    "by": "humanizer pass",
@@ -2418,6 +2568,11 @@
    "at": "2026-12-31T06:53:09Z",
    "by": "humanizer pass",
    "text": "Last updated 31 December 2026"
+  },
+  "e5589fb5b28a84e6": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "Every script is served from this site, except one"
   },
   "e5bb614b13d5d887": {
    "at": "2026-12-30T10:10:53Z",
@@ -2498,6 +2653,11 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Arabic RTL Starter: a Next.js and Tailwind Template"
+  },
+  "edbf1f242567d62e": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "No cookie of our own. No analytics that identifies a person. No profile of any visitor. No way to see what you typed int"
   },
   "ee0b6ecbaf1668b8": {
    "at": "2026-12-31T02:00:47Z",
@@ -2621,6 +2781,11 @@
    "at": "2026-12-31T06:53:09Z",
    "by": "humanizer pass",
    "text": "We count visits with Cloudflare Web Analytics. It sets no cookie. Cloudflare counts page opens in aggregate and does not"
+  },
+  "f57bd0145f231c99": {
+   "at": "2026-12-31T13:13:19Z",
+   "by": "humanizer pass",
+   "text": "The Architect app checks its unlock code against the server. A wrong code adds one to a counter held under the visitor's"
   },
   "f58436899c6d4a85": {
    "at": "2026-12-31T02:00:47Z",
