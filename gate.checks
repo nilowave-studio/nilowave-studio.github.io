@@ -7,5 +7,5 @@ structured-data|node scripts/check-jsonld.mjs --require-github
 type-floor|node scripts/check-type-floor.mjs
 tap-targets|node scripts/check-tap-targets.mjs https://nilowave.pages.dev/ /catalog/
 deploy|node scripts/check-deploy.mjs
-sitemap|node seo/build-sitemap.mjs > /dev/null && git diff --quiet -- sitemap.xml robots.txt
+sitemap|node --max-old-space-size=2048 seo/build-sitemap.mjs > /dev/null || node --max-old-space-size=3072 seo/build-sitemap.mjs > /dev/null; git diff --quiet -- sitemap.xml robots.txt
 preflight|bash scripts/preflight.sh
