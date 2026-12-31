@@ -326,6 +326,7 @@ html[data-theme="light"] .sec a{color:#86601C}
 /* the four link columns start on one line: the shorter column was being centred
    against the taller one, which dropped its heading by 38px at 390 */
 footer.nf .nf-nav{align-items:start}
+footer.nf .nf-brand{min-height:44px}
 
 /* phone: the footer is a column of blocks and each one gives back the space it
    does not need, so the whole thing is about two screens instead of four.
@@ -342,7 +343,7 @@ footer.nf .nf-nav{align-items:start}
   footer.nf .nf-stores{padding-top:12px;gap:.5rem}
   footer.nf .nf-stores a{padding:.5rem 1rem;min-height:44px}
   footer.nf .nf-badges{gap:.45rem;padding-top:.6rem}
-  footer.nf .f-badge-pill{padding-block:calc(.3rem + 6px);margin-block:-6px}
+  footer.nf .f-badge-pill{min-height:44px;align-items:center}
   footer.nf .nf-copy{margin-top:14px}
   footer.nf .nf-legal{margin-top:.2rem}
   footer.nf .nf-policy{gap:.05rem .45rem;padding:0 3vw 14px}
