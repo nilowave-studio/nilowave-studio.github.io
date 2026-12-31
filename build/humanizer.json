@@ -1,6 +1,12 @@
 {
  "note": "sha256-16 of the normalised string -> when and how it passed",
  "passed": {
+  "010737381295c676": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "The complete template in one zip file"
+  },
   "01353da5e9aa5f6d": {
    "at": "2026-12-31T14:02:31Z",
    "by": "humanizer pass",
@@ -16,6 +22,12 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "From the land of the Nile to the world"
+  },
+  "02c35b12764b5310": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Arabic RTL Starter: a Next.js and Tailwind Template &mdash;"
   },
   "02d2e6fd6a1b999c": {
    "at": "2026-12-30T20:06:17Z",
@@ -80,6 +92,12 @@
    "at": "2026-12-31T13:13:19Z",
    "by": "humanizer pass",
    "text": "There is no sign-up, no login and no user account anywhere on this site. No page on the site has a password field, and n"
+  },
+  "0793a6a67c022d04": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Built with Next.js, TypeScript and Tailwind CSS 4. It is designed in Arabic first: the Cairo font is ready, there is a f"
   },
   "08063d6e2a5acf20": {
    "at": "2026-12-31T10:58:07Z",
@@ -212,6 +230,12 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Start from the money you want in your currency and work back to the rate to charge."
   },
+  "104e790d7b61965f": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Nilo Cars | A free app for service, fuel and car costs"
+  },
   "10c3a939a3930b0d": {
    "at": "2026-12-30T20:06:17Z",
    "by": "humanizer pass",
@@ -273,6 +297,12 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Log every income stream and sponsor deal. See what your channel really earns, and who still owes you."
+  },
+  "142aa48a639673fc": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "A free app for car owners: a service log and reminders, fuel and expenses, documents and trips in one place. Works offli"
   },
   "1471061088453a59": {
    "at": "2026-12-31T14:02:31Z",
@@ -343,6 +373,12 @@
    "by": "humanizer pass",
    "text": "The design file points at the code; it does not fork it. If a value changes in the stylesheet, it changes here in the sa"
   },
+  "1931859b9ed3eca8": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Keep licence and insurance details, and see what is coming up for renewal."
+  },
   "19816236b696b4a0": {
    "at": "2026-12-30T10:10:53Z",
    "by": "humanizer pass",
@@ -376,6 +412,12 @@
    "by": "humanizer pass",
    "reason": "product page copy: counts, file formats and what each section contains; every number read from the files themselves, no claim about the buyer or the market",
    "text": "12 files · transparent"
+  },
+  "1bd8b60b7cc9d7b5": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Make an invoice that looks finished. Invoice number, issue and due dates, your name, email, address and logo, the client"
   },
   "1c4874ac1770274e": {
    "at": "2026-12-30T20:06:17Z",
@@ -449,6 +491,12 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Real profit per order, product and month, after Etsy's fees, labels and item costs."
   },
+  "20cf0ce446cf5fe5": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "The Next.js template:"
+  },
   "21042a74d5aed65c": {
    "at": "2026-12-31T14:02:31Z",
    "by": "humanizer pass",
@@ -459,6 +507,12 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Nilowave is a digital products studio. We make practical templates, trackers and courses for freelancers and creators, s"
+  },
+  "213aa314bc861412": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Record every service, and get a reminder before the next one is due."
   },
   "216ff405ccc51541": {
    "at": "2026-12-30T11:42:24Z",
@@ -698,6 +752,12 @@
    "by": "humanizer pass",
    "text": "The Nilowave order email in English and Arabic, with the plain-text version beside each. Five nested tables, inline styl"
   },
+  "2fe6401f042b8602": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Walk through a used car step by step before you pay, or before you list your own."
+  },
   "302bd0be9b4ce161": {
    "at": "2026-12-31T10:58:07Z",
    "by": "humanizer pass",
@@ -725,6 +785,12 @@
    "at": "2026-12-31T14:29:59Z",
    "by": "humanizer pass",
    "text": "Price floor calculator"
+  },
+  "315c0ba9c266c112": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Service log and reminders"
   },
   "318085e041b86d26": {
    "at": "2026-12-30T20:06:17Z",
@@ -831,6 +897,12 @@
    "by": "humanizer pass",
    "text": "What you type into a tool stays in your browser. The fee calculator, the contract generator, the bio generator and every"
   },
+  "36877c03b4be78e9": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "&lt;html lang=\"ar\" dir=\"rtl\"&gt;"
+  },
   "36e3a95e3287b390": {
    "at": "2026-12-31T13:35:33Z",
    "by": "humanizer pass",
@@ -907,6 +979,12 @@
    "by": "humanizer pass",
    "text": "29 public Upwork profiles across eight skills. Each row carries the rate Upwork prints on that profile, with its rating,"
   },
+  "3b46c0d10cc63ccd": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Inspection lists for buying and selling"
+  },
   "3b977040548b0b17": {
    "at": "2026-12-30T12:37:24Z",
    "by": "humanizer pass",
@@ -918,6 +996,12 @@
    "by": "humanizer pass",
    "reason": "product page copy carried over from the reviewed preview; counts (40 horizontal + 16 vertical = 56 clips, 5 chapters, 10 downloads, 144 MB, 8s, 24fps) match the seller's own Gumroad listing",
    "text": "Is this real footage?"
+  },
+  "3ca64491bb2b62e1": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Service, fuel, expenses, documents and trips in one free app that works offline, with everything you enter staying on yo"
   },
   "3d0d910c89b28427": {
    "at": "2026-12-31T14:40:10Z",
@@ -934,6 +1018,12 @@
    "at": "2026-12-31T10:58:07Z",
    "by": "humanizer pass",
    "text": "Estimate finishing costs"
+  },
+  "3e155212c59e8f6c": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Log your trips, and note the noises and warning lights when they happen."
   },
   "3e6799356aa25905": {
    "at": "2026-12-30T10:04:23Z",
@@ -1189,6 +1279,12 @@
    "by": "humanizer pass",
    "text": "· raised blocks, no name"
   },
+  "4ba80213cdfa5094": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "An Arabic usage guide (PDF) with installation and customisation, step by step"
+  },
   "4c46f6f80eb5d5a0": {
    "at": "2026-12-31T06:53:09Z",
    "by": "humanizer pass",
@@ -1295,6 +1391,12 @@
    "at": "2026-12-31T10:58:07Z",
    "by": "humanizer pass",
    "text": "Can I use a currency other than EGP?"
+  },
+  "506b04728b967690": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": ": Tailwind 4 set up with an editable colour palette and the right-to-left rules written down in the file."
   },
   "50ba5f0e0c1f03d4": {
    "at": "2026-12-31T14:29:59Z",
@@ -1538,11 +1640,23 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Start a timer or add hours by hand, put the unbilled ones on an invoice in one tap, and see income, expenses and a tax e"
   },
+  "5f75e1e10b18e016": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Arabic RTL Starter: a Next.js and Tailwind Template — Nilowave"
+  },
   "602e216196700b30": {
    "at": "2026-12-30T10:10:53Z",
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Arabic and English first, with a real right-to-left layout and Arabic invoices that print correctly, plus French, Spanis"
+  },
+  "6062deac8b083124": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Documents and expiry dates"
   },
   "60b6a8e25bb62061": {
    "at": "2026-12-31T14:02:31Z",
@@ -1661,6 +1775,12 @@
    "by": "humanizer pass",
    "text": "1px #243049 on cards"
   },
+  "6a850410e3166773": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Free invoice generator in English and Arabic (RTL) with EGP, USD, EUR and more. Fill it in, preview live, save as PDF. N"
+  },
   "6a9553dbe13d1091": {
    "at": "2026-12-30T11:42:24Z",
    "by": "humanizer pass",
@@ -1722,6 +1842,12 @@
    "by": "humanizer pass",
    "reason": "product page copy carried over from the reviewed preview; counts (40 horizontal + 16 vertical = 56 clips, 5 chapters, 10 downloads, 144 MB, 8s, 24fps) match the seller's own Gumroad listing",
    "text": "Do I need to credit Nilowave?"
+  },
+  "6f6a3d1bfc526784": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Free and open source under the MIT licence. The code is on GitHub: github.com/nilowave-studio/arabic-rtl-starter"
   },
   "6fdaca751338fb51": {
    "at": "2026-12-31T06:53:09Z",
@@ -1914,6 +2040,12 @@
    "by": "humanizer pass",
    "text": "Egypt is the starting line, not the ceiling."
   },
+  "7ae692513167586d": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Arabic RTL Starter: a Next.js and Tailwind template"
+  },
   "7be55b4228b310ab": {
    "at": "2026-12-31T13:28:52Z",
    "by": "humanizer pass",
@@ -1933,6 +2065,12 @@
    "at": "2026-12-31T14:40:10Z",
    "by": "humanizer pass",
    "text": "Open the library and pick a material. Every material carries a price range, its brands and a unit size."
+  },
+  "7d06b03073cc5569": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "A full Arabic landing page as the working example."
   },
   "7d3dfc9cdd8cf15e": {
    "at": "2026-12-31T13:13:19Z",
@@ -2065,6 +2203,12 @@
    "at": "2026-12-31T14:11:26Z",
    "by": "humanizer pass",
    "text": "attribute and as an inline"
+  },
+  "864e5519e2f57847": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Notes or payment details"
   },
   "86f6efca1cb2d680": {
    "at": "2026-12-30T10:04:23Z",
@@ -2207,6 +2351,12 @@
    "at": "2026-12-31T02:00:47Z",
    "by": "humanizer pass",
    "text": "✓ Right · Letter-spacing on Arabic"
+  },
+  "8f77e27eaa5b6d0c": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Work out what the car really costs to run, and what each warning light means."
   },
   "8f889884bf8f6b87": {
    "at": "2026-12-30T10:04:23Z",
@@ -2362,6 +2512,12 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "One list with each client's currency, hourly rate and budget, and a project for every job you take on."
   },
+  "99adc53006d31088": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Nilo Cars: the car owner&rsquo;s app that keeps the whole car in one place"
+  },
   "99d50b7dc1a3ea11": {
    "at": "2026-12-31T14:29:59Z",
    "by": "humanizer pass",
@@ -2448,6 +2604,12 @@
    "by": "humanizer pass",
    "text": "A tag named inside a sentence is written with &amp;lt; and &amp;gt;, never raw: a raw tag opens as markup and swallows e"
   },
+  "9de086d78c386c8b": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Running-cost calculator and warning-light guide"
+  },
   "9dff337c6100fcf4": {
    "at": "2026-12-30T10:04:23Z",
    "by": "humanizer pass",
@@ -2469,6 +2631,12 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Free interactive map"
+  },
+  "9e9fb9c743fe773e": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "and the Cairo font loaded through"
   },
   "9f5904963a106f3f": {
    "at": "2026-12-30T10:04:23Z",
@@ -2550,6 +2718,12 @@
    "at": "2026-12-31T13:13:19Z",
    "by": "humanizer pass",
    "text": "If you find a problem with anything on this page, or with the site, write to nilowave.studio@outlook.com. We would rathe"
+  },
+  "a3a41cb36e21f134": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Nilo Freelance | Free app for clients, quotes and invoices"
   },
   "a3c8174dd108cd8b": {
    "at": "2026-12-31T14:40:10Z",
@@ -2690,6 +2864,12 @@
    "reason": "product page copy carried over from the reviewed preview; counts (40 horizontal + 16 vertical = 56 clips, 5 chapters, 10 downloads, 144 MB, 8s, 24fps) match the seller's own Gumroad listing",
    "text": "Pylon at dawn, colossal statue, colonnade at sunrise, gateway to the desert, fallen blocks, obelisk against the sky, san"
   },
+  "ab48844eca7b7478": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Track every fill-up and see what the car costs you each month."
+  },
   "ab5ca08a7d9991b2": {
    "at": "2026-12-31T14:29:59Z",
    "by": "humanizer pass",
@@ -2710,6 +2890,12 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "⁦nilowave.studio@outlook.com⁩"
+  },
+  "aca28e7021f3a2ee": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Nilo Cars | A free app for car owners: service, fuel and costs"
   },
   "aca865099ddfa3ab": {
    "at": "2026-12-30T11:42:24Z",
@@ -2818,6 +3004,12 @@
    "at": "2026-12-31T10:58:07Z",
    "by": "humanizer pass",
    "text": "Instant download · PDF guide included · Yours forever"
+  },
+  "b237834049a7614a": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": ": the same Arabic page in plain HTML, CSS and JS, with no build step and no library."
   },
   "b2475623a14a4840": {
    "at": "2026-12-30T19:51:25Z",
@@ -2940,6 +3132,12 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Wedding Budget & Guest Planner"
   },
+  "b904c06cda257a5b": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Nilowave design file: one set of tokens for site and apps"
+  },
   "b96b605b33681d18": {
    "at": "2026-12-30T20:06:17Z",
    "by": "humanizer pass",
@@ -2956,6 +3154,12 @@
    "at": "2026-12-31T14:11:26Z",
    "by": "humanizer pass",
    "text": ". A client that drops backgrounds still shows readable text."
+  },
+  "ba0466d9defdb33b": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Freelance invoice generator, free — English and Arabic · Nilowave"
   },
   "ba149e599fcd61cf": {
    "at": "2026-12-31T14:02:31Z",
@@ -2977,6 +3181,12 @@
    "at": "2026-12-31T13:28:52Z",
    "by": "humanizer pass",
    "text": "Excel workbook, one sheet, made to open in Microsoft Excel. Change a cream cell and the sheet recalculates."
+  },
+  "bb6cb2f17e39613a": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Make a clean invoice in a minute."
   },
   "bbd2be9f8b62147f": {
    "at": "2026-12-31T13:13:19Z",
@@ -3003,6 +3213,12 @@
    "at": "2026-12-31T10:58:07Z",
    "by": "humanizer pass",
    "text": "Upload a PDF, image or DXF floor plan. Set the scale, trace rooms or pick them from a DXF, and the areas fill the room l"
+  },
+  "bd18f597f82f6a4b": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Run npm install, then npm run dev, and open localhost:3000."
   },
   "be3ec5b3f79111a7": {
    "at": "2026-12-30T10:04:23Z",
@@ -3279,6 +3495,12 @@
    "by": "humanizer pass",
    "text": "Nilowave · captured 2026-12-29 · 29 profiles · median"
   },
+  "d017e4a8be84bf12": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "TypeScript, Next and ESLint config already in place:"
+  },
   "d03b847bbf4beb76": {
    "at": "2026-12-30T11:42:24Z",
    "by": "humanizer pass",
@@ -3376,6 +3598,12 @@
    "by": "humanizer pass",
    "text": "Plan the money, the guests and the tables in one file."
   },
+  "d8d840dbc763d057": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Three base components to edit:"
+  },
   "d994169864741183": {
    "at": "2026-12-31T14:02:31Z",
    "by": "humanizer pass",
@@ -3441,6 +3669,12 @@
    "reason": "product page copy carried over from the reviewed preview; counts (40 horizontal + 16 vertical = 56 clips, 5 chapters, 10 downloads, 144 MB, 8s, 24fps) match the seller's own Gumroad listing",
    "text": "none - no captions, no logo, no watermark, nothing burned in"
   },
+  "dee2d5e6113fe987": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Get it free on Gumroad"
+  },
   "df0ee6d4ae36f0b3": {
    "at": "2026-12-31T02:00:47Z",
    "by": "humanizer pass",
@@ -3467,6 +3701,12 @@
    "at": "2026-12-31T10:58:07Z",
    "by": "humanizer pass",
    "text": "Sample numbers in the images are for illustration only. The files you download are blank."
+  },
+  "e0571a0c9c90e1cb": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Free invoice generator | English and Arabic · Nilowave"
   },
   "e08a42ae48b0c186": {
    "at": "2026-12-31T06:53:09Z",
@@ -3984,6 +4224,12 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Review, Honesty and What Comes Next"
+  },
+  "fffa3575881face9": {
+   "at": "2026-12-31T23:13:27Z",
+   "by": "humanizer pass",
+   "reason": "humanizer pass relayed from main, 2027-01-01",
+   "text": "Free. No account. Works offline after the first visit, and everything you save stays in the browser on your device."
   }
  }
 }
