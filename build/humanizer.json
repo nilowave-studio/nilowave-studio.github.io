@@ -1,6 +1,16 @@
 {
  "note": "sha256-16 of the normalised string -> when and how it passed",
  "passed": {
+  "01353da5e9aa5f6d": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": "The two links that need a live site ("
+  },
+  "0208ee1a729a79be": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": "for Imprint and Refunds) are placeholders, not a named domain: whoever sets up sending fills them once."
+  },
   "0270ba8caa757e50": {
    "at": "2026-12-30T10:04:23Z",
    "by": "humanizer pass",
@@ -38,6 +48,11 @@
    "at": "2026-12-31T10:58:07Z",
    "by": "humanizer pass",
    "text": "architect-brief, plan-set-review and client-report in English and Arabic. Six upload-ready Skill ZIPs, editable Markdown"
+  },
+  "059c21aec0ff6668": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": ", so a reply lands in the same inbox the mail came from."
   },
   "064930b529c8497b": {
    "at": "2026-12-30T10:04:23Z",
@@ -219,6 +234,11 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Log every income stream and sponsor deal. See what your channel really earns, and who still owes you."
   },
+  "1471061088453a59": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": "The Nilowave email template in English and Arabic, built to survive real mail clients: one table, inline styles, no imag"
+  },
   "150d4456a44e2ae4": {
    "at": "2026-12-31T13:35:33Z",
    "by": "humanizer pass",
@@ -369,6 +389,11 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Real profit per order, product and month, after Etsy's fees, labels and item costs."
   },
+  "21042a74d5aed65c": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": "A question about the order? Reply to this email and it reaches us. We answer in Arabic or English."
+  },
   "212540bfae21781a": {
    "at": "2026-12-30T12:37:24Z",
    "by": "humanizer pass",
@@ -442,6 +467,11 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Templates, trackers, skills and courses for the work you sell."
+  },
+  "25839ac478d36013": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": "Open the English email on its own"
   },
   "263d4ef034cb6227": {
    "at": "2026-12-30T10:04:23Z",
@@ -671,6 +701,11 @@
    "by": "humanizer pass",
    "text": "Send your flat details"
   },
+  "3707dc827a4cef0a": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": "What is already fixed in the file"
+  },
   "3743d89d77e16022": {
    "at": "2026-12-31T10:58:07Z",
    "by": "humanizer pass",
@@ -681,6 +716,11 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Lesson 5 &middot; 2:41"
+  },
+  "37b381a4915fe03e": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": "Your files are ready"
   },
   "3843e542541be801": {
    "at": "2026-12-30T20:06:17Z",
@@ -830,10 +870,20 @@
    "reason": "product page copy carried over from the reviewed preview; counts (40 horizontal + 16 vertical = 56 clips, 5 chapters, 10 downloads, 144 MB, 8s, 24fps) match the seller's own Gumroad listing",
    "text": "Instant download · Ten chapter downloads · Licence included"
   },
+  "41d3d411cbd02495": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": "Nothing is specific to one sending service. The file is plain HTML with inline styles, and the service fills these field"
+  },
   "422b44c5609b3a23": {
    "at": "2026-12-31T02:00:47Z",
    "by": "humanizer pass",
    "text": "Mirror what points, not what is."
+  },
+  "426e6b0e8f93b749": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": "Thank you for your order. The download link below is yours to keep, and it does not expire."
   },
   "42d8f1dceb58cfca": {
    "at": "2026-12-30T20:06:17Z",
@@ -1041,6 +1091,11 @@
    "by": "humanizer pass",
    "text": "Can I use a currency other than EGP?"
   },
+  "51381ca9c46856f6": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": "Unsubscribe from announcements"
+  },
   "5171828608a24488": {
    "at": "2026-12-31T10:58:07Z",
    "by": "humanizer pass",
@@ -1093,6 +1148,11 @@
    "at": "2026-12-31T02:00:47Z",
    "by": "humanizer pass",
    "text": "Where the values live"
+  },
+  "54626e8c46ae0c9e": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": "أهلًا {{first_name}}،"
   },
   "54ade89297c19d0e": {
    "at": "2026-12-30T20:06:17Z",
@@ -1263,6 +1323,11 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Arabic and English first, with a real right-to-left layout and Arabic invoices that print correctly, plus French, Spanis"
+  },
+  "60b6a8e25bb62061": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": "Email template (preview) — Nilowave"
   },
   "6236e8f24a964968": {
    "at": "2026-12-30T12:37:24Z",
@@ -1496,6 +1561,11 @@
    "by": "humanizer pass",
    "reason": "product page copy carried over from the reviewed preview; counts (40 horizontal + 16 vertical = 56 clips, 5 chapters, 10 downloads, 144 MB, 8s, 24fps) match the seller's own Gumroad listing",
    "text": "Can I use it in something that claims to show a real site?"
+  },
+  "769da17bfe04fe9c": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": "Open the Arabic email on its own"
   },
   "776d06706769ca6f": {
    "at": "2026-12-31T02:00:47Z",
@@ -1877,6 +1947,11 @@
    "reason": "product page copy: counts, file formats and what each section contains; every number read from the files themselves, no claim about the buyer or the market",
    "text": "24 files · transparent"
   },
+  "9419a59266195633": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": "Left to right, Georgia with an Arial fallback."
+  },
   "94f04ad0ae01191d": {
    "at": "2026-12-30T10:10:53Z",
    "by": "humanizer pass",
@@ -2225,6 +2300,11 @@
    "reason": "product page copy carried over from the reviewed preview; counts (40 horizontal + 16 vertical = 56 clips, 5 chapters, 10 downloads, 144 MB, 8s, 24fps) match the seller's own Gumroad listing",
    "text": "Pylon at dawn, colossal statue, colonnade at sunrise, gateway to the desert, fallen blocks, obelisk against the sky, san"
   },
+  "ab6bdfe5431a77b8": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": "You are receiving this because you bought from Nilowave."
+  },
   "aba936747c75d26a": {
    "at": "2026-12-31T06:53:09Z",
    "by": "humanizer pass",
@@ -2306,6 +2386,11 @@
    "at": "2026-12-31T13:35:33Z",
    "by": "humanizer pass",
    "text": "We price every line at Egyptian market rates, with the source and date written next to each price."
+  },
+  "b136f2087a0d02b6": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": "Your files are ready | Nilowave"
   },
   "b1628e0ac3c88ae4": {
    "at": "2026-12-30T20:06:17Z",
@@ -2437,6 +2522,11 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Lesson 3 &middot; 3:03"
   },
+  "ba149e599fcd61cf": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": "One email template, two languages"
+  },
   "babca43412186869": {
    "at": "2026-12-31T13:28:52Z",
    "by": "humanizer pass",
@@ -2512,6 +2602,11 @@
    "at": "2026-12-31T02:00:47Z",
    "by": "humanizer pass",
    "text": "measured on the page"
+  },
+  "c05b386f2a2450b9": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": "If the button does not work, copy this address into your browser:"
   },
   "c0c1850a8ccdefa1": {
    "at": "2026-12-30T12:37:24Z",
@@ -2686,6 +2781,11 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "client work stays on the device. Set a passphrase and the app keeps everything behind it. No account and no sync. Your c"
   },
+  "ceb1bb6ed698b952": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": "رقم الطلب {{order_id}}"
+  },
   "cef758e585db12eb": {
    "at": "2026-12-30T20:06:17Z",
    "by": "humanizer pass",
@@ -2765,6 +2865,11 @@
    "by": "humanizer pass",
    "text": "What it includes, what it costs and what it will not do"
   },
+  "d54e62d477bdcbc3": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": "Built to survive real mail clients: one table, inline styles only, no stylesheet, no script, no web font, no image. The "
+  },
   "d68b1cf4d1b4ab42": {
    "at": "2026-12-31T07:13:33Z",
    "by": "humanizer pass",
@@ -2776,10 +2881,20 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "CV & Cover Letter Pack, Arabic + English"
   },
+  "d7409215dc1863f2": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": "Hello {{first_name}},"
+  },
   "d75be07b017c12e3": {
    "at": "2026-12-31T10:58:07Z",
    "by": "humanizer pass",
    "text": "Plan the money, the guests and the tables in one file."
+  },
+  "d994169864741183": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": "Right to left, Noto Sans Arabic with a Tahoma fallback, every Latin run isolated."
   },
   "d9cc3e78c9388e5f": {
    "at": "2026-12-30T10:04:23Z",
@@ -2879,6 +2994,11 @@
    "by": "humanizer pass",
    "text": "Architect Toolkit for Claude"
   },
+  "e1db78cabd1fbe98": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": "Nilowave, an independent digital studio. Cairo, Egypt."
+  },
   "e39f7ba431bc7cfb": {
    "at": "2026-12-31T06:53:09Z",
    "by": "humanizer pass",
@@ -2928,10 +3048,20 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Clients and projects"
   },
+  "e8537bcf41f86e6c": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": ". Order emails about a purchase still reach you."
+  },
   "e888470e41823a2b": {
    "at": "2026-12-31T08:19:51Z",
    "by": "humanizer pass",
    "text": "The path inside the app"
+  },
+  "e8b0fb2f5edd0ab2": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": "Colours and type are the site's own: navy"
   },
   "e95ebf2d729ec207": {
    "at": "2026-12-30T11:42:24Z",
@@ -2972,6 +3102,11 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Your courses, lessons and progress in one place, with a certificate when you finish."
+  },
+  "ed5269fdaf2ae8e0": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": "The same message your customer opens after a purchase, in English and in Arabic. Shown below at phone width, which is wh"
   },
   "ed681173a5775708": {
    "at": "2026-12-30T10:04:23Z",
@@ -3205,6 +3340,11 @@
    "by": "humanizer pass",
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Arabic Claude Skills Library: Six Ready Skills"
+  },
+  "f9e01bf6f0740e45": {
+   "at": "2026-12-31T14:02:31Z",
+   "by": "humanizer pass",
+   "text": "The unsubscribe line covers announcements only, and says plainly that order emails still arrive. That is what keeps a re"
   },
   "f9ed5419c9f713e3": {
    "at": "2026-12-30T10:04:23Z",
