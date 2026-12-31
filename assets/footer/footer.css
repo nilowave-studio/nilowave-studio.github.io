@@ -302,12 +302,12 @@ footer.nf .nf-stores a{min-height:44px;align-items:center}
    Four fixed cream/gold values were used inside the light theme; these scoped
    overrides win on specificity, so page-level inline rules cannot re-break them.
    The dark theme is untouched. */
-[data-theme="light"] .tw-h2{color:#16213A}
-[data-theme="light"] footer.nf .nf-stores a,
-[data-theme="light"] footer .nf-stores a,
-[data-theme="light"] .nw-ver button,
-[data-theme="light"] .mw-all a,
-[data-theme="light"] #pv-cart .eg,
-[data-theme="light"] #pv-en,
-[data-theme="light"] .pv-link a,
-[data-theme="light"] .mw-kicker{color:#7A5C1E}
+html[data-theme="light"] .tw-h2{color:#16213A}
+html[data-theme="light"] footer.nf .nf-stores a,
+html[data-theme="light"] footer .nf-stores a,
+html[data-theme="light"] .nw-ver button,
+html[data-theme="light"] .mw-all a,
+html[data-theme="light"] #pv-cart .eg,
+html[data-theme="light"] #pv-en,
+html[data-theme="light"] .pv-link a,
+html[data-theme="light"] .mw-kicker{color:#7A5C1E}
