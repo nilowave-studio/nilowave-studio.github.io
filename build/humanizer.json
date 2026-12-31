@@ -2183,6 +2183,11 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Clients and projects"
   },
+  "e888470e41823a2b": {
+   "at": "2026-12-31T08:19:51Z",
+   "by": "humanizer pass",
+   "text": "The path inside the app"
+  },
   "e95ebf2d729ec207": {
    "at": "2026-12-30T11:42:24Z",
    "by": "humanizer pass",
