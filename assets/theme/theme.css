@@ -67,3 +67,8 @@ html[data-theme=light]{--btn-ink:#f6f1e6}
 /* the root keeps the page colour in light mode: below the last block the html
    background was still navy, which read as a dark strip under a cream footer */
 html[data-theme=light]{background:#f6f1e6}
+
+/* the placeholder was the browser default (#757575), which is 4.0:1 on the navy surface and
+   3.8:1 on the catalog cards. Set it per theme instead of letting the UA decide. */
+input::placeholder,textarea::placeholder{color:#9aa3b5;opacity:1}
+html[data-theme=light] input::placeholder,html[data-theme=light] textarea::placeholder{color:#5f6676;opacity:1}
