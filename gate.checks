@@ -9,3 +9,4 @@ tap-targets|node scripts/check-tap-targets.mjs https://nilowave.pages.dev/ /cata
 deploy|node scripts/check-deploy.mjs
 sitemap|node --max-old-space-size=2048 seo/build-sitemap.mjs > /dev/null || node --max-old-space-size=3072 seo/build-sitemap.mjs > /dev/null; git diff --quiet -- sitemap.xml robots.txt
 preflight|bash scripts/preflight.sh
+footer-css|python3 scripts/check-footer-css.py
