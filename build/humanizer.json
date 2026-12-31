@@ -699,6 +699,11 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "Next.js project + PDF · AR"
   },
+  "4a53d777cdebf499": {
+   "at": "2026-12-31T07:13:33Z",
+   "by": "humanizer pass",
+   "text": "Clicks, with PostHog, from us.i.posthog.com. It records four things: a click on a buy link, a click on a download, a cal"
+  },
   "4b7d87161f680bab": {
    "at": "2026-12-31T02:00:47Z",
    "by": "humanizer pass",
@@ -2049,6 +2054,11 @@
    "by": "humanizer pass",
    "reason": "product page copy carried over from the reviewed preview; counts (40 horizontal + 16 vertical = 56 clips, 5 chapters, 10 downloads, 144 MB, 8s, 24fps) match the seller's own Gumroad listing",
    "text": "No people, no logos and no branded objects anywhere in the frame."
+  },
+  "d68b1cf4d1b4ab42": {
+   "at": "2026-12-31T07:13:33Z",
+   "by": "humanizer pass",
+   "text": "We also record which buttons get pressed, with PostHog, from us.i.posthog.com: a click on a buy link, a click on a downl"
   },
   "d69edc0b476e0437": {
    "at": "2026-12-30T10:04:23Z",
