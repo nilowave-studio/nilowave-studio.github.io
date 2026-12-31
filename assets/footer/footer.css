@@ -314,3 +314,6 @@ html[data-theme="light"] .mw-kicker{color:#86601C}
 
 html[data-theme="light"] body.nvbot-on .nvs-n{color:#86601C}
 html[data-theme="light"] footer .nw-ver{color:#55607A}
+
+html[data-theme="light"] body.nvbot-on .nvbot-sheet a.active .nvs-n{color:#86601C}
+html[data-theme="light"] footer .nf-copy{color:#55607A}
