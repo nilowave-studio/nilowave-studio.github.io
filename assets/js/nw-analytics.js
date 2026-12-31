@@ -68,12 +68,6 @@
   }
   window.nwTrack = track;
 
-  /* The trigger. Passive, once, and the only thing that starts a download. */
-  var warm = { passive: true, once: true };
-  ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(function (type) {
-    window.addEventListener(type, start, warm);
-  });
-
   var path = location.pathname;
   var lang = /^\/ar\//.test(path) ? 'ar' : 'en';
   var host = location.hostname;
@@ -144,7 +138,21 @@
   }
 
   /* ---- pricing_view ---- */
-  if (/(^|\/)(pricing|club)(\/|$)/.test(path) || /\bpricing\b/.test(path)) {
-    track('pricing_view', props({ page: path }));
+  /* Queued, not sent: this fires with the first real interaction like every other
+     event, because loading the library at page load would put a third-party script
+     on a page nobody has touched yet. */
+  var isPricing = /(^|\/)(pricing|club)(\/|$)/.test(path) || /\bpricing\b/.test(path);
+
+  /* The trigger. Passive, once, and the only thing that starts a download. */
+  var touched = false;
+  function firstTouch() {
+    if (touched) return;
+    touched = true;
+    if (isPricing) track('pricing_view', props({}));
+    else start();
   }
+  var warm = { passive: true };
+  ['pointerdown', 'touchstart', 'keydown', 'wheel', 'click'].forEach(function (type) {
+    window.addEventListener(type, firstTouch, warm);
+  });
 })();
