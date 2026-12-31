@@ -322,3 +322,34 @@ html[data-theme="light"] h3.cat-h{color:#16213A}
 html[data-theme="light"] .fba-leg span{color:#C9A24B}
 
 html[data-theme="light"] .sec a{color:#86601C}
+
+/* the four link columns start on one line: the shorter column was being centred
+   against the taller one, which dropped its heading by 38px at 390 */
+footer.nf .nf-nav{align-items:start}
+
+/* phone: the footer is a column of blocks and each one gives back the space it
+   does not need, so the whole thing is about two screens instead of four.
+   Nothing is removed except the decorative second line under the nilometer. */
+@media (max-width:560px){
+  footer.nf .nf-main{gap:18px;padding-top:22px}
+  footer.nf .nf-desc{margin-bottom:.7rem}
+  footer.nf .nf-nav{gap:.85rem 1.2rem}
+  footer.nf .nf-col h2{margin-bottom:.4rem}
+  footer.nf .nf-col a{padding:.28rem 0;min-height:30px}
+  footer.nf .nv-nilo{margin-top:16px;gap:.5rem}
+  footer.nf .nv-nilo .nvn-src{display:none}
+  footer.nf .nvn-big{font-size:1.5rem}
+  footer.nf .nf-stores{padding-top:12px;gap:.5rem}
+  footer.nf .nf-stores a{padding:.5rem 1rem;min-height:44px}
+  footer.nf .nf-badges{gap:.45rem;padding-top:.6rem}
+  footer.nf .f-badge-pill{padding-block:calc(.3rem + 6px);margin-block:-6px}
+  footer.nf .nf-copy{margin-top:14px}
+  footer.nf .nf-legal{margin-top:.2rem}
+  footer.nf .nf-policy{gap:.1rem .6rem;padding-bottom:14px}
+  footer.nf .nf-policy a{min-height:30px}
+  footer.nf .nf-legal a{min-height:34px}
+  footer.nf .nw-ver{padding:.1rem 6vw .5rem}
+  footer.nf .nf-stage{--nf-overlap:clamp(10px,3vw,18px)}
+  footer.nf .nf-word{font-size:clamp(40px,13vw,68px)}
+  footer.nf .nf-ground img{height:clamp(96px,26vw,130px)}
+}
