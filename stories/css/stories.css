@@ -225,3 +225,16 @@ body{background:var(--navy);color:var(--text);font-family:Cairo,system-ui,-apple
 @media (prefers-reduced-motion:reduce){
   .rd-lamp-ticks,.rd-lamp-rays,.rd-load.is-wait .rd-lamp-ring,.rd-load.is-wait .rd-lamp-core{animation:none}
 }
+
+/* ---- the reader keeps the viewport; the footer comes after it ----
+   The reader used to be the whole page: body.rd is a flex column at 100svh with
+   overflow:hidden. The unified footer was then appended as another flex item, so
+   the stage (whose only child is absolutely positioned) had nothing to measure and
+   collapsed to its 20px of padding: the page image rendered as a sliver and the
+   footer filled the screen. The reader now sizes itself and the footer follows. */
+body.rd{height:auto;min-height:100svh;overflow:visible}
+body.rd > .rd-stage{min-height:calc(100svh - 108px)}
+body.rd > .rd-main{min-height:calc(100svh - 108px)}
+@media(min-width:900px){
+  body.rd > .rd-main{min-height:calc(100svh - 108px)}
+}
