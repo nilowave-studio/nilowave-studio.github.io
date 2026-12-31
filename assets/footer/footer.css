@@ -310,4 +310,7 @@ html[data-theme="light"] .mw-all a,
 html[data-theme="light"] #pv-cart .eg,
 html[data-theme="light"] #pv-en,
 html[data-theme="light"] .pv-link a,
-html[data-theme="light"] .mw-kicker{color:#7A5C1E}
+html[data-theme="light"] .mw-kicker{color:#86601C}
+
+html[data-theme="light"] body.nvbot-on .nvs-n{color:#86601C}
+html[data-theme="light"] footer .nw-ver{color:#55607A}
