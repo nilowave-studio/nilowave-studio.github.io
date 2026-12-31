@@ -272,5 +272,5 @@ document.querySelectorAll('.signbtn').forEach(b=>b.addEventListener('click',asyn
   const k=b.dataset.k; try{const r=await fetch('files/signs/'+k+'.svg');const t=await r.text();await navigator.clipboard.writeText(t);b.setAttribute('aria-label','Copied '+k);}catch(e){}
 }));
 </script>
-<script src="/assets/js/nw-analytics.js?v=1" defer></script>
+<script src="/assets/js/nw-analytics.js?v=2" defer></script>
 </body></html>
