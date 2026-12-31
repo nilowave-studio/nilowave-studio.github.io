@@ -861,6 +861,11 @@
    "reason": "mechanical humanizer scan 2026-12-30: no banned AI vocabulary, no em-dash, no filler phrases; label or product copy",
    "text": "See the whole collection ("
   },
+  "39996b7b100f3951": {
+   "at": "2026-12-31T14:46:37Z",
+   "by": "humanizer pass",
+   "text": "A short clip recorded from the app itself, silent, with the steps written on the screen. The recording shows the Arabic "
+  },
   "39e3e1d5243c4dc1": {
    "at": "2026-12-30T11:42:24Z",
    "by": "humanizer pass",
@@ -1181,6 +1186,11 @@
    "at": "2026-12-31T13:13:19Z",
    "by": "humanizer pass",
    "text": "Payhip and Gumroad take the payment and hold the order. We never see your card details."
+  },
+  "4d0ee4b10d53c693": {
+   "at": "2026-12-31T14:46:37Z",
+   "by": "humanizer pass",
+   "text": "Budgets that leave as&nbsp;"
   },
   "4d8de816c22cef68": {
    "at": "2026-12-31T14:11:26Z",
@@ -1942,6 +1952,11 @@
    "at": "2026-12-31T14:11:26Z",
    "by": "humanizer pass",
    "text": "says what you may do with the files."
+  },
+  "8284a72e560075dd": {
+   "at": "2026-12-31T14:46:37Z",
+   "by": "humanizer pass",
+   "text": "The budget leaves the app as a&nbsp;"
   },
   "82f590f5379b596c": {
    "at": "2026-12-30T20:06:17Z",
