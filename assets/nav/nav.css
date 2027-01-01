@@ -79,7 +79,7 @@ header.nv .nv-links a.lang::after{-webkit-mask-image:url("data:image/svg+xml,%3C
   header.nv .nv-links a{opacity:1}
   header.nv .nv-burger i{transition:none}
 }
-@media print{header.nv{display:none!important}body.nv-pad{padding-top:0!important}}
+@media print{header.nv{display:none!important}}
 
 /* keyboard focus ring on navy */
 :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid #C9A24B;outline-offset:3px}
