@@ -14,6 +14,23 @@
   var page = 1, current = null, busy = false;
   var lamp = window.NwMotion ? NwMotion.lamp(stage) : null;
 
+  /* A reader who hits the rate limit must SEE why the page stopped, not only hear it.
+     The status line is screen-reader only by design, so this draws its own banner. */
+  function showBanner(text) {
+    var el = document.getElementById("rd-rate");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "rd-rate";
+      el.setAttribute("role", "alert");
+      el.style.cssText = "position:fixed;left:12px;right:12px;top:12px;z-index:50;" +
+        "padding:12px 14px;border-radius:12px;font:600 14px/1.6 inherit;" +
+        "background:#12263f;color:#f4e9cf;border:1px solid rgba(212,175,55,.45);" +
+        "box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:center";
+      document.body.appendChild(el);
+    }
+    el.textContent = text;
+  }
+
   function say(t) {
     if (!msg) return;
     msg.textContent = t || "";
@@ -129,6 +146,7 @@
   }).catch(function (e) {
     if (e && e.rate) {
       say(e.message);
+      showBanner(e.message);
       setTimeout(function () { location.reload(); }, (Number(e.retry) + 1) * 1000);
       return;
     }
