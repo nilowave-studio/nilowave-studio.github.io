@@ -1,3 +1,5 @@
 # Files exempt from the 12px floor, one path per line, with the reason.
 # Keep this list short: every entry is a decision someone made, not an oversight.
 invoice/ar.html  # A4 invoice sheet: print typography, not screen reading text
+nilo-finishes/app/css/finishes.css  # shipped verbatim from nilowave-studio/nilo-finishes v1.25.36; its type scale is the app's own and must not drift from the source repo
+nilo-finishes/app/css/theme.css  # same app, same reason
