@@ -25,12 +25,6 @@
   <p class="s">خمسة آلاف سنة على خريطة واحدة</p>
 </div>
 
-<script type="module">
-/* no WebGL: skip the 3D module instead of letting it throw on load */
-(function(){var c=document.createElement('canvas'),gl=null;
-try{gl=c.getContext('webgl2')||c.getContext('webgl');}catch(e){}
-if(gl){import('/assets/js/gate-preview.js');}
-else{console.warn('gate-preview: no WebGL context, static page');}})();
-</script>
+<script type="module" src="/assets/js/gate-preview.js"></script>
 </body>
 </html>

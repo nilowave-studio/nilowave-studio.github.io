@@ -309,34 +309,7 @@
 <!-- nf:end -->
 <script src="/assets/js/footer-glow.js?v=1" defer></script>
 
-<script type="module">
-/* A browser without WebGL used to throw out of clock.js and take the page with it. Probe
-   first: with WebGL the module loads exactly as before, without it the page draws a still
-   plate of the same court and every readout below keeps working. */
-(function () {
-  var probe = document.createElement('canvas');
-  var gl = null;
-  try { gl = probe.getContext('webgl2') || probe.getContext('webgl'); } catch (e) { gl = null; }
-  var canvas = document.getElementById('gl');
-  if (gl) { import('./clock.js?v=4'); return; }
-  console.warn('shadow-clock: no WebGL context, showing the static plate');
-  if (!canvas) return;
-  var ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  var w = canvas.clientWidth || window.innerWidth, h = canvas.clientHeight || window.innerHeight;
-  canvas.width = w; canvas.height = h;
-  var sky = ctx.createLinearGradient(0, 0, 0, h);
-  sky.addColorStop(0, '#101a30'); sky.addColorStop(0.62, '#22334c'); sky.addColorStop(1, '#6b5a3a');
-  ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
-  var sun = ctx.createRadialGradient(w * 0.72, h * 0.26, 4, w * 0.72, h * 0.26, Math.max(w, h) * 0.32);
-  sun.addColorStop(0, 'rgba(232,200,118,.95)'); sun.addColorStop(1, 'rgba(232,200,118,0)');
-  ctx.fillStyle = sun; ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = '#2a2418'; ctx.fillRect(w * 0.30, h * 0.30, w * 0.045, h * 0.46);
-  ctx.fillStyle = '#0d1626'; ctx.fillRect(0, h * 0.76, w, h * 0.24);
-  ctx.strokeStyle = 'rgba(201,162,75,.35)'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(w * 0.345, h * 0.76); ctx.lineTo(w * 0.80, h * 0.90); ctx.stroke();
-})();
-</script>
+<script type="module" src="./boot.js?v=1"></script>
 <script src="/assets/nav/nav.js?v=15" defer></script>
 <script src="/assets/js/footer-nilometer.js?v=13" defer></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5358fd3168ac44e5862691a6e0671831"}'></script></body>
