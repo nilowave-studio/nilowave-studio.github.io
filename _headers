@@ -35,3 +35,6 @@
 
 /nilo-freelance/app/*
   Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-hTArHnvyvYUtUcU83MLvKlacF9mQDTpraFAt4vX5PAM=' 'sha256-bcdrLu15XkMBlF4GvypHLleq7AJxZDUrbDdrC6sfxoE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'
+
+/nilo-finishes/app/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-b8EYBNHunAiB67AGEtib8HZAxzXmcpYaLhBtNZhODV8=' 'sha256-hTArHnvyvYUtUcU83MLvKlacF9mQDTpraFAt4vX5PAM=' 'sha256-VLPinCVOMMcIO/oPw8Q0OVykADHB/IlUoGvBnnLjdyg=' 'sha256-+sh81oFO7DYJIHjLRb+U9Fo4UYT77QXh+MTbABX79o8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'
