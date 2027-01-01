@@ -43,8 +43,10 @@ background:linear-gradient(90deg,transparent,rgba(201,162,75,.9),transparent);an
 .src a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,162,75,.35);padding:2px 0}
 .src a:hover{border-bottom-color:var(--gold)}
 footer{margin:44px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
-.rev{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
-.rev.in{opacity:1;transform:none}
+.rev{animation:fadeUp .8s cubic-bezier(.2,.7,.3,1) both}
+.rev:nth-of-type(2){animation-delay:.08s}
+.rev:nth-of-type(3){animation-delay:.16s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (max-width:520px){
  .wrap{padding:32px 16px 56px}
  .group{padding:18px 16px 14px}
@@ -52,7 +54,7 @@ footer{margin:44px 0 0;padding-top:18px;border-top:1px solid var(--line);font-si
  .stamp{font-size:11px;padding:6px 12px}
 }
 @media (prefers-reduced-motion:reduce){
- .rev{opacity:1;transform:none;transition:none}
+ .rev{animation:none}
  .group::after{animation:none;opacity:.5}
  .dot{animation:none}
 }
@@ -109,33 +111,20 @@ footer{margin:44px 0 0;padding-top:18px;border-top:1px solid var(--line);font-si
 <script>
 (function(){
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var items = document.querySelectorAll('.rev');
-  if (reduce || !('IntersectionObserver' in window)) {
-    items.forEach(function(el){ el.classList.add('in'); });
-  } else {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (!e.isIntersecting) return;
-        e.target.classList.add('in');
-        e.target.querySelectorAll('[data-count]').forEach(function(n){
-          var to = parseInt(n.getAttribute('data-count'), 10) || 0;
-          if (!to) return;
-          var t0 = null, dur = 900;
-          function step(t){
-            if (t0 === null) t0 = t;
-            var p = Math.min(1, (t - t0) / dur);
-            var eased = 1 - Math.pow(1 - p, 3);
-            n.textContent = String(Math.round(to * eased));
-            if (p < 1) requestAnimationFrame(step);
-          }
-          n.textContent = '0';
-          requestAnimationFrame(step);
-        });
-        io.unobserve(e.target);
-      });
-    }, {threshold:.25});
-    items.forEach(function(el){ io.observe(el); });
-  }
+  if (reduce) return;
+  document.querySelectorAll('[data-count]').forEach(function(n){
+    var to = parseInt(n.getAttribute('data-count'), 10) || 0;
+    if (!to) return;
+    var t0 = null, dur = 900;
+    function step(t){
+      if (t0 === null) t0 = t;
+      var p = Math.min(1, (t - t0) / dur);
+      n.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    n.textContent = '0';
+    requestAnimationFrame(step);
+  });
 })();
 </script>
 </body>
