@@ -344,6 +344,9 @@ html[data-theme=light] input::placeholder,html[data-theme=light] textarea::place
 /* Arabic is cursive: letter-spacing pulls the joins apart, so a tracked label that reads as
    refinement in Latin reads as broken type in Arabic. Every element on an Arabic page keeps
    its normal spacing except the kicker, which is a deliberate tracked label. */
-html[lang="ar"] :where(p,span,a,li,h1,h2,h3,h4,div,td,th,label,button,input,select,option,figcaption){
-  letter-spacing:normal}
-html[lang="ar"] .kicker,html[lang="ar"] .kickers{letter-spacing:.06em}
+html[lang="ar"] p,html[lang="ar"] span,html[lang="ar"] a,html[lang="ar"] li,html[lang="ar"] h1,
+html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] h4,html[lang="ar"] td,html[lang="ar"] th,
+html[lang="ar"] label,html[lang="ar"] button,html[lang="ar"] input,html[lang="ar"] select,
+html[lang="ar"] figcaption,html[lang="ar"] .nf-col a,html[lang="ar"] .nf-col h2{
+  letter-spacing:normal!important}
+html[lang="ar"] .kicker,html[lang="ar"] .kickers{letter-spacing:.06em!important}
