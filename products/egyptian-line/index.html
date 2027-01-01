@@ -541,7 +541,7 @@
 
 /* the fit treatment for five-scripts and family-tree */
 @media (min-width:900px){
-#eg-line .object.fit{width:min(40vw,500px);right:6%;top:7%}
+#eg-line .object.fit{width:min(40vw,500px);right:6%;top:50%;transform:translateY(-50%)}
 #eg-line .object-inner.fit{transform:perspective(2400px) rotateY(-2deg);transform-origin:50% 50%}
 #eg-line .object.fit img{-webkit-mask-image:none;mask-image:none;
     filter:drop-shadow(0 56px 60px rgba(0,0,0,.95)) drop-shadow(0 18px 26px rgba(0,0,0,.7));}
@@ -551,7 +551,8 @@
     background:radial-gradient(ellipse at 50% 50%, rgba(0,0,0,1) 0%, rgba(0,0,0,.75) 36%, rgba(0,0,0,0) 72%);}
 }
 @media (max-width:899px){
-#eg-line .object.fit{width:88%;top:3%}
+#eg-line .object.fit{width:88%;top:81px}
+#eg-line .object.fit img{max-height:37svh;width:auto;max-width:100%;margin:0 auto}
 #eg-line .object-inner.fit{transform:perspective(1800px) rotateY(-2deg)}
 #eg-line .object.fit img{-webkit-mask-image:none;mask-image:none;
     filter:drop-shadow(0 40px 44px rgba(0,0,0,.95)) drop-shadow(0 12px 20px rgba(0,0,0,.7));}
@@ -562,15 +563,16 @@
 /* the scene is a full-bleed first screen: pull it out of the section padding */
 #eg-line{width:100vw;margin-inline:calc(50% - 50vw)}
 /* the site keeps a fixed bottom bar: the scene copy clears it */
+/* the site fades the bottom 104px behind its pill nav (body.nvbot-on .nvbot::before): the copy clears it */
 @media (max-width:900px){#eg-line .copy{padding-bottom:calc(clamp(20px,3.4vh,44px) + 88px)}}
 
 </style>
 <div id="eg-line">
 <section class="scene">
-  <div class="object"><div class="object-inner"><img src="/assets/egyptian-line/plate-nc-crop.webp" alt="The Negative Confession plate, printed from the papyrus of Nauny"></div></div>
-  <div class="pool" aria-hidden="true"></div>
+  <div class="object fit"><div class="object-inner fit"><img src="/assets/egyptian-line/plate-nc-crop.webp" alt="The Negative Confession plate, printed from the papyrus of Nauny"></div></div>
+  <div class="pool fit" aria-hidden="true"></div>
   <div class="scrim" aria-hidden="true"></div>
-  <div class="ground" aria-hidden="true"></div>
+  <div class="ground fit" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
 
   <div class="copy">
@@ -588,10 +590,10 @@
   </div>
 </section>
 <section class="scene">
-  <div class="object"><div class="object-inner"><img src="/assets/egyptian-line/plate-royal-decree.webp" alt="The Royal Decree plate, a decree set inside a photographed Middle Kingdom stela"></div></div>
-  <div class="pool" aria-hidden="true"></div>
+  <div class="object fit"><div class="object-inner fit"><img src="/assets/egyptian-line/plate-royal-decree.webp" alt="The Royal Decree plate, a decree set inside a photographed Middle Kingdom stela"></div></div>
+  <div class="pool fit" aria-hidden="true"></div>
   <div class="scrim" aria-hidden="true"></div>
-  <div class="ground" aria-hidden="true"></div>
+  <div class="ground fit" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
 
   <div class="copy">
@@ -609,10 +611,10 @@
   </div>
 </section>
 <section class="scene">
-  <div class="object"><div class="object-inner"><img src="/assets/egyptian-line/plate-egyptian-year.webp" alt="The Egyptian Year plate, the three seasons and twelve months printed from a photographed papyrus"></div></div>
-  <div class="pool" aria-hidden="true"></div>
+  <div class="object fit"><div class="object-inner fit"><img src="/assets/egyptian-line/plate-egyptian-year.webp" alt="The Egyptian Year plate, the three seasons and twelve months printed from a photographed papyrus"></div></div>
+  <div class="pool fit" aria-hidden="true"></div>
   <div class="scrim" aria-hidden="true"></div>
-  <div class="ground" aria-hidden="true"></div>
+  <div class="ground fit" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
 
   <div class="copy">
@@ -630,10 +632,10 @@
   </div>
 </section>
 <section class="scene">
-  <div class="object"><div class="object-inner"><img src="/assets/egyptian-line/plate-dendera-zodiac.webp" alt="The Dendera Zodiac plate, the temple ceiling sky printed from a photograph"></div></div>
-  <div class="pool" aria-hidden="true"></div>
+  <div class="object fit"><div class="object-inner fit"><img src="/assets/egyptian-line/plate-dendera-zodiac.webp" alt="The Dendera Zodiac plate, the temple ceiling sky printed from a photograph"></div></div>
+  <div class="pool fit" aria-hidden="true"></div>
   <div class="scrim" aria-hidden="true"></div>
-  <div class="ground" aria-hidden="true"></div>
+  <div class="ground fit" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
 
   <div class="copy">
