@@ -278,3 +278,4 @@ body.is-print #nilo-roller{display:none}
   .boot-roll{animation:none;transform:translateX(156px)}
   #boot{transition:none}
 }
+a.nh-gold,[data-theme="dark"] a.nh-gold{color:#0B1220}

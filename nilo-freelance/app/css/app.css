@@ -803,3 +803,4 @@ input[type=checkbox]:disabled:checked{background:var(--gold);border-color:var(--
 .ht-steps{margin:0;padding-inline-start:22px;display:grid;gap:10px;line-height:1.65}
 .ht-steps li::marker{color:#c9a24b;font-weight:700}
 @media (max-width:420px){.ht-ch{font-size:.9rem;padding:8px 10px}.ht-cap{font-size:.8rem}}
+a.nh-gold,[data-theme="dark"] a.nh-gold{color:#0B1220}
