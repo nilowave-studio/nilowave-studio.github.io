@@ -1,0 +1,21 @@
+/* One heading scale, from tokens. Pages opt in with data-h1 on <html>:
+     xl  the home hero            90px at 1280
+     l   a section landing        64px
+     m   a content page           48px
+     s   a utility or legal page  38px
+   h2 is a fixed step below h1 (0.62), so a heading hierarchy is a rule, not a habit.
+   Before this, 91 pages set their own h1: 50 at 32px, 18 at 34px, 10 at 38px, and a dozen
+   one-off clamps - a reader moving between pages saw the page title jump by 3x. */
+:root{
+  --h1-xl:clamp(2.5rem,7.03vw,5.625rem);   /* 90px */
+  --h1-l:clamp(2.1rem,5vw,4rem);        /* 64px */
+  --h1-m:clamp(1.85rem,3.75vw,3rem);       /* 48px */
+  --h1-s:clamp(1.6rem,2.97vw,2.375rem);    /* 38px */
+  --h2-step:.62;
+}
+html[data-h1="xl"]{--h1-cur:var(--h1-xl)}
+html[data-h1="l"]{--h1-cur:var(--h1-l)}
+html[data-h1="m"]{--h1-cur:var(--h1-m)}
+html[data-h1="s"]{--h1-cur:var(--h1-s)}
+html[data-h1] h1{font-size:var(--h1-cur)!important}
+html[data-h1] h2{font-size:calc(var(--h1-cur) * var(--h2-step))}
