@@ -331,3 +331,12 @@ footer .nw-ver button{padding-block:12px;margin-block:-12px}
    its height + 12 - so the last 12px of the page sat under the bar. Reserve the
    offset too, and the page end clears it exactly. */
 @media(min-width:768px){body.nw-banner-on{padding-bottom:calc(var(--nw-banner-h,0px) + 24px)!important}}
+
+/* placeholder colour, on every page: the UA default (#757575) is 3.8:1 on the navy surfaces.
+   theme.css carries the same rule for pages that link it; this is the belt for the rest. */
+input::placeholder,textarea::placeholder{color:#9aa3b5;opacity:1}
+html[data-theme=light] input::placeholder,html[data-theme=light] textarea::placeholder{color:#5f6676;opacity:1}
+
+/* the faint text token was #6c768a: 4.01:1 on the navy ground, under the 4.5 the text needs.
+   Defined here so every page that already reads var(--kt-6c768a, #6c768a) picks up the fix. */
+:root{--kt-6c768a:#7a8499}
