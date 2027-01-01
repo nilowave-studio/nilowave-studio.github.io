@@ -209,13 +209,50 @@ function dialTexture(azRise, azSet) {
 /* --------------------------------------------------------------- the scene */
 
 const canvas = $('gl');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.12;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+// The static plate: a 2D drawing of the same court, for a browser that cannot make a WebGL
+// context. Nobody with WebGL ever sees it; the page stops being a dead rectangle without it.
+function drawStaticPlate(el) {
+  const ctx = el.getContext('2d');
+  if (!ctx) return;
+  const w = el.clientWidth || window.innerWidth;
+  const h = el.clientHeight || window.innerHeight;
+  el.width = w; el.height = h;
+  const sky = ctx.createLinearGradient(0, 0, 0, h);
+  sky.addColorStop(0, '#101a30'); sky.addColorStop(0.62, '#22334c'); sky.addColorStop(1, '#6b5a3a');
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+  const sun = ctx.createRadialGradient(w * 0.72, h * 0.26, 4, w * 0.72, h * 0.26, Math.max(w, h) * 0.32);
+  sun.addColorStop(0, 'rgba(232,200,118,.95)'); sun.addColorStop(1, 'rgba(232,200,118,0)');
+  ctx.fillStyle = sun; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#2a2418';
+  ctx.fillRect(w * 0.30, h * 0.30, w * 0.045, h * 0.46);
+  ctx.fillStyle = '#0d1626';
+  ctx.fillRect(0, h * 0.76, w, h * 0.24);
+  ctx.strokeStyle = 'rgba(201,162,75,.35)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(w * 0.345, h * 0.76); ctx.lineTo(w * 0.80, h * 0.90); ctx.stroke();
+}
+// A browser without WebGL (old phone, disabled hardware acceleration, headless) throws here,
+// and an uncaught throw takes the rest of this module with it: the clock, the reveals and the
+// interactions all die. Fall back to the page's static plate instead of breaking the page.
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+} catch (err) {
+  console.warn('shadow-clock: no WebGL context, showing the static plate', err);
+  document.documentElement.classList.add('no-webgl');
+  const plate = document.getElementById('static-plate');
+  if (plate) plate.hidden = false;
+  canvas.hidden = true;
+  window.__shadowClockNoGL = true;
+}
+if (renderer) {
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+}
 
 const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(0x2b3a4e, 0.019);
@@ -533,10 +570,10 @@ function fitPortrait() {
 }
 function resize() {
   const w = window.innerWidth, h = window.innerHeight;
-  renderer.setSize(w, h, false);
+  if (renderer) renderer.setSize(w, h, false);
   // a phone screen is small and dim next to a desktop: lift the exposure there so
   // the lit stone and the shadow it casts stay two different values.
-  renderer.toneMappingExposure = (w / h < 1) ? 1.34 : 1.12;
+  if (renderer) renderer.toneMappingExposure = (w / h < 1) ? 1.34 : 1.12;
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
   fitPortrait();
@@ -762,12 +799,12 @@ function frame(now) {
 
   if (now - lastRead > 180) { readout(instant, sun, bounds); lastRead = now; }
 
-  renderer.render(scene, camera);
+  if (renderer) renderer.render(scene, camera);
   if (location.search.includes('diag') && !window.__diag) {
     window.__diag = 1;
     const sc = sunLight.shadow.camera;
     document.title = JSON.stringify({
-      shadowEnabled: renderer.shadowMap.enabled,
+      shadowEnabled: renderer ? renderer.shadowMap.enabled : false,
       cast: sunLight.castShadow,
       intensity: +sunLight.intensity.toFixed(2),
       lightPos: sunLight.position.toArray().map(v => +v.toFixed(1)),
@@ -879,4 +916,10 @@ if (q.has('flat')) {
   court.material.map = null; court.material.color.setHex(0xffffff); court.material.needsUpdate = true;
 }
 resize();
-requestAnimationFrame(frame);
+if (renderer) {
+  requestAnimationFrame(frame);
+} else {
+  // no WebGL: draw the plate once, keep the readouts that the page already fills
+  drawStaticPlate(canvas);
+  window.addEventListener('resize', () => drawStaticPlate(canvas), { passive: true });
+}

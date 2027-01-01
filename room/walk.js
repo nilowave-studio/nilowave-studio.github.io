@@ -1,7 +1,32 @@
 (function(){
 'use strict';
 var canvas=document.getElementById('gl');
-var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,powerPreference:'high-performance'});
+var renderer;
+try {
+  renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,powerPreference:'high-performance'});
+} catch (err) {
+  /* No WebGL (old phone, hardware acceleration off, a locked-down browser): this used to throw
+     an uncaught error that took the rest of the hall with it. Draw a still plate instead and
+     stop here. Anyone with WebGL sees exactly what they saw before. */
+  console.warn('room: no WebGL context, showing the static plate', err);
+  (function(){
+    var ctx = canvas.getContext('2d'); if (!ctx) return;
+    var w = window.innerWidth, h = window.innerHeight;
+    canvas.width = w; canvas.height = h;
+    var g = ctx.createLinearGradient(0,0,0,h);
+    g.addColorStop(0,'#0d1626'); g.addColorStop(0.55,'#16233a'); g.addColorStop(1,'#3a3220');
+    ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+    var sun = ctx.createRadialGradient(w*0.62,h*0.30,6,w*0.62,h*0.30,Math.max(w,h)*0.45);
+    sun.addColorStop(0,'rgba(232,200,118,.55)'); sun.addColorStop(1,'rgba(232,200,118,0)');
+    ctx.fillStyle = sun; ctx.fillRect(0,0,w,h);
+    ctx.fillStyle = 'rgba(12,18,30,.92)';
+    ctx.fillRect(0, h*0.70, w, h*0.30);
+    ctx.fillStyle = 'rgba(201,162,75,.20)';
+    ctx.fillRect(w*0.08, h*0.34, w*0.10, h*0.40);
+    ctx.fillRect(w*0.82, h*0.34, w*0.10, h*0.40);
+  })();
+  return;
+}
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
 renderer.setSize(window.innerWidth,window.innerHeight,false);
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
