@@ -44,10 +44,10 @@
 /* Buttons: gold gradient primary, gold-bordered ghost */
 .btn-gold{
   background:linear-gradient(135deg,#e8d5a3,#c9a24b);color:#0c1522;
-  box-shadow:0 8px 26px rgba(var(--rgb-201-162-75),.35);
+  box-shadow:0 8px 22px rgba(0,0,0,.42);
   transition:transform .25s,box-shadow .25s,background .25s;
 }
-.btn-gold:hover{background:linear-gradient(135deg,#f2e3b6,#d4ae56);transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--rgb-201-162-75),.42)}
+.btn-gold:hover{background:linear-gradient(135deg,#f2e3b6,#d4ae56);transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.5)}
 .btn-ghost{border-color:rgba(var(--rgb-201-162-75),.55)}
 
 /* Section titles: small gold wave underline */
