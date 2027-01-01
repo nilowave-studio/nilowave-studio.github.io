@@ -10,8 +10,10 @@
 # "My location". The site-wide policy blocks geolocation, so that one path allows
 # it for this origin only; every other page keeps the strict default.
 /tools/shadow-clock/*
+  ! Permissions-Policy
   Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=(), gyroscope=(), magnetometer=(), fullscreen=(self)
 /ar/tools/shadow-clock/*
+  ! Permissions-Policy
   Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=(), gyroscope=(), magnetometer=(), fullscreen=(self)
 
 /assets/*
