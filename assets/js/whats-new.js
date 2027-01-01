@@ -25,8 +25,8 @@
 
   var label = document.documentElement.lang === 'ar' ? 'الجديد في النسخة' : "What's new";
   var heading = document.documentElement.lang === 'ar'
-    ? data.app + ' — النسخة ' + data.version
-    : data.app + ' — version ' + data.version;
+    ? data.app + ' · النسخة ' + data.version
+    : data.app + ' · version ' + data.version;
 
   var btn = document.createElement('button');
   btn.type = 'button';
@@ -36,6 +36,7 @@
 
   var dlg = document.createElement('dialog');
   dlg.className = 'nw-wn';
+  dlg.tabIndex = -1;
   dlg.setAttribute('aria-label', heading);
   var items = (data.items || []).map(function (t) {
     var li = document.createElement('li');
@@ -65,8 +66,10 @@
   document.body.appendChild(dlg);
 
   btn.addEventListener('click', function () {
-    if (typeof dlg.showModal === 'function') dlg.showModal();
-    else dlg.setAttribute('open', '');
+    if (typeof dlg.showModal === 'function') {
+      dlg.showModal();
+      dlg.focus(); // focus the panel, not the Close button: a ring on open reads as a broken button
+    } else dlg.setAttribute('open', '');
   });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
 
