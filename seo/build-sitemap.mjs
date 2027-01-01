@@ -62,6 +62,9 @@ function visibleText(html) {
   // Only the build stamp is ignored: the stamp commit rewrites it on every page at once and
   // would put one timestamp on the whole sitemap.
   return html
+    .replace(/<!--\s*nf:start\s*-->[\s\S]*?<!--\s*nf:end\s*-->/gi, '')
+    .replace(/<header[\s\S]*?<\/header>/gi, '')
+    .replace(/<footer[\s\S]*?<\/footer>/gi, '')
     .replace(/<meta name="build"[^>]*>/gi, '')
     .replace(/\?v=\d+/g, '?v=X')
     .replace(/\s+/g, ' ')
