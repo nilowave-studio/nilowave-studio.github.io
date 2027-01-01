@@ -108,24 +108,5 @@ footer{margin:44px 0 0;padding-top:18px;border-top:1px solid var(--line);font-si
 
   <footer>Nilowave Studio · Cairo · this board is read on the first of each month and never edited in between.</footer>
 </main>
-<script>
-(function(){
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) return;
-  document.querySelectorAll('[data-count]').forEach(function(n){
-    var to = parseInt(n.getAttribute('data-count'), 10) || 0;
-    if (!to) return;
-    var t0 = null, dur = 900;
-    function step(t){
-      if (t0 === null) t0 = t;
-      var p = Math.min(1, (t - t0) / dur);
-      n.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) requestAnimationFrame(step);
-    }
-    n.textContent = '0';
-    requestAnimationFrame(step);
-  });
-})();
-</script>
 </body>
 </html>
