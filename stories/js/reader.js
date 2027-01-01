@@ -126,7 +126,12 @@
     total = s.pages || total;
     setCount();
     show(1);
-  }).catch(function () {
+  }).catch(function (e) {
+    if (e && e.rate) {
+      say(e.message);
+      setTimeout(function () { location.reload(); }, (Number(e.retry) + 1) * 1000);
+      return;
+    }
     say("تعذّر بدء القارئ. حدّث الصفحة.");
   });
 })();

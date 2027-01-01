@@ -18,6 +18,18 @@
     return fetch("/api/stories/session?ep=" + encodeURIComponent(ep), {
       cache: "no-store", credentials: "same-origin"
     }).then(function (r) {
+      if (r.status === 429) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          var secs = Math.max(1, Math.round(Number(j.retry_after_seconds) || 5));
+          var ar = (document.documentElement.lang || "").toLowerCase().indexOf("ar") === 0;
+          var msg = ar
+            ? "لحظة — طلبات كتير من الاتصال ده. الصفحة هتحاول تانى بعد " + arNum(secs) + " ثانية."
+            : "One moment — too many requests from this connection. This page will try again in " + secs + "s.";
+          var e = new Error("rate");
+          e.rate = true; e.retry = secs; e.message = msg;
+          throw e;
+        });
+      }
       if (!r.ok) throw new Error("session " + r.status);
       return r.json();
     }).then(function (j) { sessions[ep] = j; return j; });
