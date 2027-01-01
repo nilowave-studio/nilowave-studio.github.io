@@ -129,3 +129,12 @@ a.view::before{content:"";position:absolute;inset:-11px -6px}
 .founder-links a{min-height:44px;display:inline-flex;align-items:center}
 /* inline prose links that measured 16-22px tall */
 .cat-lede a,.note a,.st-hero p a{min-height:44px;display:inline-flex;align-items:center}
+
+/* Arabic is cursive: letter-spacing pulls the joins apart. This file is the one stylesheet the
+   design file and the seven trackers all load, so the rule lives here as well as in nav.css. */
+html[lang="ar"] p,html[lang="ar"] span,html[lang="ar"] a,html[lang="ar"] li,html[lang="ar"] h1,
+html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] h4,html[lang="ar"] td,html[lang="ar"] th,
+html[lang="ar"] label,html[lang="ar"] button,html[lang="ar"] input,html[lang="ar"] select,
+html[lang="ar"] figcaption,html[lang="ar"] .nf-col a,html[lang="ar"] .nf-col h2{
+  letter-spacing:normal!important}
+html[lang="ar"] .kicker,html[lang="ar"] .kickers{letter-spacing:.06em!important}
