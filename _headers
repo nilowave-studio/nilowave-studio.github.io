@@ -6,6 +6,14 @@
   Cross-Origin-Opener-Policy: same-origin
   Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=(), usb=(), gyroscope=(), magnetometer=(), fullscreen=(self)
   Strict-Transport-Security: max-age=31536000; includeSubDomains
+# The shadow clock asks the browser for the visitor's position when they press
+# "My location". The site-wide policy blocks geolocation, so that one path allows
+# it for this origin only; every other page keeps the strict default.
+/tools/shadow-clock/*
+  Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=(), gyroscope=(), magnetometer=(), fullscreen=(self)
+/ar/tools/shadow-clock/*
+  Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=(), gyroscope=(), magnetometer=(), fullscreen=(self)
+
 /assets/*
   Cache-Control: public, max-age=86400
 
