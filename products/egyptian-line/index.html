@@ -391,7 +391,7 @@
 <section class="eline" dir="ltr">
 
 <style>
-.eline{padding:6.4rem 5vw 1.2rem;max-width:1180px;margin:0 auto}
+.eline{padding:0;max-width:none;margin:0}
 .eline .ekick{font-size:max(.72rem,11px);letter-spacing:.22em;text-transform:uppercase;color:var(--gold,#c9a24b);margin:0 0 .7rem}
 .eline h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(2rem,5.4vw,3.6rem);line-height:1.06;margin:0;color:var(--white,#f4f1e8)}
 .eline .elede{color:var(--mist,#93a1b8);font-size:clamp(.95rem,1.6vw,1.08rem);max-width:62ch;margin:1.1rem 0 0;line-height:1.65}
@@ -414,12 +414,7 @@
 .eg-note b{color:#cfc8b8;font-weight:500}
 @media(max-width:420px){.eline{padding:5.6rem 1.1rem 1rem}.eg-grid{gap:1.1rem}.eg-buy{flex-direction:column}}
 </style>
-
-  <p class="ekick">The Egyptian Line</p>
-  <h1>Six plates, printed from the objects themselves.</h1>
-  <div class="erule"></div>
-  <p class="elede">Each plate is built on a photograph of a real museum object, laid on a photographed sheet of papyrus, with the title, caption and credit line set in type. Three are instant downloads at $14. Three are made to order at $19, with a name set into the plate.</p>
-  <style id="eg-line-css">
+<style id="eg-line-css">
 
 @font-face{font-family:EgCormorant;src:url("/assets/egyptian-line/cormorant-400.woff2") format("woff2");font-weight:400;font-display:block}
 @font-face{font-family:EgInter;src:url("/assets/egyptian-line/inter-400.woff2") format("woff2");font-weight:400;font-display:block}
@@ -435,6 +430,7 @@
 #eg-line body{font-family:EgInter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 #eg-line .scene{
   position:relative;
+  max-width:none;margin:0;
   height:100svh;min-height:560px;
   background:var(--navy);
   overflow:hidden;
@@ -543,6 +539,26 @@
 }
 
 
+/* the fit treatment for five-scripts and family-tree */
+@media (min-width:900px){
+#eg-line .object.fit{width:min(40vw,500px);right:6%;top:7%}
+#eg-line .object-inner.fit{transform:perspective(2400px) rotateY(-2deg);transform-origin:50% 50%}
+#eg-line .object.fit img{-webkit-mask-image:none;mask-image:none;
+    filter:drop-shadow(0 56px 60px rgba(0,0,0,.95)) drop-shadow(0 18px 26px rgba(0,0,0,.7));}
+#eg-line .pool.fit{left:72%;top:52%;width:1150px;height:1150px;
+    background:radial-gradient(circle, rgba(206,219,236,.10) 0%, rgba(206,219,236,.055) 40%, rgba(206,219,236,0) 66%);}
+#eg-line .ground.fit{left:72%;bottom:2%;width:46%;height:17%;filter:blur(38px);
+    background:radial-gradient(ellipse at 50% 50%, rgba(0,0,0,1) 0%, rgba(0,0,0,.75) 36%, rgba(0,0,0,0) 72%);}
+}
+@media (max-width:899px){
+#eg-line .object.fit{width:88%;top:3%}
+#eg-line .object-inner.fit{transform:perspective(1800px) rotateY(-2deg)}
+#eg-line .object.fit img{-webkit-mask-image:none;mask-image:none;
+    filter:drop-shadow(0 40px 44px rgba(0,0,0,.95)) drop-shadow(0 12px 20px rgba(0,0,0,.7));}
+#eg-line .pool.fit{left:50%;top:34%;width:700px;height:700px;
+    background:radial-gradient(circle, rgba(206,219,236,.10) 0%, rgba(206,219,236,.05) 40%, rgba(206,219,236,0) 66%);}
+#eg-line .ground.fit{left:50%;bottom:22%;width:110%;height:16%;filter:blur(26px);
+    background:radial-gradient(ellipse at 50% 50%, rgba(0,0,0,.98) 0%, rgba(0,0,0,.66) 38%, rgba(0,0,0,0) 74%);}
 /* the scene is a full-bleed first screen: pull it out of the section padding */
 #eg-line{width:100vw;margin-inline:calc(50% - 50vw)}
 /* the site keeps a fixed bottom bar: the scene copy clears it */
@@ -753,4 +769,6 @@
 <script src="/assets/js/footer-nilometer.js?v=13" defer></script>
 <script src="/assets/js/pattern.js?v=5" defer></script>
 </body>
-</html>
+</html
+}
+>
