@@ -25,6 +25,7 @@ h1{font-weight:500;font-size:clamp(1.6rem,4.6vw,2.5rem);line-height:1.35;margin:
 .stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin:0 0 34px;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .stat{font-size:13px;color:var(--ink2)}
 .stat b{display:block;font-weight:500;font-size:19px;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat.n-date b{font-size:15px}
 .ep{position:relative;border:1px solid var(--rule);background:var(--paper2);padding:20px 20px 18px;margin:0 0 26px}
 .ep::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:var(--ochre);
   transform:scaleY(0);transform-origin:top;animation:draw .9s ease forwards}
@@ -69,9 +70,9 @@ footer{margin:36px 0 0;padding-top:16px;border-top:1px solid var(--rule);font-si
   <p class="lede">الحلقة التي تقول شيئًا دون أن يعترض عليها أحد لا يتحقق منها أحد. في هذا السجل يُكتب الاعتراض الجدّي على كل حلقة قبل أن يكتبه أحد في التعليقات، ويُكتب الرد عليه بمصدره. وإذا كان الاعتراض صحيحًا، نقول إنه صحيح.</p>
 
   <div class="stats">
-    <div class="stat"><b>1</b>حلقة منشورة</div>
-    <div class="stat"><b>3</b>اعتراضات مسجّلة</div>
-    <div class="stat"><b>1 يناير 2027</b>آخر تحديث</div>
+    <div class="stat"><b data-count-episodes>1</b>حلقة منشورة</div>
+    <div class="stat"><b data-count-objections>3</b>اعتراضات مسجّلة</div>
+    <div class="stat"><b data-stamp>1 يناير 2027</b>آخر تحديث</div>
   </div>
 
   <section class="ep">
@@ -98,7 +99,7 @@ footer{margin:36px 0 0;padding-top:16px;border-top:1px solid var(--rule);font-si
     </li>
   </ul>
 
-  <p class="tail"><b>لماذا حلقة واحدة فقط؟</b> بقية حلقات القناة مسجّلة مؤقتًا (unlisted) مع تغيير الهوية، فهي غير ظاهرة. يزيد هذا السجل حلقة بعد حلقة مع كل نشر، وتأخذ كل حلقة اعتراضها قبل أن تأخذ مشاهداتها.</p>
+  <p class="tail"><b>كيف يزيد هذا السجل؟</b> تُضاف الحلقات هنا واحدة بعد واحدة مع نشرها، وتأخذ كل حلقة اعتراضها قبل أن تأخذ مشاهداتها.</p>
 
   <footer><span>وبعدين ليه؟ · سجل الاعتراضات</span><span>المصادر تُكتب مع كل اعتراض، والاعتراض الذي يثبت صحته يُسجَّل كما يُسجَّل الرد.</span></footer>
 </main>
