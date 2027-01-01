@@ -13,7 +13,7 @@ const puppeteer = (await import('puppeteer-core').catch(
 const args = process.argv.slice(2);
 const base = /^https?:/.test(args[0] || '') ? args.shift() : 'http://127.0.0.1:8771';
 const paths = args.length ? args : ['/'];
-const INLINE = 'p, li, .desc, .lede, .pline, .kicker, blockquote';
+const INLINE = 'p, li, .desc, .lede, .pline, .kicker, blockquote, .alert'; // .alert is running text with links inside a sentence
 // Pages that are knowingly below 44 and must stay visible in the report without failing the build.
 // /room/ is closed by Mohamed's instruction; its own nav links and entry-lang are styled by its
 // own sheet, so they are counted here and shown, not fixed.
