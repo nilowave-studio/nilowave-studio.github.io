@@ -58,14 +58,12 @@ function visibleText(html) {
   // The header and the footer are shared chrome: the same markup on every page. A
   // commit that only rewrites them changes nothing a reader came to this URL for, so
   // it must not restamp 180 pages with one timestamp. Page-specific content decides.
-  return html.replace(/<head[\s\S]*?<\/head>/i, '')
-    .replace(/<header[\s\S]*?<\/header>/gi, ' ')
-    .replace(/<footer[\s\S]*?<\/footer>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, '')
-    .replace(/<script[\s\S]*?<\/script>/gi, '')
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ')
+  // Everything a search engine reads counts, the title and the meta description included.
+  // Only the build stamp is ignored: the stamp commit rewrites it on every page at once and
+  // would put one timestamp on the whole sitemap.
+  return html
+    .replace(/<meta name="build"[^>]*>/gi, '')
+    .replace(/\?v=\d+/g, '?v=X')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -83,13 +81,9 @@ function contentDate(rel) {
 function lastmod(file) {
   const rel = relative(root, file).split('\\').join('/');
   try {
-    if (execSync(`git diff --quiet -- "${rel}" || echo dirty`).toString().includes('dirty')) {
-      const now = new Date();
-      const off = -now.getTimezoneOffset();
-      const pad = (n) => String(Math.floor(Math.abs(n))).padStart(2, '0');
-      const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 19);
-      return `${local}${off >= 0 ? '+' : '-'}${pad(off / 60)}:${pad(off % 60)}`;
-    }
+    // A file with uncommitted changes is dated by its last commit, never by the build:
+    // the build restamps every page it touches, and a sitemap where 168 of 185 URLs carry
+    // the same timestamp is a sitemap Google stops trusting.
     const d = contentDate(rel);
     if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/.test(d)) return d;
     if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
@@ -97,15 +91,7 @@ function lastmod(file) {
     const any = execSync(`git log -1 --format=%cI -- "${rel}"`).toString().trim();
     if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/.test(any)) return any;
   } catch {}
-  // Fallback 2: the file's own mtime, in the site's timezone. A page must never ship without a lastmod.
-  try {
-    const st = statSync(file);
-    const t = new Date(st.mtimeMs);
-    const off = -t.getTimezoneOffset();
-    const pad = (n) => String(Math.floor(Math.abs(n))).padStart(2, '0');
-    const local = new Date(t.getTime() - t.getTimezoneOffset() * 60000).toISOString().slice(0, 19);
-    return `${local}${off >= 0 ? '+' : '-'}${pad(off / 60)}:${pad(off % 60)}`;
-  } catch {}
+  // No commit history for this file: leave lastmod out rather than invent a build time.
   return '';
 }
 
