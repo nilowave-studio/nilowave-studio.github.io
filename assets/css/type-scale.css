@@ -17,5 +17,5 @@ html[data-h1="xl"]{--h1-cur:var(--h1-xl)}
 html[data-h1="l"]{--h1-cur:var(--h1-l)}
 html[data-h1="m"]{--h1-cur:var(--h1-m)}
 html[data-h1="s"]{--h1-cur:var(--h1-s)}
-html[data-h1] h1{font-size:var(--h1-cur)!important}
+html[data-h1] h1{font-size:var(--h1-cur)!important;text-wrap:balance}
 html[data-h1] h2{font-size:calc(var(--h1-cur) * var(--h2-step))}
