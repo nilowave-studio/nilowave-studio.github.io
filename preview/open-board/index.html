@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open board — every number with its date | Nilowave preview</title>
+<style>
+:root{--navy:#0c1522;--panel:#111a2e;--line:#243049;--gold:#c9a24b;--ink:#eae6da;--muted:#9aa3b5;
+--display:'Cormorant Garamond',Georgia,serif;--ui:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:var(--ui);line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:44px 20px 72px}
+.kicker{font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(2rem,5vw,3.1rem);line-height:1.06;margin:0 0 14px;letter-spacing:.01em}
+h1 em{font-style:normal;color:var(--gold)}
+.lede{color:var(--muted);max-width:62ch;margin:0 0 8px;font-size:clamp(1rem,1.6vw,1.08rem)}
+.stamp{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin:18px 0 40px;
+border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(201,162,75,.6);animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,162,75,.45)}70%{box-shadow:0 0 0 10px rgba(201,162,75,0)}100%{box-shadow:0 0 0 0 rgba(201,162,75,0)}}
+.group{position:relative;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:22px 20px 18px;margin:0 0 18px;overflow:hidden}
+.group::after{content:"";position:absolute;top:0;left:-40%;width:40%;height:2px;
+background:linear-gradient(90deg,transparent,rgba(201,162,75,.9),transparent);animation:sweep 4.6s linear infinite}
+@keyframes sweep{0%{left:-40%}100%{left:100%}}
+.ghead{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 14px;margin:0 0 4px}
+.ghead h2{font-family:var(--display);font-weight:600;font-size:1.5rem;margin:0}
+.when{font-size:12px;color:var(--muted);letter-spacing:.02em}
+.why{color:var(--muted);font-size:14px;margin:6px 0 18px;max-width:60ch}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.row:first-of-type{border-top:0}
+.lab{font-size:14px;color:var(--ink)}
+.note{grid-column:1/-1;font-size:12px;color:var(--muted);margin:2px 0 0}
+.num{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,4vw,2rem);line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.num.zero{color:var(--gold)}
+.empty{font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:5px 10px}
+.corr{margin:34px 0 0;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:16px 18px;background:rgba(201,162,75,.04)}
+.corr h3{font-family:var(--display);font-size:1.15rem;margin:0 0 8px;font-weight:600}
+.corr p{margin:0;font-size:14px;color:var(--muted)}
+.corr b{color:var(--ink);font-weight:600}
+.src{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;padding:0;list-style:none;font-size:12px}
+.src a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,162,75,.35);padding:2px 0}
+.src a:hover{border-bottom-color:var(--gold)}
+footer{margin:44px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.rev{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.rev.in{opacity:1;transform:none}
+@media (max-width:520px){
+ .wrap{padding:32px 16px 56px}
+ .group{padding:18px 16px 14px}
+ .num{font-size:1.6rem}
+ .stamp{font-size:11px;padding:6px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+ .rev{opacity:1;transform:none;transition:none}
+ .group::after{animation:none;opacity:.5}
+ .dot{animation:none}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="kicker">Open board</p>
+  <h1>Every number we have,<br>with the date we read it.</h1>
+  <p class="lede">A studio that only shows you the numbers going up is telling you a story. These are ours: the views, the zeros, and the ones we could not measure at all. Each figure carries the day it was read and a link to where it came from.</p>
+  <p class="stamp"><span class="dot" aria-hidden="true"></span> Read live on 1 January 2027 · next reading 1 February 2027</p>
+
+  <section class="group rev" aria-labelledby="g-gumroad">
+    <div class="ghead"><h2 id="g-gumroad">Gumroad store</h2><span class="when">window 1 Dec 2026 – 1 Jan 2027 · read 1 Jan 2027, 14:21</span></div>
+    <p class="why">The storefront for every paid file we sell. This is the whole store, not one product.</p>
+    <div class="row"><span class="lab">Views of the store</span><span class="num" data-count="419">419</span></div>
+    <div class="row"><span class="lab">Paid sales</span><span class="num zero" data-count="0">0</span></div>
+    <div class="row"><span class="lab">Money collected</span><span class="num zero">$0</span></div>
+    <div class="row"><span class="lab">Orders at $0</span><span class="num">7</span>
+      <span class="note">Seven orders on 29 November 2026 were 100% coupon redemptions. They are orders, not sales, and they earned nothing.</span></div>
+    <div class="row"><span class="lab">Total earnings, all time</span><span class="num zero">$0</span></div>
+  </section>
+
+  <section class="group rev" aria-labelledby="g-pin">
+    <div class="ghead"><h2 id="g-pin">Pinterest</h2><span class="when">window 17 Nov – 17 Dec 2026 · read 1 Jan 2027, 14:25</span></div>
+    <p class="why">Where the pins go out. The window is the one Pinterest itself reported, and it stops on 17 December, not today. We print it as it came.</p>
+    <div class="row"><span class="lab">Impressions</span><span class="num" data-count="314">314</span></div>
+    <div class="row"><span class="lab">Engagements</span><span class="num" data-count="4">4</span></div>
+    <div class="row"><span class="lab">Outbound clicks to the site</span><span class="num zero" data-count="0">0</span></div>
+    <div class="row"><span class="lab">Saves</span><span class="num zero" data-count="0">0</span></div>
+    <div class="row"><span class="lab">People reached</span><span class="num" data-count="199">199</span></div>
+    <div class="row"><span class="lab">Best pin</span><span class="num" data-count="50">50</span>
+      <span class="note">The Arabic RTL Next.js template, 50 impressions, all organic.</span></div>
+  </section>
+
+  <section class="group rev" aria-labelledby="g-courses">
+    <div class="ghead"><h2 id="g-courses">Courses</h2><span class="when">not measured</span></div>
+    <p class="why">Eleven courses are published. We have not read the enrolment count for this period, so the cell stays empty. An empty cell is the truth here; a filled one would not be.</p>
+    <div class="row"><span class="lab">Enrolments, 11 published courses</span><span class="empty">not measured</span></div>
+  </section>
+
+  <aside class="corr rev">
+    <h3>One correction, kept visible</h3>
+    <p>An earlier draft of this board carried <b>450 views and 12 transactions</b>. Both were read again on 1 January 2027: the store shows <b>419 views</b> and <b>0 paid sales</b>, with 7 zero-value coupon orders. The measured figures replace the earlier ones, and the earlier ones stay here so you can see the board correct itself.</p>
+  </aside>
+
+  <ul class="src">
+    <li><a href="https://gumroad.com/dashboard" rel="nofollow noopener" target="_blank">Gumroad dashboard</a></li>
+    <li><a href="https://analytics.pinterest.com/overview/" rel="nofollow noopener" target="_blank">Pinterest analytics</a></li>
+  </ul>
+
+  <footer>Nilowave Studio · Cairo · this board is read on the first of each month and never edited in between.</footer>
+</main>
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll('.rev');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        e.target.querySelectorAll('[data-count]').forEach(function(n){
+          var to = parseInt(n.getAttribute('data-count'), 10) || 0;
+          if (!to) return;
+          var t0 = null, dur = 900;
+          function step(t){
+            if (t0 === null) t0 = t;
+            var p = Math.min(1, (t - t0) / dur);
+            var eased = 1 - Math.pow(1 - p, 3);
+            n.textContent = String(Math.round(to * eased));
+            if (p < 1) requestAnimationFrame(step);
+          }
+          n.textContent = '0';
+          requestAnimationFrame(step);
+        });
+        io.unobserve(e.target);
+      });
+    }, {threshold:.25});
+    items.forEach(function(el){ io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
