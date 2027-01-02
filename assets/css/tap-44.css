@@ -7,7 +7,7 @@ footer .f-legal a{min-height:44px!important;display:inline-flex!important;align-
 a.f-key{min-width:44px!important;min-height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
 a[href$="/trust/"],a[href$="/ar/trust/"]{min-width:44px!important}
 summary{min-height:44px!important;display:flex!important;align-items:center!important}
-input[type="email"],input[type="text"]{min-height:44px!important}
+input[type="email"],input[type="text"],input:not([type]){min-height:44px!important}
 form button[type="submit"]{min-height:44px!important}
 .nwx-buy,.product-page .back,.alsoon a,.nws-note a{min-height:44px!important;display:inline-flex!important;align-items:center!important}
 /* the 3D court canvas is decorative: it must never swallow a press */
