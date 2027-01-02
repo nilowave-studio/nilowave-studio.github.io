@@ -142,5 +142,13 @@ html[lang="ar"] .kicker,html[lang="ar"] .kickers{letter-spacing:.06em!important}
 /* Footer column links measured 33px tall. The box must not grow - 11px per row would
    lengthen the footer and break the grid - so the hit area grows on a pseudo-element
    that sits outside the layout box. */
-nav.nf-nav > div.nf-col > ul > li > a{position:relative}
-nav.nf-nav > div.nf-col > ul > li > a::after{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%);background:none;border:0;box-shadow:none}
+nav.nf-nav a{position:relative}
+nav.nf-nav a::after{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%);background:none;border:0;box-shadow:none}
+/* filter chips measured 36px tall */
+button.chip{min-height:44px!important}
+/* checkboxes and radios measured 24x24: the box grows on padding, the control stays the
+   same size, and the negative margin keeps the layout exactly where it was */
+input[type="checkbox"],input[type="radio"]{padding:10px;box-sizing:content-box;margin:-10px;position:relative}
+/* the room entry gate's language switch measured 43x14 */
+a.entry-lang{position:relative}
+a.entry-lang::after{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%);background:none;border:0}
