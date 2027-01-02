@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=5">
 <link rel="stylesheet" href="/assets/css/tap-44.css?v=33">
 <style>
-:root{--ink:#0c1522;--ink2:#0e1628;--gold:#c9a24b;--papyrus:#e8d5a3;--mist:#93a1b8;--cream:#f4f1e8;--copper:#b07a45;--copper-d:#8a5a2b}
+:root{--ink:#0c1522;--ink2:#0e1628;--gold:#c9a24b;--mist:#93a1b8;--cream:#f4f1e8;--copper:#b07a45;--copper-d:#8a5a2b}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ink);color:var(--cream);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6}
@@ -19,63 +19,79 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
 .nv a.back,.nv a.lang{font-size:13px;color:var(--mist);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .nv a.lang{color:var(--gold);border:1px solid rgba(201,162,75,.35);padding:0 14px;border-radius:999px}
 .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 5vw}
-.head{padding:clamp(24px,3vw,40px) 0 clamp(14px,2vw,20px)}
-.kicker{font-size:12px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
-h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.05;margin:0}
-.lede{max-width:60ch;margin:14px 0 0;color:#c9d1de;font-size:clamp(15px,1.6vw,17px)}
-.strip{position:relative;display:flex;gap:6px;overflow-x:auto;padding:14px 0 10px;border-top:1px solid rgba(201,162,75,.18);border-bottom:1px solid rgba(201,162,75,.18);scrollbar-width:thin}
+.head{padding:clamp(22px,3vw,38px) 0 clamp(12px,2vw,18px)}
+.kicker{font-size:12px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.9rem,4.2vw,2.9rem);line-height:1.06;margin:0}
+.lede{max-width:62ch;margin:12px 0 0;color:#c9d1de;font-size:clamp(15px,1.5vw,16.5px)}
+.strip{position:relative;display:flex;gap:8px;overflow-x:auto;padding:14px 0 10px;border-top:1px solid rgba(201,162,75,.18);border-bottom:1px solid rgba(201,162,75,.18);scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
 .strip a{flex:0 0 auto;min-width:44px;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;text-decoration:none;color:var(--mist);padding:0}
-.strip .mini{width:44px;height:62px;object-fit:cover;object-position:top center;display:block;border:1px solid rgba(201,162,75,.25)}
-.strip a::after{content:"";display:block;width:44px;height:8px;background:var(--copper)}
-
-.strip .n{font-size:11px;letter-spacing:.12em;color:inherit;font-variant-numeric:tabular-nums}
+.strip .mini{width:44px;height:62px;object-fit:cover;object-position:top center;display:block;border:1px solid rgba(201,162,75,.28);opacity:.5;transition:opacity .2s,border-color .2s}
+.strip a::after{content:"";display:block;width:44px;height:7px;background:var(--copper);opacity:.55}
+.strip .n{font-size:11px;letter-spacing:.1em;color:inherit;font-variant-numeric:tabular-nums}
+.strip a:hover .mini{opacity:.85}
 .strip a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.strip a[href]:hover .mini{border-color:var(--gold)}
-.room{margin-top:clamp(22px,4vw,40px)}
+.room{margin-top:clamp(18px,3vw,30px)}
 .bay{display:none}
 .bay:target{display:grid}
 .room:not(:has(.bay:target)) .bay:first-of-type{display:grid}
-.bay{grid-template-columns:minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:start;min-width:0}
-@media(min-width:860px){.bay{grid-template-columns:minmax(0,1fr) minmax(280px,360px)}}
-.plinth{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;max-width:100%;width:max-content}
-.slab{background:var(--ink2);border:1px solid rgba(201,162,75,.22);padding:10px;width:auto;max-width:100%;max-height:min(42vh,380px);display:flex;justify-content:center;align-items:center}
-.slab img{display:block;width:auto;height:auto;max-width:100%;max-height:min(40vh,360px);width:auto}
-.base{width:calc(100% + 28px);max-width:100%;height:20px;background:var(--copper)}
-.base::after{content:"";display:block;height:8px;background:var(--copper-d);width:calc(100% - 36px);margin:0 auto}
-.card{padding-bottom:6px;min-width:0}
-.num{font-size:12px;font-weight:500;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;font-variant-numeric:tabular-nums;margin:0}
-.card h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.2;margin:6px 0 10px}
-.card a.view{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,162,75,.4)}
-.step{display:flex;justify-content:space-between;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(201,162,75,.18)}
-.step a{min-height:44px;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;max-width:47%;min-width:0;text-decoration:none;color:var(--cream);font-size:13px;letter-spacing:.06em}
+.bay{grid-template-columns:minmax(0,1fr);gap:clamp(16px,2.4vw,26px);align-items:start;min-width:0}
+@media(min-width:860px){.bay{grid-template-columns:minmax(0,1fr) minmax(320px,420px)}}
+.plinth{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;max-width:100%;width:max-content;margin-inline:auto}
+.slab{background:var(--ink2);border:1px solid rgba(201,162,75,.22);padding:10px;max-width:100%;max-height:min(46vh,420px);display:flex;justify-content:center;align-items:center}
+.slab img{display:block;width:auto;height:auto;max-width:100%;max-height:min(44vh,400px)}
+.base{width:calc(100% + 16px);height:15px;background:var(--copper)}
+.base::after{content:"";display:block;height:9px;background:var(--copper-d);width:calc(100% - 26px);margin:0 auto}
+.card{min-width:0;padding-bottom:6px}
+.num{margin:0;font-size:13px;font-weight:500;letter-spacing:.2em;color:var(--gold);font-variant-numeric:tabular-nums}
+.card h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.2;margin:6px 0 0}
+.desc{margin:12px 0 0;font-size:14.5px;line-height:1.65;color:#c2cbd9;max-width:48ch}
+.src{margin:16px 0 0;padding-top:12px;border-top:1px solid rgba(201,162,75,.2);font-size:12.5px;line-height:1.55;color:#8f9bb0;max-width:48ch}
+.src b{display:block;color:var(--gold);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:4px;font-weight:500}
+.card a.view{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,162,75,.4)}
+.step{display:flex;justify-content:space-between;gap:12px;margin-top:20px;padding-top:14px;border-top:1px solid rgba(201,162,75,.18)}
+.step a{min-height:44px;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;max-width:47%;min-width:0;text-decoration:none;color:var(--cream)}
 .step a:hover{color:var(--gold)}
-.step .lbl{color:var(--mist);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.step .lbl{color:var(--mist);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase}
 .step .nm{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Cormorant Garamond',serif;font-size:15px}
-footer{margin:clamp(30px,5vw,56px) 0 0;padding:18px 5vw 40px;border-top:1px solid rgba(201,162,75,.18);font-size:12px;color:var(--mist);max-width:1180px}
+footer{margin:clamp(26px,4vw,48px) 0 0;padding:18px 5vw 40px;border-top:1px solid rgba(201,162,75,.18);font-size:12px;color:var(--mist);max-width:1180px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (prefers-reduced-motion:no-preference){.bay:target .slab{animation:rise .45s cubic-bezier(.2,.7,.3,1) both}}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-.room:has(#b1:target) .strip a[href="#b1"]{color:var(--cream)}
-.room:has(#b1:target) .strip a[href="#b1"] .mini{border-color:var(--gold);border-width:2px}
-.room:has(#b2:target) .strip a[href="#b2"]{color:var(--cream)}
-.room:has(#b2:target) .strip a[href="#b2"] .mini{border-color:var(--gold);border-width:2px}
-.room:has(#b3:target) .strip a[href="#b3"]{color:var(--cream)}
-.room:has(#b3:target) .strip a[href="#b3"] .mini{border-color:var(--gold);border-width:2px}
-.room:has(#b4:target) .strip a[href="#b4"]{color:var(--cream)}
-.room:has(#b4:target) .strip a[href="#b4"] .mini{border-color:var(--gold);border-width:2px}
-.room:has(#b5:target) .strip a[href="#b5"]{color:var(--cream)}
-.room:has(#b5:target) .strip a[href="#b5"] .mini{border-color:var(--gold);border-width:2px}
-.room:has(#b6:target) .strip a[href="#b6"]{color:var(--cream)}
-.room:has(#b6:target) .strip a[href="#b6"] .mini{border-color:var(--gold);border-width:2px}
-.room:has(#b7:target) .strip a[href="#b7"]{color:var(--cream)}
-.room:has(#b7:target) .strip a[href="#b7"] .mini{border-color:var(--gold);border-width:2px}
-.room:has(#b8:target) .strip a[href="#b8"]{color:var(--cream)}
-.room:has(#b8:target) .strip a[href="#b8"] .mini{border-color:var(--gold);border-width:2px}
-.room:has(#b9:target) .strip a[href="#b9"]{color:var(--cream)}
-.room:has(#b9:target) .strip a[href="#b9"] .mini{border-color:var(--gold);border-width:2px}
-.room:has(#b10:target) .strip a[href="#b10"]{color:var(--cream)}
-.room:has(#b10:target) .strip a[href="#b10"] .mini{border-color:var(--gold);border-width:2px}
+.room:has(#b1:target) .strip a[href="#b1"] .mini{opacity:1;border-color:var(--gold);border-width:2px}
+.room:has(#b1:target) .strip a[href="#b1"] .n{color:var(--gold)}
+.room:has(#b1:target) .strip a[href="#b1"]::after{opacity:1;background:var(--gold)}
+.room:has(#b2:target) .strip a[href="#b2"] .mini{opacity:1;border-color:var(--gold);border-width:2px}
+.room:has(#b2:target) .strip a[href="#b2"] .n{color:var(--gold)}
+.room:has(#b2:target) .strip a[href="#b2"]::after{opacity:1;background:var(--gold)}
+.room:has(#b3:target) .strip a[href="#b3"] .mini{opacity:1;border-color:var(--gold);border-width:2px}
+.room:has(#b3:target) .strip a[href="#b3"] .n{color:var(--gold)}
+.room:has(#b3:target) .strip a[href="#b3"]::after{opacity:1;background:var(--gold)}
+.room:has(#b4:target) .strip a[href="#b4"] .mini{opacity:1;border-color:var(--gold);border-width:2px}
+.room:has(#b4:target) .strip a[href="#b4"] .n{color:var(--gold)}
+.room:has(#b4:target) .strip a[href="#b4"]::after{opacity:1;background:var(--gold)}
+.room:has(#b5:target) .strip a[href="#b5"] .mini{opacity:1;border-color:var(--gold);border-width:2px}
+.room:has(#b5:target) .strip a[href="#b5"] .n{color:var(--gold)}
+.room:has(#b5:target) .strip a[href="#b5"]::after{opacity:1;background:var(--gold)}
+.room:has(#b6:target) .strip a[href="#b6"] .mini{opacity:1;border-color:var(--gold);border-width:2px}
+.room:has(#b6:target) .strip a[href="#b6"] .n{color:var(--gold)}
+.room:has(#b6:target) .strip a[href="#b6"]::after{opacity:1;background:var(--gold)}
+.room:has(#b7:target) .strip a[href="#b7"] .mini{opacity:1;border-color:var(--gold);border-width:2px}
+.room:has(#b7:target) .strip a[href="#b7"] .n{color:var(--gold)}
+.room:has(#b7:target) .strip a[href="#b7"]::after{opacity:1;background:var(--gold)}
+.room:has(#b8:target) .strip a[href="#b8"] .mini{opacity:1;border-color:var(--gold);border-width:2px}
+.room:has(#b8:target) .strip a[href="#b8"] .n{color:var(--gold)}
+.room:has(#b8:target) .strip a[href="#b8"]::after{opacity:1;background:var(--gold)}
+.room:has(#b9:target) .strip a[href="#b9"] .mini{opacity:1;border-color:var(--gold);border-width:2px}
+.room:has(#b9:target) .strip a[href="#b9"] .n{color:var(--gold)}
+.room:has(#b9:target) .strip a[href="#b9"]::after{opacity:1;background:var(--gold)}
+.room:has(#b10:target) .strip a[href="#b10"] .mini{opacity:1;border-color:var(--gold);border-width:2px}
+.room:has(#b10:target) .strip a[href="#b10"] .n{color:var(--gold)}
+.room:has(#b10:target) .strip a[href="#b10"]::after{opacity:1;background:var(--gold)}
+.room:not(:has(.bay:target)) .strip a:first-child .mini{opacity:1;border-color:var(--gold);border-width:2px}
+.room:not(:has(.bay:target)) .strip a:first-child .n{color:var(--gold)}
+.room:not(:has(.bay:target)) .strip a:first-child::after{opacity:1;background:var(--gold)}
 </style>
 </head>
 <body>
@@ -113,7 +129,9 @@ footer{margin:clamp(30px,5vw,56px) 0 0;padding:18px 5vw 40px;border-top:1px soli
         <div class="card">
           <p class="num"><span dir="ltr">01 / 10</span></p>
           <h2>The Negative Confession</h2>
-          <a class="view" href="/museum/">The plate in the museum</a>
+          <p class="desc">Chapter 125 of the Book of the Dead is the trial: the heart is weighed against the feather of truth, and the dead answer forty-two charges one by one. This is the scene from the papyrus of Nauny, printed from the sheet itself.</p>
+          <p class="src"><b>Source</b>Book of the Dead for the Chantress of Amun, Nauny, The Metropolitan Museum of Art, acc. 30.3.31.</p>
+          <a class="view" href="/museum/img/negative-confession-en.jpg" target="_blank" rel="noopener">Full plate</a>
           <div class="step">
             <a href="#b10" rel="prev"><span class="lbl">Previous</span><span class="nm">The Young Scribe</span></a>
             <a href="#b2" rel="next"><span class="lbl">Next</span><span class="nm">The Royal Decree</span></a>
@@ -128,7 +146,9 @@ footer{margin:clamp(30px,5vw,56px) 0 0;padding:18px 5vw 40px;border-top:1px soli
         <div class="card">
           <p class="num"><span dir="ltr">02 / 10</span></p>
           <h2>The Royal Decree</h2>
-          <a class="view" href="/museum/">The plate in the museum</a>
+          <p class="desc">Egyptian stelae were official documents cut to last: offering formulae at the top, the decree in vertical columns, the owner seated before a table. This plate sets a decree of your own inside a real Middle Kingdom stela.</p>
+          <p class="src"><b>Source</b>Stela of the Steward Mentuwoser, The Metropolitan Museum of Art, acc. 12.184.</p>
+          <a class="view" href="/museum/img/royal-decree-en.jpg" target="_blank" rel="noopener">Full plate</a>
           <div class="step">
             <a href="#b1" rel="prev"><span class="lbl">Previous</span><span class="nm">The Negative Confession</span></a>
             <a href="#b3" rel="next"><span class="lbl">Next</span><span class="nm">The Egyptian Year</span></a>
@@ -143,7 +163,9 @@ footer{margin:clamp(30px,5vw,56px) 0 0;padding:18px 5vw 40px;border-top:1px soli
         <div class="card">
           <p class="num"><span dir="ltr">03 / 10</span></p>
           <h2>The Egyptian Year</h2>
-          <a class="view" href="/museum/">The plate in the museum</a>
+          <p class="desc">The Egyptian year ran on the Nile and on the star Sirius: three seasons, twelve months of thirty days, and five days added at the end. The band is an astronomical ceiling, printed in its own colour.</p>
+          <p class="src"><b>Source</b>Astronomical ceiling, The Metropolitan Museum of Art, acc. 48.105.52.</p>
+          <a class="view" href="/museum/img/egyptian-year-en.jpg" target="_blank" rel="noopener">Full plate</a>
           <div class="step">
             <a href="#b2" rel="prev"><span class="lbl">Previous</span><span class="nm">The Royal Decree</span></a>
             <a href="#b4" rel="next"><span class="lbl">Next</span><span class="nm">The Dendera Zodiac</span></a>
@@ -158,7 +180,9 @@ footer{margin:clamp(30px,5vw,56px) 0 0;padding:18px 5vw 40px;border-top:1px soli
         <div class="card">
           <p class="num"><span dir="ltr">04 / 10</span></p>
           <h2>The Dendera Zodiac</h2>
-          <a class="view" href="/museum/">The plate in the museum</a>
+          <p class="desc">The ceiling of the temple of Hathor at Dendera carries the sky in paint: a blue ground, the zodiac, the decans standing in their barques. Printed from a photograph of the ceiling in the temple, nothing redrawn.</p>
+          <p class="src"><b>Source</b>Painted astronomical ceiling, temple of Hathor, Dendera, Egypt.</p>
+          <a class="view" href="/museum/img/dendera-zodiac-en.jpg" target="_blank" rel="noopener">Full plate</a>
           <div class="step">
             <a href="#b3" rel="prev"><span class="lbl">Previous</span><span class="nm">The Egyptian Year</span></a>
             <a href="#b5" rel="next"><span class="lbl">Next</span><span class="nm">The Name in Five Scripts</span></a>
@@ -173,7 +197,9 @@ footer{margin:clamp(30px,5vw,56px) 0 0;padding:18px 5vw 40px;border-top:1px soli
         <div class="card">
           <p class="num"><span dir="ltr">05 / 10</span></p>
           <h2>The Name in Five Scripts</h2>
-          <a class="view" href="/museum/">The plate in the museum</a>
+          <p class="desc">One name, written five ways: hieroglyphs cut in stone, Coptic in the Greek alphabet with signs kept from the old script, then Greek, Arabic and Latin. Each row prints the name and the spelling reference under it.</p>
+          <p class="src"><b>Source</b>Demotic text on the Rosetta Stone, The British Museum.</p>
+          <a class="view" href="/museum/img/five-scripts-en.jpg" target="_blank" rel="noopener">Full plate</a>
           <div class="step">
             <a href="#b4" rel="prev"><span class="lbl">Previous</span><span class="nm">The Dendera Zodiac</span></a>
             <a href="#b6" rel="next"><span class="lbl">Next</span><span class="nm">The Sky on Your Night</span></a>
@@ -188,7 +214,9 @@ footer{margin:clamp(30px,5vw,56px) 0 0;padding:18px 5vw 40px;border-top:1px soli
         <div class="card">
           <p class="num"><span dir="ltr">06 / 10</span></p>
           <h2>The Sky on Your Night</h2>
-          <a class="view" href="/museum/">The plate in the museum</a>
+          <p class="desc">Give a date, a time and a place, and this plate computes the sky that was actually overhead: every star above the horizon at its real position, drawn as an Egyptian planisphere with thirty-six decans around the rim.</p>
+          <p class="src"><b>Source</b>Star positions from the HYG star catalogue; the ceiling format after the Dendera astronomical ceilings.</p>
+          <a class="view" href="/museum/img/sky-on-your-night-en.jpg" target="_blank" rel="noopener">Full plate</a>
           <div class="step">
             <a href="#b5" rel="prev"><span class="lbl">Previous</span><span class="nm">The Name in Five Scripts</span></a>
             <a href="#b7" rel="next"><span class="lbl">Next</span><span class="nm">The Family Tree</span></a>
@@ -203,7 +231,9 @@ footer{margin:clamp(30px,5vw,56px) 0 0;padding:18px 5vw 40px;border-top:1px soli
         <div class="card">
           <p class="num"><span dir="ltr">07 / 10</span></p>
           <h2>The Family Tree</h2>
-          <a class="view" href="/museum/">The plate in the museum</a>
+          <p class="desc">Every member of a family gets a cartouche of their own, laid out in generations, with the family name larger at the head. Up to forty names, and the file is reissued as the family grows.</p>
+          <p class="src"><b>Source</b>Cartouche form after royal and private examples of the New Kingdom.</p>
+          <a class="view" href="/museum/img/family-tree-en.jpg" target="_blank" rel="noopener">Full plate</a>
           <div class="step">
             <a href="#b6" rel="prev"><span class="lbl">Previous</span><span class="nm">The Sky on Your Night</span></a>
             <a href="#b8" rel="next"><span class="lbl">Next</span><span class="nm">The Scribe's Notebook</span></a>
@@ -218,7 +248,9 @@ footer{margin:clamp(30px,5vw,56px) 0 0;padding:18px 5vw 40px;border-top:1px soli
         <div class="card">
           <p class="num"><span dir="ltr">08 / 10</span></p>
           <h2>The Scribe's Notebook</h2>
-          <a class="view" href="/museum/">The plate in the museum</a>
+          <p class="desc">A writing workbook built the way a scribe learned: signs first, then the words they make, then a puzzle to prove it, in eleven A4 pages that end with a blank cartouche for the reader's own name.</p>
+          <p class="src"><b>Source</b>Cartouche plaque of Hatshepsut, The Metropolitan Museum of Art, acc. 89.2.409.</p>
+          <a class="view" href="/museum/img/scribes-notebook-en.jpg" target="_blank" rel="noopener">Full plate</a>
           <div class="step">
             <a href="#b7" rel="prev"><span class="lbl">Previous</span><span class="nm">The Family Tree</span></a>
             <a href="#b9" rel="next"><span class="lbl">Next</span><span class="nm">The Nile Deck</span></a>
@@ -233,7 +265,9 @@ footer{margin:clamp(30px,5vw,56px) 0 0;padding:18px 5vw 40px;border-top:1px soli
         <div class="card">
           <p class="num"><span dir="ltr">09 / 10</span></p>
           <h2>The Nile Deck</h2>
-          <a class="view" href="/museum/">The plate in the museum</a>
+          <p class="desc">Fifty-two cards and two jokers, the four suits redrawn from Egyptian motifs and the court cards given to four gods. The faces are set from real objects in museum collections.</p>
+          <p class="src"><b>Source</b>Scarab inscribed with the cartouche of Maatkare (Hatshepsut), The Metropolitan Museum of Art, acc. 26.7.157.</p>
+          <a class="view" href="/museum/img/nile-deck-en.jpg" target="_blank" rel="noopener">Full plate</a>
           <div class="step">
             <a href="#b8" rel="prev"><span class="lbl">Previous</span><span class="nm">The Scribe's Notebook</span></a>
             <a href="#b10" rel="next"><span class="lbl">Next</span><span class="nm">The Young Scribe</span></a>
@@ -248,7 +282,9 @@ footer{margin:clamp(30px,5vw,56px) 0 0;padding:18px 5vw 40px;border-top:1px soli
         <div class="card">
           <p class="num"><span dir="ltr">10 / 10</span></p>
           <h2>The Young Scribe</h2>
-          <a class="view" href="/museum/">The plate in the museum</a>
+          <p class="desc">Twenty-four signs, four mazes and three decoding pages, and a last page where the reader writes their own name in a cartouche. Every answer sits on the page it belongs to.</p>
+          <p class="src"><b>Source</b>Writing board of an apprentice scribe, The Metropolitan Museum of Art, acc. 28.9.5.</p>
+          <a class="view" href="/museum/img/young-scribe-en.jpg" target="_blank" rel="noopener">Full plate</a>
           <div class="step">
             <a href="#b9" rel="prev"><span class="lbl">Previous</span><span class="nm">The Nile Deck</span></a>
             <a href="#b1" rel="next"><span class="lbl">Next</span><span class="nm">The Negative Confession</span></a>
