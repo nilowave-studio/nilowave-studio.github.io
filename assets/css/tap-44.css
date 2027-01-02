@@ -173,3 +173,7 @@ header.nv > a.brand{min-height:44px}
 footer.nf.nf-live > nav.nf-policy > a{min-height:44px;display:inline-flex;align-items:center}
 /* list links under an article: 17px and 20px tall, so the row itself carries the height */
 main .src ul li a,section.relbox ul li a{min-height:44px;display:inline-flex;align-items:center}
+/* number/tel/search/url inputs: the text/email rule above never reached them */
+input[type="number"],input[type="tel"],input[type="search"],input[type="url"]{min-height:44px!important}
+/* the hieroglyph tool's Random name button measured 38px at 390 */
+#rand{min-height:44px!important}
