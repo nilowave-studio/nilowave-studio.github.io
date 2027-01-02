@@ -96,8 +96,11 @@
 /build/*  /__not-a-page  200
 /content/*  /__not-a-page  200
 /docs/*  /__not-a-page  200
+/nilo-freelance/test/*  /__not-a-page  200
+/nilo-freelance/tools/*  /__not-a-page  200
 /scripts/*  /__not-a-page  200
 /seo/*  /__not-a-page  200
+/tools/og/*  /__not-a-page  200
 /.assetsignore  /__not-a-page  200
 /.gitignore  /__not-a-page  200
 /.nojekyll  /__not-a-page  200
@@ -130,22 +133,4 @@
 /nilo-freelance/scripts/make-seal-art.py  /__not-a-page  200
 /nilo-freelance/scripts/preflight.mjs  /__not-a-page  200
 /nilo-freelance/scripts/render-seal.py  /__not-a-page  200
-/nilo-freelance/test/archive/README.md  /__not-a-page  200
-/nilo-freelance/test/archive/p390-wm.mjs  /__not-a-page  200
-/nilo-freelance/test/archive/shot-dpa.mjs  /__not-a-page  200
-/nilo-freelance/test/archive/shot-dpa2.mjs  /__not-a-page  200
-/nilo-freelance/test/archive/shot-export.mjs  /__not-a-page  200
-/nilo-freelance/test/archive/shot-internal.mjs  /__not-a-page  200
-/nilo-freelance/test/archive/shot-internal2.mjs  /__not-a-page  200
-/nilo-freelance/test/archive/shot-more.mjs  /__not-a-page  200
-/nilo-freelance/test/archive/shot-panic.mjs  /__not-a-page  200
-/nilo-freelance/test/archive/shot-privacy.mjs  /__not-a-page  200
-/nilo-freelance/test/archive/shot-redact.mjs  /__not-a-page  200
-/nilo-freelance/test/archive/shots.mjs  /__not-a-page  200
-/nilo-freelance/test/client-package.mjs  /__not-a-page  200
-/nilo-freelance/test/e2e-seal.mjs  /__not-a-page  200
-/nilo-freelance/test/smoke.mjs  /__not-a-page  200
-/nilo-freelance/tools/version.mjs  /__not-a-page  200
-/tools/og/README.md  /__not-a-page  200
-/tools/og/make-og.mjs  /__not-a-page  200
 #BLOCKED-END

@@ -21,7 +21,7 @@ const END = '#BLOCKED-END';
 const TARGET = '/__not-a-page';
 const check = process.argv.includes('--check');
 
-const BLOCK_DIRS = ['scripts/', 'seo/', 'build/', 'content/', 'docs/', '_gen/', '.githooks/', '.github/'];
+const BLOCK_DIRS = ['scripts/', 'seo/', 'build/', 'content/', 'docs/', '_gen/', '.githooks/', '.github/', 'tools/og/', 'nilo-freelance/test/', 'nilo-freelance/tools/'];
 const BLOCK_EXT = ['.md', '.mjs', '.py', '.sh'];
 const BLOCK_FILES = ['LICENSE', 'gate.checks', '.gitignore', '.nojekyll', '.assetsignore', 'package.json', 'package-lock.json'];
 
