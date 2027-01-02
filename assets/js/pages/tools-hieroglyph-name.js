@@ -80,13 +80,13 @@ function build(keys,opt){
   var bw=wall*1.5;
   if(!vert){fx=rtl?bw+60:30;totalW=oW+bw+90;totalH=oH+Y0*2;
     pathParts.push(rr(fx,fy,oW,oH,r,false),rr(fx+wall,fy+wall,innerW,innerH,Math.max(r-wall,10),true));
-    var bh=oH*0.78,by=fy+(oH-bh)/2;
-    if(rtl){var bx=fx+wall*0-bw+wall; pathParts.push('M'+bx+' '+by+'h'+(bw+wall*0.6)+'v'+bh+'h-'+(bw+wall*0.6)+'z');}
-    else{var bx=fx+oW-wall;pathParts.push('M'+bx+' '+by+'h'+(bw+wall)+'v'+bh+'h-'+(bw+wall)+'z');}
+    var bh=oH*0.78,by=fy+(oH-bh)/2,tieR=Math.min(bh,bw)*0.28;
+    if(rtl){var bx=fx+bw+wall*0.4; pathParts.push(rr(bx-bw-wall*0.4,by,bw+wall*0.4,bh,tieR,false));}
+    else{var bx=fx+oW-wall*0.4;pathParts.push(rr(bx,by,bw+wall*0.4,bh,tieR,false));}
   } else {fx=30;fy=30;totalW=oW+60;totalH=oH+bw+90;
     pathParts.push(rr(fx,fy,oW,oH,r,false),rr(fx+wall,fy+wall,innerW,innerH,Math.max(r-wall,10),true));
-    var bwid=oW*0.78,bxx=fx+(oW-bwid)/2,byy=fy+oH-wall;
-    pathParts.push('M'+bxx+' '+byy+'h'+bwid+'v'+(bw+wall)+'h-'+bwid+'z');}
+    var bwid=oW*0.78,bxx=fx+(oW-bwid)/2,byy=fy+oH-wall*0.4,tieRv=Math.min(bwid,bw)*0.28;
+    pathParts.push(rr(bxx,byy,bwid,bw+wall*0.4,tieRv,false));}
   var body='<path d="'+pathParts.join(' ')+'" fill="'+fill+'" fill-rule="nonzero"/>';
   // signs
   var cx0=fx+wall+pad,cy=fy+oH/2;

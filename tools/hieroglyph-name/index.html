@@ -2,7 +2,7 @@
 <html data-h1="m" lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="bb52c8f">
+<meta name="build" content="6621337">
 <script src="/assets/js/host-redirect.js"></script>
 <script>try{if(localStorage.getItem("nw-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230b1220'/%3E%3Ccircle cx='24' cy='18' r='8' fill='%23c9a24b'/%3E%3Cpath d='M6 32c5-6 9-6 14 0s9 6 14 0 9-6 12 0' stroke='%233f7d8c' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M6 39c5-6 9-6 14 0s9 6 14 0 9-6 12 0' stroke='%23c9a24b' stroke-width='3' fill='none' stroke-linecap='round' opacity='.65'/%3E%3C/svg%3E">
@@ -59,8 +59,9 @@ label.chk input{appearance:none;-webkit-appearance:none;box-sizing:border-box;wi
 label.chk input:checked{border-color:var(--gold);background-color:var(--gold);
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'><path d='M1 5.2 4.4 8.6 11 1.6' fill='none' stroke='%230b1220' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
 label.chk input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.stage{margin-top:18px;background:var(--bg);border:1px solid var(--line);border-radius:1.1rem;padding:24px;display:flex;justify-content:center;min-height:200px;align-items:center;box-shadow:var(--shadow)}
-.stage svg{max-width:100%;max-height:340px;width:100%;height:auto}
+label.chk input[type="checkbox"]{margin:0 !important;padding:0 !important;box-sizing:border-box !important;width:18px !important;height:18px !important;min-width:18px !important;max-width:18px !important;flex:0 0 18px !important}
+.stage{margin-top:18px;background:var(--bg);border:1px solid var(--line);border-radius:1.1rem;padding:18px;display:flex;justify-content:center;min-height:150px;align-items:center;box-shadow:var(--shadow)}
+.stage svg{max-width:100%;max-height:340px;width:auto;height:auto}
 .stage.v svg{width:auto;height:340px}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .btn{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--bg);border:0;border-radius:.9rem;padding:9px 20px;font:inherit;font-weight:600;cursor:pointer;font-size:14px;line-height:1.25;box-shadow:0 10px 28px -16px rgba(0,0,0,.7)}
@@ -69,15 +70,15 @@ label.chk input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .btn.ghost{background:var(--bg);border:1px solid var(--line);color:var(--gold2);box-shadow:none}
 .btn.ghost:hover{border-color:rgba(var(--rgb-201-162-75),.4);background:var(--bg2)}
 .signs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.chip{background:var(--bg);border:1px solid var(--line);border-radius:.9rem;padding:9px 11px;text-align:center;min-width:84px}
-.chip svg{height:44px;width:auto;display:block;margin:0 auto 5px}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:.9rem;padding:10px 13px;text-align:center;min-width:96px}
+.chip svg{height:54px;width:auto;display:block;margin:0 auto 7px}
 .chip b{display:block;color:var(--gold2);font-family:'Inter',sans-serif;font-weight:600;font-size:15px}
-.chip small{color:var(--muted);font-size:12px}
+.chip small{color:#c3cbd9;font-size:13px;letter-spacing:.01em}
 .note{margin-top:22px;font-size:13px;line-height:1.9;color:var(--muted2);background:var(--card);border:1px solid var(--line);border-inline-start:3px solid var(--gold);border-radius:1.1rem;padding:12px 16px;box-shadow:var(--shadow)}
 .cta{margin-top:26px;text-align:center;display:none}
 footer{margin-top:34px;text-align:center;font-size:12px;color:var(--muted);letter-spacing:.04em}
 .err{color:#d9a38f;font-size:13px;margin-top:8px;min-height:18px}
-@media(max-width:520px){.stage{padding:12px}}
+@media(max-width:520px){.stage{padding:12px;min-height:114px}}
 a:focus-visible,button:focus-visible{outline:2px solid #C9A24B;outline-offset:3px}
 
 /* light theme: this tool ships its own palette, so flip the text ramps for paper */
@@ -383,7 +384,7 @@ label.chk input[type="checkbox"]:checked{background-color:var(--gold)!important;
 </footer>
 <!-- nf:end -->
 <script src="/assets/js/footer-glow.js?v=1" defer></script>
-<script src="/assets/js/pages/tools-hieroglyph-name.js"></script>
+<script src="/assets/js/pages/tools-hieroglyph-name.js?v=2"></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5358fd3168ac44e5862691a6e0671831"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/assets/theme/theme.js?v=6" defer></script>
