@@ -159,3 +159,17 @@ label.chk{min-height:44px;display:inline-flex;align-items:center}
 button.tab{min-height:44px!important}
 input[type="color"]{min-height:44px;box-sizing:border-box}
 footer .nf-legal a{min-height:44px!important}
+
+/* last batch, measured 2 Jan: controls that still came in under 44 */
+/* segmented controls on the hieroglyph tool measured 32px tall */
+span#segStyle > button,span#segOri > button,span#segCol > button{min-height:44px!important;min-width:44px}
+/* the nilometer's unit switches measured 36px tall */
+div#nt-root > div.nt-switch > button.nt-sw{min-height:44px!important;min-width:44px}
+/* the utm builder's optional-fields toggle measured 28px tall */
+button#more{min-height:44px!important}
+/* the nav brand link measured 40-42px tall */
+header.nv > a.brand{min-height:44px}
+/* policy links in the live footer measured 40px tall */
+footer.nf.nf-live > nav.nf-policy > a{min-height:44px;display:inline-flex;align-items:center}
+/* list links under an article: 17px and 20px tall, so the row itself carries the height */
+main .src ul li a,section.relbox ul li a{min-height:44px;display:inline-flex;align-items:center}
