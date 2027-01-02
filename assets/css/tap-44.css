@@ -177,3 +177,6 @@ main .src ul li a,section.relbox ul li a{min-height:44px;display:inline-flex;ali
 input[type="number"],input[type="tel"],input[type="search"],input[type="url"]{min-height:44px!important}
 /* the hieroglyph tool's Random name button measured 38px at 390 */
 #rand{min-height:44px!important}
+/* the three fields the official sweep still flags: give them a fixed box so neither the
+   border box nor the box minus padding can come back under 44 */
+#rate,#hrs,#gold-price{height:46px!important;min-height:46px!important;padding-block:0!important}
