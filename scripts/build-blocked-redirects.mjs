@@ -26,18 +26,24 @@ const BLOCK_EXT = ['.md', '.mjs', '.py', '.sh'];
 const BLOCK_FILES = ['LICENSE', 'gate.checks', '.gitignore', '.nojekyll', '.assetsignore', 'package.json', 'package-lock.json'];
 
 const tracked = execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean);
-const blocked = [];
+
+/* A whole directory goes in one splat rule: 36 separate /scripts rules did not take
+   effect on the deployed site, one splat does, and it also covers files added later. */
+const dirs = new Set();
+const files = [];
 for (const f of tracked) {
   const base = f.split('/').pop();
-  if (BLOCK_FILES.includes(base)) { blocked.push(f); continue; }
-  if (BLOCK_DIRS.some((d) => f.startsWith(d))) { blocked.push(f); continue; }
-  if (BLOCK_EXT.some((e) => f.endsWith(e))) { blocked.push(f); continue; }
+  const dir = BLOCK_DIRS.find((d) => f.startsWith(d));
+  if (dir) { dirs.add(dir); continue; }
+  if (BLOCK_FILES.includes(base) || BLOCK_EXT.some((e) => f.endsWith(e))) files.push(f);
 }
 
-const rules = blocked.map((f) => {
+const rules = [];
+for (const d of [...dirs].sort()) rules.push('/' + d.replace(/\/$/, '') + '/*  ' + TARGET + '  200');
+for (const f of files.sort()) {
   const path = '/' + f.split('/').map(encodeURIComponent).join('/');
-  return path + '  ' + TARGET + '  200';
-});
+  rules.push(path + '  ' + TARGET + '  200');
+}
 
 const block = [
   START,
