@@ -165,6 +165,7 @@
 /scripts/address-check.py  /__not-a-page  200
 /scripts/brand-check.py  /__not-a-page  200
 /scripts/build-app-sw.mjs  /__not-a-page  200
+/scripts/build-blocked-redirects.mjs  /__not-a-page  200
 /scripts/build-catalog.mjs  /__not-a-page  200
 /scripts/build-footer.mjs  /__not-a-page  200
 /scripts/build-motion-preview.py  /__not-a-page  200
