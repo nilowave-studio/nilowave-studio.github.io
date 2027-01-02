@@ -292,6 +292,10 @@
 .plate-video figcaption{margin-top:10px;font-size:.86rem;color:var(--mist,#93a1b8);text-align:center}
 .plate-video video::-webkit-media-controls-mute-button,
 .plate-video video::-webkit-media-controls-volume-slider{display:none}
+
+/* plates below the first screen are not rendered until they are near the viewport,
+   so their images stop competing with the first plate for the same connection */
+section.scene{content-visibility:auto;contain-intrinsic-size:auto 560px}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <link rel="stylesheet" href="/assets/nav/nav.css?v=34">
