@@ -85,3 +85,7 @@
 # the plates product has no /en/ page: English products live at the root
 /en/products/egyptian-scene-plates/ /products/egyptian-scene-plates/ 301
 /en/products/egyptian-scene-plates/index.html /products/egyptian-scene-plates/ 301
+
+# probe: can a rewrite make a plumbing path answer 404?
+/README.md  /_gone-probe 200
+/gate.checks  /404.html 200
