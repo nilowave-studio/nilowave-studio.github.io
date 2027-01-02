@@ -138,3 +138,9 @@ html[lang="ar"] label,html[lang="ar"] button,html[lang="ar"] input,html[lang="ar
 html[lang="ar"] figcaption,html[lang="ar"] .nf-col a,html[lang="ar"] .nf-col h2{
   letter-spacing:normal!important}
 html[lang="ar"] .kicker,html[lang="ar"] .kickers{letter-spacing:.06em!important}
+
+/* Footer column links measured 33px tall. The box must not grow - 11px per row would
+   lengthen the footer and break the grid - so the hit area grows on a pseudo-element
+   that sits outside the layout box. */
+nav.nf-nav > div.nf-col > ul > li > a{position:relative}
+nav.nf-nav > div.nf-col > ul > li > a::after{content:'';position:absolute;inset:-6px 0}
