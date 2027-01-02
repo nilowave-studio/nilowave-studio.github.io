@@ -12,31 +12,46 @@
     return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".charAt(+d); });
   }
 
+  function hex4() {
+    var a = new Uint8Array(4), i;
+    if (global.crypto && global.crypto.getRandomValues) global.crypto.getRandomValues(a);
+    else for (i = 0; i < 4; i++) a[i] = Math.floor(Math.random() * 256);
+    var out = "";
+    for (i = 0; i < 4; i++) out += ("0" + a[i].toString(16)).slice(-2);
+    return out;
+  }
+
+  function cairoClock() {
+    try {
+      return new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit", hour12: false
+      }).format(new Date());
+    } catch (e) { return ""; }
+  }
+
+  /* The episode geometry is a static file: /stories/session/<ep>.json. It used to come
+     from /api/stories/session, which the static deployment answered 404 on every Arabic
+     story page. The tiles are public static files, so nothing here needs a Worker; the
+     session id and the clock are made in the page, which is where they are painted. */
   function getSession(ep, force) {
     var s = sessions[ep];
-    if (!force && s && s.exp * 1000 - Date.now() > 90000) return Promise.resolve(s);
-    return fetch("/api/stories/session?ep=" + encodeURIComponent(ep), {
-      cache: "no-store", credentials: "same-origin"
+    if (!force && s && s.at && Date.now() - s.at < 3600000) return Promise.resolve(s);
+    return fetch("/stories/session/" + encodeURIComponent(ep) + ".json", {
+      credentials: "same-origin"
     }).then(function (r) {
-      if (r.status === 429) {
-        return r.json().catch(function () { return {}; }).then(function (j) {
-          var secs = Math.max(1, Math.round(Number(j.retry_after_seconds) || 5));
-          var ar = (document.documentElement.lang || "").toLowerCase().indexOf("ar") === 0;
-          var msg = ar
-            ? "لحظة — طلبات كتير من الاتصال ده. الصفحة هتحاول تانى بعد " + arNum(secs) + " ثانية."
-            : "One moment — too many requests from this connection. This page will try again in " + secs + "s.";
-          var e = new Error("rate");
-          e.rate = true; e.retry = secs; e.message = msg;
-          throw e;
-        });
-      }
       if (!r.ok) throw new Error("session " + r.status);
       return r.json();
-    }).then(function (j) { sessions[ep] = j; return j; });
+    }).then(function (j) {
+      j.sid = hex4();
+      j.clock = cairoClock();
+      j.at = Date.now();
+      sessions[ep] = j;
+      return j;
+    });
   }
 
   function tileUrl(s, page, r, c) {
-    return s.prefix + "/" + page + "-" + r + "-" + c + ".webp?e=" + s.exp;
+    return s.prefix + "/" + page + "-" + r + "-" + c + ".webp";
   }
 
   function loadImage(url) {
