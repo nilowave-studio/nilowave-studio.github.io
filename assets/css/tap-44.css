@@ -143,4 +143,4 @@ html[lang="ar"] .kicker,html[lang="ar"] .kickers{letter-spacing:.06em!important}
    lengthen the footer and break the grid - so the hit area grows on a pseudo-element
    that sits outside the layout box. */
 nav.nf-nav > div.nf-col > ul > li > a{position:relative}
-nav.nf-nav > div.nf-col > ul > li > a::after{content:'';position:absolute;inset:-6px 0}
+nav.nf-nav > div.nf-col > ul > li > a::after{content:'';position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
