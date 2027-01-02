@@ -152,3 +152,10 @@ input[type="checkbox"],input[type="radio"]{padding:10px;box-sizing:content-box;m
 /* the room entry gate's language switch measured 43x14 */
 a.entry-lang{position:relative}
 a.entry-lang::after{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%);background:none;border:0}
+
+/* measured on the 2 Jan audit: controls that stayed under 44 */
+input#full{padding:10px;box-sizing:content-box;margin:-10px}
+label.chk{min-height:44px;display:inline-flex;align-items:center}
+button.tab{min-height:44px!important}
+input[type="color"]{min-height:44px;box-sizing:border-box}
+footer .nf-legal a{min-height:44px!important}
